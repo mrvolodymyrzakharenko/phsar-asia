@@ -45,6 +45,19 @@
   .fb svg{width:20px;height:20px;fill:#fff;flex:none}
   footer{position:relative;z-index:1;flex:none;padding:0 0 clamp(6px,1.4vh,14px);font-size:.75rem;font-weight:600;color:#4a5f96}
   @media (min-width:700px){ .tag-km,.tag{white-space:nowrap} }
+  .mlogo{display:none}
+  /* Phones / portrait: previous design – logo + scattered carts, no banner */
+  @media (orientation:portrait){
+    .hero{display:none}
+    body{background:radial-gradient(ellipse 80% 60% at 50% 35%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#cfe7fc 0%,#eef6ff 50%,#fff6e8 100%)}
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("bg.svg") 0 0/640px 640px;opacity:.1;
+      -webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 48%,transparent 30%,#000 85%);mask-image:radial-gradient(ellipse 60% 55% at 50% 48%,transparent 30%,#000 85%)}
+    main{padding:clamp(16px,3vh,40px) 18px 8px !important;justify-content:center !important;gap:clamp(12px,2.4vh,24px) !important}
+    .mlogo{display:block;width:min(66vw,34vh,320px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 16px 44px rgba(15,36,112,.22);animation:float 6s ease-in-out infinite}
+    .km{color:var(--blue)}
+    .tags{text-shadow:none}
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -55,6 +68,7 @@
        alt="PHSAR.ASIA – Sell once. Show everywhere. Cars, Property, Phones, Electronics, Motorbikes. Post from Telegram, Facebook, TikTok.">
 </div>
 <main>
+  <img class="mlogo" src="logo.webp" width="360" height="360" alt="PHSAR.ASIA logo">
   <h1 class="km" lang="km">មកដល់ឆាប់ៗនេះ</h1>
   <p class="en"><span class="b">COMING</span> <span class="r">SOON</span></p>
   <div class="tags">
