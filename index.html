@@ -24,7 +24,7 @@
   }
   .hero{position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--bw);line-height:0;z-index:0;
     -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
-  .hero img{display:block;width:100%;height:auto}
+  .hero img{display:block;width:100%;height:auto;animation:fadeimg 1.2s ease-out both}
   /* landscape: keep enough water area under the banner text for our content */
   @media (min-aspect-ratio:3/2){ :root{--bw:min(100vw, calc((100vh - 250px) * 3.9))} }
   @supports (height:100svh){ @media (min-aspect-ratio:3/2){ :root{--bw:min(100vw, calc((100svh - 250px) * 3.9))} } }
@@ -34,16 +34,16 @@
   @media (max-aspect-ratio:3/2){ :root{--bw:min(148vw, calc((100vh - 300px) / 0.44))} .hero{transform:translateX(-51.5%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,#000 82%,transparent);mask-composite:intersect} }
   @supports (height:100svh){ @media (max-aspect-ratio:3/2){ :root{--bw:min(148vw, calc((100svh - 300px) / 0.44))} } }
   @media (max-aspect-ratio:3/2) and (min-aspect-ratio:0/1){ main{padding-top:calc(var(--bw) * 0.44 + 12px);justify-content:center;gap:clamp(10px,2.2vh,22px)} .fb{margin-top:6px} }
-  .km{font-family:"Noto Sans Khmer",sans-serif;font-weight:700;font-size:clamp(1.6rem,min(7vw,6vh),3.4rem);line-height:1.35;color:var(--blue-deep);text-shadow:0 0 18px rgba(255,255,255,.9),0 2px 0 rgba(255,255,255,.7);animation:fadein .8s ease-out both}
-  .en{font-weight:900;font-style:italic;letter-spacing:.03em;line-height:1;white-space:nowrap;font-size:clamp(1.5rem,min(6.5vw,5.6vh),3.2rem);animation:fadein .8s .12s ease-out both}
+  .km{font-family:"Noto Sans Khmer",sans-serif;font-weight:700;font-size:clamp(1.6rem,min(7vw,6vh),3.4rem);line-height:1.35;color:var(--blue-deep);text-shadow:0 0 18px rgba(255,255,255,.9),0 2px 0 rgba(255,255,255,.7);animation:fadein .9s .25s ease-out both}
+  .en{font-weight:900;font-style:italic;letter-spacing:.03em;line-height:1;white-space:nowrap;font-size:clamp(1.5rem,min(6.5vw,5.6vh),3.2rem);animation:fadein .9s .4s ease-out both}
   .en .b{color:var(--blue)} .en .r{color:var(--red)}
-  .tags{text-shadow:0 0 12px rgba(255,255,255,.95);display:flex;flex-direction:column;gap:2px;animation:fadein .8s .24s ease-out both}
+  .tags{text-shadow:0 0 12px rgba(255,255,255,.95);display:flex;flex-direction:column;gap:2px;animation:fadein .9s .55s ease-out both}
   .tag-km{font-family:"Noto Sans Khmer",sans-serif;font-weight:500;font-size:clamp(.85rem,min(2.6vw,2.2vh),1.1rem);line-height:1.6;color:#1d3577}
   .tag{font-weight:700;font-size:clamp(.8rem,min(2.5vw,2.1vh),1.05rem);line-height:1.5;color:#1d3577}
-  .fb{display:inline-flex;align-items:center;gap:10px;padding:clamp(9px,1.4vh,13px) 24px;border-radius:999px;background:#1877F2;color:#fff;font-weight:700;font-size:clamp(.88rem,2vh,1.05rem);text-decoration:none;box-shadow:0 8px 22px rgba(24,119,242,.35);transition:transform .15s,box-shadow .15s;animation:fadein .8s .36s ease-out both}
+  .fb{display:inline-flex;align-items:center;gap:10px;padding:clamp(9px,1.4vh,13px) 24px;border-radius:999px;background:#1877F2;color:#fff;font-weight:700;font-size:clamp(.88rem,2vh,1.05rem);text-decoration:none;box-shadow:0 8px 22px rgba(24,119,242,.35);transition:transform .15s,box-shadow .15s;animation:fadein .9s .95s ease-out both}
   .fb:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(24,119,242,.45)}
   .fb svg{width:20px;height:20px;fill:#fff;flex:none}
-  footer{position:relative;z-index:1;flex:none;padding:0 0 clamp(6px,1.4vh,14px);font-size:.75rem;font-weight:600;color:#4a5f96}
+  footer{position:relative;z-index:1;flex:none;animation:fadein .9s 1.15s ease-out both;padding:0 0 clamp(6px,1.4vh,14px);font-size:.75rem;font-weight:600;color:#4a5f96}
   @media (min-width:700px){ .tag-km,.tag{white-space:nowrap} }
   .mlogo{display:none}
   /* Phones / portrait: previous design – logo + scattered carts, no banner */
@@ -53,11 +53,24 @@
     body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("bg.svg") 0 0/640px 640px;opacity:.1;
       -webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 48%,transparent 30%,#000 85%);mask-image:radial-gradient(ellipse 60% 55% at 50% 48%,transparent 30%,#000 85%)}
     main{padding:clamp(16px,3vh,40px) 18px 8px !important;justify-content:center !important;gap:clamp(12px,2.4vh,24px) !important}
-    .mlogo{display:block;width:min(66vw,34vh,320px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 16px 44px rgba(15,36,112,.22);animation:float 6s ease-in-out infinite}
+    .mlogo{display:block;width:min(66vw,34vh,320px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 16px 44px rgba(15,36,112,.22);animation:fadeimg 1s ease-out both, float 6s 1s ease-in-out infinite}
     .km{color:var(--blue)}
     .tags{text-shadow:none}
   }
+  .cats{display:none}
+  @media (orientation:portrait){
+    .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(5px,1.6vw,10px);list-style:none;width:100%;max-width:460px;animation:fadein .9s .75s ease-out both}
+    .cats li{background:#fff;border-radius:14px;padding:clamp(6px,1.2vh,10px) 2px;box-shadow:0 4px 14px rgba(15,36,112,.12);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+    .cats svg{width:clamp(20px,6vw,28px);height:clamp(20px,6vw,28px);fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .cats li:nth-child(2) svg{stroke:#f26a1b}.cats li:nth-child(3) svg{stroke:#7b3fe4}.cats li:nth-child(5) svg{stroke:var(--red)}
+    .cats b{font-size:clamp(.56rem,2.3vw,.72rem);font-weight:700;color:var(--blue-deep);white-space:nowrap}
+    .cats span{font-family:"Noto Sans Khmer",sans-serif;font-size:clamp(.5rem,2vw,.64rem);color:#4a5f96;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .mlogo{width:min(56vw,27vh,300px) !important}
+  }
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes fadeimg{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+  body::before{animation:fadebg 1.6s ease-out both}
+  @keyframes fadebg{from{opacity:0}}
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -75,6 +88,13 @@
     <p class="tag-km" lang="km">ទីផ្សារអនឡាញថ្មីរបស់កម្ពុជា — ទិញ និងលក់គ្រប់យ៉ាង យ៉ាងងាយស្រួល</p>
     <p class="tag">Cambodia's new online marketplace — buy &amp; sell anything, easily.</p>
   </div>
+  <ul class="cats" aria-label="Categories">
+    <li><svg viewBox="0 0 24 24"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v5H4zM6 16v2M18 16v2"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><b>Cars</b><span lang="km">ឡាន</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/></svg><b>Property</b><span lang="km">អចលនទ្រព្យ</span></li>
+    <li><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><b>Phones</b><span lang="km">ទូរស័ព្ទ</span></li>
+    <li><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20M9 15l-1 4M15 15l1 4"/></svg><b>Electronics</b><span lang="km">អេឡិចត្រូនិក</span></li>
+    <li><svg viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3"/><circle cx="18.5" cy="16" r="3"/><path d="M8.5 16h5l3-6h-4l-2 3H7M14 6h3l1.5 4"/></svg><b>Motorbikes</b><span lang="km">ម៉ូតូ</span></li>
+  </ul>
   <a class="fb" href="https://www.facebook.com/phsarasia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>Like &amp; Follow on Facebook</a>
 </main>
 <footer>© 2026 PHSAR.ASIA</footer>
