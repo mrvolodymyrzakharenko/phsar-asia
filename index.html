@@ -16,10 +16,10 @@
 <style>
   :root{--blue:#1b3a9e;--blue-deep:#0f2470;--red:#e3201b}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;overflow:hidden}
+  html{height:100%}
   body{
     font-family:Montserrat,system-ui,sans-serif;color:var(--blue-deep);text-align:center;
-    height:100vh;height:100svh;display:flex;flex-direction:column;position:relative;
+    min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow-x:hidden;
     background:
       radial-gradient(ellipse 80% 60% at 50% 38%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%),
       linear-gradient(180deg,#cfe7fc 0%,#eef6ff 50%,#fff6e8 100%);
