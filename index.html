@@ -4,70 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PHSAR.ASIA – Coming Soon</title>
-<meta name="description" content="PHSAR.ASIA – Cambodia's new online marketplace. Coming soon.">
+<meta name="description" content="PHSAR.ASIA – Cambodia's new online marketplace. Sell once. Show everywhere. Coming soon.">
 <meta property="og:title" content="PHSAR.ASIA – Coming Soon">
-<meta property="og:description" content="Cambodia's new online marketplace. Coming soon.">
-<link rel="icon" href="/logo.webp">
+<meta property="og:description" content="Sell once. Show everywhere. Cars, property, phones, electronics, motorbikes – post from Telegram, Facebook and TikTok.">
+<meta property="og:image" content="https://phsar.asia/banner.webp">
+<link rel="icon" href="logo.webp">
+<link rel="preload" as="image" href="banner.webp" imagesrcset="banner-small.webp 1000w, banner.webp 1890w" imagesizes="100vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;1,900&family=Noto+Sans+Khmer:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;1,900&family=Noto+Sans+Khmer:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--blue:#1b3a9e;--blue-deep:#0f2470;--red:#e3201b;}
+  :root{--blue:#1b3a9e;--blue-deep:#0f2470;--red:#e3201b;--bw:100vw}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;overflow:hidden}
   body{
-    font-family:Montserrat,system-ui,sans-serif;
-    height:100vh;height:100svh;
-    display:flex;flex-direction:column;
-    padding:clamp(16px,3vh,40px) 20px;text-align:center;color:var(--blue-deep);overflow-x:hidden;
-    background:
-      radial-gradient(ellipse 80% 60% at 50% 35%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%),
-      linear-gradient(180deg,#cfe7fc 0%,#eef6ff 50%,#fff6e8 100%);
+    font-family:Montserrat,system-ui,sans-serif;color:var(--blue-deep);text-align:center;
+    height:100vh;height:100svh;display:flex;flex-direction:column;position:relative;
+    background:linear-gradient(180deg,#99d2fd 0%,#b9e0fe 60%,#e6f3ff 100%);
   }
-  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("bg.svg");background-size:640px 640px;opacity:.1;
-    -webkit-mask-image:radial-gradient(ellipse 55% 60% at 50% 48%, transparent 30%, #000 85%);mask-image:radial-gradient(ellipse 55% 60% at 50% 48%, transparent 30%, #000 85%)}
-  main,footer{position:relative;z-index:1}
-  main{margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6vh,28px);max-width:760px;width:100%}
-  .logo{
-    width:min(70vw,36vh,360px);height:auto;aspect-ratio:1;border-radius:50%;display:block;
-    box-shadow:0 18px 50px rgba(15,36,112,.22);
-    animation:float 6s ease-in-out infinite, fadein .9s ease-out both;
-  }
-  .en{
-    font-weight:900;font-style:italic;letter-spacing:.03em;line-height:1;white-space:nowrap;
-    font-size:clamp(1.7rem,min(7.5vw,7vh),4rem);
-    animation:fadein .9s .3s ease-out both;
-  }
+  .hero{position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--bw);line-height:0;z-index:0;
+    -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+  .hero img{display:block;width:100%;height:auto}
+  /* landscape: keep enough water area under the banner text for our content */
+  @media (min-aspect-ratio:3/2){ :root{--bw:min(100vw, calc((100vh - 250px) * 3.9))} }
+  @supports (height:100svh){ @media (min-aspect-ratio:3/2){ :root{--bw:min(100vw, calc((100svh - 250px) * 3.9))} } }
+  @media (min-aspect-ratio:21/10){ .hero{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,#000 82%,transparent);mask-composite:intersect} }
+  main{position:relative;z-index:1;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vh,16px);
+    padding:calc(var(--bw) * 0.265) 16px clamp(6px,1.5vh,16px)}
+  @media (max-aspect-ratio:3/2){ :root{--bw:148vw} .hero{transform:translateX(-51.5%)} main{padding-top:calc(var(--bw) * 0.44 + 12px);justify-content:center;gap:clamp(10px,2.2vh,22px)} .fb{margin-top:6px} }
+  .km{font-family:"Noto Sans Khmer",sans-serif;font-weight:700;font-size:clamp(1.6rem,min(7vw,6vh),3.4rem);line-height:1.35;color:var(--blue-deep);text-shadow:0 0 18px rgba(255,255,255,.9),0 2px 0 rgba(255,255,255,.7);animation:fadein .8s ease-out both}
+  .en{font-weight:900;font-style:italic;letter-spacing:.03em;line-height:1;white-space:nowrap;font-size:clamp(1.5rem,min(6.5vw,5.6vh),3.2rem);animation:fadein .8s .12s ease-out both}
   .en .b{color:var(--blue)} .en .r{color:var(--red)}
-  .km{font-family:"Noto Sans Khmer",sans-serif;font-weight:700;font-size:clamp(2rem,min(8vw,7.5vh),4.2rem);color:var(--blue);line-height:1.35;animation:fadein .9s .15s ease-out both}
-  .line{width:min(50vw,220px);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--red),transparent);animation:fadein .9s .45s ease-out both}
-  .tags{display:flex;flex-direction:column;gap:4px;animation:fadein .9s .55s ease-out both;max-width:100%}
-  .tag-km{font-family:"Noto Sans Khmer",sans-serif;font-weight:500;font-size:clamp(.8rem,min(2.6vw,2.4vh),1.15rem);color:#33467f;line-height:1.6;white-space:nowrap}
-  p.tag{font-weight:600;font-size:clamp(.72rem,min(2.6vw,2.3vh),1.1rem);color:#33467f;line-height:1.5;white-space:nowrap}
-  .dots{display:flex;gap:10px;animation:fadein .9s .7s ease-out both}
-  .dots span{width:10px;height:10px;border-radius:50%;background:var(--blue);animation:pulse 1.4s infinite ease-in-out}
-  .dots span:nth-child(2){background:var(--red);animation-delay:.2s}
-  .dots span:nth-child(3){animation-delay:.4s}
-  .fb{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:#1877F2;color:#fff;font-weight:700;font-size:clamp(.9rem,2.2vh,1.05rem);text-decoration:none;box-shadow:0 8px 24px rgba(24,119,242,.3);transition:transform .15s,box-shadow .15s;animation:fadein .9s .65s ease-out both}
-  .fb:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(24,119,242,.4)}
-  .fb svg{width:20px;height:20px;fill:#fff}
-  footer{margin-top:clamp(12px,2vh,24px);font-size:.8rem;color:#6b7aa3;font-weight:600}
-  @media (max-width:600px){.tag-km,p.tag{white-space:normal;font-size:clamp(.8rem,3.6vw,1rem)}}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  @keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  @keyframes pulse{0%,80%,100%{transform:scale(.6);opacity:.5}40%{transform:scale(1);opacity:1}}
+  .tags{text-shadow:0 0 12px rgba(255,255,255,.95);display:flex;flex-direction:column;gap:2px;animation:fadein .8s .24s ease-out both}
+  .tag-km{font-family:"Noto Sans Khmer",sans-serif;font-weight:500;font-size:clamp(.85rem,min(2.6vw,2.2vh),1.1rem);line-height:1.6;color:#1d3577}
+  .tag{font-weight:700;font-size:clamp(.8rem,min(2.5vw,2.1vh),1.05rem);line-height:1.5;color:#1d3577}
+  .fb{display:inline-flex;align-items:center;gap:10px;padding:clamp(9px,1.4vh,13px) 24px;border-radius:999px;background:#1877F2;color:#fff;font-weight:700;font-size:clamp(.88rem,2vh,1.05rem);text-decoration:none;box-shadow:0 8px 22px rgba(24,119,242,.35);transition:transform .15s,box-shadow .15s;animation:fadein .8s .36s ease-out both}
+  .fb:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(24,119,242,.45)}
+  .fb svg{width:20px;height:20px;fill:#fff;flex:none}
+  footer{position:relative;z-index:1;flex:none;padding:0 0 clamp(6px,1.4vh,14px);font-size:.75rem;font-weight:600;color:#4a5f96}
+  @media (min-width:700px){ .tag-km,.tag{white-space:nowrap} }
+  @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="hero">
+  <img src="banner.webp" srcset="banner-small.webp 1000w, banner.webp 1890w" sizes="100vw" width="1890" height="832"
+       alt="PHSAR.ASIA – Sell once. Show everywhere. Cars, Property, Phones, Electronics, Motorbikes. Post from Telegram, Facebook, TikTok.">
+</div>
 <main>
-  <img class="logo" src="logo.webp" width="360" height="360" alt="PHSAR.ASIA logo">
   <h1 class="km" lang="km">មកដល់ឆាប់ៗនេះ</h1>
   <p class="en"><span class="b">COMING</span> <span class="r">SOON</span></p>
-  <div class="line" aria-hidden="true"></div>
-  <div class="tags"><p class="tag-km" lang="km">ទីផ្សារអនឡាញថ្មីរបស់កម្ពុជា — ទិញ និងលក់គ្រប់យ៉ាង យ៉ាងងាយស្រួល</p><p class="tag">Cambodia's new online marketplace — buy &amp; sell anything, easily.</p></div>
-  <a class="fb" href="https://www.facebook.com/phsarasia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>Follow us on Facebook</a>
-  <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="tags">
+    <p class="tag-km" lang="km">ទីផ្សារអនឡាញថ្មីរបស់កម្ពុជា — ទិញ និងលក់គ្រប់យ៉ាង យ៉ាងងាយស្រួល</p>
+    <p class="tag">Cambodia's new online marketplace — buy &amp; sell anything, easily.</p>
+  </div>
+  <a class="fb" href="https://www.facebook.com/phsarasia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>Like &amp; Follow on Facebook</a>
 </main>
 <footer>© 2026 PHSAR.ASIA</footer>
 </body>
