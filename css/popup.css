@@ -46,6 +46,12 @@ html.pop-on{overflow:hidden}
 .pop-sel b{font-size:15.5px;color:#0b1d51}
 .pop-sel .vb{display:inline-flex;align-items:center;gap:3px;margin-left:5px;color:var(--blue,#1b3a9e);font-size:12.5px;font-weight:700}
 .pop-sel small{display:block;font-size:12.5px;color:#6B7486;margin-top:2px}
+.pop-stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.pop-stat div{background:#fff;border:1px solid #E7EAF0;border-radius:14px;padding:10px 6px;text-align:center}
+.pop-stat b{display:block;font-size:19px;font-weight:800;color:#0b1d51;line-height:1.1}
+.pop-stat div:first-child b{color:#128c4a}
+.pop-stat small{display:block;margin-top:3px;font-size:11.5px;color:#6B7486}
+.pop-tags .sold{background:#E7F6EC;color:#166534}
 .pop-cbtn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .pop-cbtn a{display:flex;align-items:center;justify-content:center;height:46px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;color:#fff}
 .pop-cbtn .tg{background:#0f78b8}.pop-cbtn .wa{background:#128c4a}.pop-cbtn .call{background:var(--blue,#1b3a9e)}

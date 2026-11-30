@@ -21,6 +21,7 @@ function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&am
 var CATS=[['cars','Cars'],['property','Property'],['phones','Phones'],['electronics','Electronics'],['motorbikes','Motorbikes'],['jobs','Jobs'],['services','Services'],['fashion','Fashion'],['furniture','Furniture'],['more','More']];
 function more(l){return L.filter(function(x){return x.cat===l.cat&&x.id!==l.id}).concat(L.filter(function(x){return x.cat!==l.cat&&x.id!==l.id})).slice(0,6)}
 function mini(x){return '<button type="button" class="pop-mini" data-pop="open" data-id="'+x.id+'"><span class="im"><img src="'+esc(x.photos[0].replace('w=1200&h=900','w=400&h=300'))+'" alt="" loading="lazy"><em>'+esc(x.price)+'<small>'+esc(x.unit||'')+'</small></em></span><b>'+esc(x.title)+'</b><small>'+esc(x.cat)+' · '+esc(x.area)+'</small></button>'}
+function active(sel){var n=0;L.forEach(function(x){if(x.seller===sel)n++});return n}
 function find(id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
 function url(l){var q=new URLSearchParams(location.search);q.set('l',l.id);return location.origin+location.pathname+'?'+q.toString()}
 function saved(){try{return JSON.parse(localStorage.getItem('ph_saved')||'[]')}catch(e){return []}}
@@ -75,7 +76,7 @@ function open(id,push){
  var f=l.specs.slice(0,3),rest=l.specs.slice(3);
  dlg.querySelector('.pop-date').textContent=l.date;
  dlg.querySelector('.pop-scroll').innerHTML=
-  '<div class="pop-tags">'+(l.top?'<span class="top">TOP</span>':'')+'<span>'+esc(l.cat)+'</span>'+(s.verified?'<span class="v">'+I.badge+'Verified seller</span>':'')+'</div>'+
+  '<div class="pop-tags">'+(l.top?'<span class="top">TOP</span>':'')+'<span>'+esc(l.cat)+'</span>'+(s.verified?'<span class="v">'+I.badge+'Verified seller</span>':'')+(s.sold?'<span class="sold">'+s.sold.toLocaleString('en-US')+' sold</span>':'')+'</div>'+
   '<h2 id="popTitle" class="pop-title">'+esc(l.title)+'</h2>'+
   '<p class="pop-loc">'+I.pin+'<b>'+esc(l.area)+'</b><small>Posted '+esc(l.date.toLowerCase())+'</small></p>'+
   '<div class="pop-facts">'+f.map(function(p){return '<div><small>'+esc(p[0])+'</small><b>'+esc(p[1])+'</b></div>'}).join('')+'</div>'+
@@ -84,6 +85,10 @@ function open(id,push){
   '<div id="popContact"><h3 class="pop-h">Seller</h3>'+
   '<div class="pop-sel"><div class="pop-av">'+esc(s.name.charAt(0))+'</div><div><b>'+esc(s.name)+'</b>'+(s.verified?'<span class="vb">'+I.badge+'Verified</span>':'')+
   '<small>'+esc(s.type)+' · Member since '+esc(s.since)+' · ★ '+esc(s.rating)+'</small></div></div>'+
+  /* how many the seller has sold (owner, 2026-11-30) + active listings */
+  '<div class="pop-stat"><div><b>'+(s.sold||0).toLocaleString('en-US')+'</b><small>'+((s.sold||0)===1?'item sold':'items sold')+'</small></div>'+
+  '<div><b>'+active(l.seller)+'</b><small>active listings</small></div>'+
+  '<div><b>'+esc(String(s.rating).split(' ')[0])+'</b><small>rating</small></div></div>'+
   '<div class="pop-cbtn"><a class="tg" href="https://t.me/'+TGCH+'" target="_blank" rel="noopener">Telegram</a><a class="wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:'+PHONE+'">Call</a></div></div>'+
   '<div class="pop-safe"><b>Stay safe</b><span>Meet in a public place, check the item and any papers, and never pay before you have seen it.</span></div>'+
   '<small class="pop-id">Listing no. '+esc(l.id.toUpperCase())+'</small>'+
