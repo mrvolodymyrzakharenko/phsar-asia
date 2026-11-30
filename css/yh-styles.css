@@ -1731,3 +1731,11 @@ html:lang(km) .fadm .fadm-h,html:lang(zh) .fadm .fadm-h,html:lang(th) .fadm .fad
 .yft-folt span{color:#475569;font-size:13px}
 .yft-folrow .yft-fol{margin:0!important;flex-wrap:nowrap!important;max-width:none!important;flex:none}
 @media (max-width:720px){.yft-folrow{flex-direction:column;align-items:stretch;gap:12px;padding:16px}.yft-folrow .yft-fol{flex-wrap:wrap!important}.yft-folrow .yft-fl{flex:1 1 0!important;justify-content:flex-start}}
+/* FOOTER CHAT ROW (owner, 2026-11-30 19:05 screenshot: "a chat with us gombok elférnek egymás mellett, a posztolós gomb nem kell"):
+   on phones/tablets the chat pills sit side by side in one row; the "Post for free" button was removed from the footer */
+@media (max-width:900px){.yft-chat .yft-chs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px;max-width:none}
+  .yft-chat .yft-ch{gap:4px;padding:0 6px 0 4px;justify-content:center}
+  .yft-chat .yft-ch svg{width:24px;height:24px;padding:4px}
+  .yft-chat .yft-ch span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}
+@media (max-width:374px){.yft-chat .yft-chs{gap:5px}.yft-chat .yft-ch{gap:3px;padding:0 5px 0 3px}.yft-chat .yft-ch svg{width:22px;height:22px}.yft-chat .yft-ch span{font-size:12px!important;letter-spacing:-.03em}}
+@media (max-width:340px){.yft-chat .yft-ch{padding:0 4px 0 3px}.yft-chat .yft-ch svg{width:20px;height:20px;padding:3px}.yft-chat .yft-ch span{font-size:11px!important}}
