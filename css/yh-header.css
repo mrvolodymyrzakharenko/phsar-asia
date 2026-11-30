@@ -139,6 +139,10 @@ a.card[href="#/post"] .ph{background:#fff0f2!important}
    tiles of a row are always the same height and look alike (index.html fit() adds .dr-wrap). */
 .drawer a{display:flex!important;align-items:center}
 .drawer a.dr-partner{justify-content:center}
+/* Menu: "Support 24/7" is a full-width black button just above "Become a partner", with "24/7" in red (owner, 2026-11-30) */
+.drawer a.dr-support{grid-column:1/-1;order:98;justify-content:center;gap:6px;background:#0F172A!important;color:#fff!important;overflow:visible!important;text-overflow:clip!important}
+.drawer a.dr-support:hover{background:#1E293B!important}
+.drawer a.dr-support b{color:#FF4D63;font-weight:800}
 .drawer.dr-wrap a{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 /* Menu tiles grow to fill the height down to 5px above the Search button (index.html fitH() sets --dpy; owner 2026-11-27 11:36) */
 @media (max-width:900px){.drawer>a{padding-top:calc(8px + var(--dpy,0px))!important;padding-bottom:calc(8px + var(--dpy,0px))!important}}
