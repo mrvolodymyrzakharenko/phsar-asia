@@ -22,6 +22,23 @@ var CATS=[['cars','Cars'],['property','Property'],['phones','Phones'],['electron
 function more(l){return L.filter(function(x){return x.cat===l.cat&&x.id!==l.id}).concat(L.filter(function(x){return x.cat!==l.cat&&x.id!==l.id})).slice(0,6)}
 function mini(x){return '<button type="button" class="pop-mini" data-pop="open" data-id="'+x.id+'"><span class="im"><img src="'+esc(x.photos[0].replace('w=1200&h=900','w=400&h=300'))+'" alt="" loading="lazy"><em>'+esc(x.price)+'<small>'+esc(x.unit||'')+'</small></em></span><b>'+esc(x.title)+'</b><small>'+esc(x.cat)+' · '+esc(x.area)+'</small></button>'}
 function active(sel){var n=0;L.forEach(function(x){if(x.seller===sel)n++});return n}
+/* Seller reviews (owner, 2026-11-30). Rating belongs to the SELLER, 1–5 stars, from buyers who contacted them through PHSAR.ASIA.
+   Preview: average/count from PH_SELLERS.rating, spread and the two short reviews are sample data until Supabase. */
+var RV=['Fast reply on Telegram, item exactly as in the photos.','Honest seller, easy meeting, would buy again.','Good price and everything worked as described.','Friendly and on time. Recommended.','Small delay, but the item was fine.'];
+var RN=['Sokha','Dara','Lina','Vibol','Chenda','Mony','Rotha','Sophea'];
+function rate(s){var m=String(s.rating||'').match(/([\d.]+)\s*\((\d+)\)/);return m?{avg:+m[1],n:+m[2]}:{avg:0,n:0}}
+function stars(v,sz){var h='';for(var i=1;i<=5;i++){var f=Math.max(0,Math.min(1,v-i+1));h+='<i style="--f:'+Math.round(f*100)+'%"></i>'}return '<span class="pop-st'+(sz?' '+sz:'')+'" role="img" aria-label="'+v.toFixed(1)+' out of 5 stars">'+h+'</span>'}
+function spread(r){var a=r.avg,w=[0,0,0,0,0];if(!r.n)return w;var p5=Math.max(0,Math.min(1,(a-3.6)/1.4)),rest=1-p5;w[4]=p5;w[3]=rest*.62;w[2]=rest*.22;w[1]=rest*.1;w[0]=rest*.06;
+ var c=w.map(function(x){return Math.round(x*r.n)}),d=r.n-c.reduce(function(x,y){return x+y},0);c[4]+=d;return c}
+function reviews(l,s,r){
+ if(!r.n)return '<h3 class="pop-h" id="popRev">Reviews</h3><p class="pop-norev">No reviews yet. Buyers can rate this seller after contacting them through PHSAR.ASIA.</p>';
+ var c=spread(r),k=l.id.charCodeAt(l.id.length-1);
+ var bars=[5,4,3,2,1].map(function(st){var n=c[st-1];return '<div class="pop-rb"><span>'+st+'★</span><i><b style="width:'+Math.round(n/r.n*100)+'%"></b></i><em>'+n+'</em></div>'}).join('');
+ var two=r.n>=2?[0,1]:[0];
+ return '<h3 class="pop-h" id="popRev">Reviews</h3><div class="pop-rev"><div class="pop-ravg"><b>'+r.avg.toFixed(1)+'</b>'+stars(r.avg)+'<small>'+r.n+(r.n===1?' review':' reviews')+'</small></div><div class="pop-rbars">'+bars+'</div></div>'+
+  two.map(function(j){var st=j===0?5:(r.avg>=4.7?5:4);return '<div class="pop-rc"><div class="pop-rch"><span class="pop-rav">'+RN[(k+j)%RN.length].charAt(0)+'</span><b>'+RN[(k+j)%RN.length]+'</b>'+stars(st,'sm')+'<small>'+(j===0?'2 weeks ago':'1 month ago')+'</small></div><p>'+RV[(k+j*2)%RV.length]+'</p><small class="pop-rver">✓ Contacted through PHSAR.ASIA</small></div>'}).join('')+
+  '<p class="pop-rnote">Sample reviews for the preview – real reviews appear after launch.</p>';
+}
 function find(id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
 function url(l){var q=new URLSearchParams(location.search);q.set('l',l.id);return location.origin+location.pathname+'?'+q.toString()}
 function saved(){try{return JSON.parse(localStorage.getItem('ph_saved')||'[]')}catch(e){return []}}
@@ -73,23 +90,24 @@ function open(id,push){
  if(!dlg)build();
  cur=l;photo=0;lastFocus=document.activeElement;
  var s=S[l.seller]||{name:'Advertiser',type:'Owner',verified:false,since:'2026',rating:'New'};
- var f=l.specs.slice(0,3),rest=l.specs.slice(3);
+ var f=l.specs.slice(0,3),rest=l.specs.slice(3),R=rate(s);
  dlg.querySelector('.pop-date').textContent=l.date;
  dlg.querySelector('.pop-scroll').innerHTML=
   '<div class="pop-tags">'+(l.top?'<span class="top">TOP</span>':'')+'<span>'+esc(l.cat)+'</span>'+(s.verified?'<span class="v">'+I.badge+'Verified seller</span>':'')+(s.sold?'<span class="sold">'+s.sold.toLocaleString('en-US')+' sold</span>':'')+'</div>'+
   '<h2 id="popTitle" class="pop-title">'+esc(l.title)+'</h2>'+
-  '<p class="pop-loc">'+I.pin+'<b>'+esc(l.area)+'</b><small>Posted '+esc(l.date.toLowerCase())+'</small></p>'+
+  '<p class="pop-loc">'+I.pin+'<b>'+esc(l.area)+'</b>'+(R.n?'<button type="button" class="pop-lrate" data-pop="rev">'+stars(R.avg,'sm')+'<span>'+R.avg.toFixed(1)+'</span></button>':'')+'<small>Posted '+esc(l.date.toLowerCase())+'</small></p>'+
   '<div class="pop-facts">'+f.map(function(p){return '<div><small>'+esc(p[0])+'</small><b>'+esc(p[1])+'</b></div>'}).join('')+'</div>'+
   '<h3 class="pop-h">Description</h3><p class="pop-desc">'+esc(l.desc)+'</p>'+
   (rest.length?'<h3 class="pop-h">Details</h3><div class="pop-specs">'+rest.map(function(p){return '<div><small>'+esc(p[0])+'</small><b>'+esc(p[1])+'</b></div>'}).join('')+'</div>':'')+
   '<div id="popContact"><h3 class="pop-h">Seller</h3>'+
   '<div class="pop-sel"><div class="pop-av">'+esc(s.name.charAt(0))+'</div><div><b>'+esc(s.name)+'</b>'+(s.verified?'<span class="vb">'+I.badge+'Verified</span>':'')+
-  '<small>'+esc(s.type)+' · Member since '+esc(s.since)+' · ★ '+esc(s.rating)+'</small></div></div>'+
+  '<small>'+esc(s.type)+' · Member since '+esc(s.since)+'</small>'+(R.n?'<button type="button" class="pop-srate" data-pop="rev">'+stars(R.avg,'sm')+'<span>'+R.avg.toFixed(1)+' ('+R.n+')</span></button>':'<small>New seller – no reviews yet</small>')+'</div></div>'+
   /* how many the seller has sold (owner, 2026-11-30) + active listings */
   '<div class="pop-stat"><div><b>'+(s.sold||0).toLocaleString('en-US')+'</b><small>'+((s.sold||0)===1?'item sold':'items sold')+'</small></div>'+
   '<div><b>'+active(l.seller)+'</b><small>active listings</small></div>'+
-  '<div><b>'+esc(String(s.rating).split(' ')[0])+'</b><small>rating</small></div></div>'+
+  '<button type="button" data-pop="rev"><b>'+(R.n?R.avg.toFixed(1)+'★':'–')+'</b><small>'+(R.n?R.n+' reviews':'no reviews yet')+'</small></button></div>'+
   '<div class="pop-cbtn"><a class="tg" href="https://t.me/'+TGCH+'" target="_blank" rel="noopener">Telegram</a><a class="wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:'+PHONE+'">Call</a></div></div>'+
+  reviews(l,s,R)+
   '<div class="pop-safe"><b>Stay safe</b><span>Meet in a public place, check the item and any papers, and never pay before you have seen it.</span></div>'+
   '<small class="pop-id">Listing no. '+esc(l.id.toUpperCase())+'</small>'+
   /* scrolling further down: more offers and categories (owner, 2026-11-30) */
@@ -130,6 +148,7 @@ function onClick(e){
  var a=b.dataset.pop,u=url(cur),text=cur.title+' – '+cur.price+(cur.unit||'');
  if(a==='close')close();
  else if(a==='open')open(b.dataset.id,'swap');
+ else if(a==='rev'){var sc2=dlg.querySelector('.pop-scroll'),rv=dlg.querySelector('#popRev');if(rv)sc2.scrollTo({top:rv.offsetTop-20,behavior:'smooth'});}
  else if(a==='prev')go(-1);else if(a==='next')go(1);
  else if(a==='dot'){photo=+b.dataset.i;showPhoto();}
  else if(a==='share'){if(navigator.share)navigator.share({title:cur.title,text:text,url:u}).catch(function(){});else copy(u);}
