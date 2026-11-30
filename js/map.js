@@ -24,23 +24,31 @@ function pos(l){
   if(!p||taken[p.join(',')])p=SPARE[sp++%SPARE.length];   /* every pin gets its own spot so they don't sit on top of each other */
   taken[p.join(',')]=1;return p;
 }
+/* category icons = the ones on the category tiles; shown inside every price pin so it's clear at a glance what it is */
+var ICO={Cars:'<path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v5H4zM6 16v2M18 16v2"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/>',
+ Property:'<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
+ Phones:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
+ Electronics:'<rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20M9 15l-1 4M15 15l1 4"/>',
+ Motorbikes:'<circle cx="5.5" cy="16" r="3"/><circle cx="18.5" cy="16" r="3"/><path d="M8.5 16h5l3-6h-4l-2 3H7M14 6h3l1.5 4"/>',
+ Jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/>',
+ Services:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>',
+ Fashion:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+ Furniture:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2"/>',
+ More:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/>'};
+function ico(c){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[c]||ICO.More)+'</svg>'}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function unit(u){return u==='/month'?'/mo':(u||'')}
 function thumb(l){return (l.photos&&l.photos[0]||'').replace('w=1600','w=500')}
 var BADGE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /* ---- markup: goes right after the search box ---- */
-var cats=[];LIST.forEach(function(l){if(cats.indexOf(l.cat)<0)cats.push(l.cat)});
-var want=(q.get('cat')||'').toLowerCase(),active=cats.filter(function(c){return c.toLowerCase()===want})[0]||'';
+var active=(q.get('cat')||'').toLowerCase();
 var sec=document.createElement('section');sec.className='ph-mapv';sec.id='mapView';
 sec.innerHTML=
- '<div class="mv-head"><h2>Map View <span class="mv-n" id="mvN"></span></h2>'+
- '<div class="mv-chips" role="group" aria-label="Category">'+
-  '<button type="button" class="mv-chip" data-mvcat="">All</button>'+
-  cats.map(function(c){return '<button type="button" class="mv-chip" data-mvcat="'+esc(c)+'" style="--c:'+COL[c]+'"><i></i>'+esc(c)+'</button>'}).join('')+
- '</div></div>'+
+ '<div class="mv-head"><h2>Map View <span class="mv-n" id="mvN"></span></h2></div>'+
+
  '<div class="mv-box"><div class="mv-map" id="mvMap" aria-label="Map of listings in Phnom Penh"></div>'+
- '<span class="mv-demo">Preview · sample locations</span>'+
+ '<span class="mv-demo">Preview · sample locations</span><p class="mv-empty" id="mvEmpty" hidden>No listings in this category yet.</p>'+
  '<div class="mv-strip" id="mvStrip" aria-label="Listings on the map"></div></div>';
 var hero=document.querySelector('.ph-hero');
 (hero?hero.parentNode:document.getElementById('app')).insertBefore(sec,hero?hero.nextSibling:null);
@@ -60,13 +68,14 @@ var strip=document.getElementById('mvStrip'),M={},sel=null;
 LIST.forEach(function(l){
   var c=COL[l.cat]||'#1b3a9e',p=pos(l);
   var icon=L.divIcon({className:'mv-pinw',iconSize:null,
-    html:'<span class="mv-pin" style="--c:'+c+'"><i></i>'+esc(l.price)+'<small>'+esc(unit(l.unit))+'</small></span>'});
+    html:'<span class="mv-pin" style="--c:'+c+'"><span class="mv-ic">'+ico(l.cat)+'</span>'+esc(l.price)+'<small>'+esc(unit(l.unit))+'</small>'+
+      '<span class="mv-lb"><em>'+ico(l.cat)+esc(l.cat)+'</em><b>'+esc(l.title)+'</b></span></span>'});
   var mk=L.marker(p,{icon:icon,title:l.title,riseOnHover:true,keyboard:true}).addTo(map);
   mk.on('click',function(){if(sel===l.id)openL(l.id);else pick(l.id,true,false)});
   var s=SELL[l.seller]||{};
   var card=document.createElement('button');card.type='button';card.className='mv-card';card.dataset.id=l.id;card.style.setProperty('--c',c);
   card.innerHTML='<span class="mv-im"><img src="'+esc(thumb(l))+'" alt="" loading="lazy" decoding="async">'+(l.top?'<em class="mv-top">TOP</em>':'')+'</span>'+
-    '<span class="mv-tx"><span class="mv-cat"><i></i>'+esc(l.cat)+'</span>'+
+    '<span class="mv-tx"><span class="mv-cat">'+ico(l.cat)+esc(l.cat)+'</span>'+
     '<b class="mv-ti">'+esc(l.title)+'</b>'+
     '<span class="mv-pr">'+esc(l.price)+'<small>'+esc(l.unit||'')+'</small></span>'+
     (s.verified?'<span class="mv-vb">'+BADGE+'Verified</span>':'')+'</span>';
@@ -86,20 +95,21 @@ function pick(id,scroll,pan){
   if(pan&&!map.getBounds().pad(-.15).contains(m.mk.getLatLng()))map.panTo(m.mk.getLatLng());
 }
 
-/* ---- category chips ---- */
+/* ---- category: driven by the category tiles and the Category select above (no second filter row – owner, 2026-11-30) ---- */
 function filter(cat){
-  active=cat;var shown=[];
-  sec.querySelectorAll('.mv-chip').forEach(function(b){b.classList.toggle('on',b.dataset.mvcat===cat)});
-  Object.keys(M).forEach(function(id){var m=M[id],ok=!cat||m.l.cat===cat;
+  active=cat=(cat||'').toLowerCase();var shown=[];
+  Object.keys(M).forEach(function(id){var m=M[id],ok=!cat||m.l.cat.toLowerCase()===cat;
     m.card.hidden=!ok;if(ok){if(!map.hasLayer(m.mk))m.mk.addTo(map);shown.push(m.mk.getLatLng())}else if(map.hasLayer(m.mk))map.removeLayer(m.mk);});
   document.getElementById('mvN').textContent=shown.length+(shown.length===1?' listing':' listings')+' in Phnom Penh';
+  document.getElementById('mvEmpty').hidden=shown.length>0;strip.hidden=!shown.length;
   if(shown.length)map.fitBounds(L.latLngBounds(shown),{paddingTopLeft:[50,70],paddingBottomRight:[60,strip.offsetHeight+40],maxZoom:15,animate:false});
   if(sel&&M[sel]&&M[sel].card.hidden){M[sel].card.classList.remove('on');sel=null}
   strip.scrollLeft=0;
-  var u=new URLSearchParams(location.search);if(cat)u.set('cat',cat.toLowerCase());else u.delete('cat');
-  history.replaceState(history.state,'',location.pathname+'?'+u.toString());
 }
-sec.addEventListener('click',function(e){var b=e.target.closest('[data-mvcat]');if(b)filter(b.dataset.mvcat)});
+var csel=document.querySelector('#sbox select[name="cat"]');
+function sync(){setTimeout(function(){filter(csel?csel.value:new URLSearchParams(location.search).get('cat'))},0)}
+var tiles=document.querySelector('.ph-cats');if(tiles)tiles.addEventListener('click',function(e){if(e.target.closest('a'))sync()});
+if(csel)csel.addEventListener('change',sync);
 filter(active);
 /* the map is laid out after the CSS of the page settles */
 addEventListener('load',function(){map.invalidateSize();filter(active)});
