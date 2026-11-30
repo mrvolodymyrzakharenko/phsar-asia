@@ -197,3 +197,14 @@ main .block .bh{margin-bottom:10px}
 .card:focus,.card .pa:focus,.card .heart:focus{outline:none}
 .card:focus-visible{outline:2px solid #ffc2cb;outline-offset:2px}
 .card .pa:focus-visible,.card .heart:focus-visible{outline:2px solid #ffc2cb;outline-offset:1px}
+
+/* ---- mobile: tapping / swiping card photos must not light up the whole card ----
+   (quick repeated taps on the arrows selected the card text in blue; touch "hover" lifted the card) */
+.card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.card .ph,.card .pa,.card .heart,.card .pdots{touch-action:manipulation}
+.card img{-webkit-user-drag:none;-webkit-touch-callout:none}
+.card ::selection{background:transparent}
+@media (hover:none){
+  .card:hover,.card:active{transform:none!important}
+  .card:hover .ph img,.card:hover .ph .ygal{transform:none!important}
+}
