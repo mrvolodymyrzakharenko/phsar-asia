@@ -20,7 +20,7 @@ var PHONE='+855963068590',WA='855963068590',TGCH='phsarasia';
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var CATS=[['cars','Cars'],['property','Property'],['phones','Phones'],['electronics','Electronics'],['motorbikes','Motorbikes'],['jobs','Jobs'],['services','Services'],['fashion','Fashion'],['furniture','Furniture'],['more','More']];
 function more(l){return L.filter(function(x){return x.cat===l.cat&&x.id!==l.id}).concat(L.filter(function(x){return x.cat!==l.cat&&x.id!==l.id})).slice(0,6)}
-function mini(x){return '<button type="button" class="pop-mini" data-pop="open" data-id="'+x.id+'"><span class="im"><img src="'+esc(x.photos[0].replace('w=1200&h=900','w=400&h=300'))+'" alt="" loading="lazy"><em>'+esc(x.price)+'<small>'+esc(x.unit||'')+'</small></em></span><b>'+esc(x.title)+'</b><small>'+esc(x.cat)+' · '+esc(x.area)+'</small></button>'}
+function mini(x){return '<button type="button" class="pop-mini" data-pop="open" data-id="'+x.id+'"><span class="im"><img src="'+esc(x.photos[0].replace('w=1600','w=500'))+'" alt="" loading="lazy"><em>'+esc(x.price)+'<small>'+esc(x.unit||'')+'</small></em></span><b>'+esc(x.title)+'</b><small>'+esc(x.cat)+' · '+esc(x.area)+'</small></button>'}
 function active(sel){var n=0;L.forEach(function(x){if(x.seller===sel)n++});return n}
 /* Seller reviews (owner, 2026-11-30). Rating belongs to the SELLER, 1–5 stars, from buyers who contacted them through PHSAR.ASIA.
    Preview: average/count from PH_SELLERS.rating, spread and the two short reviews are sample data until Supabase. */
@@ -73,8 +73,8 @@ function build(){
   if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
 }
 function showPhoto(){
- /* no dark box + fade-in any more (owner, 2026-11-30: "mobil nézetben bevillan valami"): the card's photo (w=600, already
-    loaded on the page) shows at once, the sharp w=1200 one replaces it silently when it has arrived */
+ /* no dark box + fade-in any more (owner, 2026-11-30: "mobil nézetben bevillan valami"): the card's photo (w=800, already
+    loaded on the page) shows at once, the sharp w=1600 one replaces it silently when it has arrived */
  var ph=cur.photos||[],n=ph.length,src=n?ph[photo]:'',sm=small(src),img=dlg.querySelector('.pop-img'),bl=dlg.querySelector('.pop-blur');
  var tok=showPhoto.t=(showPhoto.t||0)+1;
  img.alt=cur.title+' – photo '+(photo+1)+' of '+n;
@@ -86,7 +86,7 @@ function showPhoto(){
  dlg.querySelector('.pop-dots').innerHTML=n>1?ph.map(function(_,i){return '<button type="button" data-pop="dot" data-i="'+i+'" aria-label="Photo '+(i+1)+'"'+(i===photo?' aria-current="true"':'')+'></button>'}).join(''):'';
  if(n>1){var nx=new Image();nx.src=small(ph[(photo+1)%n]);}
 }
-function small(u){return String(u||'').replace('w=1200&h=900','w=600&h=450')}
+function small(u){return String(u||'').replace('w=1600','w=800')}
 function go(d){var n=(cur&&cur.photos||[]).length;if(n<2)return;photo=(photo+d+n)%n;showPhoto()}
 
 function open(id,push){

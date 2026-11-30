@@ -55,7 +55,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* ---- card photo slider (3–4 photos on some listings) ---- */
 .ph-cards .card .ph .pg{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;z-index:0}
 .ph-cards .card .ph .pg::-webkit-scrollbar{display:none}
-.ph-cards .card .ph .pg img{position:static!important;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+/* whole photo, never cropped (owner, 2026-11-30: "full képek, ne vágottak") – the free space is a soft grey */
+.ph-cards .card .ph,.ph-cards .card .ph .pg{background:#EEF1F6!important}
+.ph-cards .card .ph .pg img{position:static!important;flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start}
 .ph-cards .card:hover .ph .pg img{transform:none}
 .pa{position:absolute;top:50%;z-index:3;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(15,23,42,.25);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s;padding:0}
 .pa svg{width:16px;height:16px;fill:none;stroke:#0f172a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
