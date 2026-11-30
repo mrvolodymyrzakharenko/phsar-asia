@@ -56,9 +56,10 @@ var hero=document.querySelector('.ph-hero');
 /* ---- map ---- */
 var map=L.map('mvMap',{zoomControl:false,scrollWheelZoom:false,tap:true,attributionControl:true}).setView([11.5640,104.9160],13);
 L.control.zoom({position:'topright'}).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
-  maxZoom:19,subdomains:'abcd',
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+/* OpenStreetMap tiles: no API key needed (CARTO now shows "API KEY REQUIRED" – owner, 2026-11-30). */
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  maxZoom:19,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
 }).addTo(map);
 /* wheel zoom only after the user clicks into the map, so scrolling the page never gets stuck on it */
 map.on('click focus',function(){map.scrollWheelZoom.enable()});
