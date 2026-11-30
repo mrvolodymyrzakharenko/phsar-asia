@@ -24,7 +24,7 @@
 <body>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a href="/" class="ph-logo" aria-label="PHSAR.ASIA – home"><img src="/logo.webp" width="46" height="46" alt="PHSAR.ASIA"><b><i>PHSAR</i><em>.ASIA</em></b></a>
+    <a href="/" class="ph-logo" aria-label="PHSAR.ASIA – home"><svg class="ph-aw" viewBox="0 0 64 40" aria-hidden="true"><path fill="currentColor" d="M25.8 25L26.296 15.100000000000001Q26.42 10.04 28.59 7.4Q30.45 4.76 32 3Q33.55 4.76 35.410000000000004 7.4Q37.58 10.04 37.704 15.100000000000001L38.2 25ZM15.5 25L15.899999999999999 17.8Q16.0 14.120000000000001 17.75 12.2Q19.25 10.28 20.5 9Q21.75 10.28 23.25 12.2Q25.0 14.120000000000001 25.1 17.8L25.5 25ZM38.5 25L38.9 17.8Q39.0 14.120000000000001 40.75 12.2Q42.25 10.28 43.5 9Q44.75 10.28 46.25 12.2Q48.0 14.120000000000001 48.1 17.8L48.5 25ZM6 26L6.32 20.6Q6.4 17.84 7.8 16.4Q9.0 14.96 10 14Q11.0 14.96 12.2 16.4Q13.6 17.84 13.68 20.6L14 26ZM50 26L50.32 20.6Q50.4 17.84 51.8 16.4Q53.0 14.96 54 14Q55.0 14.96 56.2 16.4Q57.6 17.84 57.68 20.6L58 26ZM5 25h54v4H5zM2 29h60v4H2zM0 33h64v5H0z"/><path d="M27.1 11.9H36.9M26.9 14.6H37.1M26.6 17.3H37.4M26.4 20.1H37.6M16.5 16.0H24.5M16.2 18.4H24.8M16.0 20.9H25.0M39.5 16.0H47.5M39.2 18.4H47.8M39.0 20.9H48.0M6.7 19.8H13.3M6.5 22.3H13.5M50.7 19.8H57.3M50.5 22.3H57.5M9 27h46M4 31h56M2 35.5h60" fill="none" stroke="#fff" stroke-width=".9" stroke-opacity=".75"/></svg><b><i>PHSAR</i><em>.ASIA</em></b></a>
     <div class="hdr-r">
       <select id="lang" hidden aria-hidden="true" tabindex="-1">
         <option value="en">EN</option><option value="km">KM</option><option value="zh">ZH</option><option value="fr">FR</option><option value="ja">JA</option><option value="ru">RU</option><option value="vi">VI</option><option value="ko">KO</option>
@@ -551,5 +551,9 @@ var saved=null;try{saved=localStorage.getItem('phCur')}catch(e){}
 if(saved&&[].some.call(sel.options,function(o){return o.value===saved}))sel.value=saved;
 show(sel.value);sel.addEventListener('change',function(){show(sel.value)});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cur]');if(b)set(b.dataset.cur)});})();</script>
+<script>/* header baskets fade out before the buttons (owner, 2026-11-30) */
+(function(){var h=document.querySelector('.hdr'),r=h&&h.querySelector('.hdr-r');if(!r)return;
+function f(){var x=[].filter.call(r.children,function(e){return e.offsetParent})[0];if(x)h.style.setProperty('--hfade',Math.round(x.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px');}
+f();addEventListener('resize',f);addEventListener('load',f);})();</script>
 </body>
 </html>
