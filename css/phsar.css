@@ -183,3 +183,9 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
   .card .pov,.ph-cards .card .pov{font-size:11px!important;padding:3px 7px!important}
   .card .pov small,.ph-cards .card .pov small{font-size:8.5px!important}
 }
+
+/* tighter vertical rhythm between rows, headings, "See all listings" and the next row (owner 2026-11-30: gaps too big) */
+main section.block{margin:18px 0 4px}
+main .block .bh{margin-bottom:10px}
+.ph-more,.ph-srow + .ph-more{margin:12px 0 0}
+@media (max-width:720px){main .row-scroll,main .row4.ph-row6:not(.ph-scroll){gap:14px}}
