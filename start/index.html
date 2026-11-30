@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=1">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=7">
+<link rel="stylesheet" href="/css/phsar.css?v=9">
 </head>
 <body>
 <header class="hdr">
@@ -360,14 +360,14 @@ function idx(g){return Math.round(g.scrollLeft/Math.max(1,g.clientWidth))}
 document.addEventListener('click',function(e){
   var a=e.target.closest('.pa');
   if(a){e.preventDefault();e.stopPropagation();var g=a.closest('.ph').querySelector('.pg'),n=g.children.length,i=(idx(g)+Number(a.dataset.pa)+n)%n;
-    g.scrollTo({left:g.clientWidth*i,behavior:Math.abs(i-idx(g))>1?'auto':'smooth'});return;}
+    g.style.scrollSnapType='none';g.scrollTo({left:g.clientWidth*i,behavior:'smooth'});clearTimeout(g._t);g._t=setTimeout(function(){g.style.scrollSnapType='';},600);return;}
   var mb=e.target.closest('#moreBtn');if(mb){var p=document.getElementById('morePanel');p.hidden=!p.hidden;mb.setAttribute('aria-expanded',!p.hidden);mb.classList.toggle('on',!p.hidden);return;}
   var ch=e.target.closest('.ph-pchips .chip');if(ch){ch.classList.toggle('on');return;}
   if(e.target.closest('#resetBtn')){document.querySelectorAll('.ph-pchips .chip.on').forEach(function(c){c.classList.remove('on')});document.querySelectorAll('#morePanel select').forEach(function(s){s.selectedIndex=0});return;}
   var h=e.target.closest('.heart');if(h){e.preventDefault();e.stopPropagation();h.classList.toggle('on');return;}
   var s=e.target.closest('[data-sarr]');
   if(s){var r=document.getElementById('newRow'),c=r.querySelector('.card'),step=c?c.getBoundingClientRect().width+14:300;
-    r.scrollBy({left:Number(s.dataset.sarr)*step*(innerWidth>720?2:1),behavior:'smooth'});}
+    r.style.scrollSnapType='none';r.scrollBy({left:Number(s.dataset.sarr)*step*(innerWidth>720?2:1),behavior:'smooth'});clearTimeout(r._t);r._t=setTimeout(function(){r.style.scrollSnapType='';},700);}
 },true);
 document.addEventListener('scroll',function(e){var g=e.target;if(!g.classList)return;
   if(g.classList.contains('pg')){var i=idx(g);g.parentElement.querySelectorAll('.pdots i').forEach(function(d,k){d.classList.toggle('on',k===i)});}
