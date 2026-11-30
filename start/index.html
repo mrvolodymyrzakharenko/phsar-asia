@@ -345,7 +345,8 @@ if(innerWidth<=900){var w=d.getBoundingClientRect().width;d.style.setProperty('w
 if([].some.call(d.querySelectorAll('a'),function(a){return a.scrollWidth>a.clientWidth+1}))d.classList.add('dr-wrap');}
 /* phones/tablets: the open menu reaches down to 7px above the floating Search button (5px, then 2px higher – owner 08:49); if it is shorter, its tiles grow to fill
    that height (owner, 2026-11-27 11:36: "lehet nagyobb azért, legyen 5px-re a nagyítótól") */
-function fitH(){d.style.removeProperty('max-height');d.style.removeProperty('height');d.style.removeProperty('--dpy');if(d.hidden||innerWidth>900)return;
+function fitH(){d.style.removeProperty('max-height');d.style.removeProperty('height');d.style.removeProperty('--dpy');return;   /* 2026-11-30: buttons keep their normal height, no stretching (owner) */
+if(d.hidden||innerWidth>900)return;
 var s=document.querySelector('.bnav .bs');if(!s)return;var av=Math.floor(s.getBoundingClientRect().top-d.getBoundingClientRect().top-7);if(av<200)return;
 var ex=av-d.scrollHeight;if(ex<=0)return;   /* no max-height: the menu never scrolls (owner, 2026-11-30) */d.style.setProperty('height',av+'px');
 var tops={};[].forEach.call(d.querySelectorAll(':scope>a'),function(a){tops[a.offsetTop]=1});var n=Object.keys(tops).length;
