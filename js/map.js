@@ -35,6 +35,25 @@ var ICO={Cars:'<path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 1
  Fashion:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
  Furniture:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2"/>',
  More:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/>'};
+/* the pin shows what the item itself is (phone, TV, laptop, car, bike…), read from the title; falls back to the category icon.
+   Later this comes from the listing's sub-category in Supabase. */
+var ITEM={
+ tv:'<rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/>',
+ laptop:'<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19l-1.6-4H4.1z"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ game:'<path d="M7 8h10a4 4 0 0 1 3.9 4.8l-.8 3.7a2 2 0 0 1-3.5.8L14.5 15h-5l-2.1 2.3a2 2 0 0 1-3.5-.8l-.8-3.7A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/>',
+ head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+ watch:'<rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4M12 10v2l1.5 1"/>',
+ shoe:'<path d="M3 17v-6l3-1 2 2c2 1 4 1.2 6 1.2l5 1.4a2 2 0 0 1 1.5 2V18H3z"/><path d="M3 15.5h18"/>',
+ bicycle:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l2 7H6M13.5 6H16l-1 3"/>'
+};
+var RULES=[[/\b(tv|television)\b/,'tv'],[/macbook|laptop|notebook|computer|\bpc\b|imac/,'laptop'],[/camera|lens/,'camera'],
+ [/playstation|xbox|nintendo|console|\bps5\b/,'game'],[/headphone|earbud|airpods|speaker/,'head'],[/watch/,'watch'],
+ [/shoe|sneaker|boots?\b/,'shoe'],[/motorbike|scooter|ducati|vespa|yamaha|honda\b/,'Motorbikes'],[/bicycle|\bbike\b|\bmtb\b/,'bicycle'],
+ [/iphone|smartphone|\bphone\b|galaxy s/,'Phones'],[/sofa|couch|table|chair|bed\b|wardrobe/,'Furniture']];
+function itemIco(l){var t=(l.title||'').toLowerCase(),k=null;
+  if(l.cat!=='Cars'&&l.cat!=='Property')for(var i=0;i<RULES.length;i++)if(RULES[i][0].test(t)){k=RULES[i][1];break}
+  var body=k?(ITEM[k]||ICO[k]):(ICO[l.cat]||ICO.More);return '<svg viewBox="0 0 24 24" aria-hidden="true">'+body+'</svg>'}
 function ico(c){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[c]||ICO.More)+'</svg>'}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function unit(u){return u==='/month'?'/mo':(u||'')}
@@ -69,7 +88,7 @@ var strip=document.getElementById('mvStrip'),M={},sel=null;
 LIST.forEach(function(l){
   var c=COL[l.cat]||'#1b3a9e',p=pos(l);
   var icon=L.divIcon({className:'mv-pinw',iconSize:null,
-    html:'<span class="mv-pin" style="--c:'+c+'"><span class="mv-ic">'+ico(l.cat)+'</span>'+esc(l.price)+'<small>'+esc(unit(l.unit))+'</small>'+
+    html:'<span class="mv-pin" style="--c:'+c+'"><span class="mv-ic">'+itemIco(l)+'</span>'+esc(l.price)+'<small>'+esc(unit(l.unit))+'</small>'+
       '<span class="mv-lb"><em>'+ico(l.cat)+esc(l.cat)+'</em><b>'+esc(l.title)+'</b></span></span>'});
   var mk=L.marker(p,{icon:icon,title:l.title,riseOnHover:true,keyboard:true}).addTo(map);
   mk.on('click',function(){if(sel===l.id)openL(l.id);else pick(l.id,true,false)});
