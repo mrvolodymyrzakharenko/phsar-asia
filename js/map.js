@@ -62,9 +62,14 @@ var BADGE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
 
 /* ---- markup: goes right after the search box ---- */
 var active=(q.get('cat')||'').toLowerCase();
+var cats=[];LIST.forEach(function(l){if(cats.indexOf(l.cat)<0)cats.push(l.cat)});
 var sec=document.createElement('section');sec.className='ph-mapv';sec.id='mapView';
 sec.innerHTML=
- '<div class="mv-head"><h2>Map View <span class="mv-n" id="mvN"></span></h2></div>'+
+ '<div class="mv-head"><h2>Map View <span class="mv-n" id="mvN"></span></h2>'+
+ '<div class="mv-chips" role="group" aria-label="Category">'+
+  '<button type="button" class="mv-chip" data-mvcat="">All</button>'+
+  cats.map(function(c){return '<button type="button" class="mv-chip" data-mvcat="'+esc(c.toLowerCase())+'" style="--c:'+COL[c]+'">'+ico(c)+esc(c)+'</button>'}).join('')+
+ '</div></div>'+
 
  '<div class="mv-box"><div class="mv-map" id="mvMap" aria-label="Map of listings in Phnom Penh"></div>'+
  '<span class="mv-demo">Preview · sample locations</span><p class="mv-empty" id="mvEmpty" hidden>No listings in this category yet.</p>'+
@@ -118,6 +123,7 @@ function pick(id,scroll,pan){
 /* ---- category: driven by the category tiles and the Category select above (no second filter row – owner, 2026-11-30) ---- */
 function filter(cat){
   active=cat=(cat||'').toLowerCase();var shown=[];
+  sec.querySelectorAll('.mv-chip').forEach(function(b){b.classList.toggle('on',b.dataset.mvcat===cat)});
   Object.keys(M).forEach(function(id){var m=M[id],ok=!cat||m.l.cat.toLowerCase()===cat;
     m.card.hidden=!ok;if(ok){if(!map.hasLayer(m.mk))m.mk.addTo(map);shown.push(m.mk.getLatLng())}else if(map.hasLayer(m.mk))map.removeLayer(m.mk);});
   document.getElementById('mvN').textContent=shown.length+(shown.length===1?' listing':' listings')+' in Phnom Penh';
@@ -130,6 +136,10 @@ var csel=document.querySelector('#sbox select[name="cat"]');
 function sync(){setTimeout(function(){filter(csel?csel.value:new URLSearchParams(location.search).get('cat'))},0)}
 var tiles=document.querySelector('.ph-cats');if(tiles)tiles.addEventListener('click',function(e){if(e.target.closest('a'))sync()});
 if(csel)csel.addEventListener('change',sync);
+/* category chips above the map (owner, 2026-11-30: "tedd vissza – mégis jó ötlet"); they drive the same Category select,
+   so the tiles, the select, the URL and the map always agree */
+sec.addEventListener('click',function(e){var b=e.target.closest('[data-mvcat]');if(!b)return;
+  if(csel){csel.value=b.dataset.mvcat;csel.dispatchEvent(new Event('change',{bubbles:true}))}else filter(b.dataset.mvcat)});
 addEventListener('ph-cat',sync);
 filter(active);
 /* the map is laid out after the CSS of the page settles */
