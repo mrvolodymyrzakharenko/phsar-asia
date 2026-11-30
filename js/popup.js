@@ -73,16 +73,20 @@ function build(){
   if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
 }
 function showPhoto(){
- var ph=cur.photos||[],n=ph.length,src=n?ph[photo]:'',img=dlg.querySelector('.pop-img'),bl=dlg.querySelector('.pop-blur');
- img.classList.remove('in');bl.classList.remove('in');
- var shown=function(){if(img.getAttribute('src')===src){img.classList.add('in');bl.classList.add('in')}};
- img.onload=shown;img.onerror=shown;img.alt=cur.title+' – photo '+(photo+1)+' of '+n;img.src=src;
- if(img.complete&&img.naturalWidth)requestAnimationFrame(shown);
- bl.style.backgroundImage=src?'url("'+src.replace(/"/g,'%22')+'")':'none';
+ /* no dark box + fade-in any more (owner, 2026-11-30: "mobil nézetben bevillan valami"): the card's photo (w=600, already
+    loaded on the page) shows at once, the sharp w=1200 one replaces it silently when it has arrived */
+ var ph=cur.photos||[],n=ph.length,src=n?ph[photo]:'',sm=small(src),img=dlg.querySelector('.pop-img'),bl=dlg.querySelector('.pop-blur');
+ var tok=showPhoto.t=(showPhoto.t||0)+1;
+ img.alt=cur.title+' – photo '+(photo+1)+' of '+n;
+ if(sm)img.src=sm;else img.removeAttribute('src');
+ img.classList.add('in');bl.classList.add('in');
+ bl.style.backgroundImage=sm?'url("'+sm.replace(/"/g,'%22')+'")':'none';
+ if(src&&src!==sm){var big=new Image();big.onload=function(){if(showPhoto.t===tok)img.src=src};big.src=src;}
  [].forEach.call(dlg.querySelectorAll('.pop-nav'),function(b){b.hidden=n<2});
  dlg.querySelector('.pop-dots').innerHTML=n>1?ph.map(function(_,i){return '<button type="button" data-pop="dot" data-i="'+i+'" aria-label="Photo '+(i+1)+'"'+(i===photo?' aria-current="true"':'')+'></button>'}).join(''):'';
- if(n>1){var nx=new Image();nx.src=ph[(photo+1)%n];}
+ if(n>1){var nx=new Image();nx.src=small(ph[(photo+1)%n]);}
 }
+function small(u){return String(u||'').replace('w=1200&h=900','w=600&h=450')}
 function go(d){var n=(cur&&cur.photos||[]).length;if(n<2)return;photo=(photo+d+n)%n;showPhoto()}
 
 function open(id,push){

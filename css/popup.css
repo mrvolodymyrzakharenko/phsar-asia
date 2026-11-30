@@ -139,6 +139,9 @@ html.pop-on{overflow:hidden}
  .pop-bar .pr{font-size:21px}
  .pop-contact{height:48px;padding:0 18px}
  .pop-toast{bottom:90px}
+ /* phone: the listing slides up as one solid sheet – no see-through cross-fade with the page (owner, 2026-11-30: "bevillan valami") */
+ .pop-box{opacity:1;transform:translateY(100%);transition:transform .34s cubic-bezier(.22,.61,.36,1)}
+ .pop.open .pop-box{transform:none}
 }
 @media (max-width:600px){.pop-tgo span{display:none}.pop-tgo{padding:0 13px}.pop-facts b{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.pop-back,.pop-box,.pop-img,.pop-blur{transition:none}}
