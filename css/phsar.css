@@ -5,7 +5,7 @@
 /* gradient only on <html>; <body> stays transparent, otherwise its own background paints over the carts layer */
 html{background:linear-gradient(180deg,#cfe7fc 0,#eef6ff 520px,#fff6e8 1100px,#f7f8fb 1600px) no-repeat,#f7f8fb}
 body{position:relative;background:transparent!important}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("/bg.svg") 0 0/640px 640px;opacity:.1;animation:ph-bgin 1.6s ease-out both}
+body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("/bg.svg") 0 0/320px 320px;opacity:.07;animation:ph-bgin 1.6s ease-out both}
 @keyframes ph-bgin{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
 .hdr{background:rgba(255,255,255,.92)}
