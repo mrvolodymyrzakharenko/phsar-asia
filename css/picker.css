@@ -32,3 +32,31 @@ html.pk-open{overflow:hidden}
 .pk-grp{padding:12px 14px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6;text-align:center}
 @media (max-width:520px){.pk-box{max-height:76vh;border-radius:24px}.pk-opt{padding:14px 12px}}
 @media (prefers-reduced-motion:reduce){.pk-back,.pk-box{transition:none}}
+/* More filters box – same look as the picker card, a bit wider; pickers opened from it sit on top of it */
+html.fm-open{overflow:hidden}
+.fm{position:fixed;inset:0;z-index:99000;display:flex;align-items:center;justify-content:center;padding:16px}
+.fm[hidden]{display:none}
+.fm-back{position:absolute;inset:0;background:rgba(15,23,42,.28);opacity:0;transition:opacity .25s ease}
+.fm-box{position:relative;display:flex;flex-direction:column;width:min(560px,100%);max-height:min(640px,88vh);background:#fff;border-radius:28px;
+  box-shadow:0 30px 80px rgba(15,23,42,.22),0 4px 14px rgba(15,23,42,.08);opacity:0;transform:translateY(14px) scale(.97);
+  transition:opacity .25s ease,transform .3s cubic-bezier(.22,.61,.36,1)}
+.fm.open .fm-back{opacity:1}.fm.open .fm-box{opacity:1;transform:none}
+.fm-head{position:relative;flex:none;padding:24px 64px 8px;text-align:center}
+.fm-title{margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6}
+.fm .more-panel.fm-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0!important;padding:6px 22px 8px!important;
+  background:none!important;border:0!important;box-shadow:none!important;scrollbar-width:thin}
+.fm .more-panel .chips{justify-content:center!important;margin:0 0 14px!important}
+.fm .more-panel .chips .chip{font-size:14px!important;padding:8px 11px!important}
+.fm .more-panel .mp-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:4px 0 0!important;padding:0!important}
+.fm .more-panel .mp-grid label{align-items:center;gap:4px;padding:12px 8px!important;border-radius:16px;background:#F6F8FC;font-size:11px!important;
+  font-weight:600!important;letter-spacing:.12em;text-transform:uppercase;color:#8A93A6!important;transition:background .15s}
+.fm .more-panel .mp-grid label:hover{background:#EEF1F7}
+.fm .more-panel .mp-grid label::before{display:none!important}
+.fm .more-panel .mp-grid select{font-size:15px!important;text-transform:none;letter-spacing:-.02em}
+.fm-foot{flex:none;display:flex;gap:10px;padding:14px 22px 22px}
+.fm-btn{flex:1 1 0;padding:14px 12px;border:0;border-radius:16px;font:inherit;font-size:15px;font-weight:600;letter-spacing:-.02em;cursor:pointer;transition:background .15s}
+.fm-reset{background:#F1F3F8;color:#0b1d51}.fm-reset:hover{background:#E6E9F1}
+.fm-done{background:#E00025;color:#fff}.fm-done:hover{background:#c5001f}
+@media (max-width:520px){.fm-box{border-radius:24px;max-height:86vh}.fm .more-panel.fm-body{padding:4px 14px 6px!important}.fm-foot{padding:12px 14px 16px}
+  .fm .more-panel .chips .chip{font-size:13px!important;padding:7px 8px!important}}
+@media (prefers-reduced-motion:reduce){.fm-back,.fm-box{transition:none}}

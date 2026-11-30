@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
 <link rel="stylesheet" href="/css/phsar.css?v=13">
 <link rel="stylesheet" href="/css/popup.css?v=3">
-<link rel="stylesheet" href="/css/picker.css?v=2">
+<link rel="stylesheet" href="/css/picker.css?v=3">
 </head>
 <body>
 <header class="hdr">
@@ -91,7 +91,10 @@
       <div class="f"><label>Budget</label><select name="max" aria-label="Budget"><option value="">Any</option><option value="50">≤ $50</option><option value="200">≤ $200</option><option value="500">≤ $500</option><option value="1000">≤ $1,000</option><option value="5000">≤ $5,000</option><option value="20000">≤ $20,000</option></select></div>
       <div class="sbtns"><button type="button" class="btn sb-post sb-more" id="moreBtn" aria-expanded="false" aria-controls="morePanel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="mf-l">More filters</span><span class="mf-s">Filters</span></button><button class="btn blue">Search →</button></div>
     </form>
-    <div class="more-panel ph-panel" id="morePanel" hidden>
+    <div class="fm" id="moreModal" hidden><div class="fm-back" data-fm-close></div>
+    <div class="fm-box" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+    <div class="fm-head"><p class="fm-title" id="fmTitle">More filters</p><button type="button" class="pk-x" data-fm-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="more-panel fm-body" id="morePanel">
       <div class="chips ph-pchips">
         <button type="button" class="chip">New</button><button type="button" class="chip">Used</button><button type="button" class="chip">With photos</button><button type="button" class="chip">Negotiable</button><button type="button" class="chip">From owner</button><button type="button" class="chip ph-vchip" data-vonly><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>Verified sellers</button><button type="button" class="chip">Delivery</button>
       </div>
@@ -101,8 +104,9 @@
         <label>Seller<select name="by"><option value="">Any</option><option value="owner">Owner</option><option value="shop">Shop</option><option value="agent">Agent</option></select></label>
         <label>Listed within<select name="days"><option value="">Any time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label>
       </div>
-      <div class="ph-pfoot"><button type="button" class="btn ghost sm" id="resetBtn">Reset</button></div>
     </div>
+    <div class="fm-foot"><button type="button" class="fm-btn fm-reset" id="resetBtn">Reset</button><button type="button" class="fm-btn fm-done" data-fm-close>Show results</button></div>
+    </div></div>
   </section>
 
   <section class="block">
@@ -374,7 +378,8 @@ document.addEventListener('click',function(e){
   var a=e.target.closest('.pa');
   if(a){e.preventDefault();e.stopPropagation();var g=a.closest('.ph').querySelector('.pg'),n=g.children.length,i=(idx(g)+Number(a.dataset.pa)+n)%n;
     g.style.scrollSnapType='none';g.scrollTo({left:g.clientWidth*i,behavior:'smooth'});clearTimeout(g._t);g._t=setTimeout(function(){g.style.scrollSnapType='';},600);return;}
-  var mb=e.target.closest('#moreBtn');if(mb){var p=document.getElementById('morePanel');p.hidden=!p.hidden;mb.setAttribute('aria-expanded',!p.hidden);mb.classList.toggle('on',!p.hidden);return;}
+  var mb=e.target.closest('#moreBtn');if(mb){window.phMore(true);return;}
+  if(e.target.closest('[data-fm-close]')){window.phMore(false);return;}
   var ch=e.target.closest('.ph-pchips .chip');if(ch){ch.classList.toggle('on');return;}
   if(e.target.closest('#resetBtn')){document.querySelectorAll('.ph-pchips .chip.on').forEach(function(c){c.classList.remove('on')});document.querySelectorAll('#morePanel select').forEach(function(s){s.selectedIndex=0});return;}
   var h=e.target.closest('.heart');if(h){e.preventDefault();e.stopPropagation();h.classList.toggle('on');return;}
@@ -465,6 +470,21 @@ apply(cur);
 </script>
 <script src="/js/listings.js?v=2"></script>
 <script src="/js/popup.js?v=4"></script>
-<script src="/js/picker.js?v=2"></script>
+<script>
+/* More filters = a centred box over the page like every picker (owner, 2026-11-30: "nem lent, hanem boxban").
+   Closes with × / Show results / click outside / Esc. */
+(function(){
+var m=document.getElementById('moreModal'),mb=document.getElementById('moreBtn');if(!m)return;
+document.body.appendChild(m);
+window.phMore=function(on){
+  if(on===!m.hidden)return;
+  if(on){m.hidden=false;document.documentElement.classList.add('fm-open');requestAnimationFrame(function(){m.classList.add('open');});}
+  else{m.classList.remove('open');document.documentElement.classList.remove('fm-open');setTimeout(function(){if(!m.classList.contains('open'))m.hidden=true;},260);if(mb)mb.focus({preventScroll:true});}
+  if(mb){mb.setAttribute('aria-expanded',on);mb.classList.toggle('on',on);}
+};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden&&!document.documentElement.classList.contains('pk-open'))window.phMore(false);});
+})();
+</script>
+<script src="/js/picker.js?v=3"></script>
 </body>
 </html>
