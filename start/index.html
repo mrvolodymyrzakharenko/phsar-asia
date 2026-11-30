@@ -111,7 +111,7 @@
     </div></div>
   </section>
 
-  <section class="block">
+  <section class="block ph-first">
     <div class="bh"><h2>Newest listings</h2><a class="more" href="/search?sort=new">See all →</a></div>
     <div class="ph-srow">
       <button type="button" class="ph-sarr ph-sprev" data-sarr="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -545,5 +545,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden&&
 })();
 </script>
 <script src="/js/picker.js?v=3"></script>
+<script>/* keep the motto on one line: shrink only if it would overflow */
+(function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;if(s>w){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important')}}fit();if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
 </body>
 </html>
