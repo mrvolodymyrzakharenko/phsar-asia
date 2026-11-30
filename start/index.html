@@ -30,6 +30,7 @@
         <option value="en">EN</option><option value="km">KM</option><option value="zh">ZH</option><option value="fr">FR</option><option value="ja">JA</option><option value="ru">RU</option><option value="vi">VI</option><option value="ko">KO</option>
       </select>
       <button type="button" id="langBtn" class="lang lang-btn" data-picker="lang" aria-haspopup="dialog" aria-label="Language"><span class="lcd">EN</span></button>
+      <button type="button" id="curBtn" class="lang lang-btn cur-btn" data-picker="cur" aria-haspopup="dialog" aria-label="Currency"><span class="lcd">USD</span></button>
       <select id="cur" class="lang cur-sel" aria-label="Currency"><option>USD</option><option>KHR</option><option>THB</option><option>CNY</option><option>JPY</option><option>EUR</option></select>
       <a href="https://t.me/phsarasia" class="rb rb-tg" data-tgch aria-label="Telegram" target="_blank" rel="noopener"><span class="tg-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg></span></a>
       <a href="/support" class="rb" aria-label="Contact"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
@@ -70,7 +71,7 @@
 
 <main id="app"><div class="wrap">
   <section class="hero ph-hero">
-    <h1 class="ph-motto"><span class="km" lang="km">ទិញ និងលក់គ្រប់យ៉ាង នៅកម្ពុជា</span><span class="sep" aria-hidden="true">·</span><span class="en">Sell &amp; Buy Everything in <em>Cambodia</em></span></h1>
+    <h1 class="ph-motto"><span class="en"><i>PHSAR</i><em>.ASIA</em></span><span class="sep" aria-hidden="true">–</span><span class="km" lang="km">ទិញ និងលក់គ្រប់យ៉ាង នៅកម្ពុជា</span></h1>
 
     <ul class="ph-cats" aria-label="Categories">
       <li><a href="/cars"><svg viewBox="0 0 24 24" stroke="#1b3a9e" aria-hidden="true"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v5H4zM6 16v2M18 16v2"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><b>Cars</b><span lang="km">ឡាន</span></a></li>
@@ -545,5 +546,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden&&
 <script src="/js/picker.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;if(s>w){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important')}}fit();if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
+<script>/* currency: header button (phones), drawer buttons and #cur stay in sync; remembered per browser */
+(function(){var sel=document.getElementById('cur'),btn=document.getElementById('curBtn');if(!sel)return;
+function show(v){if(btn)btn.querySelector('.lcd').textContent=v;[].forEach.call(document.querySelectorAll('[data-cur]'),function(b){b.classList.toggle('on',b.dataset.cur===v)});try{localStorage.setItem('phCur',v)}catch(e){}}
+function set(v){if(sel.value!==v){sel.value=v;sel.dispatchEvent(new Event('change',{bubbles:true}))}show(v)}
+var saved=null;try{saved=localStorage.getItem('phCur')}catch(e){}
+if(saved&&[].some.call(sel.options,function(o){return o.value===saved}))sel.value=saved;
+show(sel.value);sel.addEventListener('change',function(){show(sel.value)});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cur]');if(b)set(b.dataset.cur)});})();</script>
 </body>
 </html>

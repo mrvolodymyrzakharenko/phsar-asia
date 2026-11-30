@@ -24,11 +24,12 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 /* motto: one small line – Khmer first, then English */
 .hero.ph-hero h1.ph-motto{font-size:clamp(8px,2.4vw,17px)!important;line-height:1.5;margin:0 auto 14px;letter-spacing:-.01em;font-weight:700;color:var(--blue-d);white-space:nowrap;display:flex;justify-content:center;align-items:baseline;gap:.4em}
 .ph-motto .km{font-family:"Noto Sans Khmer",sans-serif;font-weight:600;letter-spacing:0}
-.ph-motto .en{font-size:.86em;font-weight:600}
+.ph-motto .en{font-size:.92em;font-weight:800;letter-spacing:-.01em}
 .ph-motto .sep{color:#9aa6c8;font-weight:400}
+.hero .ph-motto i{font-style:normal;color:var(--blue-d)}
 .ph-motto em{font-style:normal;text-decoration:none;color:var(--red)}
 .ph-motto em::after{display:none!important}
-@media (max-width:720px){.hero.ph-hero{padding-top:8px;padding-bottom:0}.hero.ph-hero h1.ph-motto{font-size:clamp(10px,3.3vw,15px)!important;line-height:1.25;margin-bottom:8px}.block.ph-first{margin-top:12px}.block.ph-first .bh{margin-top:0}.ph-motto .km,.ph-motto .en{font-weight:700}}
+@media (max-width:720px){.hero.ph-hero{padding-top:8px;padding-bottom:0}.hero.ph-hero h1.ph-motto{font-size:clamp(12px,4.2vw,18px)!important;line-height:1.25;margin-bottom:8px}.block.ph-first{margin-top:12px}.block.ph-first .bh{margin-top:0}.ph-motto .km{font-weight:700}}
 
 /* 10 categories, 5 in a row, label under the icon */
 .ph-cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:14px;list-style:none;margin:0 auto 18px;padding:0;max-width:none}
@@ -208,3 +209,8 @@ main .block .bh{margin-bottom:10px}
   .card:hover,.card:active{transform:none!important}
   .card:hover .ph img,.card:hover .ph .ygal{transform:none!important}
 }
+
+/* header: currency button instead of the round map icon on phones (map stays in the bottom bar) */
+.hdr .cur-btn{display:none}
+@media (max-width:720px){.hdr .hdr-view{display:none!important}.hdr .cur-btn{display:inline-flex;align-items:center}}
+@media (max-width:339px){.hdr .cur-btn{display:none!important}}
