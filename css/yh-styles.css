@@ -1,0 +1,1732 @@
+:root{
+  --blue:#032EA1;--blue-d:#021f6e;--blue-l:#e8edfb;--red:#E00025;--red-d:#b8001e;
+  --ink:#0f172a;--muted:#64748b;--line:#e8ecf3;--bg:#f7f8fb;--card:#fff;
+  --r:22px;--shadow:0 2px 6px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans","Noto Sans Khmer",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans Thai",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font-family:inherit}
+.topbar{background:var(--blue-d);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:7px 12px}
+.topbar a{color:#ffb3bd;margin-left:4px;text-decoration:none}
+.hdr{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:1000;border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:14px;height:68px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.logo-t{font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo-t small{font-size:13px;color:var(--red);font-weight:700}
+.logo.small .logo-t{font-size:15px}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;background:#fff}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;padding:10px 18px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:14px;white-space:nowrap;line-height:1.2}
+.btn .plus{font-size:18px;line-height:1}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(224,0,37,.25)}.btn.red:hover{background:var(--red-d)}
+.btn.blue{background:var(--blue);color:#fff}.btn.blue:hover{background:var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.tg{background:#229ed9;color:#fff}.btn.wa{background:#25d366;color:#fff}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.6;cursor:wait}
+.lang{width:auto;border-radius:99px;padding:8px 12px;font-weight:700;font-size:13px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);background:#fff}
+select,input,textarea{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #c7d2fe;border-color:var(--blue)}
+.hero{text-align:center;padding:46px 0 22px}
+.hero h1{font-size:clamp(30px,5.2vw,60px);line-height:1.08;margin:0 auto 14px;max-width:900px;letter-spacing:-.03em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--red);text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px;text-decoration-color:#ffc2cb}
+.hero p{color:var(--muted);max-width:560px;margin:0 auto 26px;font-size:15px}
+.sbox{display:grid;grid-template-columns:1fr 1.6fr 1fr 1fr auto;gap:0;background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:10px;max-width:1080px;margin:0 auto;text-align:left;align-items:center}
+.sbox .f{padding:4px 16px;border-right:1px solid var(--line)}
+.sbox .f:nth-last-child(2){border-right:0}
+.sbox label{font-size:10px;font-weight:700;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase}
+.sbox select,.sbox input{border:0;padding:2px 0;font-weight:600;font-size:14px;background:transparent}
+.sbox select:focus,.sbox input:focus{outline:0}
+.sbox .btn{padding:14px 26px;font-size:15px;border-radius:16px}
+.deal-tabs{display:inline-flex;gap:4px;background:#fff;border-radius:99px;padding:4px;box-shadow:var(--shadow);margin-bottom:14px}
+.deal-tabs button{border:0;background:none;padding:8px 18px;border-radius:99px;font-weight:700;cursor:pointer;color:var(--muted);font-size:14px}
+.deal-tabs button.on{background:var(--blue);color:#fff}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(90deg,var(--blue-d),var(--blue));color:#fff;border-radius:20px;padding:16px 22px;margin:26px 0 8px;font-weight:700}
+.cta .ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);margin-right:10px}
+.cta .btn{background:var(--red);color:#fff;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.block{margin:34px 0 8px}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.bh h2{margin:0;font-size:24px;letter-spacing:-.02em}
+.bh a.more{font-weight:700;text-decoration:none;font-size:14px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.notify{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);color:var(--blue);border:0;border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;width:36px;height:32px;border-radius:99px;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.seg button.on{background:var(--ink);color:#fff}
+.seg svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+.tools select{width:auto;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600}
+.row-scroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:18px;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x mandatory}
+.row-scroll>*{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;position:relative}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(15,23,42,.12)}
+.ph{aspect-ratio:4/3;background:linear-gradient(135deg,#dbe4ff,#ffe1e6);position:relative;display:grid;place-items:center;overflow:hidden}
+.ph .noimg{font-size:46px;opacity:.35}
+.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.date{position:absolute;top:12px;left:12px;z-index:2;background:rgba(255,255,255,.92);font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px}
+.tags{position:absolute;top:12px;right:50px;z-index:2;display:flex;gap:5px}
+.tag{font-size:10px;font-weight:800;padding:4px 8px;border-radius:99px;letter-spacing:.04em}
+.tag.top{background:var(--red);color:#fff}.tag.demo{background:#334155;color:#fff}.tag.st{background:#fff;color:var(--red)}
+.heart{position:absolute;top:8px;right:8px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;font-size:17px;color:var(--ink)}
+.heart.on{color:var(--red)}
+.pov{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff;font-weight:800;font-size:24px;letter-spacing:-.02em;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.pov small{font-size:11px;font-weight:700;opacity:.9;text-transform:uppercase;margin-left:3px}
+.dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:2}
+.dots i{width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.55)}.dots i:first-child{width:14px;background:#fff}
+.cb{padding:14px 16px 16px}
+.ct{font-weight:800;font-size:16px;margin:0 0 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loc{color:var(--muted);font-size:12px;display:flex;gap:4px;align-items:center;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc b{color:var(--red)}
+.specs-row{display:flex;justify-content:space-between;color:var(--ink);font-size:13px;font-weight:600;border-top:1px solid var(--line);padding-top:11px}
+.specs-row span{display:flex;align-items:center;gap:5px}
+.specs-row svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:1.8}
+#map,.mini-map{height:600px;border-radius:var(--r);box-shadow:var(--shadow);z-index:1}
+.mini-map{height:300px}
+.pick-map{height:320px;border-radius:14px;border:1px solid var(--line);z-index:1}
+.pop{font-family:inherit;min-width:170px}.pop img{width:100%;height:100px;object-fit:cover;border-radius:8px;margin-bottom:6px}.pop b{color:var(--red);font-size:15px}.pop a{color:var(--ink);text-decoration:none;font-weight:700}
+.pin{background:var(--blue);color:#fff;font-weight:800;font-size:12px;padding:4px 8px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25);border:2px solid #fff;transform:translate(-50%,-50%);display:inline-block}
+.pin.top{background:var(--red)}
+.fbar{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:#fff;border-radius:18px;padding:12px;box-shadow:var(--shadow);margin:18px 0}
+.empty{text-align:center;padding:60px 20px;color:var(--muted);background:#fff;border-radius:var(--r);box-shadow:var(--shadow)}
+.detail{display:grid;grid-template-columns:1.65fr 1fr;gap:24px;margin:24px 0}
+.gal{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.gal .main{aspect-ratio:16/10;background:linear-gradient(135deg,#dbe4ff,#ffe1e6);display:grid;place-items:center;font-size:80px;position:relative}
+.gal .main img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto}
+.thumbs img{width:88px;height:64px;object-fit:cover;border-radius:10px;cursor:pointer;opacity:.7}
+.thumbs img.on{opacity:1;outline:3px solid var(--blue)}
+.panel{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.panel h1{font-size:24px;margin:6px 0;line-height:1.25;letter-spacing:-.02em}
+.panel h3{margin:0 0 12px}
+.bigprice{font-size:30px;font-weight:800;color:var(--red);letter-spacing:-.02em}
+.bigprice small{font-size:14px;color:var(--muted)}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.spec{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
+.spec b{display:block;font-size:18px}.spec span{font-size:12px;color:var(--muted)}
+.desc{white-space:pre-wrap}
+.contact{display:flex;flex-direction:column;gap:9px}
+.sticky{position:sticky;top:90px}
+.form{display:grid;gap:14px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+label{font-size:13px;font-weight:700;color:var(--muted);display:grid;gap:6px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.chk input{width:auto}
+.prev{display:flex;gap:8px;flex-wrap:wrap}
+.prev .pi{position:relative}
+.prev img{width:96px;height:72px;object-fit:cover;border-radius:10px;display:block}
+.prev button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;font-size:13px;line-height:1}
+.narrow{max-width:780px;margin:28px auto}
+.auth{max-width:440px;margin:56px auto}
+.sep{text-align:center;color:var(--muted);font-size:13px;margin:4px 0}
+.mine{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center;background:#fff;border-radius:18px;padding:10px;box-shadow:var(--shadow);margin-bottom:12px}
+.mine .ph{border-radius:12px;aspect-ratio:4/3}.mine .ph::after{display:none}
+.mine-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.mine-act select{width:auto;padding:7px 10px;border-radius:99px}
+.inq{border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.page{max-width:780px;margin:28px auto;background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+.page h1{margin-top:0}
+.exp{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.av{width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.back{display:inline-block;margin-top:22px;text-decoration:none;font-weight:700}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:3000;max-width:90vw;font-weight:600}
+/* FOOTER (owner, 2026-11-24: "profi lábléc… mint a Study portálon"): Study portal footer layout – brand + contacts,
+   two link columns, "Chat with us" (Telegram · WhatsApp · Viber · Facebook in brand colours), bottom row © · Terms · Privacy */
+.yft{margin-top:64px;background:#F6F7FA;color:var(--muted);border-top:1px solid var(--line)}
+.yft-g{display:grid;grid-template-columns:1.45fr 1fr 1fr 1.25fr;gap:34px;padding-top:46px;padding-bottom:34px}
+.yft-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.yft-a>p{margin:14px 0 0;max-width:310px;line-height:1.65}
+.yft .yft-c{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.yft-c li{display:flex;align-items:center;gap:9px;min-width:0}
+.yft-c svg{width:16px;height:16px;color:var(--blue);flex:0 0 auto}
+.yft-c a{color:#334155;text-decoration:none}.yft-c a:hover{color:var(--blue)}
+.yft h4{margin:0 0 14px;color:var(--ink)}
+.yft ul{list-style:none;margin:0;padding:0}
+.yft-g>div>ul:not(.yft-c){display:flex;flex-direction:column;gap:10px}
+.yft-g>div>ul:not(.yft-c) a{color:#3A4256;text-decoration:none;transition:color .2s}
+.yft-g>div>ul:not(.yft-c) a:hover{color:var(--red)}
+.yft-chat>p{margin:-4px 0 12px;line-height:1.55}
+.yft-chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:300px}
+.yft-ch{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 6px;border-radius:99px;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(15,23,42,.10),0 1px 4px rgba(15,23,42,.06);transition:transform .25s ease,box-shadow .25s ease}
+.yft-ch svg{width:28px;height:28px;padding:5px;border-radius:50%;background:rgba(255,255,255,.18);flex:0 0 auto}
+.yft-ch:hover,.yft-ch:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,23,42,.18)}
+.yft-tg{background:linear-gradient(135deg,#37AEE2,#1E96C8)}
+.yft-wa{background:#25D366}
+.yft-fb{background:#1877F2}
+.yft-ch[data-soon]{cursor:default}
+.yft-tip{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translate(-50%,4px);padding:6px 10px;border-radius:8px;background:#0b1d51;color:#fff;font-style:normal;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5}
+.yft-tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#0b1d51}
+.yft-ch:hover .yft-tip,.yft-ch.tip-on .yft-tip{opacity:1;transform:translate(-50%,0)}
+.yft-post{margin-top:14px;max-width:300px;width:100%;justify-content:center}
+.yft-b{display:flex;justify-content:space-between;align-items:center;gap:10px 30px;flex-wrap:wrap;border-top:1px solid #E4E7EE;padding-top:18px;padding-bottom:22px}
+.yft-l{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.yft-l a{color:inherit;text-decoration:underline;text-underline-offset:2px}.yft-l a:hover{color:var(--blue)}
+@media (max-width:980px){.yft-g{grid-template-columns:repeat(2,minmax(0,1fr))}.yft-a{grid-column:1/-1}.yft-a>p{max-width:none}}
+@media (max-width:900px){.yft-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}.yft-chat{grid-column:1/-1}.yft-c a,.yft-c span{overflow-wrap:anywhere}.yft-chs,.yft-post{max-width:none}.yft-b{flex-direction:column;align-items:flex-start}}
+.chipbox.home{max-width:1080px;margin:12px auto 0;text-align:left}
+.fbox{background:#fff;border-radius:18px;padding:12px;box-shadow:var(--shadow);margin:18px 0}
+.fbox .fbar{box-shadow:none;padding:0;margin:0;border-radius:0;grid-template-columns:1fr 1.6fr 1fr 1fr}
+.fbox .chipbox{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;line-height:1.2}
+.chip:hover{border-color:#c7d2fe}
+.chip.on{background:var(--blue-l);border-color:var(--blue);color:var(--blue)}
+.chip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9}
+.chip.more{font-weight:700}
+.chips.static .chip{cursor:default}
+.chips.static{margin:4px 0 6px}
+.chip-grp{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border-radius:99px;padding:3px 4px 3px 10px}
+.chip-grp .chip{padding:5px 10px}
+.chip-ic{display:grid;place-items:center;color:var(--muted)}
+.chip-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.more-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:10px}
+.chipbox.home .more-panel{box-shadow:var(--shadow);border:0}
+.mp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mp-lab{font-size:12px;font-weight:700;color:var(--muted);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.mp-act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.amen-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 14px}
+/* Bottom menu (owner, 2026-11-24: "legyen olyan mint a study portálon + gomb a posztoláshoz akármikor"): every screen,
+   centred, max 400px, rounded top, pale-blue bar, six equal columns Home · Map · Saved · Post · Experts · Account,
+   round blue Search floating above the middle (no label), red Post always visible */
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.bnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(400px,calc(100% - 16px));z-index:1500;background:rgba(234,240,253,.97);border-radius:18px 18px 0 0;padding:4px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(15,23,42,.10);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bnav a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:44px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:600;min-width:0;text-align:center;line-height:1.15;transition:color .3s}
+.bnav a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.bnav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bnav a.on,.bnav a:hover{color:var(--blue)}
+.bnav .bnav-search{position:absolute;left:50%;bottom:calc(100% - 4px);transform:translateX(-50%);min-height:0}
+.bnav .bs{width:50px;height:50px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(3,46,161,.30);transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.bnav .bs svg{width:22px;height:22px;stroke-width:2.4}
+.bnav-search:hover .bs{transform:scale(1.06)}.bnav-search:active .bs{transform:scale(.94)}
+.bnav .bp{width:26px;height:22px;border-radius:7px;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(224,0,37,.28)}
+.bnav .bp svg{width:14px;height:14px;stroke-width:3}
+.bnav a.bnav-post{color:var(--red)}
+.bnav a.bnav-tg svg{fill:#229ED9;stroke:none}
+.bnav a.bnav-tg[aria-expanded="true"]{color:#229ED9}
+/* Telegram channel card (bottom menu Telegram button + footer icon) */
+.tgch{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:2600;width:min(300px,calc(100% - 32px));background:#fff;border-radius:16px;padding:16px 16px 14px;box-shadow:0 0 18px rgba(15,23,42,.10),0 14px 35px rgba(15,23,42,.14);display:flex;flex-direction:column;gap:8px;opacity:0;transition:opacity .25s,transform .25s}
+.tgch.on{opacity:1;transform:translate(-50%,0)}
+.tgch-h{display:flex;align-items:center;gap:9px;padding-right:22px}.tgch-h b{font-size:14px;font-weight:700;line-height:1.3}
+.tgch-ic{width:32px;height:32px;flex:none;border-radius:50%;background:#229ED9;display:grid;place-items:center}.tgch-ic svg{width:17px;height:17px;fill:#fff}
+.tgch p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.tgch-go{display:flex;align-items:center;justify-content:center;height:40px;border-radius:12px;background:#229ED9;color:#fff;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 6px 18px rgba(15,23,42,.10)}
+.tgch-go:hover{background:#1C8FC4}
+.tgch-n{font-size:12px;color:#8A93A6;text-align:center}
+.tgch-x{position:absolute;top:10px;right:10px;width:26px;height:26px;border:0;border-radius:50%;background:#F2F4F8;color:#5B6478;font-size:17px;line-height:1;cursor:pointer;padding:0}
+/* Homepage category blocks (owner, 2026-11-24: "minden kategória legyen egységes – nincs két nagy kép, sem egy"): every block
+   is the same grid – 4 equal cards per row on PC/tablet, 2 on phones, never stretched, no sideways scrolling – then a button */
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.block-more{display:flex;justify-content:center;margin-top:16px}
+.deal-tabs{align-items:center}
+.srow{text-align:center;margin:18px 0 -4px}.srow .deal-tabs{margin-bottom:0}
+.fbox .fbar{grid-template-columns:1.6fr 1fr 1fr}
+.deal-tabs .dt-cat.on{background:var(--blue);color:#fff}
+.dt-sep{width:1px;height:18px;background:var(--line);margin:0 4px;flex:none}
+.deal-tabs .dt-cat{color:var(--ink)}
+.deal-tabs .dt-cat:not(.on):hover{background:var(--bg)}
+@media (max-width:900px){
+  .sbox{grid-template-columns:1fr 1fr;gap:6px}
+  .sbox .f{border-right:0;background:var(--bg);border-radius:14px;padding:8px 12px}
+  .sbox .f.addr{grid-column:1/-1}
+  .sbox .btn{grid-column:1/-1}
+  .fbar,.fbox .fbar{grid-template-columns:1fr 1fr}
+  .fbox .fbar input[name=q]{grid-column:1/-1}
+  .srow{margin-top:12px}
+  .mp-grid{grid-template-columns:1fr 1fr}
+  .detail{grid-template-columns:1fr}
+  .sticky{position:static}
+  .specs{grid-template-columns:repeat(2,1fr)}
+  .form .row,.form .row3{grid-template-columns:1fr}
+  .mine{grid-template-columns:90px 1fr}.mine-act{grid-column:1/-1;justify-content:flex-start}
+  #map{height:62vh}
+}
+@media (max-width:720px){
+  .srow .deal-tabs,.hero .deal-tabs{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  .srow .deal-tabs button,.hero .deal-tabs button{flex:none;padding:8px 14px}
+  .hide-sm,.hdr-r .btn.red{display:none}
+  .hero{padding:28px 0 10px}
+  .cta{flex-direction:column;align-items:flex-start}
+  .row4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .row4 .cb{padding:10px 11px 12px}.row4 .ct{font-size:14px}.row4 .pov{font-size:17px;left:10px;bottom:9px}
+  .row4 .specs-row{font-size:11.5px;padding-top:9px}.row4 .specs-row svg{width:14px;height:14px}.row4 .tags{right:46px;top:10px}.row4 .date{top:10px;left:10px}
+  .row-scroll{grid-auto-columns:78%}
+  .chips:not(.static){flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .more-panel .chips{flex-wrap:wrap;overflow:visible}
+}
+/* PHONE CARDS = THE STUDY PORTAL'S MOBILE CARD (owner, 2026-11-24: "vedd ki a mobilos nézetet a Study and Work portáról…
+   nem lehet kettő egy sorba, tökre úgy nézzen ki"): on phones every listing grid is ONE card per row, a big white card with
+   the photo on top (pastel pills: price · bedrooms · type, white round heart, camera count), then title, bathrooms · m²,
+   pin + district, red "View →". PC/tablet keep the approved 4-per-row card. */
+.ybadges,.ycount,.yfacts,.ymeta,.ylink{display:none}
+@media (max-width:720px){
+  .row4,.grid{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+  .row-scroll{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);gap:26px;overflow:visible;scroll-snap-type:none;padding:4px 0 14px}
+  .card{border-radius:16px;box-shadow:0 20px 50px rgba(15,23,42,.08),0 4px 12px rgba(15,23,42,.04)}
+  .card:hover{transform:none}
+  .card .ph{aspect-ratio:4/3;background:#E9EEF5}
+  .card .ph::after,.card .pov,.card .dots,.card .date,.card .tags,.card:not([href="#/post"]) .loc,.card .specs-row{display:none!important}
+  .row4 a.card[href="#/post"]~a.card[href="#/post"]{display:none}
+  a.card[href="#/post"] .ph{aspect-ratio:16/9}
+  .ybadges{display:flex;position:absolute;top:12px;left:12px;right:62px;z-index:2;flex-wrap:wrap;gap:6px}
+  .yb{padding:6px 11px;border-radius:11px;border:1px solid;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap;letter-spacing:-.025em}
+  .yb-price{background:#FFF3C9;border-color:#EFD98C;color:#5A4300}
+  .yb-beds{background:#E1EAFF;border-color:#B8CBF5;color:#0D2763}
+  .yb-type{background:#DFF3E5;border-color:#B4E0C1;color:#14552B}
+  .yb-top{background:#E00025;border-color:#E00025;color:#fff}
+  .yb-demo{background:#334155;border-color:#334155;color:#fff}
+  .card .heart{top:12px;right:12px;width:38px;height:38px;background:rgba(255,255,255,.96);box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:18px;color:#0b1d51}
+  .card .heart.on{color:#E00025}
+  .ycount{display:inline-flex;position:absolute;right:12px;bottom:12px;z-index:2;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(15,23,42,.62);color:#fff;font-size:12px;font-weight:600;backdrop-filter:blur(4px);letter-spacing:-.025em}
+  .ycount svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+  .card .cb,.row4 .cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:5px}
+  .card .ct,.row4 .ct{margin:0;font-size:13px;font-weight:600;color:#0b1d51;white-space:normal;line-height:1.35}
+  .yfacts{display:block;margin:0;font-size:13px;color:var(--muted)}
+  .ymeta{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:12.5px;color:#334155}
+  .ymeta svg{width:16px;height:16px;flex:none;fill:none;stroke:#64748b;stroke-width:1.8}
+  .ylink{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:#E00025;font-size:13px;font-weight:600;letter-spacing:-.025em}
+  .ylink svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+}
+/* PHONES: SEARCH ROWS WRAP (owner, 2026-11-24: "nem lehet sor elcsúszva jobbra… egy sorba annyit, amennyit lehet, a következőt
+   az alatta lévő sorba"): Rent · Buy · Rooms | categories, the filter chips and the project tabs never scroll sideways –
+   as many as fit on a line, the rest on the next line, centred. */
+@media (max-width:720px){
+  .srow .deal-tabs,.hero .deal-tabs,.deal-tabs{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;max-width:100%;row-gap:4px;height:auto}
+  .srow .deal-tabs button,.hero .deal-tabs button{flex:0 0 auto}
+  .chips:not(.static){flex-wrap:wrap!important;overflow:visible!important;justify-content:center}
+  .prj-tabs{flex-wrap:wrap!important;justify-content:center;overflow:visible!important;border-radius:20px}
+}
+/* Search card on phones/tablets (owner, 2026-11-24): City | District in one row (short placeholder), Type | Budget under them; fields only ~5% lower than before; every label and
+   value CENTRED; the select arrow sits inside with room after it (never at the very edge). The picked tab/category stays red. */
+.deal-tabs button.on,.deal-tabs .dt-cat.on{background:#E00025!important;color:#fff!important}
+@media (max-width:900px){
+  .sbox .f:first-child,.sbox .f.addr{grid-column:auto!important}   /* City | District side by side (owner, 2026-11-24) */
+  .sbox input{text-overflow:ellipsis}
+  .sbox .f{padding:7px 12px!important;text-align:center}
+  .sbox label{display:block;text-align:center}
+  .sbox select,.sbox input{width:100%;text-align:center;text-align-last:center}
+  .sbox select{padding:2px 30px!important;background-position:right 14px center!important}
+  .sbox input::placeholder{text-align:center}
+  .sbox .btn{padding:13px 24px!important}
+}
+/* LIST / MAP SWITCH (owner, 2026-11-24: "legyen kiírva map… és legyen a listing… nagyon fontos"): one white pill under the
+   search card on the homepage and the results page – grid icon + "Listings" | map icon + "Map", the active one red. */
+.vsw{display:flex;width:max-content;margin:14px auto 0;padding:4px;gap:4px;background:#fff;border-radius:99px;box-shadow:0 6px 18px rgba(15,23,42,.10),0 1px 4px rgba(15,23,42,.06)}
+.vsw a{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:99px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:-.025em}
+.vsw a.on{background:#E00025;color:#fff}
+.vsw a:not(.on):hover{background:#fff0f2;color:#E00025}
+.vsw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+/* Search card arrows (owner, 2026-11-24: "legyen valami szép kurzorjel… háromszög, csak egy vonal nélkül"): every select of
+   the search card has a small FILLED triangle (no outline chevron), every screen. District is a real list (Any + districts). */
+.sbox select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:26px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%230f172a'/%3E%3C/svg%3E") no-repeat right 6px center/10px 6px}
+/* CATEGORY ROW = TEXT WITH DIVIDERS (owner, 2026-11-24, Study portal screenshot: "ne legyen begombozva… egy ilyen elválasztó…
+   amire rákattint, az piros marad"): Rent · Buy · Rooms · Apartment · Condo · Studio · Villa · House (and the project tabs) have
+   no box and no button look – grey text, a thin 1px divider (~70% of the text height) between neighbours; the picked one is a
+   light pink patch with red 600 text and the soft card shadow, the dividers beside it hidden. Phones: 4 per row, dividers only
+   inside a row. Replaces the white pill box and the solid red active pill. */
+#dealTabs.deal-tabs,.deal-tabs.prj-tabs{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;gap:0!important;align-items:center}
+#dealTabs .dt-sep{display:none}
+#dealTabs button,.prj-tabs a{position:relative;background:none!important;box-shadow:none!important;border:0;color:#5B6478!important;font-weight:400!important;padding:9px 16px!important;border-radius:12px!important}
+#dealTabs button+button::before,.prj-tabs a+a::before{content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:#D5DAE3}
+#dealTabs button.on,.prj-tabs a.on{background:#FDE4E7!important;color:#E00025!important;font-weight:600!important;box-shadow:0 6px 18px rgba(15,23,42,.08),0 1px 4px rgba(15,23,42,.05)!important}
+#dealTabs button.on::before,#dealTabs button.on+button::before,.prj-tabs a.on::before,.prj-tabs a.on+a::before{display:none}
+#dealTabs button:not(.on):hover,.prj-tabs a:not(.on):hover{color:#E00025!important}
+@media (max-width:720px){
+  #dealTabs.deal-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:6px!important;width:100%}
+  #dealTabs button{padding:9px 4px!important;white-space:nowrap}
+  #dealTabs button:nth-of-type(4n+1)::before{display:none}
+  .deal-tabs.prj-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px!important;width:100%}
+  .prj-tabs a:nth-of-type(odd)::before{display:none}
+}
+/* FILTERS = TWO ROWS, TEXT WITH DIVIDERS (owner, 2026-11-24: "ne gombozd be… maximálisan közel… kisebb a vonal és a szó között…
+   egy sor… a következő sor a more filters, és mellette a listing és a maps view – csak két sor"):
+   row 1 = quick filters (phones: 1+ bed · 2+ beds · 3+ beds · Furnished; the amenities and Owner only move into More filters),
+   row 2 = More filters | Listings | Map. No boxes: grey text, thin dividers, small padding; picked = pink patch, red 600 text. */
+.chipbox .chips.qrow{display:flex;flex-wrap:wrap;justify-content:center;gap:0;row-gap:4px}
+.frow{display:flex;justify-content:center;align-items:center;margin-top:6px}
+.chipbox .qrow .chip,.frow .chip,.frow .vsw a{position:relative;border:0!important;background:none!important;box-shadow:none!important;color:#5B6478!important;font-weight:400!important;padding:6px 9px!important;border-radius:10px!important;letter-spacing:-.025em}
+.chipbox .qrow .chip+.chip::before,.frow .vsw a::before{content:"";position:absolute;left:0;top:30%;bottom:30%;width:1px;background:#D5DAE3}
+.chipbox .qrow .chip.on,.frow .chip.on,.frow .vsw a.on{background:#FDE4E7!important;color:#E00025!important;font-weight:600!important;box-shadow:0 6px 18px rgba(15,23,42,.08),0 1px 4px rgba(15,23,42,.05)!important}
+.chipbox .qrow .chip.on::before,.chipbox .qrow .chip.on+.chip::before,.frow .vsw a.on::before,.frow .chip.on+.vsw a:first-child::before,.frow .vsw a.on+a::before{display:none}
+.chipbox .qrow .chip:not(.on):hover,.frow .chip:not(.on):hover,.frow .vsw a:not(.on):hover{color:#E00025!important}
+.frow .vsw{display:flex;margin:0;padding:0;gap:0;background:none;box-shadow:none;border-radius:0;width:auto}
+.frow .vsw a{gap:6px}
+.frow .chip svg,.frow .vsw svg{width:16px;height:16px}
+.mp-q{display:none!important}
+@media (max-width:720px){
+  .chipbox .qrow{flex-wrap:nowrap!important;overflow:hidden}
+  .chipbox .qrow .q-x:not(.q-x1){display:none!important}
+  .chipbox .qrow .chip{flex:none}
+  .mp-q{display:inline-flex!important}
+}
+/* Search-card list on phones/tablets (picker.js, owner 2026-11-24): a small list in the middle, 25% of the screen free on every side */
+.ypk{position:fixed;inset:0;z-index:3000}
+.ypk-bg{position:absolute;inset:0;background:rgba(15,23,42,.28);opacity:0;transition:opacity .18s ease}
+.ypk-w{position:absolute;top:25vh;bottom:25vh;left:25vw;right:25vw;min-width:190px;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(15,23,42,.22),0 4px 12px rgba(15,23,42,.08);overflow:hidden;opacity:0;transform:scale(.96);transition:opacity .18s ease,transform .18s ease}
+@media (max-width:420px){.ypk-w{left:max(25vw,calc(50vw - 110px));right:max(25vw,calc(50vw - 110px))}}
+.ypk.in .ypk-bg,.ypk.in .ypk-w{opacity:1}.ypk.in .ypk-w{transform:none}
+.ypk-h{flex:none;padding:12px 14px 8px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+.ypk-l{flex:1;overflow-y:auto;padding:0 8px 8px;overscroll-behavior:contain}
+.ypk-l button{display:block;width:100%;padding:9px 10px;border:0;background:none;border-radius:10px;font:inherit;font-size:13px;font-weight:500;letter-spacing:-.025em;color:var(--ink);text-align:center;cursor:pointer}
+.ypk-l button.on{background:#FDE4E7;color:#E00025;font-weight:600}
+/* PHOTO LABELS IN CAMBODIAN COLOURS (owner, 2026-11-24: "a címkék fehérek, világosak… a betűk a kambodzsai zászló színei…
+   a mező enyhén pirosos, enyhén kékes"): every pill on a card photo is light – price: faint red field, red text; bedrooms /
+   stage: faint blue field, royal-blue text; type: white field, grey-ink text. TOP solid red, SAMPLE/DEMO dark grey. */
+.yb{border:0!important;box-shadow:0 2px 8px rgba(15,23,42,.14);backdrop-filter:blur(4px)}
+.yb-price{background:rgba(255,240,242,.96)!important;color:#E00025!important}
+.yb-beds{background:rgba(236,241,255,.96)!important;color:#032EA1!important}
+.yb-type{background:rgba(255,255,255,.96)!important;color:#475569!important}
+.yb-top{background:#E00025!important;color:#fff!important}
+.yb-demo{background:rgba(51,65,85,.92)!important;color:#fff!important}
+/* PHONE CARD BOTTOM = 3 ROWS like vietrent (owner, 2026-11-24: "összesen 3 sor… 1 bedroom, stúdió… Phnom Penh, district…
+   view apartment"): 1) bold "1 bedroom · Apartment · Rent" (bedrooms royal blue, type dark, deal red), 2) red pin +
+   "District, Phnom Penh" grey, 3) red "View apartment →". The listing title and the bathrooms line are not shown on phones. */
+.yl1,.ysample{display:none}
+@media (max-width:720px){
+  .card:not([href="#/post"]) .ct,.yfacts{display:none!important}
+  .yl1{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:0;font-size:13px;font-weight:600;letter-spacing:-.025em;color:#0b1d51}
+  .yl1 b{color:#032EA1;font-weight:600}.yl1 i{font-style:normal;color:#cbd5e1}.yl1 em{font-style:normal;color:#E00025}
+  .ymeta{margin-top:4px!important;color:#64748b!important}
+  .ymeta svg{stroke:#E00025!important}
+  .ylink{margin-top:10px!important}
+}
+.ysample{display:block;margin:0 auto 18px;max-width:760px;padding:9px 14px;border-radius:12px;background:#FFF8E1;color:#7a5b00;font-size:12.5px;text-align:center}
+/* PHONE CARD BOTTOM, EVENLY SPREAD (owner, 2026-11-24: "az alja nagyobb egy 10%-kal, szépen elosztva, nem összezsúfolva balra,
+   kis elválasztó csíkkal"): ~10% more room; row 1 = three equal columns (bedrooms | type | deal) centred with thin dividers,
+   a hairline under it like vietrent; location and "View apartment →" centred. */
+@media (max-width:720px){
+  .card:not([href="#/post"]) .cb{padding:18px 18px 20px!important;gap:12px!important;align-items:stretch}
+  .yl1{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;text-align:center;padding-bottom:12px;border-bottom:1px solid #EEF1F5}
+  .yl1>*{position:relative;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .yl1>*+*::before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:1px;background:#D5DAE3}
+  .ymeta{justify-content:center;margin:0!important}
+  .ylink{align-self:center;margin:0!important}
+}
+/* PHONE CARD PHOTO = VIETRENT SLIDER (owner, 2026-11-24: "az ár legyen a képen… balra… középen pöttyök… 12 kép… görgetni jobbra
+   vagy balra… amelyik kép gördül, annak a pöttye csíkká válik"): up to 12 photos swipe sideways inside the card (scroll-snap),
+   dots in the middle at the bottom – the current one is a short white dash – a tap on a dot moves there; the price is written
+   on the photo bottom-left in white ("$200 /month", the one larger text on the card – owner asked for it like vietrent); the
+   price pill at the top is gone on phones. */
+.ygal,.ydots,.yprice{display:none}
+@media (max-width:720px){
+  .card .ph:has(.ygal)>img{display:none}
+  .ygal{display:flex;position:absolute;inset:0;z-index:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .ygal::-webkit-scrollbar{display:none}
+  .ygal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;position:static!important}
+  .card .ph::after{display:block!important;content:"";position:absolute;left:0;right:0;bottom:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+  .ydots{display:flex;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;gap:6px;align-items:center}
+  .ydots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.6);cursor:pointer;transition:width .25s ease,background .25s ease}
+  .ydots button.on{width:20px;background:#fff}
+  .yprice{display:block;position:absolute;left:16px;bottom:11px;z-index:3;color:#fff;font-size:19px!important;font-weight:600;letter-spacing:-.02em;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+  .yprice small{font-size:11px;font-weight:600;margin-left:3px;opacity:.95;letter-spacing:.02em}
+  .yb-price{display:none!important}
+}
+
+/* RESULTS TOOLS IN THE FILTER ROW (owner, 2026-11-24): row 2 = More filters | Listings | Map | Telegram logo | Newest ▾ –
+   the Telegram button shows only the logo, its name appears in a bubble on hover; the sort list shows only the chosen order.
+   Phones: one more quick filter fits in row 1 (the first amenity, .q-x1). Everything stays in two rows. */
+.frow .ftg,.frow .fsort{position:relative;display:inline-flex;align-items:center}
+.frow .ftg::before,.frow .fsort::before{content:"";position:absolute;left:0;top:30%;bottom:30%;width:1px;background:#D5DAE3}
+.frow .ftg{border:0;background:none;padding:4px 10px;cursor:pointer}
+.frow .ftg svg{width:24px;height:24px;padding:5px;border-radius:50%;background:linear-gradient(135deg,#37AEE2,#1E96C8);fill:#fff;box-shadow:0 3px 8px rgba(30,150,200,.28);transition:transform .2s}
+.frow .ftg:hover svg{transform:translateY(-1px)}
+.frow .ftg::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px);padding:6px 10px;border-radius:8px;background:#0b1d51;color:#fff;font-size:12px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+.frow .ftg:hover::after,.frow .ftg:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.frow .fsort{padding-left:6px}
+.frow .fsort select{width:auto;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6478' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center/12px;padding:6px 20px 6px 6px;font:inherit;font-size:13px;color:#5B6478;letter-spacing:-.025em;cursor:pointer;-webkit-appearance:none;appearance:none;box-shadow:none}
+.frow .fsort select:hover{color:#E00025}
+@media (max-width:720px){
+  .frow{flex-wrap:nowrap}
+  .frow .chip,.frow .vsw a{padding:6px 7px!important}
+  .frow .ftg{padding:4px 7px}
+  .frow .fsort select{padding:6px 18px 6px 4px}
+}
+@media (max-width:720px){.more-panel .chips .mp-q:first-child{display:none!important}}
+
+/* CARDS LIKE VIETRENT (owner, 2026-11-24: "a kártya kerekebb… ugyanolyan kerek, mint a vietrenten… ugyanolyan árnyéka"):
+   24px corners and a soft deep shadow on every listing card, every screen. */
+.card{border-radius:24px!important;box-shadow:0 10px 30px -6px rgba(15,23,42,.12),0 4px 10px -4px rgba(15,23,42,.06)!important}
+/* PHONE CARD BOTTOM = 6 FACTS + LOCATION | CLICK TO VIEW (owner, 2026-11-24: "6 tulajdonságot… bal részére Phnom Penh…
+   jobb részre Click to View Apartment… az apartman kiírás nagyobb betűvel, egyik piros, a másik kék"): two rows of three
+   facts (bedrooms · TYPE · deal / bathrooms · m² · owner or agent) with thin dividers; the type is royal blue 15px; last row:
+   pin + district, Phnom Penh on the left, red 15px "Click to view apartment →" on the right. */
+.yfoot{display:none}
+@media (max-width:720px){
+  .yl1{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:10px!important;align-items:center}
+  .yl1>*:nth-child(3n+1)::before{display:none}
+  .yl1 b{color:#0b1d51!important}
+  .yl1 .yty{color:#032EA1!important;font-size:15px!important;font-weight:600}
+  .yl1 em{color:#E00025}
+  .yfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+  .yfoot .ymeta{margin:0!important;min-width:0;justify-content:flex-start!important}
+  .yfoot .ymeta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .yfoot .ylink{display:inline-flex!important;flex:none;align-self:auto!important;margin:0!important;color:#E00025;font-size:15px!important;font-weight:600}
+}
+@media (max-width:720px){
+  .chipbox .qrow .chip{padding:6px 7px!important}
+  .frow .chip,.frow .vsw a{padding:6px 5px!important}
+  .frow .ftg{padding:4px 6px}
+  .frow .fsort{padding-left:3px}
+  .yfoot .ylink{font-size:14px!important;gap:5px}
+  .yfoot .ymeta{font-size:12.5px}
+}
+@media (max-width:389px){.chipbox .qrow .q-x1{display:none!important}.more-panel .chips .mp-q:first-child{display:inline-flex!important}}
+/* phones: "More filters" reads "Filters" so row 2 (Filters | Listings | Map | Telegram | Newest) fits one line from 360px */
+.mf-s{display:none}
+@media (max-width:720px){.mf-l{display:none}.mf-s{display:inline}}
+@media (max-width:720px){.frow .ftg{padding:4px 5px}.frow .fsort select{padding:6px 16px 6px 3px;background-position:right 2px center}}
+@media (max-width:720px){.frow .vsw a,.frow .chip{gap:4px!important}}
+.frow .fsort select{field-sizing:content;min-width:0}
+@media (max-width:720px){.card:not([href="#/post"]) .cb{padding-left:15px!important;padding-right:15px!important}.yfoot{gap:6px}.yfoot .ymeta{gap:4px!important}}
+/* POST + SEARCH SIDE BY SIDE (owner, 2026-11-24: "a search gomb mellett legyen post listing, és mellette a search gomb"):
+   red "+ Post listing" then blue "Search →" at the end of the search card; phones/tablets: one row, two equal buttons. */
+.sbtns{display:flex;gap:8px;align-items:center}
+.sbtns .btn{white-space:nowrap}
+.sbtns .sb-post{background:#fff!important;color:#E00025!important;box-shadow:0 6px 18px rgba(15,23,42,.10),0 1px 4px rgba(15,23,42,.06)!important}
+.sbtns .sb-post:hover{background:#fff0f2!important}
+@media (max-width:900px){
+  .sbtns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .sbtns .btn{grid-column:auto!important;padding:13px 10px!important;width:100%}
+}
+/* Rooms | Apartment: the hidden separator span broke the "button+button" divider (owner, 2026-11-24: "a rooms és az
+   apartments között nincs elválasztócsík") */
+#dealTabs .dt-sep+button::before{content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:#D5DAE3}
+#dealTabs button.on+.dt-sep+button::before,#dealTabs .dt-sep+button.on::before{display:none}
+/* PHONE ROW 1 = 7 QUICK FILTERS (owner, 2026-11-24: "abban a sorban, ahol bed van, oda még a pool meg a gym… ki kell, hogy
+   férjen… a sor hosszabb lesz"): 1+ bed · 2+ beds · 3+ beds · Furnished · EDC · Pool · Gym – the row runs edge to edge of the
+   screen, "EDC electricity" reads "EDC", tighter padding; the same three amenities are not repeated in More filters. */
+@media (max-width:720px){
+  .chipbox .qrow{margin:0 -14px;justify-content:center}
+  .chipbox .qrow .chip{padding:6px 5px!important}
+  .more-panel .chips .mp-q:nth-child(-n+2){display:none!important}
+}
+@media (max-width:389px){
+  .chipbox .qrow .q-x1{display:inline-flex!important}
+  .chipbox .qrow .chip{padding:6px 3.5px!important;font-size:12.5px!important}
+  .more-panel .chips .mp-q:nth-child(-n+2){display:none!important}
+}
+/* PHONE ROW 1 = AS WIDE AS THE SEARCH CARD (owner, 2026-11-24: "ezt a sort széthúzhatod… a fölötte lévő box szélességéig"):
+   the quick filters share the card's full width, each centred in its share, dividers between them. */
+@media (max-width:720px){
+  .chipbox .qrow{margin:0!important;width:100%}
+  .chipbox .qrow .chip:not(.q-x),.chipbox .qrow .chip.q-x1{flex:1 1 auto!important;justify-content:center;text-align:center}
+}
+/* ROW 1 = FIVE QUICK FILTERS ON EVERY SCREEN (owner, 2026-11-24 19:55: "csak azt az ötöt írja ki"): 1+ bed · 2+ beds ·
+   3+ beds · Furnished · Pool (first amenity, .q-x1); the other amenities and Owner only are in More filters. Phones: the five
+   share the search card's width. */
+.chipbox .qrow .q-x:not(.q-x1){display:none!important}
+.more-panel .chips .mp-q{display:inline-flex!important}
+.more-panel .chips .mp-q:first-child{display:none!important}
+/* ROW 1 = 1+ bed · 2+ beds · 3+ beds · Furnished · Pool · Gym on every tab (Rent, Buy, Rooms) and screen (owner, 2026-11-24:
+   "nem a private bedroom kell, hanem gym és pool"); the other amenities stay in More filters. */
+.more-panel .chips .mp-q:nth-child(2){display:none!important}
+/* ROW 2 = Filters · Listing · Map · Telegram logo + Subscribe · Newest ▾ (owner, 2026-11-24). The Telegram button keeps its
+   hover bubble "Telegram alerts". Phones: list/map icons hidden so the words fit one line. */
+.frow .ftg{gap:6px;color:#5B6478!important;font:inherit;font-size:13px;letter-spacing:-.025em}
+.frow .ftg svg{width:22px;height:22px;padding:4.5px}
+.frow .ftg:hover{color:#E00025!important}
+@media (max-width:720px){
+  .frow .vsw svg{display:none}
+  .frow .chip,.frow .vsw a{padding:6px 6px!important}
+  .frow .ftg{padding:4px 6px;gap:4px}
+}
+@media (max-width:379px){
+  .frow .chip,.frow .vsw a,.frow .ftg,.frow .fsort select{font-size:12.5px!important}
+  .frow .chip,.frow .vsw a{padding:6px 4px!important}
+  .frow .ftg{padding:4px 4px}
+  .frow .chip svg{display:none}
+}
+/* LISTING / MAP WITH ICONS ON PHONES TOO (owner, 2026-11-24: "a listing és a map jobb, hogyha ikonnal van jelölve"):
+   grid icon + Listing, map icon + Map on every screen; to keep row 2 on one line the Filters slider icon is hidden on phones. */
+@media (max-width:720px){
+  .frow .vsw svg{display:inline-block!important;width:15px;height:15px}
+  .frow .vsw a{gap:4px!important}
+  .frow .chip.more svg{display:none!important}
+}
+/* CARD = VIETRENT, 3 ROWS (owner, 2026-11-24 20:00, vietrent screenshot: "3 sort kértem, az első az apartman megnevezése…
+   vastagabbal… a dátumot vedd ki"): no date pill on any card; phones: 1) bold "Apartment for rent" (17px / 700 – owner's
+   exception), 2) pin + "District, Phnom Penh", 3) hairline, then bed · bath · m² with icons in three centred columns with
+   dividers. Corners 36px and the soft deep shadow measured from the owner's vietrent screenshot. */
+.yname{display:none}
+.card .date{display:none!important}
+@media (max-width:720px){
+  .card:not([href="#/post"]){border-radius:36px!important;box-shadow:0 14px 34px -8px rgba(15,23,42,.14),0 2px 10px rgba(15,23,42,.05)!important}
+  .card:not([href="#/post"]) .cb{padding:20px 22px 22px!important;gap:10px!important}
+  .card:not([href="#/post"]) .ct,.card:not([href="#/post"]) .loc,.yl1,.yfoot .ylink{display:none!important}
+  .yname{display:block;order:1;margin:0;font-size:17px!important;font-weight:700!important;letter-spacing:-.03em;color:#0b1d51;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .yfoot{order:2}
+  .yfoot .ymeta{font-size:13.5px!important;color:#64748b!important}
+  .card:not([href="#/post"]) .specs-row{display:grid!important;order:3;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px;padding-top:14px;border-top:1px solid #EEF1F5;font-size:15px!important;font-weight:600;color:#0b1d51}
+  .card:not([href="#/post"]) .specs-row span{justify-content:center;position:relative;gap:7px}
+  .card:not([href="#/post"]) .specs-row span+span::before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:1px;background:#D5DAE3}
+  .card:not([href="#/post"]) .specs-row svg{width:20px;height:20px;stroke:#94a3b8}
+}
+/* PHONE PHOTO BOTTOM (owner, 2026-11-24: "a dátum a képen bal oldalt, jobb oldalt az ár, középen a pöttyök"): date bottom-left,
+   dots in the middle, price bottom-right; the camera count is left out (the dots show the photos). */
+.ydate{display:none}
+@media (max-width:720px){
+  .ydate{display:block;position:absolute;left:18px;bottom:13px;z-index:3;color:#fff;font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .yprice{left:auto!important;right:18px;text-align:right}
+  .ycount{display:none!important}
+}
+/* Phone card rows 1–2 centred (owner, 2026-11-24 20:03: "legalább középre rendezve") */
+@media (max-width:720px){
+  .yname{text-align:center}
+  .yfoot{justify-content:center!important}
+  .yfoot .ymeta{justify-content:center!important;max-width:100%}
+}
+/* Four colours on the phone card (owner, 2026-11-24 20:03: "egyik kékessel, másik pirossal, harmadik szürkével, negyedik
+   feketével"): "Apartment for rent" royal blue · "in BKK1" red · "Phnom Penh," grey · street address near-black. */
+@media (max-width:720px){
+  .yname .yn1{color:#032EA1}
+  .yname .yn2{color:#E00025}
+  .ymeta .ya1{color:#94a3b8}
+  .ymeta .ya2{color:#0f172a}
+}
+/* PHONE CARD ICON ROW = 4–5 ICONS + ALTERNATING COLOURS (owner, 2026-11-24 20:04: "ahol kék a cím, ott piros a fürdőszoba,
+   ahol piros a cím, ott kék… ne három ikon legyen, hanem 4 vagy 5"): bed · bath · m² + up to two of the listing's amenities
+   (wifi, pool, gym, air-con, parking – icon only, name on hover/long-press); equal columns with dividers.
+   Odd cards: "Apartment for rent" blue, "in BKK1" red, icons RED; even cards: the other way round, icons BLUE. */
+.sp-am{display:none!important}
+@media (max-width:720px){
+  .card:not([href="#/post"]) .specs-row{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .card:not([href="#/post"]) .specs-row .sp-am{display:flex!important}
+  .card:not([href="#/post"]) .specs-row svg{stroke:#E00025!important}
+  .card:not([href="#/post"]) .specs-row .sp-am circle{fill:#E00025;stroke:none}
+  .card:nth-child(even) .yname .yn1{color:#E00025}
+  .card:nth-child(even) .yname .yn2{color:#032EA1}
+  .card:nth-child(even):not([href="#/post"]) .specs-row svg{stroke:#032EA1!important}
+  .card:nth-child(even):not([href="#/post"]) .specs-row .sp-am circle{fill:#032EA1}
+}
+@media (max-width:720px){
+  .card:not([href="#/post"]) .specs-row{display:flex!important;justify-content:space-between}
+  .card:not([href="#/post"]) .specs-row span{flex:1 1 auto;gap:5px}
+  .card:not([href="#/post"]) .specs-row .sp-am{flex:0 0 42px}
+  .card:not([href="#/post"]) .specs-row svg{width:18px;height:18px}
+}
+/* PHONE CARD, 20:07 (owner: "nem lehet fele-fele… csak 4 jel… vastagabb… ne legyen középre rendezve, az elejétől a végéig, mint
+   a beillesztett kártyán"): name row ONE colour (odd cards blue, even red; icons the other colour), 800 weight, LEFT aligned like
+   vietrent, address row left aligned; icon row = 4 marks: bedrooms · bathrooms · two amenities (gym, wifi, pool, parking,
+   air-con – m² only when the listing has fewer than two). */
+@media (max-width:720px){
+  .yname{font-weight:800!important;text-align:left!important}
+  .yfoot,.yfoot .ymeta{justify-content:flex-start!important}
+  .yname .yn1,.yname .yn2{color:#032EA1!important}
+  .card:nth-child(even) .yname .yn1,.card:nth-child(even) .yname .yn2{color:#E00025!important}
+  .card:not([href="#/post"]) .specs-row .sp-a2{display:none!important}
+  .card:not([href="#/post"]) .specs-row span,.card:not([href="#/post"]) .specs-row .sp-am{flex:1 1 0!important}
+}
+/* PHONE SEARCH CARD = FIELDS IN ONE ROW (owner, 2026-11-24 20:08: "kifér-e egy sorba a City, District, Type… csak egy sor
+   lesz a mezőkből"): City · District · Type · Budget side by side in four equal columns, short labels, small arrows;
+   the Post listing + Search buttons stay in the row below. */
+@media (max-width:720px){
+  .sbox{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+  .sbox .f{grid-column:auto!important;padding:7px 3px 6px!important;min-width:0}
+  .sbox label{font-size:9.5px!important;letter-spacing:.04em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sbox select{font-size:12.5px!important;padding:2px 13px 2px 2px!important;background-position:right 2px center!important;background-size:9px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .sbox select:disabled{padding-right:2px!important;background-image:none!important}
+  .sbtns{grid-column:1/-1!important}
+}
+@media (max-width:720px){.sbox{grid-template-columns:1.4fr 1fr 1fr 1fr!important}}
+/* FILTERS PANEL = NO WHITE BOX, TEXT WITH DIVIDERS (owner, 2026-11-24 20:11, screenshot: "ne legyen fehér sávon… a kategóriákat
+   egy sorba… a teljes szélességbe… nincs gomb, nincs vonal, csak csík… minden legyen egységes"): the panel has no background,
+   border or shadow and uses the full width; Bathrooms · Min. size · Rental term · Listed within sit in ONE row of four equal
+   columns (small grey label, borderless value with a small chevron, thin dividers between); amenities are grey words with
+   thin dividers like the quick filters (picked = pink patch, red text); Reset | Close as words too. */
+.more-panel,.chipbox.home .more-panel{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:4px 0 0!important;margin-top:8px!important}
+.more-panel .mp-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important}
+.more-panel .mp-grid label{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:2px 4px;font-size:11px!important;font-weight:400!important;color:#94a3b8;letter-spacing:0;text-align:center;white-space:nowrap}
+.more-panel .mp-grid label+label::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:#D5DAE3}
+.more-panel .mp-grid select{width:auto;max-width:100%;border:0!important;box-shadow:none!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6478' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0 center/11px!important;padding:3px 15px 3px 2px!important;font:inherit;font-size:13px!important;font-weight:600;color:#0b1d51;letter-spacing:-.025em;text-align:center;text-align-last:center;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;cursor:pointer;field-sizing:content}
+.more-panel .mp-lab{text-align:center;margin:16px 0 6px!important;font-size:11px!important;font-weight:400!important;color:#94a3b8;letter-spacing:.06em}
+.more-panel .chips{display:flex!important;flex-wrap:wrap!important;justify-content:center;gap:0!important;row-gap:4px!important;overflow:visible!important}
+.more-panel .chips .chip{position:relative;border:0!important;background:none!important;box-shadow:none!important;color:#5B6478!important;font-weight:400!important;padding:6px 9px!important;border-radius:10px!important;letter-spacing:-.025em}
+.more-panel .chips .chip::before{content:"";position:absolute;left:0;top:30%;bottom:30%;width:1px;background:#D5DAE3}
+.more-panel .chips .chip.on{background:#FDE4E7!important;color:#E00025!important;font-weight:600!important;box-shadow:0 6px 18px rgba(15,23,42,.08),0 1px 4px rgba(15,23,42,.05)!important}
+.more-panel .chips .chip.on::before,.more-panel .chips .chip.on+.chip::before{display:none}
+.more-panel .chips .chip:not(.on):hover{color:#E00025!important}
+.more-panel .mp-act{justify-content:center!important;gap:0!important;margin-top:12px!important}
+.more-panel .mp-act .btn{position:relative;background:none!important;border:0!important;box-shadow:none!important;color:#5B6478!important;padding:6px 14px!important;font-weight:500}
+.more-panel .mp-act .btn+.btn::before{content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:#D5DAE3}
+.more-panel .mp-act .btn.blue{color:#E00025!important;font-weight:600}
+@media (max-width:720px){
+  .more-panel .mp-grid label{padding:2px 2px;font-size:10.5px!important}
+  .more-panel .mp-grid select{font-size:12.5px!important;padding:3px 13px 3px 1px!important;background-size:10px!important}
+  .more-panel .chips .chip{padding:6px 7px!important}
+}
+/* Filters panel: the two amenities already in row 1 (Pool, Gym) are not repeated; an × top-right closes the panel
+   (owner, 2026-11-24 20:11: "legyen X, hogy be lehessen csukni"); no divider before the first word. */
+.more-panel{position:relative}
+.more-panel .chips .mp-q,.more-panel .chips .mp-q:first-child,.more-panel .chips .mp-q:nth-child(2),.more-panel .chips .mp-q:nth-child(-n+2){display:inline-flex!important}
+.more-panel .chips .chip:first-child::before{display:none}
+.mp-x{position:absolute;top:-2px;right:0;z-index:2;width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#5B6478;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.12)}
+.mp-x:hover{color:#E00025}
+.more-panel .mp-grid{padding-right:34px}
+@media (max-width:720px){.more-panel .mp-grid{padding-right:0;margin-top:36px}.mp-x{top:0}}
+/* name + address rows fill the card width on phones (font size set by fitCards() in app.js) */
+@media (max-width:720px){
+  .yname{text-overflow:clip!important;line-height:1.15}
+  .yfoot .ymeta{flex:1 1 auto;width:100%}
+  .yfoot .ymeta .yaddr{display:block;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* HEADER POST BUTTON ON PHONES TOO (owner, 2026-11-24 20:13: "a post gomb a fejlécben… és az alsó menüben egy plusz jel"):
+   a compact red "+ Post" sits in the phone header before the language pill; the bottom menu keeps its red plus + "Post". */
+@media (max-width:720px){
+  .hdr-r .btn.red.hdr-post{display:inline-flex!important;padding:8px 12px!important;border-radius:99px!important;font-size:13px!important;font-weight:600!important;gap:4px}
+}
+@media (max-width:720px){
+  .hdr-r a.rb[href="#/account"]{display:none!important}   /* Account lives in the bottom menu; frees room for + Post */
+}
+@media (max-width:379px){
+  .hdr .brand{font-size:14px!important;letter-spacing:-.045em}
+  .hdr .brand-i{width:28px;height:28px}
+  .hdr .lang{width:52px!important;padding:7px 18px 7px 9px!important;background-position:right 6px center!important}
+  .hdr-r{gap:5px!important}
+  .hdr-r .btn.red.hdr-post{padding:7px 10px!important}
+}
+@media (max-width:379px){
+  .hdr .wrap.hdr-in{padding-left:12px!important;padding-right:12px!important}
+  .menu-btn span{display:none}
+  .hdr .logo{gap:6px!important}
+}
+@media (max-width:339px){.hdr .brand{font-size:12.5px!important}.hdr .lang{display:none!important}}
+@media (max-width:440px){.hdr .wrap.hdr-in{padding-left:12px!important;padding-right:12px!important}.hdr-r{gap:6px!important}.menu-btn span{display:none}}
+/* Phone card, 20:16 (owner: "az ikonok és a számok egyszínűek… egy pixellel kisebb a főcím… picit széjjel húzottabb"):
+   icon row numbers take the icons' colour (odd cards red, even cards blue); name 1px under the full-width fit, wider spacing. */
+@media (max-width:720px){
+  .yname{letter-spacing:.005em!important}
+  .card:not([href="#/post"]) .specs-row{color:#E00025!important}
+  .card:nth-child(even):not([href="#/post"]) .specs-row{color:#032EA1!important}
+}
+/* FOOTER, RICHER (owner, 2026-11-24 20:18: "a láblécet jobban dolgozd ki… about us… study stílusra"): five columns on PC –
+   brand + contacts + "Follow us" round brand icons (Study portal look; "coming soon" bubble until a link exists) · Find a home ·
+   For advertisers · Company (About us, How it works, Safety tips, FAQ, Contact us, Terms, Privacy) · Chat with us. */
+.yft-g{grid-template-columns:1.4fr 1fr 1fr 1fr 1.25fr!important;gap:30px!important}
+.yft-soc{margin-top:20px}
+.yft-soc-t{display:block;margin-bottom:10px;font-size:13px!important;font-weight:600!important;color:var(--ink);letter-spacing:-.025em}
+.yft-soc-r{display:flex;flex-wrap:wrap;gap:10px}
+.yft-s{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;box-shadow:0 4px 12px rgba(15,23,42,.14);transition:transform .25s,box-shadow .25s;cursor:default}
+.yft-s svg{width:19px;height:19px}
+.yft-s:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.2)}
+.yft-s-fb{background:#1877F2}.yft-s-tg{background:linear-gradient(135deg,#37AEE2,#1E96C8)}
+.yft-s-ig{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}
+.yft-s-tt{background:#111;box-shadow:-2px -1px 0 #25F4EE inset,2px 1px 0 #FE2C55 inset,0 4px 12px rgba(15,23,42,.14)}
+.yft-s-yt{background:#FF0000}
+.yft-s:hover .yft-tip,.yft-s.tip-on .yft-tip{opacity:1;transform:translate(-50%,0)}
+.yft-soc-r .yft-s:first-child .yft-tip{left:0;transform:translate(0,4px)}
+.yft-soc-r .yft-s:first-child:hover .yft-tip,.yft-soc-r .yft-s:first-child.tip-on .yft-tip{transform:translate(0,0)}
+.yft-soc-r .yft-s:first-child .yft-tip::after{left:19px}
+@media (max-width:1100px){.yft-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}.yft-a{grid-column:1/-1}}
+@media (max-width:900px){.yft-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}.yft-chat{grid-column:1/-1}}
+@media (max-width:360px){.yft-g{grid-template-columns:minmax(0,1fr)!important}}
+/* ABOUT / HOW IT WORKS / SAFETY / FAQ pages (Study portal look: kicker, one-line H1 with a red word, lead, white cards,
+   red CTA band) */
+.page:has(.ab){max-width:980px;background:none;box-shadow:none;padding:8px 0 0}
+.ab-k{margin:0 0 6px;color:#E00025;font-size:11px!important;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.ab h1{margin:0 0 12px;font-size:clamp(24px,3.2vw,38px)!important;font-weight:800!important;letter-spacing:-.035em;line-height:1.15;color:#0b1d51}
+.ab h1 em{font-style:normal;color:#E00025}
+.ab-lead{max-width:760px;color:#475569;line-height:1.7}
+.ab h2{margin:30px 0 8px;font-size:13px!important;font-weight:600!important;color:#0b1d51;letter-spacing:-.025em}
+.ab p{line-height:1.7;color:#475569}
+.ab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 6px}
+.ab-c{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px -6px rgba(15,23,42,.12),0 4px 10px -4px rgba(15,23,42,.06)}
+.ab-c b{display:block;margin-bottom:6px;color:#032EA1;font-size:13px;font-weight:600;letter-spacing:-.025em}
+.ab-c p{margin:0;font-size:13px}
+.ab-c:nth-child(even) b{color:#E00025}
+.ab-list{margin:0;padding-left:18px;color:#475569;line-height:1.7}.ab-list li{margin:6px 0}
+.ab-list b{color:#0b1d51;font-weight:600}
+.ab-steps{list-style:none;counter-reset:st;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ab-steps li{counter-increment:st;background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px -6px rgba(15,23,42,.12),0 4px 10px -4px rgba(15,23,42,.06)}
+.ab-steps li::before{content:counter(st);display:grid;place-items:center;width:30px;height:30px;margin-bottom:10px;border-radius:50%;background:#FDE4E7;color:#E00025;font-weight:600}
+.ab-steps b{color:#0b1d51;font-weight:600}.ab-steps p{margin:4px 0 0}
+.ab-q{background:#fff;border-radius:16px;padding:14px 18px;margin:10px 0;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+.ab-q summary{cursor:pointer;font-weight:600;color:#0b1d51;letter-spacing:-.025em}
+.ab-q p{margin:8px 0 0}
+.ab-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:34px 0 10px;padding:22px 24px;border-radius:24px;background:linear-gradient(135deg,#032EA1,#021f6e);color:#fff}
+.ab-cta b{display:block;font-weight:600;letter-spacing:-.025em}.ab-cta span{display:block;margin-top:4px;opacity:.85}
+.ab-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;min-width:min(100%,300px)}
+.ab-btns .btn.ghost{background:#fff!important;color:#032EA1!important;border:0}
+@media (max-width:900px){.ab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-steps{grid-template-columns:1fr}}
+@media (max-width:480px){.ab-grid{grid-template-columns:1fr}.page:has(.ab){padding:0 2px}}
+/* DAILY RENT TAB (owner, 2026-11-24: "déli rent… egyből látható legyen"): the row is Rent · Daily · Buy · Rooms | Apartment ·
+   Condo · Studio · Villa · House. Phones: two tidy rows – the 4 deal tabs on top, the 5 property types under them. */
+@media (max-width:720px){
+  #dealTabs.deal-tabs{grid-template-columns:repeat(20,minmax(0,1fr))!important}
+  #dealTabs .dt-deal{grid-column:span 5}
+  #dealTabs .dt-cat{grid-column:span 4}
+  #dealTabs button:nth-of-type(4n+1)::before{display:block}
+  #dealTabs button:nth-of-type(1)::before,#dealTabs .dt-deal+.dt-sep+.dt-cat::before,#dealTabs button:nth-of-type(5)::before{display:none!important}
+  #dealTabs button.on::before,#dealTabs button.on+button::before{display:none!important}
+}
+/* 10 CATEGORIES = 5 + 5 (owner, 2026-11-24: "10-re… 5-5 kategória… egymás alatt hasonló szélességben… középre… egyenlő
+   távolság"): Rent · Daily · Buy · Rooms · Projects over Apartment · Condo · Studio · Villa · House. Phones: two rows of five
+   equal centred columns, so the words stand exactly under each other; thin dividers only inside a row. PC: one row. */
+@media (max-width:720px){
+  #dealTabs.deal-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important;row-gap:8px!important}
+  #dealTabs .dt-deal,#dealTabs .dt-cat{grid-column:auto!important;text-align:center;justify-content:center;padding:9px 2px!important;font-size:12.5px!important}
+  #dealTabs button::before{display:block!important}
+  #dealTabs button:nth-of-type(5n+1)::before,#dealTabs button.on::before,#dealTabs button.on+button::before{display:none!important}
+}
+/* HEART (owner, 2026-11-24): a wide, low heart drawn as an icon (not the tall ♡ glyph) – outline when not saved, solid RED when
+   saved, on every card; the popup's save heart turns red too. */
+.heart{display:grid!important;place-items:center}
+.heart svg{width:22px;height:19px;fill:none;stroke:#0b1d51;stroke-width:1.9;stroke-linejoin:round;transition:transform .2s ease,fill .2s ease,stroke .2s ease}
+.heart.on svg{fill:#E00025;stroke:#E00025;transform:scale(1.06)}
+.heart:active svg{transform:scale(.9)}
+/* Phones: House under Rent, Apartment under Projects (owner, 2026-11-24) – row 2 reads House · Condo · Studio · Villa · Apartment */
+@media (max-width:720px){
+  #dealTabs .dt-cat{order:2}
+  #dealTabs .dt-cat[data-cat=house]{order:1}
+  #dealTabs .dt-cat[data-cat=apartment]{order:3}
+  #dealTabs .dt-cat[data-cat=house]::before{display:none!important}
+  #dealTabs .dt-cat[data-cat=apartment]:not(.on)::before{display:block!important}
+  #dealTabs .dt-cat[data-cat=villa].on+button::before,#dealTabs .dt-cat.on[data-cat=villa]~.dt-cat[data-cat=apartment]::before{display:none!important}
+}
+/* Search-card list a little bigger, with an X at the very top (owner, 2026-11-24: "picit nagyobbak… X gomb… a legtetején") */
+.ypk-w{top:20vh;bottom:20vh;left:16vw;right:16vw}
+@media (max-width:420px){.ypk-w{left:16vw;right:16vw}}
+.ypk-h{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 52px 8px;font-size:11.5px}
+.ypk-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#F2F4F8;color:#0b1d51;display:grid;place-items:center;cursor:pointer}
+.ypk-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.ypk-x:active{background:#FDE4E7;color:#E00025}
+.ypk-l button{padding:11px 10px}
+/* Heart 20% smaller (owner, 2026-11-24 20:29: "túl nagy… kisebb 20%-kal") – circle and icon */
+.heart{width:27px!important;height:27px!important}
+.heart svg{width:17.5px!important;height:15px!important}
+@media (max-width:720px){.card .heart{width:30px!important;height:30px!important}}
+/* Heart another 25% smaller (owner, 2026-11-24 20:41) */
+.heart{width:21px!important;height:21px!important}
+.heart svg{width:13px!important;height:11px!important}
+@media (max-width:720px){.card .heart{width:23px!important;height:23px!important}}
+/* Photo labels 10% taller (owner, 2026-11-24 20:41) */
+.yb{padding-top:7.3px!important;padding-bottom:7.3px!important}
+.prj-badges .yb,.prj-tags .yb{padding-top:6.3px!important;padding-bottom:6.3px!important}
+/* Heart button = the same height as the photo labels beside it (owner, 2026-11-24 20:43: "nem a gomb mérete… maga a szívikon
+   legyen kisebb"): circle 29px (label height), only the heart drawing inside is small. */
+.heart{width:29px!important;height:29px!important}
+@media (max-width:720px){.card .heart{width:29px!important;height:29px!important;top:12px!important}}
+.heart svg{width:13px!important;height:11px!important}
+/* Address row lighter (owner, 2026-11-24 20:44: "a cím… sötéttel… lehet világosabb"): street address mid-grey, city light grey */
+@media (max-width:720px){.ymeta .ya2{color:#64748b!important}.ymeta .ya1{color:#a3adbd!important}}
+/* Phone card: name and address CENTRED, one under the other (owner, 2026-11-24 21:11) */
+@media (max-width:720px){
+  .yname{text-align:center!important}
+  .yfoot,.yfoot .ymeta{justify-content:center!important;text-align:center}
+  .yfoot .ymeta .yaddr{flex:0 1 auto!important}
+}
+/* "Want to rent out faster?" banner on phones = at most TWO lines, compact (owner, 2026-11-24 21:12: "maximum 2 sor, ne
+   legyen ekkora nagy a hely"): one row – small + icon, the text (wraps to 2 lines at most), small "Post now" pill on the right;
+   less space above it. */
+@media (max-width:720px){
+  .cta{flex-direction:row!important;align-items:center!important;gap:10px!important;padding:9px 10px 9px 12px!important;border-radius:16px!important;margin-top:14px!important;margin-bottom:14px!important}
+  .cta>div{display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0;font-size:12.5px!important;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cta .ic{float:left;width:22px!important;height:22px!important;margin-right:8px!important;font-size:14px;line-height:22px;text-align:center}
+  .cta .btn{flex:none;padding:7px 12px!important;min-height:0!important;font-size:12px!important;border-radius:99px!important;white-space:nowrap}
+  .ysample{margin-bottom:12px!important;padding:7px 12px!important;font-size:12px!important}
+  .frow{margin-bottom:0}
+}
+/* Phone header logo text smaller (owner, 2026-11-24 21:12: "YourHome Cambodia túl nagy… legyen még kisebb") */
+@media (max-width:720px){.hdr .brand{font-size:12px!important;letter-spacing:-.03em}.hdr .brand-i{width:26px!important;height:26px!important}.hdr .logo{gap:6px!important}}
+@media (max-width:339px){.hdr .brand{font-size:11px!important}}
+/* AGENT BAR on every card (owner, 2026-11-24 21:24 screenshot): hairline, round photo (or initials), name, and three round
+   outline buttons Call · WhatsApp · Telegram in their own colours. */
+.yagent{display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid #EEF1F5}
+.yav{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#ECF1FF;box-shadow:0 2px 6px rgba(15,23,42,.10)}
+.yav img{width:100%;height:100%;object-fit:cover;position:static!important}
+.yav i{font-style:normal;font-size:12px;font-weight:600;color:#032EA1;letter-spacing:.02em}
+.yan{flex:1 1 auto;min-width:0;font-size:13px;font-weight:600;letter-spacing:-.025em;color:#0b1d51;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.yabs{flex:none;display:flex;gap:7px}
+.yab{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #E1E6EE;background:#fff;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.yab:active{transform:scale(.92)}
+.yab svg{width:17px;height:17px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.yab-ph svg{stroke:#032EA1}.yab-ph:hover{border-color:#032EA1;background:#ECF1FF}
+.yab-wa svg{stroke:#1FAF54}.yab-wa:hover{border-color:#1FAF54;background:#EAF9F0}
+.yab-tg svg{stroke:#229ED9}.yab-tg:hover{border-color:#229ED9;background:#E8F6FD}
+@media (max-width:720px){.yagent{margin-top:14px;padding-top:14px}.yav{width:38px;height:38px}.yab{width:40px;height:40px}.yab svg{width:18px;height:18px}}
+.cb .yagent{order:99}  /* agent bar always the last row of the card */
+/* "Menu" word beside the menu icon on phones too (owner, 2026-11-24 21:29) */
+@media (max-width:720px){.menu-btn span{display:inline!important;font-size:12px!important;font-weight:600}.menu-btn{gap:5px!important;padding:8px 10px!important}.menu-btn svg{width:16px!important;height:16px!important}}
+@media (max-width:379px){.menu-btn{padding:8px 8px!important;gap:4px!important}.menu-btn span{font-size:11.5px!important}}
+@media (max-width:379px){.hdr .wrap.hdr-in{padding-left:10px!important;padding-right:10px!important}.hdr-r{gap:4px!important}.hdr .lang{width:52px!important;padding-left:9px!important;padding-right:18px!important;background-position:right 6px center!important}.hdr .hdr-post{padding-left:10px!important;padding-right:10px!important}.menu-btn{padding:8px 7px!important}.hdr .logo{gap:5px!important}}
+@media (max-width:379px){.hero h1{font-size:6.4vw!important}}  /* hero title fits one line on 320–379px phones */
+/* FADE-IN (owner, 2026-11-24: "minden új tartalom fade in effekttel töltődjön – mobilon is, tabon is"): fade.js marks every
+   newly added element in #app and in the popup details with .yh-in (siblings staggered 40ms via --yh-d); photos fade in once
+   loaded (.yh-img → .ld). Same on phone, tablet and PC; off with "reduce motion". The header and bottom menu never fade. */
+@keyframes yhFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.yh-in{animation:yhFade .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--yh-d,0ms)}
+.yh-img{opacity:0;transition:opacity .45s ease}
+.yh-img.ld{opacity:1}
+@media (prefers-reduced-motion:reduce){.yh-in{animation:none}.yh-img{opacity:1;transition:none}}
+/* PC: the rows around the search card are as WIDE AS THE CARD (owner, 2026-11-24: "pc nézetben mehet minden ami a szélessége
+   a filternek") – the 10 categories spread evenly over the card width; the quick filters and More filters | Listing | Map |
+   Subscribe | Newest share ONE full-width line under the card, every item an equal column; the More filters panel below. */
+@media (min-width:901px){
+  .srow,.hero .srow{max-width:1080px;margin-left:auto;margin-right:auto}
+  #dealTabs.deal-tabs{display:flex!important;width:100%;max-width:1080px;margin-left:auto;margin-right:auto}
+  #dealTabs button{flex:1 1 0;text-align:center;justify-content:center}
+  .chipbox.home,#chipBox{display:flex;flex-wrap:wrap;align-items:center;max-width:1080px;margin-left:auto;margin-right:auto}
+  #chipBox .chips.qrow{flex:6 1 0;display:flex;justify-content:stretch;margin:0}
+  #chipBox .frow{flex:5 1 0;display:flex;justify-content:stretch;margin:0;position:relative}
+  #chipBox .frow::before{content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:#D5DAE3}
+  #chipBox .qrow>.chip,#chipBox .frow>*{flex:1 1 0;justify-content:center;text-align:center;white-space:nowrap}
+  #chipBox .frow .vsw{display:flex;flex:2 1 0}
+  #chipBox .frow .vsw a{flex:1 1 0;justify-content:center}
+  #chipBox .more-panel{flex:0 0 100%}
+}
+/* PC search card 10% smaller (owner, 2026-11-24 17:24 Chisinau: "maga a filter… lehet kisebb, 10%"): 972px wide (was 1080),
+   lower fields and buttons; the rows above and below follow the same width; the district pin sits on the label's line. */
+@media (min-width:901px){
+  .sbox{max-width:972px!important;padding:7px!important;border-radius:20px!important}
+  .sbox .f{padding-top:2px!important;padding-bottom:2px!important}
+  .sbox .btn{padding-top:11px!important;padding-bottom:11px!important}
+  .srow,.hero .srow,#dealTabs.deal-tabs,.chipbox.home,#chipBox{max-width:972px!important}
+  .sbox .f.addr label{display:block;white-space:nowrap}
+  .sbox .f.addr label .mf-l{display:inline!important}
+}
+/* PC search card fields (owner, 2026-11-24 17:25 Chisinau: "kiírások középre… túl nagyok a helyek… DISTRICT TÚL NAGY – legyen
+   hely, lélegezzen, de ne ennyire"): four EQUAL fields, label and value centred with the small triangle right after the value,
+   tighter side padding. */
+@media (min-width:901px){
+  .sbox{grid-template-columns:repeat(4,minmax(0,1fr)) auto!important;column-gap:0!important}
+  .sbox .f{padding-left:10px!important;padding-right:10px!important;text-align:center}
+  .sbox label{display:block;text-align:center}
+  .sbox select{width:auto!important;max-width:100%;display:inline-block;text-align:center;text-align-last:center;padding:2px 20px 2px 4px!important;background-position:right 2px center!important}
+  .sbox .sbtns{padding-left:8px}
+}
+/* PC search card +5% height (owner, 2026-11-24 17:26: "most túl szűk") */
+@media (min-width:901px){.sbox{padding:9px 7px!important}.sbox .f{padding-top:4px!important;padding-bottom:4px!important}.sbox .btn{padding-top:12px!important;padding-bottom:12px!important}}
+/* the banner between two blocks keeps the block spacing */
+#blocks>.cta{margin:6px 0 26px!important}
+/* Filters panel: no Reset / Close row; the round × is RED with the cross exactly centred; a wrapped amenity line never starts
+   with a divider (owner, 2026-11-24 17:27) */
+.mp-x{color:#E00025!important;padding:0!important;font-size:0!important}
+.mp-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;display:block}
+.mp-x:hover{background:#FDE4E7!important}
+.more-panel .chips .chip.ln1::before{display:none!important}
+/* PC filter line = EQUAL GAPS between all words (owner, 2026-11-24 17:28: "egyenlő távolság… bal oldal pihen, jobb össze van
+   sűrítve"): every item keeps its own width and the free space is shared equally (space-between), thin divider between each. */
+@media (min-width:901px){
+  #chipBox{justify-content:space-between}
+  #chipBox .chips.qrow,#chipBox .frow,#chipBox .frow .vsw{display:contents!important}
+  #chipBox .frow::before{display:none!important}
+  #chipBox .qrow>.chip,#chipBox .frow>*,#chipBox .frow .vsw a{flex:0 0 auto!important;position:relative}
+  #chipBox .frow>.chip.more::before{content:"";position:absolute;left:-1px;top:28%;bottom:28%;width:1px;background:#D5DAE3}
+}
+/* PC filter line: every word grows by the same amount → equal gaps AND the thin divider sits in the middle of each gap */
+@media (min-width:901px){#chipBox .qrow>.chip,#chipBox .frow>*,#chipBox .frow .vsw a{flex:1 1 auto!important;justify-content:center;text-align:center}}
+/* our rounded list on PC (More filters selects): a small centred card, not a full-screen picker */
+@media (min-width:901px){.ypk-w{top:22vh!important;bottom:auto!important;left:50%!important;right:auto!important;width:300px;max-height:56vh;transform:translateX(-50%) scale(.96)}.ypk.in .ypk-w{transform:translateX(-50%)}}
+#chipBox .chip:focus,#chipBox .vsw a:focus{outline:none}#chipBox .chip:focus-visible,#chipBox .vsw a:focus-visible{outline:2px solid #ffc2cb;outline-offset:2px}
+/* DASHBOARD (owner, 2026-11-24 19:48: "mi ez a kinézet? javítsd"): compact header, the tabs as grey words with thin dividers
+   (picked = pink patch, red text) like the search row – no big white pill box –, and clean tiles: a line icon in a soft round
+   badge, title, one short line. Phones: 2 tiles per row; PC: 4. Post listing tile is the red one. */
+.dash .dhead{flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.dash .dhead h2{margin:2px 0 0}
+.dash .dhead .btn{padding:7px 14px!important;font-size:12.5px!important;min-height:0}
+.dtabs{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px;margin:6px 0 20px}
+.dtabs button{position:relative;border:0;background:none;color:#5B6478;font:inherit;font-size:13px;font-weight:400;letter-spacing:-.025em;padding:7px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.dtabs button+button::before{content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:#D5DAE3}
+.dtabs button.ln1::before,.dtabs button.on::before,.dtabs button.on+button::before{display:none}
+.dtabs button.on{background:#FDE4E7;color:#E00025;font-weight:600;box-shadow:0 6px 18px rgba(15,23,42,.08),0 1px 4px rgba(15,23,42,.05)}
+.dtabs button:not(.on):hover{color:#E00025}
+.dtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dtile{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:18px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 10px 28px rgba(15,23,42,.07),0 2px 6px rgba(15,23,42,.04);transition:transform .2s,box-shadow .2s;min-width:0}
+.dtile:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(15,23,42,.10)}
+.dti{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ECF1FF;color:#032EA1;margin-bottom:6px}
+.dtile:nth-child(even) .dti{background:#FDE4E7;color:#E00025}
+.dti svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dtile b{font-size:13px;font-weight:600;letter-spacing:-.025em;color:#0b1d51}
+.dtile small{font-size:12px;color:#64748b;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dtile.dt-red{background:#E00025}
+.dtile.dt-red .dti{background:rgba(255,255,255,.18);color:#fff}
+.dtile.dt-red b,.dtile.dt-red small{color:#fff}
+@media (max-width:900px){.dtiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dtile{padding:14px 13px;border-radius:16px}}
+@media (max-width:720px){.dash{margin-top:16px!important}.dtabs{margin:2px -6px 14px}.dtabs button{padding:7px 9px;font-size:12.5px}}
+/* Dashboard header buttons spread over the full width, equal gaps, small side margins (owner, 2026-11-24 19:51) */
+.dash .dhead>div:last-child{display:flex!important;flex-wrap:nowrap!important;width:100%;gap:8px!important;justify-content:space-between}
+.dash .dhead>div:last-child>*{flex:1 1 0;justify-content:center;text-align:center;white-space:nowrap}
+@media (max-width:720px){.dash.wrap{padding-left:12px!important;padding-right:12px!important}}
+/* the "…" at the end of a long card name takes the name's own colour (owner, 2026-11-24 20:06) */
+@media (max-width:720px){.card .yname{color:#032EA1!important}.card:nth-child(even) .yname{color:#E00025!important}}
+/* No × on the filters panel: "Filters" turns red (pink patch) while it is open and closes it; no empty row (owner, 2026-11-24 20:22) */
+#chipBox .chip.more[aria-expanded="true"]{background:#FDE4E7!important;color:#E00025!important;font-weight:600!important;box-shadow:0 6px 18px rgba(15,23,42,.08),0 1px 4px rgba(15,23,42,.05)!important}
+#chipBox .chip.more[aria-expanded="true"]::before,#chipBox .chip.more[aria-expanded="true"]+*::before{display:none!important}
+.more-panel .mp-grid{margin-top:6px!important;padding-right:0!important}
+/* Amenities in the filters panel: short labels, tighter – 3 rows on phones (owner, 2026-11-24 20:23) */
+.more-panel .chips.mp-am{gap:2px 0!important;justify-content:center!important}
+.more-panel .chips.mp-am .chip{padding:5px 8px!important}
+@media (max-width:719px){.more-panel .chips.mp-am .chip{padding:5px 6.5px!important;font-size:12.5px!important}}
+/* Nothing sticks out on phones, any language (owner, 2026-11-24 20:26) – fitRows() in app.js */
+@media (max-width:720px){
+  .fitwrap,#chipBox .fitwrap,.chipbox .qrow.fitwrap{flex-wrap:wrap!important;overflow:visible!important;justify-content:center!important;row-gap:2px!important;margin-left:0!important;margin-right:0!important;width:100%!important}
+  #chipBox .fitwrap>.ln1::before,.fitwrap>.ln1::before{display:none!important}
+  body.hfit1 .hdr .wrap.hdr-in{padding-left:8px!important;padding-right:8px!important;gap:6px!important}
+  body.hfit1 .hdr-r{gap:4px!important}
+  body.hfit1 .hdr .lang{width:auto!important;max-width:64px;padding-left:8px!important;padding-right:16px!important}
+  body.hfit1 .hdr .hdr-post{padding-left:8px!important;padding-right:8px!important}
+  body.hfit1 .menu-btn{padding:8px 7px!important;gap:5px!important}
+  body.hfit2 .menu-btn span{display:none!important}
+  .more-panel .mp-grid .mp-f,.more-panel .mp-grid label{min-width:0}
+}
+/* No "Amenities" heading in the filters panel (owner, 2026-11-24 20:27) */
+.more-panel .chips.mp-am{margin-top:8px!important}
+/* Hero line under the title: ONE line, shorter text (owner, 2026-11-24 20:29) */
+.hero > p{white-space:nowrap!important;overflow:hidden;text-overflow:clip}
+/* French: the long "Appartement" swaps places with "Villa" – row 2 reads Maison · Condo · Studio · Appartement · Villa (owner, 2026-11-24 20:45) */
+@media (max-width:720px){
+  html[lang=fr] #dealTabs .dt-cat[data-cat=villa]{order:4}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=apartment]:not(.on)::before{display:block!important}
+}
+/* Phones: no divider lines in the Rent … / House … rows – the even columns are enough (owner, 2026-11-24 20:45) */
+@media (max-width:720px){
+  #dealTabs .dt-deal::before,#dealTabs .dt-cat::before,#dealTabs .dt-deal::after,#dealTabs .dt-cat::after,
+  html[lang] #dealTabs .dt-cat[data-cat]:not(.on)::before{display:none!important}
+}
+
+/* LOADING = SKELETON CARDS (owner, 2026-11-25: no big white "Loading…" box) – app.js skelRow() */
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,#eef1f6 25%,#f8f9fc 40%,#eef1f6 60%);background-size:300% 100%;animation:yhsk 1.25s ease-in-out infinite}
+.sk-card{pointer-events:none}
+.sk-card .ph.sk{aspect-ratio:4/3;border-radius:0;height:auto}
+.sk-card .cb{display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px 14px 18px}
+.sk-l{height:13px;width:78%}.sk-s{height:11px;width:58%}.sk-s2{height:11px;width:40%}
+.skel-block .bh .sk-h{height:13px;width:170px}
+@keyframes yhsk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@media (max-width:720px){.skel-block .row4>.sk-card:nth-child(n+2){display:none}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.sk-card .ph::before,.sk-card .ph::after{display:none!important;content:none!important}
+.sk-card .ph.sk{background:linear-gradient(90deg,#eef1f6 25%,#f8f9fc 40%,#eef1f6 60%)!important;background-size:300% 100%!important}
+
+/* WHO ARE YOU? chooser (owner, 2026-11-25: like the Study portal's Tenant / Landlord window) – three centred tiles */
+.role-pick{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}
+.role-pick .dtile{align-items:center;text-align:center;padding:26px 16px;background:#F5F7FB;border:0;cursor:pointer;font:inherit}
+.role-pick .dtile .dti{width:48px;height:48px;background:#FDE4E7;color:#E00025}
+.role-pick .dtile small{-webkit-line-clamp:3}
+.role-pick .dtile.on{box-shadow:0 0 0 2px #E00025,0 10px 28px rgba(15,23,42,.07)}
+.role-terms a{color:#E00025;font-weight:600}
+.role-sw{margin:4px 0 14px}
+@media (max-width:700px){.role-pick{grid-template-columns:1fr}}
+
+/* CARD PHOTO SLIDER ON EVERY SCREEN (owner, 2026-11-25: "a kártyákon… akár az összeset lehessen listázni"): every photo of the
+   listing (up to 15) is on the card. Phones swipe (block above); PC/tablet: the same slider with two small round white
+   arrows that appear on hover, the real dots instead of the five decorative ones. More than 8 photos → smaller dots. */
+.yarr{display:none}
+@media (min-width:721px){
+  .card .ph:has(.ygal)>img,.card .ph:has(.ygal) .dots{display:none}
+  .ygal{display:flex;position:absolute;inset:0;z-index:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .ygal::-webkit-scrollbar{display:none}
+  .ygal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;position:static!important}
+  .ydots{display:flex;position:absolute;left:50%;bottom:9px;transform:translateX(-50%);z-index:3;gap:4px;align-items:center}
+  .ydots button{width:6px;height:6px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.6);cursor:pointer;transition:width .25s ease,background .25s ease}
+  .ydots button.on{width:14px;background:#fff}
+  .yarr{display:grid;place-items:center;position:absolute;top:50%;z-index:3;width:28px;height:28px;margin-top:-14px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;opacity:0;transition:opacity .2s ease}
+  .yarr svg{width:14px;height:14px;fill:none;stroke:#1d2433;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .yprev{left:8px}.ynext{right:8px}
+  .card:hover .yarr,.yarr:focus-visible{opacity:1}
+}
+@media (max-width:720px){ .ydots.many{gap:4px} .ydots.many button{width:5px;height:5px} .ydots.many button.on{width:14px} }
+@media (min-width:721px){ .ydots.many{gap:3px} .ydots.many button{width:4px;height:4px} .ydots.many button.on{width:11px} }
+/* Post form photo hint (owner, 2026-11-25: 12–15 photos is ideal, max 15) */
+.phint{margin:6px 0 8px;font-size:12px;line-height:1.55;color:#6B7385}.phint b{color:var(--blue,#032EA1);font-weight:600;white-space:nowrap}
+/* Every round × is a drawn X in the exact centre of its circle (owner, 2026-11-25: "több helyen az X-ek el vannak csúszva") */
+.tgch-x,.ypk-x,.apm-close,.pi button[data-rm]{display:grid!important;place-items:center!important;padding:0!important;line-height:0!important;letter-spacing:0!important;text-align:center}
+.tgch-x{width:30px!important;height:30px!important}
+.xic{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round}
+.pi button[data-rm] .xic{width:12px;height:12px}
+.ypk-x svg,.apm-close svg{display:block;margin:0!important}
+/* Phones: the post banner = ONE line of call to action + "Post now", no "+" circle, everything centred vertically (owner, 2026-11-25) */
+.cta .cta-s{display:none}
+@media (max-width:720px){
+  .cta{align-items:center!important}
+  .cta .ic,.cta .cta-l{display:none!important}
+  .cta .cta-s{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .cta>div{display:flex!important;align-items:center!important;min-width:0;flex:1 1 auto}
+  .cta .btn{flex:0 0 auto}
+}
+
+/* ACCOUNT TYPE POPUP (owner, 2026-11-25: the Study portal Tenant / Landlord window) */
+body.rpop-open{overflow:hidden}
+.rpop{position:fixed;inset:0;z-index:3000;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;animation:rpIn .25s ease}
+@keyframes rpIn{from{opacity:0}to{opacity:1}}
+.rpop-c{position:relative;width:100%;max-width:640px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:30px;padding:30px 30px 24px;text-align:center;box-shadow:0 30px 80px rgba(15,23,42,.25)}
+.rpop-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#E00025;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(224,0,37,.3)}
+.rpop-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.rpop-t{display:block;font-size:13px;font-weight:600;letter-spacing:-.025em;color:#0b1d51}
+.rpop-q{margin:14px 0 20px;font-size:13px;color:#1e3a8a}
+.rpop-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rpop-tiles button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 14px;border:0;border-radius:22px;background:#F5F7FB;cursor:pointer;font:inherit;box-shadow:0 8px 22px rgba(15,23,42,.06);transition:transform .2s,box-shadow .2s}
+.rpop-tiles button:hover{transform:translateY(-2px)}
+.rpop-tiles button.on{background:#fff;box-shadow:0 0 0 2px #E00025,0 10px 26px rgba(224,0,37,.12)}
+.rpop-tiles b{font-size:13px;font-weight:600;letter-spacing:-.025em;color:#0b1d51}
+.rpop-tiles small{font-size:12px;color:#475569;line-height:1.4}
+.rpi{width:48px;height:48px;border-radius:50%;background:#FDE4E7;color:#E00025;display:grid;place-items:center;margin-bottom:6px}
+.rpi svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rpop-kind{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.rpop-kind span{font-size:12px;color:#64748b;margin-right:4px}
+.rpop-kind button{border:0;background:#F5F7FB;border-radius:99px;padding:8px 16px;font:inherit;font-size:13px;font-weight:500;letter-spacing:-.025em;color:#334155;cursor:pointer}
+.rpop-kind button.on{background:#FDE4E7;color:#E00025;font-weight:600}
+.rpop-terms{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:20px auto 0;max-width:480px;font-size:12px;color:#334155;cursor:pointer}
+.rpop-terms input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:#E00025}
+.rpop-terms a{color:#E00025;font-weight:600}
+.rpop-go{margin-top:18px;min-width:200px}
+.rpop-go[disabled]{opacity:.45;cursor:default}
+.rpop-note{margin:12px 0 0;font-size:12px;color:#94a3b8}
+@media (max-width:560px){.rpop-c{padding:26px 16px 20px;border-radius:26px}.rpop-tiles{gap:10px}.rpop-tiles button{padding:18px 10px}}
+/* popup tiles stand out more (owner, 2026-11-25: "alig látszik… nagyobb árnyék") */
+.rpop-tiles button{background:#EEF2FA;box-shadow:0 16px 36px rgba(15,23,42,.16),0 4px 10px rgba(15,23,42,.08)}
+.rpop-tiles button:hover{box-shadow:0 20px 44px rgba(15,23,42,.2),0 5px 12px rgba(15,23,42,.1)}
+.rpop-tiles button.on{background:#fff;box-shadow:0 0 0 2px #E00025,0 18px 40px rgba(224,0,37,.22),0 4px 10px rgba(15,23,42,.08)}
+.rpop-tiles .rpi{background:#fff;box-shadow:0 4px 12px rgba(224,0,37,.15)}
+.rpop-tiles button.on .rpi{background:#FDE4E7}
+/* Random call-to-action strips between listings (owner, 2026-11-25) – full row inside a grid */
+.grid>.cta-x,.row4>.cta-x,.row-scroll>.cta-x{grid-column:1/-1;margin:4px 0 8px!important}
+.ypk-l button[disabled]{opacity:.4;cursor:default}
+
+/* ADVERTISER DASHBOARD IN THE ADMIN LOOK (owner, 2026-11-25) – admin.css + these few extras; the site header stays */
+.dx{padding-top:22px}
+.dx .role-sw{margin:0 0 14px}
+.dx .acard{text-decoration:none;color:inherit}
+.dx .acard.dx-post .aci{background:#E00025;color:#fff}
+.dx a.akpi{text-decoration:none;color:inherit}
+.dx a.aneedi{text-decoration:none;color:inherit}
+.dx .aico{text-decoration:none}
+.dx-lrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}
+.dx-lrow small{display:block}
+.dx-lact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.dx-lact select{border:0;background:#F5F7FB;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px}
+.dx .panel.form{box-shadow:var(--shadow)}
+@media (max-width:720px){.dx-lrow{grid-template-columns:48px minmax(0,1fr)}.dx-lact{grid-column:1/-1;justify-content:flex-start}}
+.dx .akpis.k6{grid-template-columns:repeat(3,1fr)}@media (max-width:720px){.dx .akpis.k6{grid-template-columns:repeat(2,1fr)}}
+/* dashboard top: labelled buttons + big centred Looking / Advertising switch (owner, 2026-11-25: "nagyobb gombos… középen… a kilépési
+   és vissza gombokra írd ki a szöveget") */
+.dx-btns{gap:8px;flex-wrap:wrap}
+.dxb{display:inline-flex;align-items:center;gap:7px;border:0;background:#fff;color:#032EA1;border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;font-weight:500;letter-spacing:-.025em;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.10),0 1px 4px rgba(15,23,42,.06)}
+.dxb svg{width:17px;height:17px}
+.dxb:hover{box-shadow:0 8px 22px rgba(15,23,42,.14),0 1px 4px rgba(15,23,42,.08)}
+.dxb-out{color:#E00025}
+.dash .role-sw,.dx .role-sw,.wrap>.role-sw{display:flex;justify-content:center;width:100%;max-width:560px;margin:6px auto 20px!important;padding:5px;box-sizing:border-box}
+.role-sw button{flex:1;padding:14px 18px!important;font-size:13px!important;font-weight:600!important;border-radius:999px}
+@media (max-width:720px){.dx .atop{flex-direction:column;align-items:stretch}.dx-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));width:100%}.dxb{justify-content:center;padding:10px 8px}.role-sw button{padding:12px 8px!important}}
+@media (max-width:720px){.dx .atr.dx-btns{display:flex;width:100%;gap:8px}.dx .dxb{flex:1 1 0;min-width:0}.dx .acard b{white-space:normal;overflow:visible;line-height:1.3}}
+@media (max-width:720px){.dx .dxb{white-space:nowrap;gap:5px;padding:10px 6px}.dx .dxb svg{width:15px;height:15px}}
+@media (max-width:379px){.dx .dxb{font-size:12px;gap:4px;padding:10px 4px}.dx .dxb svg{width:14px;height:14px}}
+@media (max-width:379px){.role-sw button{padding:12px 4px!important;font-size:12px!important;white-space:nowrap}}
+/* SEEKER DASHBOARD in the advertiser/admin look (2026-11-25) + drawn icons in the Looking / Advertising switch */
+.dx .adbs{display:flex;flex-wrap:wrap;gap:8px}
+.dx button.adb{border:0;font-family:inherit;cursor:pointer}
+.dx .asub{margin:0 0 10px;color:var(--muted);font-size:13px}
+.dx .arow .atb{margin-left:auto}
+.role-sw button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.role-sw .rsi{width:16px;height:16px;flex:none}
+
+/* A hidden form field stays hidden (label{display:grid} beat the hidden attribute: "Price per" and "Other period" showed on
+   the post form for Monthly rent – owner screenshot 2026-11-25) */
+label[hidden]{display:none!important}
+
+/* HOTEL · HOSTEL IN THE CATEGORY ROW (owner, 2026-11-26: "az elejére a kereső részbe… a hotelt és hostelt is"; then "nem fér el
+   2 sorban?"): 12 items. PC: one row of 12 equal columns. Tablets AND phones: TWO rows of six, Hotel over Hostel in the last column –
+   Rent · Daily · Buy · Rooms · Projects · Hotel / House · Condo · Studio · Villa · Apartment · Hostel. Phones: each column as wide as
+   its longest word (both rows share the columns, so the words stand under each other), spare room spread evenly; fitRows() makes
+   the letters smaller (down to 11px) if a language still does not fit.
+   + OFFICE · COMMERCIAL (owner, 2026-11-26: "commercial… külön portál?" → a category here, next to Hotel/Hostel): 14 items,
+   tablets AND phones TWO rows of SEVEN – Rent · Daily · Buy · Rooms · Projects · Hotel · Office / House · Condo · Studio ·
+   Villa · Apartment · Hostel · Commercial (Hotel over Hostel, Office over Commercial). */
+@media (max-width:900px){
+  #dealTabs.deal-tabs{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;row-gap:8px!important;width:100%}
+  #dealTabs .dt-deal,#dealTabs .dt-cat{grid-column:auto!important;text-align:center;justify-content:center;padding:9px 4px!important;white-space:nowrap}
+  #dealTabs button::before,#dealTabs button::after{display:none!important}
+  #dealTabs .dt-deal{order:0}
+  /* SIMILAR WIDTHS STACKED (owner, 2026-11-26 06:54: "egymás fölött hasonló terjedelmű szavak legyenek, mert az alja zsúfolt,
+     teteje szabadabb"): the order was picked by measuring every word, per language (shortest total of the seven columns):
+     EN/ZH/TH  Rent · Daily · Buy · Rooms · Projects · Apartment · Hotel / House · Office · Villa · Condo · Studio · Commercial · Hostel
+     FR        Louer · Journée · Acheter · Chambres · Programmes · Hôtel · Bureau / Studio · Condo · Maison · Auberge · Appartement · Villa · Local
+     KM        Rent · Daily · Buy · Rooms · Projects · Commercial · Hotel / Condo · Apartment · House · Office · Studio · Villa · Hostel */
+  html[lang] #dealTabs .dt-cat[data-cat=apartment]{order:1}
+  html[lang] #dealTabs .dt-cat[data-cat=hotel]{order:2}
+  html[lang] #dealTabs .dt-cat[data-cat=house]{order:3}
+  html[lang] #dealTabs .dt-cat[data-cat=office]{order:4}
+  html[lang] #dealTabs .dt-cat[data-cat=villa]{order:5}
+  html[lang] #dealTabs .dt-cat[data-cat=condo]{order:6}
+  html[lang] #dealTabs .dt-cat[data-cat=studio]{order:7}
+  html[lang] #dealTabs .dt-cat[data-cat=shophouse]{order:8}
+  html[lang] #dealTabs .dt-cat[data-cat=hostel]{order:9}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=hotel]{order:1}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=office]{order:2}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=studio]{order:3}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=condo]{order:4}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=house]{order:5}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=hostel]{order:6}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=apartment]{order:7}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=villa]{order:8}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=shophouse]{order:9}
+  html[lang=km] #dealTabs .dt-cat[data-cat=shophouse]{order:1}
+  html[lang=km] #dealTabs .dt-cat[data-cat=hotel]{order:2}
+  html[lang=km] #dealTabs .dt-cat[data-cat=condo]{order:3}
+  html[lang=km] #dealTabs .dt-cat[data-cat=apartment]{order:4}
+  html[lang=km] #dealTabs .dt-cat[data-cat=house]{order:5}
+  html[lang=km] #dealTabs .dt-cat[data-cat=office]{order:6}
+  html[lang=km] #dealTabs .dt-cat[data-cat=studio]{order:7}
+  html[lang=km] #dealTabs .dt-cat[data-cat=villa]{order:8}
+  html[lang=km] #dealTabs .dt-cat[data-cat=hostel]{order:9}
+}
+@media (max-width:720px){
+  #dealTabs.deal-tabs{grid-template-columns:repeat(7,auto)!important;justify-content:space-between!important;column-gap:4px!important}
+  #dealTabs .dt-deal,#dealTabs .dt-cat{padding:9px 2px!important;font-size:12.5px!important}
+}
+@media (max-width:400px){#dealTabs .dt-deal,#dealTabs .dt-cat{padding:9px 1px!important}}
+@media (max-width:380px){#dealTabs .dt-deal,#dealTabs .dt-cat{padding:9px 0!important}}
+/* PC: 14 words in the card's 972px – less side room per word so the row stays inside the card */
+@media (min-width:901px){#dealTabs button{padding-left:6px!important;padding-right:6px!important}}
+/* BLOG (owner, 2026-11-26, myhome.ge "Blog"): cards with a coloured cover (Cambodian blue / red, line icon + kicker),
+   article page = the About-page look (.ab-k, .ab-lead, .ab-cta) – no text over 13px except the H1 */
+.bcard .bcov{position:relative;aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;overflow:hidden;color:#fff}
+.bcov svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.bcov span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.bcov.bc0{background:linear-gradient(135deg,#032EA1,#021f6e)}
+.bcov.bc1{background:linear-gradient(135deg,#E00025,#a3001b)}
+.bcov.bc2{background:linear-gradient(135deg,#1d4ed8,#032EA1)}
+.bcov.bc3{background:linear-gradient(135deg,#0b1d51,#E00025)}
+.bcard .cb{display:flex;flex-direction:column;gap:6px}
+.bcard .bdate{color:#94a3b8;font-size:12px}
+.bcard .ct{margin:0;white-space:normal}
+.bcard .bdesc{margin:0;color:#64748b;font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.blist{margin-top:18px}
+.bart{max-width:780px;margin:0 auto}
+.bart .bhero{aspect-ratio:auto;height:180px;border-radius:24px;margin-bottom:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff}
+.bbody{line-height:1.75;color:#334155}
+.bbody h2{margin:24px 0 8px;font-size:13px;font-weight:600;letter-spacing:-.025em;color:#0b1d51}
+.bbody ul{padding-left:20px}.bbody li{margin:5px 0}
+.bbody a{color:#032EA1;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:720px){.bart .bhero{height:130px;border-radius:20px}}
+@media (max-width:720px){.card.bcard:not([href="#/post"]) .ct{display:block!important}}
+/* BLOG PHOTOS + SOURCES (owner, 2026-11-26: "rakj ki képet hozzájuk… forrást add meg") – Unsplash photo on the card and the article, credit + Sources list */
+.bcov.bph{background:#e2e8f0;justify-content:flex-start;align-items:flex-start;padding:10px}
+.bcov.bph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.bcov.bph span{position:relative;background:rgba(3,46,161,.88);color:#fff}
+@media (hover:hover) and (pointer:fine){.card.bcard:hover .bcov.bph img{transform:scale(1.05)}}
+.bart .bfig{margin:0 0 18px}
+.bart .bfig img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:24px;background:#e2e8f0}
+.bart .bfig figcaption{margin-top:6px;color:#94a3b8;font-size:12px;text-align:right}
+.bart .bfig figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.bsrc{margin:26px 0 8px;padding:16px 18px;border-radius:18px;background:#f8fafc;border:1px solid #e2e8f0;line-height:1.6;color:#475569;font-size:13px}
+.bsrc h2{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:-.025em;color:#0b1d51}
+.bsrc ul{margin:0;padding-left:18px}.bsrc li{margin:4px 0}
+.bsrc a{color:#032EA1;text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+.bsrc p{margin:8px 0 0;color:#94a3b8;font-size:12px}
+@media (max-width:720px){.bart .bfig img{border-radius:20px}}
+/* CARD HOVER = "B" (owner, 2026-11-26: picked B of 4 shown): on mouse screens the card lifts 4px, a soft ROYAL-BLUE shadow
+   appears, the photo zooms ~5% inside its frame, the title turns blue and the red "View →" arrow slides 4px right. Soft
+   easing (.35–.6 s); touch screens unchanged; off for "reduce motion". Post-listing filler card: lift only. */
+@media (hover:hover) and (pointer:fine){
+  .card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease!important}
+  .card .ph>img,.card .ph .ygal{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .45s ease;transform-origin:center;will-change:transform}
+  .card .ct{transition:color .3s ease}
+  .card .ylink svg{transition:transform .3s ease}
+  .card:hover{transform:translateY(-4px)!important}
+  .card:not([href="#/post"]):hover{box-shadow:0 18px 38px -12px rgba(3,46,161,.30),0 4px 12px -4px rgba(3,46,161,.12)!important}
+  .card:hover .ph>img,.card:hover .ph .ygal{transform:scale(1.05)}
+  .card:not([href="#/post"]):hover .ct{color:#032EA1}
+  .card:hover .ylink svg{transform:translateX(4px)}
+}
+@media (prefers-reduced-motion:reduce){.card,.card:hover,.card .ph>img,.card .ph .ygal{transition:none!important;transform:none!important}}
+/* FOOTER LINKS LIKE MVP VIETNAM (owner, 2026-11-26): six columns on PC – brand (+ Popular areas pills) · For rent · For sale ·
+   For advertisers · Company · Chat with us. Type links and district pills come from the server (live listings only). */
+.yft-g{grid-template-columns:1.35fr 1fr 1fr 1fr 1fr 1.15fr!important;gap:26px!important}
+.yft-chat .yft-chs{grid-template-columns:minmax(0,1fr)}
+.yft-soc-r{gap:8px}
+.yft-areas{margin-top:20px}
+.yft-pills{display:flex;flex-wrap:wrap;gap:8px;max-width:330px}
+.yft-pill{display:inline-flex;align-items:center;height:32px;padding:0 13px;border:1px solid #D5DBE7;border-radius:99px;background:#fff;color:#334155;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:-.025em;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.yft-pill:hover,.yft-pill:focus-visible{border-color:var(--blue);color:var(--blue);background:#EEF2FD}
+@media (max-width:1180px){.yft-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}.yft-a{grid-column:1/-1}.yft-pills{max-width:none}.yft-chat .yft-chs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.yft-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}.yft-chat{grid-column:1/-1}}
+@media (max-width:360px){.yft-g{grid-template-columns:minmax(0,1fr)!important}}
+/* RENT · SELL · BUY FIELD (owner, 2026-11-26 07:08: "ide kell berakni egy plusz mezőt, rent - sell - buy és legyen alapból a
+   renten"): first field of the PC search card – five equal fields; phones/tablets keep City · District · Type · Budget (the deal
+   tabs above the card do the same job there). */
+.sbox .f-want{display:block}
+@media (min-width:901px){.sbox{grid-template-columns:repeat(5,minmax(0,1fr)) auto!important}}
+/* PHONES TOO (owner, 07:10 "mobilon???"): tablets – the field spans the full row above City | District; phones – FIVE fields in the
+   one row (I want · City · District · Type · Budget), City a little wider. */
+@media (min-width:721px) and (max-width:900px){.sbox .f-want{grid-column:1/-1!important}}
+@media (max-width:720px){.sbox{grid-template-columns:.9fr 1.3fr 1fr 1fr 1fr!important;gap:4px!important}}
+
+/* LONG LISTS SHOW EVERYTHING (owner, 2026-11-26: "filter mobil nézetben… a type-nál az összes ingatlan típus, ne csak egypár"):
+   the search card's Property type list (select[data-all]) opens as TWO COLUMNS on phones/tablets, the card as tall as its content,
+   centred – every item visible without scrolling; a thin line before the business types (data-sep → .ypk-sep) */
+.ypk-sep{display:block;height:1px;background:#E5E9F2;margin:4px 6px}
+@media (max-width:900px){
+  .ypk.ypk-all .ypk-w{top:50%!important;bottom:auto!important;left:6vw!important;right:6vw!important;max-height:92vh;transform:translateY(-50%) scale(.96)}
+  .ypk.ypk-all.in .ypk-w{transform:translateY(-50%)}
+  .ypk.ypk-all .ypk-l{display:grid;grid-template-columns:1fr 1fr;gap:2px 4px;align-content:start}
+  .ypk.ypk-all .ypk-l button{padding:9px 6px}
+  .ypk.ypk-all .ypk-sep{grid-column:1/-1}
+}
+
+/* SERVICES + ACCOUNTS STRIP (owner, 2026-11-26, tokki.house "Services · Cabinets & Support"): svcSection() in app.js.
+   PC: two groups side by side (4 cards | 2 cards); tablets: groups stacked, 4 columns; phones: 2 cards per row. */
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc((100% - 80px) / 3 + 14px));gap:24px;margin:8px 0 36px}
+.svc-g{min-width:0}
+.svc .bh{margin-bottom:12px}
+.svc-g1 .svc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc-g2 .svc-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.svc-c{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.04);transition:transform .2s,box-shadow .2s}
+.svc-c:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(3,46,161,.12)}
+.svc-p{position:relative;height:104px;background:linear-gradient(180deg,#eef2fc,#f7f9fe);overflow:hidden;border-bottom:1px solid var(--line)}
+.svc-b{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px 14px;text-align:left}
+.svc-b b{color:var(--ink)}
+.svc-b span{color:var(--muted)}
+.svc-b em{font-style:normal;color:var(--blue);margin-top:6px}
+.svc-ar{display:inline-block;transition:transform .2s}
+.svc-c:hover .svc-ar{transform:translateX(4px)}
+.svc-c:hover .svc-b b{color:var(--blue)}
+/* 1 feed photo */
+.c-feed .svc-p{background:#1e293b}
+.c-feed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.c-feed:hover img{transform:scale(1.05)}
+.svc-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,0) 35%,rgba(15,23,42,.72))}
+.svc-heart{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.svc-heart svg{width:13px;height:11px;fill:var(--red)}
+.svc-fn{position:absolute;left:14px;right:14px;bottom:10px;color:#fff;font-weight:600;display:flex;flex-direction:column;line-height:1.3}
+.svc-fn small{color:#ffd166;font-weight:600}
+.svc-fn>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-msg b{display:block;font-weight:600}
+/* 2 verification rows */
+.svc-rows{position:absolute;left:14px;right:42px;top:10px;display:flex;flex-direction:column;gap:5px}
+.svc-rows span{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-weight:600;white-space:nowrap;overflow:hidden}
+.svc-ok{width:13px;height:13px;color:#16a34a;margin-left:auto;flex:none}
+.svc-dot{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block}
+.svc-dot.b{background:var(--blue)}.svc-dot.r{background:var(--red)}.svc-dot.g{background:#16a34a}
+.svc-shield{position:absolute;right:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 3px 8px rgba(224,0,37,.35)}
+.svc-shield svg{width:14px;height:14px}
+/* 3 Telegram message */
+.svc-tg{position:absolute;left:14px;right:14px;top:18px;display:flex;align-items:flex-start;gap:7px}
+.svc-tgi{width:26px;height:26px;border-radius:50%;background:#229ED9;display:grid;place-items:center;flex:none}
+.svc-tgi svg{width:15px;height:15px}
+.svc-msg{background:#fff;border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:6px 9px;color:var(--ink);line-height:1.35}
+/* 4 help chat */
+.svc-chat{position:absolute;left:14px;right:14px;top:14px;display:flex;flex-direction:column;gap:7px}
+.svc-chat .q{align-self:flex-end;background:var(--blue);color:#fff;border-radius:12px 12px 4px 12px;padding:5px 10px;font-weight:600}
+.svc-chat .a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:5px 10px}
+.svc-chat .a b{color:var(--blue)}
+/* 5 weekly bars */
+.svc-wk{position:absolute;inset:10px 14px 12px}
+.svc-wk>span{color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.svc-bars{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:6px}
+.svc-bars i{flex:1;max-width:16px;background:var(--blue);border-radius:5px 5px 2px 2px}
+.svc-bars i.r{background:var(--red)}
+/* 6 owner */
+.svc-own{position:absolute;left:14px;right:14px;top:9px;display:flex;flex-direction:column;gap:5px}
+.svc-own>span{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.svc-l1,.svc-l2{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-weight:600}
+.svc-l2{border-left:3px solid var(--blue)}
+.svc-l2 svg{width:13px;height:13px;color:var(--red);flex:none}
+.svc-l2>span{display:flex;flex-direction:column;line-height:1.2}
+.svc-l2 small{color:var(--muted);font-weight:400}
+.svc-l3{justify-content:space-between;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:0 2px}
+.svc-l3 b{color:var(--red);text-transform:none;letter-spacing:0}
+/* "Accounts & dashboards" heading sits at the RIGHT edge of the page on PC (owner, 2026-11-26 07:37: "nem szélén van a szöveg – Accounts and Dashboard") */
+@media (min-width:1101px){.svc-g2 .bh{justify-content:flex-end}.svc-g2 .bh h2{text-align:right}}
+@media (max-width:1100px){
+  .svc{grid-template-columns:1fr;gap:18px}
+  .svc-g2 .svc-row{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:720px){
+  .svc{margin:4px 0 28px}
+  .svc-g1 .svc-row,.svc-g2 .svc-row{grid-template-columns:repeat(2,1fr);gap:10px}
+  .svc-c{border-radius:16px}
+  .svc-rows{right:12px}.svc-shield{display:none}
+  .svc-tgi{display:none}.svc-msg{white-space:nowrap}
+  .svc-b{padding:10px 12px 12px}
+  .svc-fn,.svc-rows,.svc-tg,.svc-chat,.svc-own{left:12px;right:12px}.svc-wk{inset:10px 12px 12px}
+}
+/* MORE CITIES (owner, 2026-11-26: "More cities blokk – ez is jó ötlet", vietrent screenshot): photo cards, rounded 16px, dark
+   fade at the bottom, white city name + "N properties"; PC/tablet 4 per row, phones 2 per row; hover = photo zoom ~5%. */
+.cities .crow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ccard{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;text-decoration:none;
+  background:linear-gradient(160deg,#032EA1 0%,#0b1d51 100%);box-shadow:0 6px 18px rgba(11,29,81,.10)}
+.ccard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ccard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,29,81,0) 40%,rgba(11,29,81,.78) 100%)}
+.ccard .cc-t{position:absolute;left:14px;right:14px;bottom:13px;z-index:1;display:flex;flex-direction:column;gap:2px;color:#fff}
+.ccard .cc-t b{font-size:13px;font-weight:600;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard .cc-t small{font-size:12px;font-weight:400;opacity:.85}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.ccard:hover img{transform:scale(1.05)}}
+@media (max-width:720px){.cities .crow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ccard{border-radius:14px}}
+/* POPULAR AREAS = ONE ROW, DARKER (owner, 2026-11-26 07:32: "legyen kicsit sötétebb a popular areas és egy sorban"): its own
+   full-width row under the link columns – title + the pills on one line; only if they no longer fit (many districts, narrow
+   screens) do they wrap – never sticking out, never sideways scroll. */
+.yft-pop:empty{display:none}
+.yft-pop .yft-areas{display:flex;align-items:center;gap:10px 16px;margin:0;padding-bottom:26px}
+.yft-pop .yft-soc-t{margin:0;white-space:nowrap;color:#0b1d51}
+.yft-pop .yft-pills{max-width:none;flex-wrap:wrap;gap:8px;min-width:0}
+.yft .yft-pill{border-color:#AEB9CF;color:#0F172A;background:#fff;font-weight:500}
+.yft .yft-pill:hover,.yft .yft-pill:focus-visible{border-color:var(--blue);color:var(--blue);background:#EEF2FD}
+@media (max-width:900px){.yft-pop .yft-areas{flex-direction:column;align-items:flex-start}.yft-pop .yft-pills{flex-wrap:wrap}}
+/* POPULAR SEARCHES (owner, 2026-11-26: "több link… rent apartment in Phnom Penh… mehet"): own row under Popular areas – title +
+   small grey keyword links with thin dots between them (api/page.js footerLinks, live landing pages only); wraps, never sticks out. */
+.yft-ps:empty{display:none}
+.yft-psr{display:flex;align-items:baseline;gap:6px 16px;padding-bottom:24px}
+.yft-psr .yft-soc-t{margin:0;white-space:nowrap;color:#0b1d51}
+.yft-psl{min-width:0;overflow:hidden}
+.yft-psl>div{display:flex;flex-wrap:wrap;gap:6px 0;margin-left:-19px}
+.yft .yft-psl a{color:#475569;text-decoration:none;font-size:12px;white-space:nowrap;transition:color .2s}
+.yft .yft-psl a:hover,.yft .yft-psl a:focus-visible{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.yft .yft-psl a{position:relative;padding-left:19px}
+.yft-psl a::before{content:"·";position:absolute;left:7px;color:#AEB9CF}   /* the dot of a line's first link sits in the clipped 19px – no line starts with a dot */
+.yft-pop .yft-areas{padding-bottom:18px}
+@media (max-width:900px){.yft-psr{flex-direction:column;align-items:flex-start}.yft-psl{align-self:stretch}.yft .yft-psl a{white-space:normal}}
+
+/* PROPERTY TYPE GROUPS (owner, 2026-11-26 07:43: "elválasztva, alsó csíkkal, szépen, kategória név fent középen, alatta az
+   alkategóriák"): Homes · Rooms & stays · Land · Business – the group name centred, small spaced capitals in royal blue, a thin
+   line under it, its types below (two columns on phones/tablets in the search card's list). */
+.ypk-g{display:block;margin:12px 6px 6px;padding:0 0 7px;border-bottom:1px solid #E5E9F2;text-align:center;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#032EA1}
+.ypk-l .ypk-g:first-child,.ypk-l button+.ypk-g{margin-top:12px}
+.ypk-l>button:first-child+.ypk-g{margin-top:8px}
+@media (max-width:900px){.ypk.ypk-all .ypk-g{grid-column:1/-1}}
+/* FOR SALE | FOR RENT GRID (owner, 2026-11-26, realestate.com.kh footer: "így jó? … mehet"): replaces the one-line Popular
+   searches. Pure-CSS tabs: radio inputs .sxr (deal sxd-s / sxd-r, type sxt-0…6) + labels; panel .sx-p-<deal><type> shows when
+   both match. Every link is in the HTML (api/page.js footerLinks). PC 4 columns, tablet 3, phones 1. */
+.yft-sx{position:relative;padding:4px 0 26px}
+.sxr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.sx-tabs{display:flex;gap:4px;border-top:1px solid #E4E7EE;border-bottom:1px solid #E4E7EE}
+.sx-tabs label{padding:13px 16px 12px;color:#475569;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:-.025em;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.sx-tabs label:hover{color:var(--blue)}
+#sxd-s:checked~.sx-tabs label[for=sxd-s],#sxd-r:checked~.sx-tabs label[for=sxd-r]{color:#0b1d51;border-bottom-color:var(--red)}
+.sx-types{display:none;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+#sxd-s:checked~.sx-types-s,#sxd-r:checked~.sx-types-r{display:flex}
+.sx-types label{padding:6px 12px;border-radius:99px;color:#334155;cursor:pointer;font-size:13px;font-weight:500;letter-spacing:-.025em;transition:background .2s,color .2s}
+.sx-types label:hover{color:var(--blue)}
+#sxt-0:checked~.sx-types label[for=sxt-0],#sxt-1:checked~.sx-types label[for=sxt-1],#sxt-2:checked~.sx-types label[for=sxt-2],#sxt-3:checked~.sx-types label[for=sxt-3],#sxt-4:checked~.sx-types label[for=sxt-4],#sxt-5:checked~.sx-types label[for=sxt-5],#sxt-6:checked~.sx-types label[for=sxt-6]{background:#FDE4E7;color:#E00025;font-weight:600}
+.sxr:focus-visible~.sx-tabs,.sxr:focus-visible~.sx-types{outline:2px solid #c7d2fe;outline-offset:2px;border-radius:8px}
+.sx-p{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 24px;padding:4px 12px 0}
+#sxd-s:checked~#sxt-0:checked~.sx-p-s0,#sxd-s:checked~#sxt-1:checked~.sx-p-s1,#sxd-s:checked~#sxt-2:checked~.sx-p-s2,#sxd-s:checked~#sxt-3:checked~.sx-p-s3,#sxd-s:checked~#sxt-4:checked~.sx-p-s4,#sxd-s:checked~#sxt-5:checked~.sx-p-s5,#sxd-s:checked~#sxt-6:checked~.sx-p-s6,
+#sxd-r:checked~#sxt-0:checked~.sx-p-r0,#sxd-r:checked~#sxt-1:checked~.sx-p-r1,#sxd-r:checked~#sxt-2:checked~.sx-p-r2,#sxd-r:checked~#sxt-3:checked~.sx-p-r3,#sxd-r:checked~#sxt-4:checked~.sx-p-r4,#sxd-r:checked~#sxt-5:checked~.sx-p-r5,#sxd-r:checked~#sxt-6:checked~.sx-p-r6{display:grid}
+.yft .sx-p a{color:#334155;text-decoration:none;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .2s}
+.yft .sx-p a:hover,.yft .sx-p a:focus-visible{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+@media (max-width:1100px){.sx-p{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.sx-p{grid-template-columns:minmax(0,1fr);padding:4px 4px 0}.sx-tabs label{padding:12px 10px 11px;flex:1;text-align:center}.yft .sx-p a{white-space:normal}}
+
+/* AGENT NAME ON NARROW CARDS (owner, 2026-11-26 "mehet"): when the card is too narrow for a readable name ("C…"),
+   the agent bar shows only the photo + the three round buttons on the right */
+.yagent{container-type:inline-size}
+@container (max-width:235px){.yan{display:none}.yabs{margin-left:auto}}
+
+/* LANGUAGE PICKER (owner, 2026-11-26: flags on the cards, NO scrolling – all 12 visible; 08:02: PC 3 per row, header = text only,
+   phones two per row, smaller, 25% of the screen free on the left, right and below – base rule for phone boxes) */
+.hdr .lang-btn{cursor:pointer;color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:99px;width:auto!important;max-width:none!important;padding-right:28px!important}
+.hdr .lang-btn{background-position:right 11px center!important;padding-left:12px!important}
+body.hfit1 .hdr .lang-btn{max-width:none!important;padding-left:9px!important;padding-right:23px!important;background-position:right 7px center!important}   /* chevron never touches the code (owner screenshot 13:23) */
+.lpk{position:fixed;inset:0;z-index:2700}
+.lpk-bg{position:absolute;inset:0;background:rgba(15,23,42,.38);opacity:0;transition:opacity .18s}
+.lpk-w{--lg:10px;--lh:56px;position:absolute;top:50%;left:50%;width:min(780px,calc(100vw - 32px));background:#f6f8fc;border-radius:22px;
+  box-shadow:0 24px 60px rgba(15,23,42,.28);padding:10px 14px 14px;transform:translate(-50%,-48%) scale(.98);opacity:0;transition:transform .18s,opacity .18s}
+.lpk.in .lpk-bg{opacity:1}.lpk.in .lpk-w{transform:translate(-50%,-50%);opacity:1}
+.lpk-h{display:flex;align-items:center;justify-content:center;position:relative;height:36px;margin-bottom:8px;color:#032EA1}
+.lpk-x{position:absolute;right:0;top:2px;width:32px;height:32px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.lpk-x svg{width:16px;height:16px;fill:none;stroke:#0f172a;stroke-width:2.4;stroke-linecap:round}
+.lpk-l{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--lg)}   /* 8 languages = 2 rows of 4 (owner 13:34) */
+.lpk-c{display:flex;align-items:center;gap:12px;height:var(--lh);padding:0 12px;background:#fff;border:1px solid transparent;border-radius:14px;min-width:0;
+  box-shadow:0 4px 14px rgba(15,23,42,.07);cursor:pointer;text-align:left;color:#0f172a;width:100%;transition:box-shadow .15s,transform .15s,border-color .15s}
+.lpk-c:hover{box-shadow:0 8px 22px rgba(3,46,161,.14);transform:translateY(-1px)}
+.lpk-c:focus-visible{outline:2px solid #032EA1;outline-offset:2px}
+.lpk-c.on{background:#fff5f6;border-color:#f5c2ca}
+.lpk-f{flex:none;height:26px;aspect-ratio:3/2;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,42,.12)}
+.lpk-f svg{width:100%;height:100%;display:block}
+.lpk-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpk-i{flex:none;width:16px;height:16px;fill:none;stroke:#94a3b8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lpk-c.on .lpk-i{stroke:#E00025;stroke-width:2.6}
+/* phones + tablets: two per row, smaller cards (flag above the name), the box ends 25% above the bottom, 25% free at each side */
+@media (max-width:900px){
+  .lpk-w{--lg:6px;--lh:clamp(40px,calc((75vh - 24px - 66px - 5*var(--lg))/6),58px);top:auto;bottom:25vh;left:25vw;right:25vw;width:auto;max-height:calc(75vh - 12px);
+    padding:6px 8px 8px;border-radius:18px;transform:translateY(8px) scale(.98)}
+  .lpk.in .lpk-w{transform:none}
+  .lpk-h{height:30px;margin-bottom:6px}.lpk-x{width:28px;height:28px;top:1px}.lpk-x svg{width:14px;height:14px}
+  .lpk-l{grid-template-columns:1fr 1fr}
+  .lpk-c{flex-direction:column;justify-content:center;gap:4px;padding:0 4px;border-radius:12px;text-align:center}
+  .lpk-f{height:calc(var(--lh)*.34);border-radius:3px}
+  .lpk-n{flex:none;max-width:100%}
+  .lpk-i{display:none}
+}
+@supports (height:100dvh){@media (max-width:900px){.lpk-w{--lh:clamp(40px,calc((75dvh - 24px - 66px - 5*var(--lg))/6),58px);bottom:25dvh;max-height:calc(75dvh - 12px)}}}
+/* BASE RULE (owner 08:02): our small lists (picker.js .ypk) on phones/tablets also keep 25% free left, right and below.
+   The two-column Type list (.ypk-all) keeps its own wider size so every type fits without scrolling. */
+@media (max-width:900px){.ypk:not(.ypk-all) .ypk-w{left:25vw!important;right:25vw!important;bottom:25vh!important;min-width:0!important}}
+@media (prefers-reduced-motion:reduce){.lpk-bg,.lpk-w,.lpk-c{transition:none}}
+/* MORE CITIES = 6 CARDS (owner, 2026-11-26 08:04: "lehet 6 kártya mint a servicenál"): PC one row of six (services-strip gaps),
+   tablets 3 per row, phones 2 per row */
+.cities .crow{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.ccard{aspect-ratio:1/1;border-radius:14px}
+@media (max-width:1100px){.cities .crow{grid-template-columns:repeat(3,minmax(0,1fr))}.ccard{aspect-ratio:4/3}}
+@media (max-width:720px){.cities .crow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* phones: the narrow "I want" field keeps more room for its value (Аренда, Bérlés…) – owner screenshot 2026-11-26 13:23 */
+@media (max-width:720px){#sbox .f-want select{padding-right:10px!important;background-position:right 2px center!important}}
+/* Phones/tablets: SHOP stands under RENT (first column of row 2) in every language (owner, 2026-11-26 13:45) – it swaps
+   places with the word that stood there */
+@media (max-width:900px){
+  html[lang] #dealTabs .dt-cat[data-cat=shophouse]{order:3}
+  html[lang] #dealTabs .dt-cat[data-cat=house]{order:8}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=shophouse]{order:3}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=studio]{order:9}
+  html[lang=fr] #dealTabs .dt-cat[data-cat=house]{order:5}
+  html[lang=km] #dealTabs .dt-cat[data-cat=shophouse]{order:3}
+  html[lang=km] #dealTabs .dt-cat[data-cat=condo]{order:1}
+  html[lang=km] #dealTabs .dt-cat[data-cat=house]{order:5}
+  #dealTabs .dt-sep{display:none!important}
+}
+/* blog article in another language: a small note that the article text is English for now (owner, 2026-11-26 14:01) */
+.bart .bl-en{margin:-4px 0 10px;padding:7px 12px;border-radius:10px;background:#F1F4FA;color:#5B6478;font-size:12px}
+.page .ab-note{color:#8A93A6;font-size:12px;margin-top:14px}
+
+/* TELEGRAM BOT POSTING (owner, 2026-11-27: "a fő oldalon… a Telegram boton keresztül… 4 kártyára… mehet"): homepage 4-step block
+   (tgBotSection() in app.js) – the services cards' look; the Telegram button card's three choices (.tgch-o); the Telegram CTA strip icon;
+   the dashboard "Telegram listings" intro */
+.tgb{margin:8px 0 36px}
+.tgb-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tgb-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 14px 16px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.04);transition:transform .2s,box-shadow .2s}
+.tgb-c:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(3,46,161,.12)}
+.tgb-c:hover b{color:var(--blue)}
+.tgb-n{position:absolute;top:10px;left:12px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#FDECEF;color:var(--red);font-size:12px;font-weight:600;display:grid;place-items:center}
+.tgb-ic{width:46px;height:46px;border-radius:50%;background:#EEF2FC;color:var(--blue);display:grid;place-items:center;margin-bottom:2px}
+.tgb-ic svg{width:22px;height:22px}
+.tgb-c:first-child .tgb-ic{background:#229ED9;color:#fff}
+.tgb-c:last-child .tgb-ic{background:#FDECEF;color:var(--red)}
+.tgb-s{font-size:12px;color:var(--muted);line-height:1.4}
+.tgb-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.tgb-go{background:#229ED9;color:#fff;border-color:#229ED9}
+.tgb-go:hover{background:#1C8FC4}
+.tgb-go svg{width:16px;height:16px}
+.tgb-fix{margin:12px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.tgb-fix a{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}
+@media (max-width:720px){.tgb-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tgb-c{padding:16px 10px 12px;border-radius:22px}.tgb-btns .btn{flex:1 1 0;min-width:0}}
+.tgch-o{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+.tgch-o:hover{border-color:#229ED9;background:#F4FAFE}
+.tgch-oi{width:30px;height:30px;flex:none;border-radius:50%;background:#E8F5FC;color:#229ED9;display:grid;place-items:center}
+.tgch-oi svg{width:16px;height:16px}
+.tgch-o b{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.tgch-o small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.cta .ic.ic-tg{background:#229ED9}
+.cta .ic.ic-tg svg{width:15px;height:15px;display:block;margin:auto}
+.dx-tgi{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.5}
+.dx-tgb{display:flex;gap:10px;flex-wrap:wrap}
+.dx-tgb .btn svg{width:16px;height:16px}
+
+/* TELEGRAM ALERT BOX NARROWER ON PHONES (owner, 2026-11-27 09:15 screenshot: "a jobb széle teljesen fölösleges… 25-30%-kal szűkebbre,
+   középre helyezve"): alertModal() form.alm = 72% of the screen, centred; the two buttons share the row equally */
+@media (max-width:720px){
+  form.alm{width:72%!important;max-width:320px!important;padding:16px 14px!important;gap:10px!important}
+  form.alm h3{line-height:1.3}
+  form.alm .alm-b .btn{flex:1 1 0;min-width:0;padding:10px 6px;white-space:normal;text-align:center}
+}
+
+/* SUPPORT PAGE COMPACT (owner, 2026-11-27 04:34 screenshot: "mi ez a sok üres hely?"): the /support card is as narrow as its content
+   (520px), centred, everything in it centred – the chat pills two per row in the middle, phone + email buttons under them */
+.page.page-sup{max-width:520px;text-align:center;padding:26px 24px}
+.page-sup .sup-chs{max-width:380px;margin:12px auto 4px}
+.page-sup .sup-chs a{justify-content:flex-start;text-align:left}
+.page-sup p:last-child{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:0}
+/* TELEGRAM CARD COMPACT (owner, 2026-11-27 04:34 screenshot: "itt is mennyi fehér hely, ami nem kell"): the three-choice card is only
+   as wide as its longest line, tighter padding and rows */
+.tgch.tgch-opts{width:max-content;max-width:calc(100% - 32px);padding:12px;gap:6px}
+.tgch.tgch-opts .tgch-h{padding-right:30px;margin-bottom:2px}
+.tgch.tgch-opts .tgch-ic{width:28px;height:28px}.tgch.tgch-opts .tgch-ic svg{width:15px;height:15px}
+.tgch.tgch-opts .tgch-o{padding:6px 14px 6px 7px;gap:9px;border-radius:11px}
+.tgch.tgch-opts .tgch-oi{width:26px;height:26px}.tgch.tgch-opts .tgch-oi svg{width:14px;height:14px}
+.tgch.tgch-opts .tgch-x{top:9px;right:9px;width:24px;height:24px}
+/* 10% WIDER (owner, 2026-11-27 09:43 screenshot: "legyen 10%-kal szélesebb, mert az x rálóg"): more room on the right so the title
+   never runs under the round × */
+.tgch.tgch-opts{min-width:262px;padding:12px 14px}
+.tgch.tgch-opts .tgch-h{padding-right:40px}
+.tgch.tgch-opts .tgch-o{padding-right:22px}
+/* CENTRED + A LITTLE STRETCHED (owner, 2026-11-27 09:48: "legyen a szöveg középre igazítva és picit elnyújtva"): the title row and the
+   text of each choice are centred (icon stays on the left of its row), the card is a bit wider and the letters slightly airier */
+.tgch.tgch-opts{min-width:300px}
+.tgch.tgch-opts .tgch-h{justify-content:center;padding-left:36px;padding-right:36px}
+.tgch.tgch-opts .tgch-o{padding-right:40px}
+.tgch.tgch-opts .tgch-o>span:last-child{flex:1;text-align:center}
+.tgch.tgch-opts .tgch-h b,.tgch.tgch-opts .tgch-o b,.tgch.tgch-opts .tgch-o small{letter-spacing:.012em}
+/* 10% NARROWER AGAIN (owner, 2026-11-27 09:49: "szűkítsd le 10%"): 300 → 270px, title still centred and clear of the × */
+.tgch.tgch-opts{min-width:270px;padding:12px}
+.tgch.tgch-opts .tgch-h{padding-left:0;padding-right:36px;gap:8px}
+.tgch.tgch-opts .tgch-o{padding-right:34px}
+/* CLOSE STRIP + NARROWER CHOICES (owner, 2026-11-27 09:51: "mint a menünél… ne X legyen, hanem fönt az, hogy close… lehet szűkebb…
+   a YourHome Telegram-tól picit szűkebb legyen az alatta lévő három mező"): the card starts with a full-width "✕ Close" strip like the
+   Menu list's (pale red, red text, hairline under it), then the centred title, then the three choices inset a little narrower than the
+   title row; no round × any more, so the card needs no side room for it */
+.tgch.tgch-opts{min-width:0;width:max-content;padding:0 0 12px;overflow:hidden}
+.tgch.tgch-opts .tgch-close{position:static;width:100%!important;height:auto!important;border-radius:0;display:flex!important;align-items:center;justify-content:center;gap:7px;background:#fff5f6;color:var(--red);border-bottom:1px solid var(--line);padding:9px 14px!important;font:inherit;font-size:13px;font-weight:600;line-height:1.2!important;letter-spacing:-.01em!important}
+.tgch.tgch-opts .tgch-close svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.tgch.tgch-opts .tgch-h{justify-content:center;padding:4px 16px 0;gap:8px}
+.tgch.tgch-opts .tgch-o{margin:0 26px;padding:6px 12px 6px 7px}
+.tgch.tgch-opts .tgch-o>span:last-child{padding-right:20px}
+.tgch.tgch-opts .tgch-close svg{display:block}
+/* SIDE MARGINS HALVED (owner, 2026-11-27 10:33 screenshot: "szűkebb szélek, 50%"): the white edges left and right of the title and
+   of the three choices are half as wide – the card gets narrower with them */
+.tgch.tgch-opts .tgch-h{padding-left:8px;padding-right:8px}
+.tgch.tgch-opts .tgch-o{margin-left:13px;margin-right:13px}
+/* SIDES = BOTTOM (owner, 2026-11-27 10:34: "olyan legyen a két szélén, mint az alsó mező utolsó vonala és az alja között"): the choices
+   sit exactly 12px from the left and right edge – the same gap as under the last choice */
+.tgch.tgch-opts{padding-bottom:12px}
+.tgch.tgch-opts .tgch-o{margin-left:12px;margin-right:12px}
+/* PROPERTY TYPE LIST SMALLER (owner, 2026-11-27 08:24: "lehetne kisebb, az any nem kell… sok a fehér hely… a kategóriák lehetnek
+   pirososak, mint a close menü… 20%-kal lehet szűkíteni"): phones/tablets – box 20% narrower (88vw → 70vw), tighter rows, the group
+   names = pale-pink strip with red text like "Close menu"; no "Any" row (picker.js; tap the picked type again to clear). */
+@media (max-width:900px){
+  .ypk.ypk-all .ypk-w{left:15vw!important;right:15vw!important}
+  .ypk.ypk-all .ypk-h{min-height:40px;padding:6px 44px 4px}
+  .ypk.ypk-all .ypk-x{top:6px;right:6px;width:30px;height:30px}
+  .ypk.ypk-all .ypk-x svg{width:15px;height:15px}
+  .ypk.ypk-all .ypk-l{gap:0 2px;padding:0 8px 10px}
+  .ypk.ypk-all .ypk-l button{padding:6px 2px;font-size:12.5px;line-height:1.2}
+  .ypk.ypk-all .ypk-g,.ypk.ypk-all .ypk-l .ypk-g:first-child,.ypk.ypk-all .ypk-l button+.ypk-g{margin:6px 0 3px;padding:6px 8px;border:0;border-radius:9px;background:#fff5f6;color:#E00025;font-size:10.5px}
+  .ypk.ypk-all .ypk-l .ypk-g:first-child{margin-top:0}
+}
+
+/* FREE-LISTING NUDGE (owner, 2026-11-27: "nem szabványos pop up, hanem ideiglenes ablak – Hirdess ingyen ingatlant"): a small white
+   card that slides in (PC bottom-left corner, phones/tablets centred just above the bottom menu), no overlay; drawn × top-right,
+   soft red house badge, title 13/600 + one line, red pill button, a thin red bar along the bottom shrinks while it is shown
+   (12 s, hover pauses). app.js faOpen(). */
+.fad{position:fixed;left:20px;bottom:24px;z-index:2550;width:390px;max-width:calc(100% - 32px);display:flex;align-items:center;gap:11px;padding:12px 36px 14px 12px;background:#fff;border-radius:16px;box-shadow:0 0 18px rgba(15,23,42,.10),0 14px 35px rgba(15,23,42,.16);overflow:hidden;opacity:0;transform:translateX(-24px);transition:opacity .3s,transform .3s}
+.fad.on{opacity:1;transform:none}
+.fad-ic{width:38px;height:38px;flex:none;border-radius:50%;background:#fff3f5;color:#E00025;display:grid;place-items:center}
+.fad-ic svg{width:20px;height:20px}
+.fad-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fad-t b{font-size:13px;font-weight:600;letter-spacing:-.025em;line-height:1.3;color:var(--ink)}
+.fad-t small{font-size:12px;font-weight:400;line-height:1.35;color:var(--muted)}
+.fad-go{flex:none;align-self:center;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:#E00025;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.fad-go:hover{background:#C4001F}
+.fad-x{position:absolute;top:7px;right:7px;width:24px;height:24px;border:0;border-radius:50%;background:#F2F4F8;color:#5B6478;cursor:pointer;display:grid;place-items:center;padding:0;line-height:0}
+.fad-x svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.fad-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#E00025;opacity:.85;transform-origin:left center;transform:scaleX(1)}
+@media (max-width:900px){
+  .fad{left:50%;bottom:calc(96px + env(safe-area-inset-bottom));width:min(360px,calc(100% - 24px));transform:translate(-50%,14px);padding:10px 34px 12px 10px;gap:9px}
+  .fad.on{transform:translate(-50%,0)}
+  .fad-ic{width:34px;height:34px}.fad-ic svg{width:18px;height:18px}
+  .fad-t small{font-size:11.5px}
+  .fad-go{height:30px;padding:0 10px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.fad{transition:opacity .2s}.fad-bar{display:none}}
+/* NUDGE BIGGER + FROM THE RIGHT (owner, 2026-11-27 07:17: "legyen nagyobb – jobbról balra csússzon be"): the card sits at the RIGHT
+   edge and slides in from right to left; ~20% bigger box, badge and button; title 14px (owner's exception to the 13px rule, like the
+   card price). */
+.fad{left:auto;right:20px;bottom:28px;width:460px;gap:14px;padding:16px 44px 18px 16px;border-radius:20px;transform:translateX(calc(100% + 40px));transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.fad.on{transform:none}
+.fad-ic{width:50px;height:50px}.fad-ic svg{width:26px;height:26px}
+.fad-t{gap:3px}
+.fad-t b{font-size:14px}
+.fad-t small{font-size:13px}
+.fad-go{height:40px;padding:0 16px;font-size:13px}
+.fad-x{top:9px;right:9px;width:28px;height:28px}.fad-x svg{width:13px;height:13px}
+.fad-bar{height:4px}
+@media (max-width:900px){
+  .fad{left:auto;right:10px;bottom:calc(96px + env(safe-area-inset-bottom));width:calc(100% - 20px);max-width:440px;gap:11px;padding:14px 40px 16px 12px;transform:translateX(calc(100% + 30px))}
+  .fad.on{transform:none}
+  .fad-ic{width:44px;height:44px}.fad-ic svg{width:23px;height:23px}
+  .fad-t b{font-size:14px}
+  .fad-t small{font-size:12.5px}
+  .fad-go{height:38px;padding:0 13px;font-size:13px}
+}
+/* phones: the nudge sits 14px above the floating round Search button (it touched it before) */
+@media (max-width:900px){.fad{bottom:calc(116px + env(safe-area-inset-bottom))}}
+
+/* BIG FREE-LISTING CARD FOR AD VISITORS (owner, 2026-11-27 13:45: "az oldal 30%-át takarja be… egy nagyon picit blurozza be a többit…
+   close window… nagy betűkkel… post now"): app.js faBig(). Light blur + faint dim behind; centred white card about a third of the
+   screen tall; full-width "✕ Close window" strip on top like the Menu list; title 26px / 800 (phones 23px – owner's exception to the
+   13px rule) with the red FREE word; big red "Post now" pill. */
+.fadm{position:fixed;inset:0;z-index:2600;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.16);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;transition:opacity .25s}
+.fadm.on{opacity:1}
+.fadm[hidden]{display:none}
+.fadm-card{width:min(520px,100%);min-height:32vh;display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 22px rgba(15,23,42,.12),0 24px 60px rgba(15,23,42,.24);transform:translateY(14px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.fadm.on .fadm-card{transform:none}
+.fadm-close{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:42px;border:0;background:#fff3f5;color:#E00025;font:inherit;font-size:13px;font-weight:600;letter-spacing:-.025em;cursor:pointer}
+.fadm-close svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.fadm-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:22px 26px 28px}
+.fadm-ic{width:62px;height:62px;border-radius:50%;background:#fff3f5;color:#E00025;display:grid;place-items:center}
+.fadm-ic svg{width:32px;height:32px}
+.fadm .fadm-h{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.18;color:#0F172A;max-width:420px}
+.fadm .fadm-h em{font-style:normal;color:#E00025}
+.fadm-l{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.fadm-go{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:200px;height:50px;margin-top:6px;padding:0 28px;border-radius:999px;background:#E00025;color:#fff;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:-.02em;box-shadow:0 8px 20px rgba(224,0,37,.28)}
+.fadm-go:hover{background:#C4001F}
+@media (max-width:720px){
+  .fadm-card{border-radius:20px}
+  .fadm-body{padding:18px 18px 24px;gap:10px}
+  .fadm-ic{width:54px;height:54px}.fadm-ic svg{width:28px;height:28px}
+  .fadm .fadm-h{font-size:23px}
+  .fadm-go{width:100%;min-width:0;height:48px}
+}
+html:lang(km) .fadm .fadm-h,html:lang(zh) .fadm .fadm-h,html:lang(th) .fadm .fadm-h,html:lang(ru) .fadm .fadm-h,html:lang(ko) .fadm .fadm-h,html:lang(ja) .fadm .fadm-h{font-weight:700}
+@media (prefers-reduced-motion:reduce){.fadm,.fadm-card{transition:none}}
+
+/* BIG CARD FOR EVERYONE + PHONE SIZE (owner, 2026-11-27 13:48: "telefonon piciben jelenik meg, nem látom, hogy elblúrozna… bal szélétől,
+   jobb szélétől 15-15% szabad hely, föntről, lentről 30-30… a kis becsúszó szar"): every visitor gets faBig(); phones/tablets: the card is
+   70% of the screen wide (15% free each side) and at least 40% tall (about 30% free top and bottom); the blur behind is clearly visible. */
+.fadm{background:rgba(15,23,42,.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media (max-width:900px){
+  .fadm{padding:0}
+  .fadm-card{width:70vw;max-width:none;min-height:40vh}
+  .fadm-body{padding:16px 14px 20px;gap:10px}
+  .fadm .fadm-h{font-size:21px;line-height:1.2}
+  .fadm-l{font-size:12.5px}
+  .fadm-go{width:100%;min-width:0;height:46px;padding:0 12px;font-size:15px}
+  .fadm-close{height:40px}
+}
+@media (max-width:900px) and (max-height:640px){.fadm-ic{display:none}}
+
+/* FOOTER FOLLOW = FACEBOOK + TELEGRAM UNDER IT (owner, 2026-11-27 13:56: "vedd ki az 5 ikont, csak a Facebookot hagyd meg… Follow us on
+   Facebook… Facebook logó… alá a Telegramot, nem mellé") – two full-width brand rows filling the old icon row */
+.yft-fol{display:flex;flex-direction:column;gap:8px;margin-top:20px;max-width:300px}
+.yft-fl{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;color:#fff!important;text-decoration:none;font-size:13px!important;font-weight:600!important;letter-spacing:-.025em;box-shadow:0 4px 12px rgba(15,23,42,.14);transition:transform .25s,box-shadow .25s}
+.yft-fl:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.2)}
+.yft-fl-i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);flex:none}
+.yft-fl-i svg{width:18px;height:18px}
+.yft-fl-fb{background:#1877F2}
+.yft-fl-tg{background:linear-gradient(135deg,#37AEE2,#1E96C8)}
+@media (max-width:720px){.yft-fol{max-width:none}}
+
+/* ONE ROW (owner, 2026-11-27 14:02: "a két gomb egy sorba legyen… ne legyen sok üres hely") */
+.yft-fol{flex-direction:row;gap:6px;max-width:none}
+.yft-fl{flex:1 1 0;min-width:0;gap:6px;padding:5px 10px 5px 5px;line-height:1.2}
+.yft-fl>span:last-child{white-space:normal}
+.yft-fl-i{width:26px;height:26px}
+.yft-fl-i svg{width:15px;height:15px}
+@media (min-width:1101px){
+  .yft-g{grid-template-columns:1.75fr 1fr 1fr 1fr 1fr 1.15fr!important}
+  .yft-fl{font-size:12px!important;padding:5px 8px 5px 5px;gap:5px}
+}
+.yft-fol{max-width:440px!important}
+
+/* TWO-LINE PILLS (owner, 2026-11-27 14:10: "20%-kal magasabbak… follow us egy sor, alatta on Facebook / on Telegram… legyen hely… a gomb
+   lehet szűkebb"): pills only as wide as their text, ~20% taller, line 1 "Follow us", line 2 "on Facebook" / "on Telegram" */
+.yft-fol{gap:8px}
+.yft-fl{flex:0 0 auto!important;padding:8px 16px 8px 8px!important;gap:8px!important;line-height:1.25}
+.yft-fl-i{width:30px!important;height:30px!important}
+.yft-fl-i svg{width:16px!important;height:16px!important}
+.yft-fl-t{display:flex;flex-direction:column;white-space:nowrap}
+.yft-fl-t b{font-weight:500;font-size:11.5px;opacity:.9}
+.yft-fl-t em{font-style:normal;font-weight:600;font-size:13px}
+.yft-fol{flex-wrap:wrap}
+
+/* SHORT POST FORM – MORE OPTIONS (owner, 2026-11-27 14:33: "legyen olyan, hogy more, és hogyha akar, akkor kitölti"): the optional
+   fields sit in details.pmore; its summary is a pale-pink strip with red text like "Close menu", a small chevron turns when open. */
+.pmore{border:0;margin:2px 0 0}
+.pmore>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:12px;background:#fff3f5;color:#E00025;font-size:13px;font-weight:600;letter-spacing:-.025em;cursor:pointer;user-select:none}
+.pmore>summary::-webkit-details-marker{display:none}
+.pmore>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.pmore[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.pmore-in{display:flex;flex-direction:column;gap:14px;padding-top:14px}
+/* FOLLOW ROW (owner, 2026-11-27 09:48: "pont hogy egy sorban kéne lennie… írhatnál ki valami szöveget, ami kitölti a sor szélességét"):
+   the Facebook + Telegram pills left the narrow brand column – own full-width pale-blue band under the link columns: text on the left
+   (title + one line), the two pills side by side on the right. Phones: text above, pills under it. */
+.yft-folrow{display:flex;align-items:center;gap:24px;margin-bottom:22px;padding:14px 16px 14px 22px;border-radius:20px;background:#EEF2FD}
+.yft-folt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.yft-folt b{color:#0b1d51;font-size:13px;font-weight:600;letter-spacing:-.025em}
+.yft-folt span{color:#475569;font-size:13px}
+.yft-folrow .yft-fol{margin:0!important;flex-wrap:nowrap!important;max-width:none!important;flex:none}
+@media (max-width:720px){.yft-folrow{flex-direction:column;align-items:stretch;gap:12px;padding:16px}.yft-folrow .yft-fol{flex-wrap:wrap!important}.yft-folrow .yft-fl{flex:1 1 0!important;justify-content:flex-start}}

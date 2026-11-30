@@ -1,0 +1,159 @@
+.topbar{display:none}
+.hdr{background:rgba(255,255,255,.96)}
+.hdr-in{height:60px;gap:10px}
+.logo-t2{font-weight:800;font-size:15px;line-height:1.1;letter-spacing:-.01em}
+.logo-t2 small{font-weight:600;color:var(--red);font-size:12px}
+.hdr-r{gap:8px}
+.rb{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:#fff;color:var(--ink);flex:none}
+.rb svg,.menu-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.hdr-post{padding:9px 16px;border-radius:12px;box-shadow:0 4px 12px rgba(224,0,37,.22)}
+.menu-btn{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.lang{-webkit-appearance:none;appearance:none;width:68px;padding:8px 26px 8px 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center}
+.drawer{position:absolute;right:max(20px,calc((100vw - 1240px)/2 + 20px));top:64px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(15,23,42,.14);padding:8px;display:grid;min-width:230px;z-index:1100}
+.drawer[hidden]{display:none}
+.drawer a{padding:11px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.drawer a:hover{background:var(--bg)}
+.drawer a.dr-post{color:var(--red)}
+.hdr-partner{padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 4px 12px rgba(15,23,42,.06)}
+.hdr-partner:hover{border-color:#ffc2cb;color:var(--red)}
+.drawer a.dr-partner{color:#032EA1}
+@media (max-width:980px){.hdr-partner{display:none}}
+@media (max-width:720px){
+  .menu-btn span{display:none}
+  .menu-btn{padding:9px 10px}
+  .rb[aria-label="Contact"]{display:none}
+  .drawer{right:12px;left:12px}
+}
+
+:root{--blue:#E00025;--blue-d:#b8001e;--blue-l:#fff0f2;--bg:#fffafa;--line:#f3e6e8}
+input:focus,select:focus,textarea:focus{outline-color:#ffc2cb}
+.cta{background:#fff0f2!important;color:var(--ink)!important;border:1px solid #ffd6dc}
+.cta .ic{background:var(--red);color:#fff}
+.ph,.gal .main{background:linear-gradient(135deg,#ffe4e8,#fff6f7)}
+a.card[href="#/post"]{border-color:#ffc2cb!important;background:#fffafa!important}
+a.card[href="#/post"] .ph{background:#fff0f2!important}
+.hero h1 em{text-decoration-color:#E00025}
+.btn.blue{box-shadow:0 6px 16px rgba(224,0,37,.22)}
+/* Logo (owner, 2026-11-24): one line "YourHome Cambodia" in a portal-style font, the house in a white square, house in 3 colours */
+.logo{gap:10px}
+.brand-i{flex:none;filter:drop-shadow(0 2px 6px rgba(15,23,42,.08))}
+.brand{font-family:"Plus Jakarta Sans",system-ui,sans-serif;white-space:nowrap;color:#0f172a}
+.brand em{font-style:normal;color:#E00025}
+@media (max-width:1180px){.hdr-prj{display:none}}
+.drawer a.dr-prj{color:#032EA1}
+
+/* CURRENCY (owner, 2026-11-24 20:55): always in the Menu list; in the header only where it fits (wide PCs) */
+.cur-sel{width:76px}
+@media (max-width:1319px){.hdr .cur-sel{display:none}}
+.dr-cur{border-top:1px solid var(--line);margin-top:6px;padding:10px 4px 4px}
+.dr-cur>span{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:0 8px 8px}
+.dr-curs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dr-curs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 9px;font:inherit;font-size:12px;text-align:left;cursor:pointer;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-curs button b{margin-right:5px;font-weight:600}
+.dr-curs button.on{border-color:var(--red);color:var(--red);background:#fff5f6}
+
+/* MENU (owner, 2026-11-24 20:59): phones/tablets – the open menu is 70% of the screen wide; "Close menu" row at the top */
+.dr-close{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:1px solid var(--line);background:#fff5f6;color:var(--red);font:inherit;font-size:13px;font-weight:600;padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer;margin:-2px -2px 6px}
+.dr-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media (max-width:900px){.drawer{left:auto!important;right:12px!important;width:70vw;min-width:0;max-height:calc(100vh - 150px);overflow-y:auto}}
+
+/* MENU IN TWO COLUMNS (owner, 2026-11-24 21:02: "menüpontok két sorban lehetnek"): the links sit two per row;
+   Close menu and Currency stay full width */
+.drawer{grid-template-columns:1fr 1fr;column-gap:4px;min-width:340px}
+.drawer>.dr-close,.drawer>.dr-cur{grid-column:1/-1}
+.drawer a{padding:10px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:900px){.drawer{min-width:0}.drawer a{padding:10px 10px}}
+
+/* PHONE MENU BUTTON (owner, 2026-11-25 11:09: "a menü ikon nagyon pici… told az ikonokat balra, legyen a menügomb nagyobb…
+   a csíkok helyére írd ki, hogy menü"): on phones the header buttons start right after the logo, the Menu button takes the
+   rest of the row (no empty gap), and it shows only the word "Menu" – no three-line icon. The word never hides (hfit2). */
+@media (max-width:720px){
+  .hdr .hdr-r{flex:1 1 auto!important;min-width:0;margin-left:4px!important}
+  .hdr .hdr-r .menu-btn{flex:1 1 auto!important;min-width:58px;justify-content:center;padding:8px 12px!important;gap:0!important;border-color:#d9dee8}
+  .hdr .hdr-r .menu-btn svg{display:none!important}
+  .hdr-r a.rb[aria-label="Account"]{display:none!important}   /* account = bottom menu on phones (the old #/account selector missed the clean /account link) */
+  body .hdr .hdr-r .menu-btn span{display:inline!important;font-size:13px!important;font-weight:600!important;letter-spacing:-.01em}
+}
+/* Menu list: "Become a partner" spans both columns as the LAST row – never cut off with "…" (owner, 2026-11-25) */
+.drawer a.dr-partner{grid-column:1/-1;order:99;text-align:center;overflow:visible!important;text-overflow:clip!important;background:#F1F4FC;margin-top:4px}
+.drawer .dr-cur{order:100}
+@media (max-width:900px){.drawer a{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}}
+/* PHONES: the Menu button's right edge sat on / past the screen edge (owner screenshot 2026-11-26 14:08: "1 pixelt vagy 2-t balra") */
+@media (max-width:720px){.hdr .hdr-r .menu-btn{margin-right:2px!important}.hdr .hdr-r{min-width:0;max-width:100%}}
+@media (max-width:720px){.hdr .lang-btn{padding-left:9px!important;padding-right:22px!important;background-position:right 7px center!important}}
+@media (max-width:720px){body.hfit1 .hdr .lang-btn{padding-left:8px!important;padding-right:19px!important;background-position:right 6px center!important}
+  body.hfit1 .hdr .hdr-r .menu-btn{min-width:48px!important;padding-left:8px!important;padding-right:8px!important}}
+/* PHONES: Menu button NOT stretched (owner, 2026-11-26 16:17: "miért ekkora böszme nagy most a menü gomb?" – after the flag left the
+   language button the Menu button took the freed room, 99px at 412px). Fixed width like "+ Post"; the button group sits on the right. */
+@media (max-width:720px){
+  .hdr .hdr-r{justify-content:flex-end!important}
+  .hdr .hdr-r .menu-btn{flex:0 0 auto!important;width:64px;min-width:0!important;padding-left:6px!important;padding-right:6px!important}
+  body.hfit1 .hdr .hdr-r .menu-btn{width:56px;min-width:0!important}
+}
+/* TELEGRAM IN THE HEADER (owner, 2026-11-27: "a fejlécbe is berakhatsz egy telegramos ikont… mindjárt az elején"): first round
+   button of the header row (white circle like the language button, only the plane blue – see LOOK); it opens the same three-choice card (channel · post in the bot ·
+   search in the bot), here dropping down under the header (.tgch.at-top) */
+/* LOOK (owner, 2026-11-27 04:30: "háromszög kék, gomb többi része fehér"): white round button with the language button's thin
+   border, only the Telegram plane is blue – no blue circle behind it */
+.hdr .rb-tg{background:#fff;border-color:var(--line);color:#229ED9}
+.hdr .rb-tg:hover{border-color:#9fd3ee}
+.hdr .rb-tg .tg-dot{display:contents}
+.hdr .rb-tg svg{width:19px;height:19px;fill:#229ED9;stroke:none;margin-left:-2px}
+.tgch.at-top{top:calc(68px + env(safe-area-inset-top));bottom:auto}
+@media (max-width:720px){.hdr .rb-tg{width:34px;height:34px}.tgch.at-top{top:calc(58px + env(safe-area-inset-top))}}
+@media (max-width:720px){.hdr .rb-tg svg{width:18px;height:18px}}
+/* SAME HEIGHT AS POST / MENU (owner, 2026-11-27 13:41: "megint a Telegram ikon olyan pici lett, legyen ugyanolyan nagyságú, magasságban,
+   mint a post gomb vagy a többi"): on phones the Telegram circle stays 34px (= the Menu button) with an 18px plane in EVERY tightening
+   step (hfit1–hfit4) – it never shrinks to 30px again; the header makes room elsewhere. */
+@media (max-width:720px){body[class*="hfit"] .hdr .rb-tg{width:34px!important;height:34px!important}body[class*="hfit"] .hdr .rb-tg svg{width:18px!important;height:18px!important}}
+
+/* MENU = SOFT PINK TILES (owner, 2026-11-27 11:27: "összebb kéne húzni… begombozni az összes menüt nagyon enyhe pirosra…
+   ne legyen csík, ne legyen border… a currency-nál se legyen border… rálóg a keresés ikonra"): every link is a borderless
+   very light red tile, tighter gaps, no divider lines (Close menu / Currency), currency buttons borderless too; on phones
+   the open menu ends above the floating Search button of the bottom menu (scrolls inside if a language makes it longer). */
+.drawer{gap:5px!important;padding:7px!important}
+.drawer a{background:#fff3f5!important;border:0!important;border-radius:10px!important;padding:8px 10px!important;line-height:1.25;color:var(--ink)}
+.drawer a:hover{background:#ffe6ea!important}
+.drawer a.dr-partner{background:#fff3f5!important;margin-top:0!important}
+.drawer>.dr-close{border-bottom:0!important;border-radius:10px!important;margin:0 0 2px!important;padding:8px 12px!important;background:#ffe6ea!important}
+.drawer .dr-cur{border-top:0!important;margin-top:2px!important;padding:2px 0 0!important}
+.drawer .dr-cur>span{margin:0 4px 5px!important}
+.drawer .dr-curs{gap:5px!important}
+.drawer .dr-curs button{border:0!important;background:#fff3f5!important;padding:7px 9px!important}
+.drawer .dr-curs button.on{background:#ffdfe5!important;color:var(--red)!important}
+@media (max-width:900px){.drawer{max-height:calc(100vh - 64px - 175px)!important;max-height:calc(100dvh - 64px - 175px)!important}}
+/* Two-word menu items stay on ONE line (owner, 2026-11-27 11:28: "kétszavas menük 1 sorban legyenek"): on phones the menu is
+   as wide as its longest item needs (at least 70% of the screen, at most the screen minus 12px each side), never wrapping. */
+@media (max-width:900px){
+  .drawer{width:auto!important;min-width:70vw!important;max-width:calc(100vw - 24px)!important}
+  .drawer a{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+}
+/* A language whose words are too long for one line (e.g. Russian): the whole menu switches to two-line tiles, so the two
+   tiles of a row are always the same height and look alike (index.html fit() adds .dr-wrap). */
+.drawer a{display:flex!important;align-items:center}
+.drawer a.dr-partner{justify-content:center}
+.drawer.dr-wrap a{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* Menu tiles grow to fill the height down to 5px above the Search button (index.html fitH() sets --dpy; owner 2026-11-27 11:36) */
+@media (max-width:900px){.drawer>a{padding-top:calc(8px + var(--dpy,0px))!important;padding-bottom:calc(8px + var(--dpy,0px))!important}}
+/* POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"):
+   the Study portal's Apply Now effect (page.css ripple-h) but softer – the button stands still, a soft red patch in its own
+   colour spreads out from behind it and fades, again and again. Header + footer Post listing. Off for "reduce motion". */
+.hdr-post,.yft-post{position:relative;isolation:isolate}
+.hdr-post::before,.yft-post::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:inherit;pointer-events:none;animation:yh-ripple 2.8s ease-out infinite}
+@keyframes yh-ripple{0%{transform:scale(1);opacity:.3}100%{transform:scale(1.1,1.32);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hdr-post::before,.yft-post::before{animation:none;opacity:0}}
+/* PHONE "+ POST FREE" (owner, 2026-11-27: "azt kell legyen kiírva post free, nem csak free" – replaces the FREE badge): the phone
+   header button reads "+ Post free" (postFreeS, 8 languages). fitRows() tightens the header (hfit1/hfit2, here also 12px letters on
+   the button); hfit3 squeezes gaps / letters a bit more; only if the row STILL does not fit (hfit4) it falls back to "+ Post". */
+.hp-pf{display:none}
+@media (max-width:720px){
+  .hdr-post .hp-short{display:none!important}
+  .hdr-post .hp-pf{display:inline;white-space:nowrap}
+  body.hfit2 .hdr .hdr-post{font-size:12px!important;padding-left:7px!important;padding-right:7px!important;gap:3px}
+  body.hfit3 .hdr .wrap.hdr-in{gap:4px!important}
+  body.hfit3 .hdr-r{gap:3px!important}
+  body.hfit3 .hdr .hdr-post{font-size:11.5px!important;padding-left:6px!important;padding-right:6px!important;letter-spacing:-.035em}
+  body.hfit3 .hdr .hdr-r .menu-btn{width:50px!important}
+  body.hfit4 .hdr-post .hp-pf{display:none}
+  body.hfit4 .hdr-post .hp-short{display:inline!important}
+}
