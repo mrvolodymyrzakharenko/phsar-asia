@@ -167,13 +167,13 @@ html.pop-on{overflow:hidden}
 @media (max-width:440px){.pop-mapbtn span{display:none}.pop-mapbtn{padding:0 13px}.pop-contact{padding:0 16px;font-size:14px}}
 /* owner, 2026-11-30: "változik a sávok mérete, legyen egységes! lehet a gomb kisebb, fade in effekt"
    – every photo sits in the same frame (same margin around it), smaller buttons in the price bar, photos and map fade in */
-.pop-img{position:absolute;top:clamp(14px,7%,64px);bottom:clamp(24px,6.5%,56px);left:clamp(14px,8%,104px);right:clamp(14px,8%,104px);width:auto;height:auto;max-width:none;max-height:none;object-fit:contain;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}
+.pop-img{position:absolute;top:clamp(14px,7%,64px);bottom:clamp(24px,6.5%,56px);left:clamp(14px,8%,104px);right:clamp(14px,8%,104px);width:calc(100% - 2*clamp(14px,8%,104px));height:calc(100% - clamp(14px,7%,64px) - clamp(24px,6.5%,56px));max-width:none;max-height:none;object-fit:contain;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}
 .pop-img.fade,.pop-blur.fade{animation:popfade .4s ease both}
 .pop-gal.mapon .pop-map{animation:popfade .35s ease both}
 @keyframes popfade{from{opacity:0}to{opacity:1}}
 .pop-bar .pop-mapbtn,.pop-bar .pop-tgo{height:40px;padding:0 14px;font-size:13.5px}
 .pop-bar .pop-contact{height:42px;padding:0 20px;font-size:14px;box-shadow:0 6px 16px rgba(227,32,27,.24)}
 .pop-mapbtn svg,.pop-tgo svg{width:16px;height:16px}
-@media (max-width:900px){.pop-img{top:14px;bottom:30px;left:14px;right:14px}}
+@media (max-width:900px){.pop-img{top:14px;bottom:30px;left:14px;right:14px;width:calc(100% - 28px);height:calc(100% - 44px)}}
 @media (max-width:440px){.pop-bar .pop-mapbtn,.pop-bar .pop-tgo{padding:0 11px}.pop-bar .pop-contact{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.pop-img.fade,.pop-blur.fade,.pop-gal.mapon .pop-map{animation:none}}
