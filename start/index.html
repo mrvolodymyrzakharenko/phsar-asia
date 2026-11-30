@@ -341,7 +341,7 @@
 (function(){var b=document.getElementById('menuBtn'),d=document.getElementById('drawer');
 /* phones/tablets: the menu is 10% wider than its content needs (owner, 2026-11-27 08:49) */
 function fit(){d.style.removeProperty('width');d.classList.remove('dr-wrap');
-if(innerWidth<=900){var w=d.getBoundingClientRect().width;d.style.setProperty('width',Math.min(Math.round(w*1.1),innerWidth-24)+'px','important');}
+/* 2026-11-30: no extra 10% – the menu is exactly as wide as its longest text needs (CSS width:max-content) */
 if([].some.call(d.querySelectorAll('a'),function(a){return a.scrollWidth>a.clientWidth+1}))d.classList.add('dr-wrap');}
 /* phones/tablets: the open menu reaches down to 7px above the floating Search button (5px, then 2px higher – owner 08:49); if it is shorter, its tiles grow to fill
    that height (owner, 2026-11-27 11:36: "lehet nagyobb azért, legyen 5px-re a nagyítótól") */

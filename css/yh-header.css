@@ -177,3 +177,12 @@ a.card[href="#/post"] .ph{background:#fff0f2!important}
 /* Menu: Partnership = red button with black letters (owner, 2026-11-30) */
 .drawer a.dr-partner{background:#E00025!important;color:#0F172A!important}
 .drawer a.dr-partner:hover{background:#C8001F!important}
+/* Menu as narrow as its longest text ("KHR Cambodian Riel"): all buttons the same width, equal space left and right of the
+   longest text (owner, 2026-11-30) */
+body .hdr .drawer{width:max-content!important;min-width:0!important;max-width:calc(100vw - 24px)!important}
+body .hdr .drawer>a,body .hdr .drawer .dr-curs button{white-space:nowrap!important}
+body .hdr .drawer .dr-curs button{padding-left:10px!important;padding-right:10px!important}
+/* Header on phones: buttons closer together (3px, 2px under 380px) so nothing slides onto the logo (owner, 2026-11-30) */
+@media (max-width:500px){body .hdr .hdr-r{gap:3px!important}}
+@media (max-width:379px){body .hdr .hdr-r{gap:2px!important}}
+@media (max-width:339px){body .hdr .drawer .dr-curs button{padding-left:8px!important;padding-right:8px!important}}
