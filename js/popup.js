@@ -123,6 +123,8 @@ function open(id,push){
  if(push!=='swap'&&dlg.hidden)dlg._title=document.title;
  document.title=l.title+' – '+l.price+(l.unit||'')+' | PHSAR.ASIA';
  dlg.hidden=false;document.documentElement.classList.add('pop-on');
+ /* every listing starts at the top – set after showing it, a hidden box ignores scrollTop (owner, 2026-11-30) */
+ dlg.querySelector('.pop-scroll').scrollTop=0;
  requestAnimationFrame(function(){dlg.classList.add('open');dlg.querySelector('.pop-close').focus({preventScroll:true})});
  return true;
 }
