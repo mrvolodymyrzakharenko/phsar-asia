@@ -46,3 +46,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media (max-width:1100px){.row4.ph-row6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card .cat-ic{display:inline-flex;align-items:center;gap:4px}
 .ph-more{text-align:center;margin:22px 0 6px}
+
+/* search card + filter row as wide as the categories and the 6 cards */
+.ph-hero .sbox,.ph-hero .chipbox.home,.ph-hero #chipBox{max-width:none!important;width:100%}
