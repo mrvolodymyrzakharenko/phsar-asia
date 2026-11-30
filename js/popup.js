@@ -1,0 +1,154 @@
+/* PHSAR.ASIA listing popup (owner, 2026-11-30: "mint a yourhome.asian – nem új lap, hanem rányílik és X-el bezárhatja").
+   Any card link to /listing/?id=... opens this popup over the current page; X, Esc, a click on the dark backdrop or the
+   browser Back button closes it. The address gets ?l=<id>, so a copied link opens the same popup. Data: js/listings.js. */
+(function(){
+var L=window.PH_LISTINGS||[],S=window.PH_SELLERS||{},dlg=null,cur=null,photo=0,pushed=false,lastFocus=null;
+var I={
+ close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ prev:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ next:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ share:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>',
+ tg:'<svg viewBox="0 0 24 24"><path d="M21 3.5L2.8 10.6l6.4 2.3L19 6.4l-7.6 8 .2 5.8 3.3-3.6 4 3z" stroke-linejoin="round"/></svg>',
+ fb:'<svg viewBox="0 0 24 24" class="fill"><path d="M13.5 21v-7.6H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5V21z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" class="fill"><path d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.7 0 2.2 1 4.2 2.7 5.6l-.7 3.7 3.8-2c.9.3 1.8.4 2.7.4 4.7 0 8.5-3.4 8.5-7.7S16.7 3.5 12 3.5z"/></svg>',
+ copy:'<svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke-linejoin="round"/></svg>',
+ pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+ badge:'<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+var PHONE='+855963068590',WA='855963068590',TGCH='phsarasia';
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var CATS=[['cars','Cars'],['property','Property'],['phones','Phones'],['electronics','Electronics'],['motorbikes','Motorbikes'],['jobs','Jobs'],['services','Services'],['fashion','Fashion'],['furniture','Furniture'],['more','More']];
+function more(l){return L.filter(function(x){return x.cat===l.cat&&x.id!==l.id}).concat(L.filter(function(x){return x.cat!==l.cat&&x.id!==l.id})).slice(0,6)}
+function mini(x){return '<button type="button" class="pop-mini" data-pop="open" data-id="'+x.id+'"><span class="im"><img src="'+esc(x.photos[0].replace('w=1200&h=900','w=400&h=300'))+'" alt="" loading="lazy"><em>'+esc(x.price)+'<small>'+esc(x.unit||'')+'</small></em></span><b>'+esc(x.title)+'</b><small>'+esc(x.cat)+' · '+esc(x.area)+'</small></button>'}
+function find(id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
+function url(l){var q=new URLSearchParams(location.search);q.set('l',l.id);return location.origin+location.pathname+'?'+q.toString()}
+function saved(){try{return JSON.parse(localStorage.getItem('ph_saved')||'[]')}catch(e){return []}}
+function setSaved(a){try{localStorage.setItem('ph_saved',JSON.stringify(a))}catch(e){}}
+
+function build(){
+ dlg=document.createElement('div');dlg.className='pop';dlg.hidden=true;
+ dlg.innerHTML='<div class="pop-back" data-pop="close"></div>'+
+ '<div class="pop-box" role="dialog" aria-modal="true" aria-labelledby="popTitle">'+
+  '<div class="pop-gal"><div class="pop-blur"></div><img class="pop-img" alt=""><span class="pop-date"></span>'+
+   '<button type="button" class="pop-nav pop-prev" data-pop="prev" aria-label="Previous photo">'+I.prev+'</button>'+
+   '<button type="button" class="pop-nav pop-next" data-pop="next" aria-label="Next photo">'+I.next+'</button><div class="pop-dots"></div></div>'+
+  '<div class="pop-side"><div class="pop-scroll"></div>'+
+   '<div class="pop-bar"><div><small>Price</small><b class="pr"></b></div><div class="pop-acts">'+
+    '<a class="pop-tgo" href="https://t.me/'+TGCH+'" target="_blank" rel="noopener">'+I.tg+'<span>Telegram</span></a>'+
+    '<button type="button" class="pop-contact" data-pop="contact">Contact seller</button></div></div>'+
+   '<button type="button" class="pop-close" data-pop="close" aria-label="Close">'+I.close+'</button>'+
+   '<div class="pop-tools" role="group" aria-label="Share">'+
+    '<button type="button" data-pop="share" aria-label="Share" title="Share">'+I.share+'</button>'+
+    '<button type="button" data-pop="tg" aria-label="Share on Telegram" title="Telegram">'+I.tg+'</button>'+
+    '<button type="button" data-pop="fb" aria-label="Share on Facebook" title="Facebook">'+I.fb+'</button>'+
+    '<button type="button" data-pop="wa" aria-label="Share on WhatsApp" title="WhatsApp">'+I.wa+'</button>'+
+    '<button type="button" data-pop="copy" aria-label="Copy link" title="Copy link">'+I.copy+'</button>'+
+    '<button type="button" data-pop="save" aria-pressed="false" aria-label="Save" title="Save">'+I.heart+'</button></div>'+
+   '<p class="pop-toast" role="status" aria-live="polite"></p></div></div>';
+ document.body.appendChild(dlg);
+ dlg.addEventListener('click',onClick);
+ var g=dlg.querySelector('.pop-gal'),x0=null;
+ g.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+ g.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
+ document.addEventListener('keydown',function(e){if(!dlg||dlg.hidden)return;
+  if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
+}
+function showPhoto(){
+ var ph=cur.photos||[],n=ph.length,src=n?ph[photo]:'',img=dlg.querySelector('.pop-img'),bl=dlg.querySelector('.pop-blur');
+ img.classList.remove('in');bl.classList.remove('in');
+ var shown=function(){if(img.getAttribute('src')===src){img.classList.add('in');bl.classList.add('in')}};
+ img.onload=shown;img.onerror=shown;img.alt=cur.title+' – photo '+(photo+1)+' of '+n;img.src=src;
+ if(img.complete&&img.naturalWidth)requestAnimationFrame(shown);
+ bl.style.backgroundImage=src?'url("'+src.replace(/"/g,'%22')+'")':'none';
+ [].forEach.call(dlg.querySelectorAll('.pop-nav'),function(b){b.hidden=n<2});
+ dlg.querySelector('.pop-dots').innerHTML=n>1?ph.map(function(_,i){return '<button type="button" data-pop="dot" data-i="'+i+'" aria-label="Photo '+(i+1)+'"'+(i===photo?' aria-current="true"':'')+'></button>'}).join(''):'';
+ if(n>1){var nx=new Image();nx.src=ph[(photo+1)%n];}
+}
+function go(d){var n=(cur&&cur.photos||[]).length;if(n<2)return;photo=(photo+d+n)%n;showPhoto()}
+
+function open(id,push){
+ var l=find(id);if(!l)return false;
+ if(!dlg)build();
+ cur=l;photo=0;lastFocus=document.activeElement;
+ var s=S[l.seller]||{name:'Advertiser',type:'Owner',verified:false,since:'2026',rating:'New'};
+ var f=l.specs.slice(0,3),rest=l.specs.slice(3);
+ dlg.querySelector('.pop-date').textContent=l.date;
+ dlg.querySelector('.pop-scroll').innerHTML=
+  '<div class="pop-tags">'+(l.top?'<span class="top">TOP</span>':'')+'<span>'+esc(l.cat)+'</span>'+(s.verified?'<span class="v">'+I.badge+'Verified seller</span>':'')+'</div>'+
+  '<h2 id="popTitle" class="pop-title">'+esc(l.title)+'</h2>'+
+  '<p class="pop-loc">'+I.pin+'<b>'+esc(l.area)+'</b><small>Posted '+esc(l.date.toLowerCase())+'</small></p>'+
+  '<div class="pop-facts">'+f.map(function(p){return '<div><small>'+esc(p[0])+'</small><b>'+esc(p[1])+'</b></div>'}).join('')+'</div>'+
+  '<h3 class="pop-h">Description</h3><p class="pop-desc">'+esc(l.desc)+'</p>'+
+  (rest.length?'<h3 class="pop-h">Details</h3><div class="pop-specs">'+rest.map(function(p){return '<div><small>'+esc(p[0])+'</small><b>'+esc(p[1])+'</b></div>'}).join('')+'</div>':'')+
+  '<div id="popContact"><h3 class="pop-h">Seller</h3>'+
+  '<div class="pop-sel"><div class="pop-av">'+esc(s.name.charAt(0))+'</div><div><b>'+esc(s.name)+'</b>'+(s.verified?'<span class="vb">'+I.badge+'Verified</span>':'')+
+  '<small>'+esc(s.type)+' · Member since '+esc(s.since)+' · ★ '+esc(s.rating)+'</small></div></div>'+
+  '<div class="pop-cbtn"><a class="tg" href="https://t.me/'+TGCH+'" target="_blank" rel="noopener">Telegram</a><a class="wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:'+PHONE+'">Call</a></div></div>'+
+  '<div class="pop-safe"><b>Stay safe</b><span>Meet in a public place, check the item and any papers, and never pay before you have seen it.</span></div>'+
+  '<small class="pop-id">Listing no. '+esc(l.id.toUpperCase())+'</small>'+
+  /* scrolling further down: more offers and categories (owner, 2026-11-30) */
+  '<h3 class="pop-h">More offers</h3><div class="pop-more">'+more(l).map(mini).join('')+'</div>'+
+  '<h3 class="pop-h">Browse categories</h3><div class="pop-cats">'+CATS.map(function(c){return '<a href="/start/?cat='+c[0]+'"'+(c[1]===l.cat?' class="on"':'')+'>'+c[1]+'</a>'}).join('')+'</div>'+
+  '<a class="pop-all" href="/start/">See all listings →</a>';
+ dlg.querySelector('.pr').textContent=l.price+(l.unit||'');
+ dlg.querySelector('[data-pop=save]').setAttribute('aria-pressed',saved().indexOf(l.id)>=0);
+ dlg.querySelector('.pop-scroll').scrollTop=0;
+ showPhoto();
+ if(push==='swap'){history.replaceState(history.state,'',url(l));}
+ else if(push){history.pushState({phPop:1},'',url(l));pushed=true;}else pushed=false;
+ if(push!=='swap'&&dlg.hidden)dlg._title=document.title;
+ document.title=l.title+' – '+l.price+(l.unit||'')+' | PHSAR.ASIA';
+ dlg.hidden=false;document.documentElement.classList.add('pop-on');
+ requestAnimationFrame(function(){dlg.classList.add('open');dlg.querySelector('.pop-close').focus({preventScroll:true})});
+ return true;
+}
+function shut(){
+ if(!dlg||dlg.hidden)return;
+ dlg.classList.remove('open');document.documentElement.classList.remove('pop-on');
+ if(dlg._title)document.title=dlg._title;
+ setTimeout(function(){if(!dlg.classList.contains('open'))dlg.hidden=true},450);
+ cur=null;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+}
+function close(){
+ if(!dlg||dlg.hidden)return;
+ if(pushed){history.back();return;}            /* popstate closes it */
+ shut();var q=new URLSearchParams(location.search);q.delete('l');var s=q.toString();
+ history.replaceState(null,'',location.pathname+(s?'?'+s:''));
+}
+function toast(t){var el=dlg.querySelector('.pop-toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},2200)}
+function copy(u){var done=function(){toast('Link copied')};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('',u)});else prompt('',u);}
+function pop(u){window.open(u,'_blank','noopener,noreferrer,width=640,height=640')}
+function onClick(e){
+ var b=e.target.closest('[data-pop]');if(!b||!cur)return;
+ var a=b.dataset.pop,u=url(cur),text=cur.title+' – '+cur.price+(cur.unit||'');
+ if(a==='close')close();
+ else if(a==='open')open(b.dataset.id,'swap');
+ else if(a==='prev')go(-1);else if(a==='next')go(1);
+ else if(a==='dot'){photo=+b.dataset.i;showPhoto();}
+ else if(a==='share'){if(navigator.share)navigator.share({title:cur.title,text:text,url:u}).catch(function(){});else copy(u);}
+ else if(a==='tg')pop('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(text));
+ else if(a==='fb')pop('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u));
+ else if(a==='wa')pop('https://wa.me/?text='+encodeURIComponent(text+' '+u));
+ else if(a==='copy')copy(u);
+ else if(a==='save'){var sv=saved(),i=sv.indexOf(cur.id),on=i<0;if(on)sv.push(cur.id);else sv.splice(i,1);setSaved(sv);b.setAttribute('aria-pressed',on);toast(on?'Saved ♥':'Removed from saved');}
+ else if(a==='contact'){var sc=dlg.querySelector('.pop-scroll'),c=dlg.querySelector('#popContact');sc.scrollTo({top:c.offsetTop-20,behavior:'smooth'});}
+}
+/* any card link opens the popup instead of leaving the page (photo arrows and the heart keep their own job) */
+document.addEventListener('click',function(e){
+ if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ if(e.target.closest('.heart,.pa'))return;
+ var a=e.target.closest('a[href^="/listing/?id="]');if(!a||(dlg&&dlg.contains(a)))return;
+ var id=new URLSearchParams(a.getAttribute('href').split('?')[1]).get('id');
+ if(find(id)){e.preventDefault();open(id,true);}
+});
+window.addEventListener('popstate',function(){
+ var id=new URLSearchParams(location.search).get('l');
+ if(id&&find(id)){if(!cur||cur.id!==id)open(id,false);pushed=true;}
+ else if(dlg&&!dlg.hidden){shut();pushed=false;}
+});
+/* a shared link (?l=ph-1001) opens the popup straight away */
+var first=new URLSearchParams(location.search).get('l');if(first)open(first,false);
+window.PHPopup={open:open,close:close};
+})();
