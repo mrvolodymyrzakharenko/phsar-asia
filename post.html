@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Post an ad – PHSAR.ASIA</title>
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,900&family=Noto+Sans+Khmer:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <form class="form-card" id="postForm">
+    <h1 data-t="Post a free ad|ដាក់ប្រកាសឥតគិតថ្លៃ"></h1>
+    <p class="sub" data-t="Takes about 1 minute.|ចំណាយពេលប្រហែល ១ នាទី។"></p>
+    <div class="alt-post">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.9-1.4-1.5z"/></svg>
+      <span data-t="Faster: just send your photos and price to @PhsarAsiaBot on Telegram.|លឿនជាង៖ ផ្ញើរូបភាព និងតម្លៃទៅ @PhsarAsiaBot នៅលើ Telegram។"></span>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label data-t="1. Category|១. ប្រភេទ"></label><div class="cat-pick" id="catPick"></div></div>
+      <div class="field"><label data-t="2. Photos (up to 10)|២. រូបភាព (រហូតដល់ ១០)"></label>
+        <div class="drop" onclick="document.getElementById('photos').click()"><span data-t="📷 Tap to add photos|📷 ចុចដើម្បីបន្ថែមរូបភាព"></span><input id="photos" type="file" accept="image/*" multiple hidden></div></div>
+      <div class="field"><label for="title" data-t="3. Title|៣. ចំណងជើង"></label><input id="title" required maxlength="90"></div>
+      <div class="row2">
+        <div class="field"><label for="price" data-t="Price (USD)|តម្លៃ (ដុល្លារ)"></label><input id="price" type="number" min="0" required></div>
+        <div class="field"><label for="loc" data-t="Location|ទីតាំង"></label><select id="loc"></select></div>
+      </div>
+      <div class="field"><label for="desc" data-t="Description|ការពិពណ៌នា"></label><textarea id="desc" rows="5"></textarea></div>
+      <div class="field"><label for="phone" data-t="Phone number|លេខទូរស័ព្ទ"></label><input id="phone" type="tel" placeholder="012 345 678"></div>
+      <div class="field"><label data-t="Also publish to|បង្ហោះផងដែរទៅ"></label>
+        <div class="share-to">
+          <label><input type="checkbox" checked> Telegram channel</label>
+          <label><input type="checkbox"> Facebook page</label>
+        </div></div>
+      <button class="btn btn-red" style="justify-content:center;font-size:1.05rem;padding:14px" data-t="Publish ad|បង្ហោះប្រកាស"></button>
+    </div>
+  </form>
+</main>
+<script src="assets/app.js"></script>
+<script>
+  const P = PHSAR;
+  document.getElementById("catPick").innerHTML = P.categories.map((c, i) =>
+    `<input type="radio" name="cat" id="pc${i}" value="${c.id}"${i===0?" checked":""}><label for="pc${i}">${P.icon(c)}${P.t(c.en,c.km)}</label>`).join("");
+  document.getElementById("loc").innerHTML = P.locations.map(l => `<option value="${l.id}">${P.t(l.en,l.km)}</option>`).join("");
+  document.getElementById("photos").onchange = e => {
+    e.target.parentElement.querySelector("span").textContent = "📷 " + e.target.files.length + " " + P.t("photos selected","រូបភាពបានជ្រើស"); };
+  document.getElementById("postForm").onsubmit = e => {
+    e.preventDefault();
+    const t = document.createElement("div"); t.className = "toast";
+    t.textContent = P.t("Prototype: posting will work once accounts & database are connected.","គំរូ៖ ការបង្ហោះនឹងដំណើរការពេលភ្ជាប់គណនី និងមូលដ្ឋានទិន្នន័យ។");
+    document.body.appendChild(t); setTimeout(() => t.remove(), 3000);
+  };
+</script>
+</body>
+</html>

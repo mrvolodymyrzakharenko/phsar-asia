@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ad – PHSAR.ASIA</title>
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,900&family=Noto+Sans+Khmer:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body>
+<main class="wrap" id="page"></main>
+<script src="assets/app.js"></script>
+<script>
+  const P = PHSAR;
+  const l = P.listings.find(x => x.id === +P.qs("id")) || P.listings[0];
+  const c = P.cat(l.cat), loc = P.loc(l.loc);
+  document.title = l.title + " – PHSAR.ASIA";
+  const thumb = cls => `<div class="thumb ${cls||""}" style="--c:${c.color}">${P.icon(c,"thumb-ico")}</div>`;
+  const related = P.listings.filter(x => x.cat === l.cat && x.id !== l.id).slice(0, 4);
+  document.getElementById("page").innerHTML = `
+  <p class="crumbs"><a href="index.html">${P.t("Home","ទំព័រដើម")}</a> › <a href="category.html?c=${c.id}">${P.t(c.en,c.km)}</a> › ${P.t(l.title,l.km)}</p>
+  <div class="detail">
+    <div>
+      <div class="gallery">${thumb()}<div class="thumbs">${thumb()}${thumb()}${thumb()}${thumb()}</div></div>
+      <div class="panel" style="margin-top:14px">
+        <h1>${P.t(l.title,l.km)}</h1>
+        <p class="price">${P.price(l)}</p>
+        <p class="meta" style="justify-content:flex-start;gap:16px"><span>📍 ${P.t(loc.en,loc.km)}</span><span>🕒 ${P.ago(l.ago)}</span><span>${P.srcBadge(l.src,true)}</span></p>
+        <dl class="specs">
+          <dt>${P.t("Category","ប្រភេទ")}</dt><dd>${P.t(c.en,c.km)}</dd>
+          <dt>${P.t("Condition","ស្ថានភាព")}</dt><dd>${P.t("Used – good","ប្រើរួច – ល្អ")}</dd>
+          <dt>${P.t("Ad ID","លេខប្រកាស")}</dt><dd>#${100000 + l.id}</dd>
+          <dt>${P.t("Views","អ្នកមើល")}</dt><dd>${(l.id * 137) % 900 + 120}</dd>
+        </dl>
+        <p class="desc">${P.t("Sample description. The real text will come from the seller – typed on the website or sent to the Telegram bot. Auto-translation Khmer ⇄ English is planned.","ការពិពណ៌នាគំរូ។ អត្ថបទពិតនឹងមកពីអ្នកលក់ – វាយលើវេបសាយ ឬផ្ញើទៅបុត Telegram។")}</p>
+      </div>
+    </div>
+    <aside>
+      <div class="panel">
+        <div class="seller"><div class="avatar">${l.seller[0]}</div>
+          <div><strong>${l.seller}</strong>${l.verified ? `<div class="verified">✔ ${P.t("Verified seller","អ្នកលក់ដែលបានផ្ទៀងផ្ទាត់")}</div>` : ""}
+          <div style="font-size:.78rem;color:var(--muted)">${P.t("Member since 2026","សមាជិកតាំងពី 2026")}</div></div></div>
+        <div class="contact">
+          <a class="btn btn-tg" href="#" onclick="return false">${P.t("Chat on Telegram","ជជែកតាម Telegram")}</a>
+          <a class="btn btn-red" href="#" onclick="this.textContent='012 345 678';return false">📞 ${P.t("Show phone number","បង្ហាញលេខទូរស័ព្ទ")}</a>
+          <a class="btn btn-outline" href="#" onclick="return false">♡ ${P.t("Save ad","រក្សាទុក")}</a>
+        </div>
+        <p class="safety">⚠️ ${P.t("Never pay in advance. Meet in a safe public place.","កុំបង់ប្រាក់មុន។ ជួបគ្នានៅកន្លែងសាធារណៈ។")}</p>
+      </div>
+      <div class="panel"><strong>${P.t("Share","ចែករំលែក")}</strong>
+        <div class="share-to" style="margin-top:10px">${P.srcBadge("telegram",true)}${P.srcBadge("facebook",true)}</div></div>
+    </aside>
+  </div>
+  ${related.length ? `<section class="sec"><div class="sec-head"><h2>${P.t("Similar ads","ប្រកាសស្រដៀងគ្នា")}</h2></div><div class="grid">${related.map(P.card).join("")}</div></section>` : ""}`;
+</script>
+</body>
+</html>
