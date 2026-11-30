@@ -1,0 +1,32 @@
+/* PHSAR.ASIA dropdown picker (owner, 2026-11-30: "minden menü, ami lenyíló, így nyíljon le, ez a szabály").
+   RULE: every dropdown on the site opens as this centred white card over a dimmed page (like yourhome.asia) –
+   small grey title, round × top-right, centred options, the picked one on a pink patch in red. Never a native list
+   that pushes the page down. js/picker.js turns every <select> into this automatically. */
+html.pk-js select:not([multiple]):not([size]){pointer-events:none}
+html.pk-js .sbox .f,html.pk-js .mp-grid label{cursor:pointer}
+html.pk-open{overflow:hidden}
+.pk{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px}
+.pk[hidden]{display:none}
+.pk-back{position:absolute;inset:0;background:rgba(15,23,42,.28);opacity:0;transition:opacity .25s ease}
+.pk-box{position:relative;display:flex;flex-direction:column;width:min(376px,100%);max-height:min(486px,80vh);background:#fff;
+  border-radius:28px;box-shadow:0 30px 80px rgba(15,23,42,.22),0 4px 14px rgba(15,23,42,.08);opacity:0;
+  transform:translateY(14px) scale(.97);transition:opacity .25s ease,transform .3s cubic-bezier(.22,.61,.36,1)}
+.pk.open .pk-back{opacity:1}.pk.open .pk-box{opacity:1;transform:none}
+.pk-head{position:relative;flex:none;padding:24px 64px 12px;text-align:center}
+.pk-title{margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6}
+.pk-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#F1F3F8;color:#0b1d51;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.pk-x:hover{background:#E6E9F1}
+.pk-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;display:block}
+.pk-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:4px 10px 12px;list-style:none;
+  scrollbar-width:thin;scrollbar-color:#B9BFCB transparent}
+.pk-list li{margin:0}
+.pk-opt{display:block;width:100%;padding:15px 14px;border:0;border-radius:14px;background:none;font:inherit;font-size:15px;
+  font-weight:500;letter-spacing:-.02em;color:#0b1d51;text-align:center;cursor:pointer;transition:background .15s,color .15s}
+.pk-opt:hover{background:#F6F8FC;color:#E00025}
+.pk-opt:focus{outline:none}.pk.kb .pk-opt:focus{outline:2px solid #ffc2cb;outline-offset:-2px}
+.pk-opt[aria-selected="true"]{background:#FDE4E7;color:#E00025;font-weight:600}
+.pk-opt:disabled{color:#B9BFCB;cursor:default;background:none}
+.pk-grp{padding:12px 14px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6;text-align:center}
+@media (max-width:520px){.pk-box{max-height:76vh;border-radius:24px}.pk-opt{padding:14px 12px}}
+@media (prefers-reduced-motion:reduce){.pk-back,.pk-box{transition:none}}
