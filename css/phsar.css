@@ -150,3 +150,4 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .ph-cats a.on svg{stroke:#fff}
 .card.ph-chide{display:none!important}
 .ph-empty{margin:6px 0 0;padding:18px;text-align:center;color:#4a5f96;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(15,36,112,.08)}
+.block[hidden],.ph-empty[hidden]{display:none!important}
