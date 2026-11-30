@@ -228,3 +228,8 @@ main .block .bh{margin-bottom:10px}
   -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(var(--hfade,60vw) - 160px),transparent calc(var(--hfade,60vw) - 8px));
           mask-image:linear-gradient(to right,#000 0,#000 calc(var(--hfade,60vw) - 160px),transparent calc(var(--hfade,60vw) - 8px))}
 .hdr>.hdr-in{position:relative;z-index:1}
+
+/* ---- Newest listings row: cards brought in by the side arrows pop up from below with a fade-in ---- */
+@keyframes phUp{from{opacity:0;translate:0 26px}to{opacity:1;translate:none}}
+.ph-scroll>.card.ph-up{animation:phUp .55s cubic-bezier(.2,.7,.2,1) backwards}
+@media (prefers-reduced-motion:reduce){.ph-scroll>.card.ph-up{animation-name:none}}

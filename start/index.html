@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=25">
+<link rel="stylesheet" href="/css/phsar.css?v=26">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -386,9 +386,15 @@ document.addEventListener('click',function(e){
   var h=e.target.closest('.heart');if(h){e.preventDefault();e.stopPropagation();h.classList.toggle('on');return;}
   var s=e.target.closest('[data-sarr]');
   if(s){var r=document.getElementById('newRow'),c=r.querySelector('.card');if(!c)return;
-    var st=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(r).columnGap)||0),per=innerWidth>1100?3:2,
-    i=Math.round(r.scrollLeft/st)+Number(s.dataset.sarr)*per,max=Math.round((r.scrollWidth-r.clientWidth)/st);
-    i=Math.max(0,Math.min(i,max));r.scrollTo({left:i>=max?r.scrollWidth:i*st,behavior:'smooth'});}
+    var st=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(r).columnGap)||0),per=innerWidth>1100?3:(innerWidth>720?2:3),
+    cur=Math.round(r.scrollLeft/st),i=cur+Number(s.dataset.sarr)*per,max=Math.round((r.scrollWidth-r.clientWidth)/st);
+    i=Math.max(0,Math.min(i,max));
+    /* the cards that come into view pop up from below with a fade-in, one after the other (all views) */
+    var cs=r.querySelectorAll(':scope > .card'),vis=Math.ceil(r.clientWidth/st-0.05),k=0;
+    for(var j=i;j<Math.min(i+vis,cs.length);j++){if(j>=cur&&j<cur+vis)continue;
+      (function(el,d){el.classList.remove('ph-up');void el.offsetWidth;el.style.animationDelay=d+'ms';el.classList.add('ph-up');
+        el.addEventListener('animationend',function f(){el.classList.remove('ph-up');el.style.animationDelay='';el.removeEventListener('animationend',f);});})(cs[j],k++*90);}
+    r.scrollTo({left:i>=max?r.scrollWidth:i*st,behavior:'smooth'});}
 },true);
 document.addEventListener('scroll',function(e){var g=e.target;if(!g.classList)return;
   if(g.classList.contains('pg')){var i=idx(g),n=g.children.length,ds=g.parentElement.querySelectorAll('.pdots i'),j=n>1?Math.round(i*(ds.length-1)/(n-1)):0;ds.forEach(function(d,k){d.classList.toggle('on',k===j)});}   /* max 5 dots, even for 20 photos */
