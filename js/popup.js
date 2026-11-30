@@ -86,6 +86,8 @@ function showPhoto(){
  img.alt=cur.title+' – photo '+(photo+1)+' of '+n;
  if(sm)img.src=sm;else img.removeAttribute('src');
  img.classList.add('in');bl.classList.add('in');
+ /* soft fade-in on every photo change (owner, 2026-11-30) */
+ img.classList.remove('fade');bl.classList.remove('fade');void img.offsetWidth;img.classList.add('fade');bl.classList.add('fade');
  bl.style.backgroundImage=sm?'url("'+sm.replace(/"/g,'%22')+'")':'none';
  if(src&&src!==sm){var big=new Image();big.onload=function(){if(showPhoto.t===tok)img.src=src};big.src=src;}
  [].forEach.call(dlg.querySelectorAll('.pop-nav'),function(b){b.hidden=n<2});

@@ -56,9 +56,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* ---- card photo slider (3–4 photos on some listings) ---- */
 .ph-cards .card .ph .pg{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;z-index:0}
 .ph-cards .card .ph .pg::-webkit-scrollbar{display:none}
-/* whole photo, never cropped (owner, 2026-11-30: "full képek, ne vágottak") – the free space is a soft grey */
-.ph-cards .card .ph,.ph-cards .card .ph .pg{background:#EEF1F6!important}
-.ph-cards .card .ph .pg img{position:static!important;flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start}
+/* whole photo, never cropped (owner, 2026-11-30: "full képek, ne vágottak"); the free space shows the same photo blurred,
+   like the listing popup ("a kártya akkor mint a kép") */
+.ph-cards .card .ph,.ph-cards .card .ph .pg{background:#2a2f38!important}
+.ph-cards .card .ph .pg .sl{position:relative;flex:0 0 100%;width:100%;height:100%;overflow:hidden;scroll-snap-align:start}
+.ph-cards .card .ph .pg .sl::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover no-repeat;filter:blur(16px) brightness(.72);transform:scale(1.1)}
+.ph-cards .card .ph .pg img{position:relative!important;inset:auto!important;display:block;width:100%;height:100%;object-fit:contain;animation:phfade .45s ease both}
+@keyframes phfade{from{opacity:0}to{opacity:1}}
 .ph-cards .card:hover .ph .pg img{transform:none}
 .pa{position:absolute;top:50%;z-index:3;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(15,23,42,.25);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s;padding:0}
 .pa svg{width:16px;height:16px;fill:none;stroke:#0f172a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
