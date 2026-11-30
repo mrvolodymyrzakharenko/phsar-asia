@@ -208,3 +208,20 @@ main .block .bh{margin-bottom:10px}
   .card:hover,.card:active{transform:none!important}
   .card:hover .ph img,.card:hover .ph .ygal{transform:none!important}
 }
+
+/* ===== Menu (drawer): 3 buttons per row, bigger words, never scrolls (owner, 2026-11-30) =====
+   Row 6: Blog + "Support 24/7" (2 cells), then "Become a partner" full row, currencies as 6 codes in one row. */
+body .hdr .drawer{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:8px!important;width:480px!important;min-width:0!important;max-width:calc(100vw - 16px)!important;max-height:none!important;height:auto!important;overflow:visible!important}
+body .hdr .drawer>a{font-size:15px!important;font-weight:600!important;padding:12px 6px!important;justify-content:center;text-align:center;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;letter-spacing:-.02em;min-height:46px}
+body .hdr .drawer>.dr-close{font-size:15px!important;padding:10px 12px!important}
+body .hdr .drawer a.dr-support{grid-column:span 2!important}
+body .hdr .drawer a.dr-partner{grid-column:1/-1!important}
+body .hdr .drawer .dr-cur>span{font-size:13px!important}
+body .hdr .drawer .dr-curs{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+body .hdr .drawer .dr-curs button{font-size:14px!important;text-align:center!important;padding:10px 2px!important;font-weight:600}
+body .hdr .drawer .dr-curs button b{margin:0!important}
+body .hdr .drawer .dr-curs button{color:transparent!important;font-size:0!important}
+body .hdr .drawer .dr-curs button b{font-size:14px!important;color:var(--ink)}
+body .hdr .drawer .dr-curs button.on b{color:var(--red)}
+@media (max-width:900px){body .hdr .drawer{left:8px!important;right:8px!important;width:auto!important}}
+@media (max-width:359px){body .hdr .drawer>a{font-size:14px!important;padding:12px 4px!important}}
