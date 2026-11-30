@@ -135,7 +135,7 @@ v.classList.toggle('on',isMap);})();
 </script>
 <script src="/js/listings.js?v=1"></script>
 <script>
-/* Listing page. Opened from the cards on /start (new tab on PC, same tab on phones). */
+/* Listing page. Opened from the cards on /start in the same tab (owner, 2026-11-30: no new tab). */
 (function(){
 var L=window.PH_LISTINGS||[],S=window.PH_SELLERS||{},root=document.getElementById('ld');
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -143,7 +143,6 @@ var BADGE='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><p
 var TG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5zM8.9 13.6l8.6-5.4c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.1-1.4-4.6z"/></svg>';
 var PIN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#4a5f96" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
 var ARR=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
-var DESK=matchMedia('(min-width: 768px) and (hover: hover)').matches;
 var id=new URLSearchParams(location.search).get('id'),l=null;
 L.forEach(function(x){if(x.id===id)l=x});
 if(!l){root.innerHTML='<div class="ld-nf"><h1 class="ld-h1">Listing not found</h1><p>This listing may have been removed. <a href="/start">See all listings</a></p></div>';return;}
@@ -153,7 +152,7 @@ document.body.classList.add('ld-page');
 var catUrl='/'+l.cat.toLowerCase();
 var sim=L.filter(function(x){return x.cat===l.cat&&x.id!==l.id}).concat(L.filter(function(x){return x.cat!==l.cat&&x.id!==l.id})).slice(0,4);
 function card(x){var xs=S[x.seller]||{};
-  return '<a class="card" href="/listing/?id='+x.id+'"'+(DESK?' target="_blank" rel="opener"':'')+'><div class="ph"><div class="pg"><img src="'+esc(x.photos[0].replace('w=1200&h=900','w=600&h=450'))+'" alt="'+esc(x.title)+'" loading="lazy"></div>'+
+  return '<a class="card" href="/listing/?id='+x.id+'"><div class="ph"><div class="pg"><img src="'+esc(x.photos[0].replace('w=1200&h=900','w=600&h=450'))+'" alt="'+esc(x.title)+'" loading="lazy"></div>'+
   '<span class="date">'+esc(x.date)+'</span><span class="tags">'+(x.top?'<span class="tag top">TOP</span>':'')+'</span><div class="pov">'+esc(x.price)+'<small>'+esc(x.unit)+'</small></div></div>'+
   '<div class="cb"><h3 class="ct">'+esc(x.title)+'</h3><div class="loc"><b>●</b> '+esc(x.cat)+' · '+esc(x.area)+'</div></div></a>';}
 root.innerHTML=
@@ -199,8 +198,8 @@ root.addEventListener('click',function(e){
 /* swipe on the big photo */
 var x0=null;img.parentNode.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
 img.parentNode.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
-/* opened in a new tab from the listings: go back to that tab and close this one */
-document.getElementById('ldBack').addEventListener('click',function(e){try{if(window.opener&&!window.opener.closed&&window.opener.location.host===location.host){e.preventDefault();window.opener.focus();window.close();}}catch(err){}});
+/* Back: return to the previous page (keeps the scroll position) when it was on this site, else the start page */
+document.getElementById('ldBack').addEventListener('click',function(e){try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){e.preventDefault();history.back();}}catch(err){}});
 })();
 </script>
 </body>
