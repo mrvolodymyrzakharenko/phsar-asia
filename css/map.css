@@ -3,7 +3,7 @@ body.ph-mapmode main section.block{display:none}            /* map replaces the 
 body.ph-mapmode .ph-hero h1,body.ph-mapmode .ph-hero .km{display:none}
 body.ph-mapmode .hero.ph-hero{padding-top:16px}
 
-.ph-mapv{margin:6px 0 34px}
+.ph-mapv{margin:6px 0 24px;box-sizing:content-box}
 .mv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
 .mv-head h2{margin:0;font-size:20px;font-weight:800;color:var(--blue-d);letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .mv-n{font-size:13px;font-weight:600;color:#5b6b95}
@@ -19,7 +19,7 @@ body.ph-mapmode #phEmpty{display:none}
   padding:12px 18px;border-radius:14px;box-shadow:0 6px 18px rgba(15,36,112,.18)}
 .mv-empty[hidden],.mv-strip[hidden]{display:none}
 .mv-box{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(15,36,112,.16);isolation:isolate;background:#e9eef6}
-.mv-map{height:calc(100vh - 230px);min-height:520px;max-height:820px;z-index:0}
+.mv-map{height:calc(100vh - 300px);z-index:0}  /* exact height set by js/map.js: between header and bottom bar */
 .mv-demo{position:absolute;left:12px;top:12px;z-index:500;background:rgba(255,255,255,.92);color:#5b6b95;font:600 11.5px/1 "Plus Jakarta Sans",sans-serif;
   padding:7px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(15,36,112,.12);pointer-events:none}
 .leaflet-container{font-family:"Plus Jakarta Sans",sans-serif}
@@ -74,7 +74,6 @@ body.ph-mapmode #phEmpty{display:none}
 
 @media (max-width:760px){
   .mv-head h2{font-size:17px}
-  .mv-map{height:68vh;min-height:430px}
   .mv-box{border-radius:16px;margin:0 -8px}
   .mv-card{flex-basis:258px}
   .mv-im{flex-basis:88px;height:84px}

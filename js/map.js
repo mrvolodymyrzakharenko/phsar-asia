@@ -143,6 +143,20 @@ sec.addEventListener('click',function(e){var b=e.target.closest('[data-mvcat]');
 addEventListener('ph-cat',sync);
 filter(active);
 /* the map is laid out after the CSS of the page settles */
-addEventListener('load',function(){map.invalidateSize();filter(active)});
-addEventListener('resize',function(){map.invalidateSize()});
+/* Fit the map between the sticky header and the floating bottom bar, so the card strip is never hidden behind the
+   bottom menu (owner, 2026-11-30). The page also scrolls the map into that window when the map view opens. */
+var box=sec.querySelector('.mv-box'),head=sec.querySelector('.mv-head');
+function gaps(){var h=document.querySelector('.hdr'),b=document.querySelector('.bnav');
+  var top=h?h.getBoundingClientRect().height:0,bot=0;
+  if(b&&getComputedStyle(b).display!=='none'){var t=b.getBoundingClientRect().top,bs=b.querySelector('.bs');   /* the round Search button sticks out above the bar */
+    if(bs)t=Math.min(t,bs.getBoundingClientRect().top);bot=Math.max(0,innerHeight-t);}
+  return {top:top,bot:bot};}
+function fit(){var g=gaps(),hh=head.getBoundingClientRect().height+10;
+  var h=Math.max(380,Math.min(820,innerHeight-g.top-g.bot-hh-24));
+  sec.querySelector('.mv-map').style.height=h+'px';sec.style.paddingBottom=g.bot+'px';
+  sec.style.scrollMarginTop=(g.top+8)+'px';map.invalidateSize();return g;}
+fit();
+addEventListener('load',function(){fit();filter(active);
+  if(!new URLSearchParams(location.search).get('l'))sec.scrollIntoView({block:'start'});});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,120)});
 })();
