@@ -70,9 +70,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 /* ---- second row: scrolls left / right ---- */
 .ph-srow{position:relative}
-.row4.ph-scroll{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 5*14px)/6);gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;padding:10px 20px 44px;margin:-10px -20px -44px;background:none!important}
+.row4.ph-scroll{display:grid;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:calc((100% - 5*14px)/6);gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;padding:10px 20px 44px;margin:-10px -20px -44px;background:none!important}
 .row4.ph-scroll::-webkit-scrollbar{display:none}
-.ph-scroll>.card{scroll-snap-align:start}
+.ph-scroll>.card{scroll-snap-align:start;grid-column:auto!important;grid-row:auto!important;width:auto!important;min-width:0!important}
 .ph-sarr{position:absolute;top:calc(50% - 40px);z-index:6;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.18);display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .2s}
 .ph-sarr svg{width:20px;height:20px;fill:none;stroke:var(--blue-d);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ph-sprev{left:-18px}.ph-snext{right:-18px}
