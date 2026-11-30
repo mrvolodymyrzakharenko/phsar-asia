@@ -111,6 +111,7 @@ var csel=document.querySelector('#sbox select[name="cat"]');
 function sync(){setTimeout(function(){filter(csel?csel.value:new URLSearchParams(location.search).get('cat'))},0)}
 var tiles=document.querySelector('.ph-cats');if(tiles)tiles.addEventListener('click',function(e){if(e.target.closest('a'))sync()});
 if(csel)csel.addEventListener('change',sync);
+addEventListener('ph-cat',sync);
 filter(active);
 /* the map is laid out after the CSS of the page settles */
 addEventListener('load',function(){map.invalidateSize();filter(active)});

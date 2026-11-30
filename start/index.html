@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=1">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=15">
+<link rel="stylesheet" href="/css/phsar.css?v=16">
 <link rel="stylesheet" href="/css/popup.css?v=5">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -451,13 +451,34 @@ document.querySelectorAll('.ph-cards .card').forEach(function(c){
   var l=c.querySelector('.loc');if(!l)return;
   c.dataset.cat=l.textContent.replace('●','').split('·')[0].trim().toLowerCase();});
 cats.querySelectorAll('a').forEach(function(a){a.dataset.cat=a.getAttribute('href').replace(/^\//,'');});
+/* "More" sub-categories (owner, 2026-11-30: the More tile opens a box with the other categories).
+   Later each listing's sub-category comes from Supabase (listings.subcategory); for now a small map by listing id. */
+var SUBS=[['all','All other categories','More','ផ្សេងៗទាំងអស់','M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM16.75 13.5v6.5M13.5 16.75H20'],
+  ['home','Home & Garden','Home','ផ្ទះ និងសួន','M3 11l9-7 9 7M5 9.5V20h14V9.5M12 20v-5M9.5 15.5c0-2 1.2-3.5 2.5-4.5 1.3 1 2.5 2.5 2.5 4.5'],
+  ['kids','Baby & Kids','Kids','ទារក និងកុមារ','M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM7 21v-5a5 5 0 0 1 10 0v5'],
+  ['sports','Sports & Bicycles','Sports','កីឡា និងកង់','M2 17.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M15 17.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M5.5 17.5L9 10h6l3.5 7.5M9 10l3 7.5h1.5L15 10M8 6.5h3'],
+  ['pets','Pets','Pets','សត្វចិញ្ចឹម','M12 13c-3 0-5 2.8-5 5 0 1.4 1 2 2.2 2 1.3 0 1.8-.6 2.8-.6s1.5.6 2.8.6c1.2 0 2.2-.6 2.2-2 0-2.2-2-5-5-5zM4 10.5a1.6 2 0 1 0 3.2 0 1.6 2 0 1 0-3.2 0M16.8 10.5a1.6 2 0 1 0 3.2 0 1.6 2 0 1 0-3.2 0M7.4 6a1.6 2 0 1 0 3.2 0 1.6 2 0 1 0-3.2 0M13.4 6a1.6 2 0 1 0 3.2 0 1.6 2 0 1 0-3.2 0'],
+  ['hobbies','Books & Hobbies','Books','សៀវភៅ','M4 5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h12v-4M8 7h6'],
+  ['beauty','Beauty & Health','Beauty','សម្ផស្ស និងសុខភាព','M9 3h6v4H9zM8 7h8l1 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10zM10 14h4'],
+  ['tools','Tools & Building','Tools','ឧបករណ៍','M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z'],
+  ['food','Food & Drinks','Food','អាហារ និងភេសជ្ជៈ','M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2.5-3 6h3M17 3v18'],
+  ['tickets','Tickets & Vouchers','Tickets','សំបុត្រ','M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 6v12'],
+  ['music','Music & Instruments','Music','តន្ត្រី','M9 18V5l11-2v13M3 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0M14 16a3 3 0 1 0 6 0 3 3 0 1 0-6 0'],
+  ['free','Free stuff','Free','ឥតគិតថ្លៃ','M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zM12 7c1.5-3 5-3.5 5-1.5S14 7 12 7z']];
+var CARD_SUB={'ph-1012':'sports'};
+document.querySelectorAll('.ph-cards .card').forEach(function(c){var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/);if(m&&CARD_SUB[m[1]])c.dataset.sub=CARD_SUB[m[1]];});
+var moreA=cats.querySelector('a[href="/more"]'),moreB=moreA&&moreA.querySelector('b'),sub=new URLSearchParams(location.search).get('sub')||'';
+function subOf(k){for(var i=0;i<SUBS.length;i++)if(SUBS[i][0]===k)return SUBS[i];return null;}
 function apply(cat){
+  if(cat!=='more')sub='';
+  var sk=cat==='more'&&sub&&sub!=='all'?sub:'';
+  if(moreB){var so=sk&&subOf(sk);moreB.textContent=so?so[2]:'More';}
   cats.querySelectorAll('a').forEach(function(a){var on=a.dataset.cat===cat;a.classList.toggle('on',on);a.setAttribute('aria-pressed',on);});
   /* a row with no match for the chosen category is hidden completely (owner, 2026-11-30: no empty
      "No listings" box wasting space); only if every row is empty does one short note appear */
   var total=0,first=null;
   document.querySelectorAll('.ph-cards').forEach(function(row){
-    var n=0;row.querySelectorAll('.card').forEach(function(c){var hide=!!cat&&c.dataset.cat!==cat;c.classList.toggle('ph-chide',hide);if(!hide&&!c.classList.contains('ph-hide'))n++;});
+    var n=0;row.querySelectorAll('.card').forEach(function(c){var hide=(!!cat&&c.dataset.cat!==cat)||(!!sk&&c.dataset.sub!==sk);c.classList.toggle('ph-chide',hide);if(!hide&&!c.classList.contains('ph-hide'))n++;});
     var blk=row.closest('.block');if(blk){blk.hidden=n===0;if(!first)first=blk;}
     total+=n;
     var sr=row.closest('.ph-srow');if(sr){row.scrollLeft=0;sr.classList.add('at-start');sr.classList.toggle('at-end',row.scrollWidth<=row.clientWidth+4);}
@@ -466,13 +487,39 @@ function apply(cat){
   if(!em&&first){em=document.createElement('p');em.id='phEmpty';em.className='ph-empty';first.before(em);}
   if(em){em.hidden=total>0;em.textContent='No listings in this category yet.';}
   if(sel)sel.value=cat||'';
-  var q=new URLSearchParams(location.search);if(cat)q.set('cat',cat);else q.delete('cat');
+  var q=new URLSearchParams(location.search);if(cat)q.set('cat',cat);else q.delete('cat');if(sk)q.set('sub',sk);else q.delete('sub');
   var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
+  dispatchEvent(new Event('ph-cat'));
 }
 var cur=new URLSearchParams(location.search).get('cat')||'';
 cats.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();
+  if(a===moreA){openMore();return;}
   cur=cur===a.dataset.cat?'':a.dataset.cat;apply(cur);});
-if(sel)sel.addEventListener('change',function(){cur=sel.value;apply(cur);});
+/* the More box: same centred card as every picker (css/picker.css .pk), with a grid of category tiles */
+var mc;
+function closeMore(){if(!mc)return;mc.classList.remove('open');document.documentElement.classList.remove('pk-open');
+  setTimeout(function(){if(!mc.classList.contains('open'))mc.hidden=true;},260);if(moreA)moreA.focus({preventScroll:true});}
+function openMore(){
+  if(!mc){mc=document.createElement('div');mc.className='pk ph-mc';mc.hidden=true;
+    mc.innerHTML='<div class="pk-back"></div><div class="pk-box" role="dialog" aria-modal="true" aria-labelledby="mcTitle">'+
+      '<div class="pk-head"><p class="pk-title" id="mcTitle">More categories</p><button type="button" class="pk-x" aria-label="Close">'+
+      '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="mc-grid"></ul>'+
+      '<div class="mc-foot"><button type="button" class="mc-clear">Show all categories</button></div></div>';
+    document.body.appendChild(mc);
+    var ul=mc.querySelector('.mc-grid');
+    SUBS.forEach(function(x){ul.insertAdjacentHTML('beforeend','<li><button type="button" class="mc-t" data-sub="'+x[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+x[4]+'"/></svg><b>'+x[1]+'</b><span lang="km">'+x[3]+'</span></button></li>');});
+    mc.querySelector('.pk-back').addEventListener('click',closeMore);mc.querySelector('.pk-x').addEventListener('click',closeMore);
+    mc.querySelector('.mc-clear').addEventListener('click',function(){cur='';apply(cur);closeMore();});
+    ul.addEventListener('click',function(e){var b=e.target.closest('.mc-t');if(!b)return;sub=b.dataset.sub;cur='more';apply(cur);closeMore();});
+    mc.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closeMore();}});
+  }
+  var on=cur==='more'?(sub||'all'):'';
+  mc.querySelectorAll('.mc-t').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.sub===on);});
+  mc.querySelector('.mc-clear').hidden=!cur;
+  mc.hidden=false;document.documentElement.classList.add('pk-open');
+  requestAnimationFrame(function(){mc.classList.add('open');var f=mc.querySelector('.mc-t[aria-pressed="true"]')||mc.querySelector('.mc-t');f.focus({preventScroll:true});});
+}
+if(sel)sel.addEventListener('change',function(){if(sel.value!==cur)sub='';cur=sel.value;apply(cur);});
 apply(cur);
 })();
 </script>

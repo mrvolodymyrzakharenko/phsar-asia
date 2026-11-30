@@ -152,3 +152,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .card.ph-chide{display:none!important}
 .ph-empty{margin:6px 0 0;padding:18px;text-align:center;color:#4a5f96;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(15,36,112,.08)}
 .block[hidden],.ph-empty[hidden]{display:none!important}
+/* "More" tile box – other categories as a grid of tiles inside the centred picker card */
+.ph-mc .pk-box{width:min(560px,100%);max-height:min(620px,88vh)}
+.mc-grid{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:6px 18px 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mc-t{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 6px 11px;border:1px solid #EEF1F7;border-radius:16px;background:#fff;font:inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.mc-t:hover{background:#F6F8FC;transform:translateY(-1px)}
+.mc-t svg{width:26px;height:26px;fill:none;stroke:#1b3a9e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}
+.mc-t b{font-size:13px;font-weight:700;color:#0b1d51;line-height:1.25}
+.mc-t span{font-family:"Noto Sans Khmer",sans-serif;font-size:11px;color:#4a5f96}
+.mc-t[aria-pressed="true"]{background:#FDE4E7;border-color:#FDE4E7}
+.mc-t[aria-pressed="true"] svg{stroke:#E00025}.mc-t[aria-pressed="true"] b{color:#E00025}
+.mc-t:focus{outline:none}.mc-t:focus-visible{outline:2px solid #ffc2cb;outline-offset:1px}
+.mc-foot{flex:none;padding:6px 18px 18px;text-align:center}
+.mc-foot button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:#1b3a9e;cursor:pointer;padding:8px 14px;border-radius:999px}
+.mc-foot button:hover{background:#F1F3F8}.mc-foot button[hidden]{display:none}
+@media (max-width:520px){.mc-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 12px 8px}}
