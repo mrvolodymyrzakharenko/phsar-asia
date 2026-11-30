@@ -21,6 +21,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* motto: one small line – Khmer first, then English */
 .hero.ph-hero h1.ph-motto{font-size:clamp(8px,2.4vw,17px)!important;line-height:1.5;margin:0 auto 14px;letter-spacing:-.01em;font-weight:700;color:var(--blue-d);white-space:nowrap;display:flex;justify-content:center;align-items:baseline;gap:.4em}
 .ph-motto .km{font-family:"Noto Sans Khmer",sans-serif;font-weight:600;letter-spacing:0}
+.ph-motto .en{font-size:.86em;font-weight:600}
 .ph-motto .sep{color:#9aa6c8;font-weight:400}
 .ph-motto em{font-style:normal;text-decoration:none;color:var(--red)}
 .ph-motto em::after{display:none!important}
