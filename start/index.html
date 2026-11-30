@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=1">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=12">
+<link rel="stylesheet" href="/css/phsar.css?v=13">
 </head>
 <body>
 <header class="hdr">
@@ -427,6 +427,38 @@ document.querySelectorAll('.card[data-seller]').forEach(function(c){
 function applyV(){var on=!!document.querySelector('[data-vonly].on');
   document.querySelectorAll('.card[data-seller]').forEach(function(c){c.classList.toggle('ph-hide',on&&!c.classList.contains('is-verified'))});}
 document.addEventListener('click',function(e){if(e.target.closest('.ph-pchips .chip,#resetBtn'))setTimeout(applyV,0);});
+})();
+</script>
+<script>
+/* Category filter (owner, 2026-11-30): clicking a category tile shows only that category's listings
+   in every listing row; the active tile turns red. Click it again to show everything.
+   Synced with the Category select in the search box and with ?cat= in the URL.
+   Later the category comes from Supabase (listings.category); for now it is read from the card's ".loc" line. */
+(function(){
+var cats=document.querySelector('.ph-cats');if(!cats)return;
+var sel=document.querySelector('#sbox select[name="cat"]');
+document.querySelectorAll('.ph-cards .card').forEach(function(c){
+  var l=c.querySelector('.loc');if(!l)return;
+  c.dataset.cat=l.textContent.replace('●','').split('·')[0].trim().toLowerCase();});
+cats.querySelectorAll('a').forEach(function(a){a.dataset.cat=a.getAttribute('href').replace(/^\//,'');});
+function apply(cat){
+  cats.querySelectorAll('a').forEach(function(a){var on=a.dataset.cat===cat;a.classList.toggle('on',on);a.setAttribute('aria-pressed',on);});
+  document.querySelectorAll('.ph-cards').forEach(function(row){
+    var n=0;row.querySelectorAll('.card').forEach(function(c){var hide=!!cat&&c.dataset.cat!==cat;c.classList.toggle('ph-chide',hide);if(!hide&&!c.classList.contains('ph-hide'))n++;});
+    var blk=row.closest('.block'),em=blk&&blk.querySelector('.ph-empty');
+    if(blk&&!em){em=document.createElement('p');em.className='ph-empty';row.closest('.ph-srow')?row.closest('.ph-srow').after(em):row.after(em);}
+    if(em){em.hidden=n>0;em.textContent='No listings in this category yet.';}
+    var sr=row.closest('.ph-srow');if(sr){row.scrollLeft=0;sr.classList.add('at-start');sr.classList.toggle('at-end',row.scrollWidth<=row.clientWidth+4);}
+  });
+  if(sel)sel.value=cat||'';
+  var q=new URLSearchParams(location.search);if(cat)q.set('cat',cat);else q.delete('cat');
+  var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
+}
+var cur=new URLSearchParams(location.search).get('cat')||'';
+cats.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();
+  cur=cur===a.dataset.cat?'':a.dataset.cat;apply(cur);});
+if(sel)sel.addEventListener('change',function(){cur=sel.value;apply(cur);});
+apply(cur);
 })();
 </script>
 </body>

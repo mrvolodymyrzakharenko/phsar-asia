@@ -139,3 +139,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   .ph-seller .vb>span{display:none}        /* phones: name + blue check only */
   .tag.ph-vtag{padding:3px}.tag.ph-vtag>span{display:none}
 }
+
+/* category filter: active tile is red; hidden cards; empty-row note */
+.ph-cats a.on{background:var(--red);box-shadow:0 6px 18px rgba(227,32,27,.35)}
+.ph-cats a.on b,.ph-cats a.on span{color:#fff}
+.ph-cats a.on svg{stroke:#fff}
+.card.ph-chide{display:none!important}
+.ph-empty{margin:6px 0 0;padding:18px;text-align:center;color:#4a5f96;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(15,36,112,.08)}
