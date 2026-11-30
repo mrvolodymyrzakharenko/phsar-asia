@@ -16,7 +16,8 @@
 <style>
   :root{--blue:#1b3a9e;--blue-deep:#0f2470;--red:#e3201b}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{height:100%}
+  /* reserve scrollbar space so a briefly appearing scrollbar during load can't shift the page sideways */
+  html{height:100%;scrollbar-gutter:stable both-edges}
   body{
     font-family:Montserrat,system-ui,sans-serif;color:var(--blue-deep);text-align:center;
     min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow-x:hidden;
@@ -65,7 +66,7 @@
   .fb:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(24,119,242,.45)}
   .fb svg{width:20px;height:20px;fill:#fff;flex:none}
 
-  footer{position:relative;z-index:1;flex:none;padding:4px 0 clamp(6px,1.4vh,14px);font-size:.75rem;font-weight:600;color:#4a5f96;animation:fadein .9s 1.5s ease-out both}
+  footer{position:relative;z-index:1;flex:none;padding:4px 0 clamp(6px,1.4vh,14px);font-size:.75rem;font-weight:600;color:#4a5f96;animation:fadebg .9s 1.5s ease-out both}
 
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes fadeimg{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
