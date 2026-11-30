@@ -20,6 +20,7 @@ var PT={'Toul Kork':[11.5772,104.8991],'BKK1':[11.5487,104.9236],'Daun Penh':[11
 var SPARE=[[11.5150,104.9350],[11.6300,104.9050],[11.5420,104.8500],[11.5420,104.9550],[11.4980,104.8950],[11.5850,104.9650],
            [11.5100,104.8650],[11.6250,104.8550],[11.5650,104.9450],[11.5880,104.9200],[11.5250,104.8820],[11.5980,104.8930]],sp=0,taken={};
 function pos(l){
+  if(window.PH_POS&&window.PH_POS[l.id])return window.PH_POS[l.id];   /* shared with the listing popup map (js/listings.js) */
   var p=PT[l.area];
   if(!p||taken[p.join(',')])p=SPARE[sp++%SPARE.length];   /* every pin gets its own spot so they don't sit on top of each other */
   taken[p.join(',')]=1;return p;

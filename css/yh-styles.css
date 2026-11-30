@@ -90,7 +90,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #c7d2fe;border-color:v
 #map,.mini-map{height:600px;border-radius:var(--r);box-shadow:var(--shadow);z-index:1}
 .mini-map{height:300px}
 .pick-map{height:320px;border-radius:14px;border:1px solid var(--line);z-index:1}
-.pop{font-family:inherit;min-width:170px}.pop img{width:100%;height:100px;object-fit:cover;border-radius:8px;margin-bottom:6px}.pop b{color:var(--red);font-size:15px}.pop a{color:var(--ink);text-decoration:none;font-weight:700}
+/* PHSAR (2026-11-30): scoped to the old yourhome map bubble – unscoped ".pop" hit the listing popup (photos cut to 100px, dark Telegram label) */
+.leaflet-popup-content .pop{font-family:inherit;min-width:170px}.leaflet-popup-content .pop img{width:100%;height:100px;object-fit:cover;border-radius:8px;margin-bottom:6px}.leaflet-popup-content .pop b{color:var(--red);font-size:15px}.leaflet-popup-content .pop a{color:var(--ink);text-decoration:none;font-weight:700}
 .pin{background:var(--blue);color:#fff;font-weight:800;font-size:12px;padding:4px 8px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25);border:2px solid #fff;transform:translate(-50%,-50%);display:inline-block}
 .pin.top{background:var(--red)}
 .fbar{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:#fff;border-radius:18px;padding:12px;box-shadow:var(--shadow);margin:18px 0}

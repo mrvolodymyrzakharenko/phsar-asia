@@ -676,3 +676,16 @@ window.PH_LISTINGS=[
 ];
 /* sold = how many items the advertiser has sold on PHSAR.ASIA (preview numbers; later counted in Supabase from listings marked sold) */
 window.PH_SELLERS={"s-autopp": {"name": "Phnom Penh Auto", "type": "Shop", "verified": true, "since": "2024", "rating": "4.8 (64)", "sold": 86}, "u-dara": {"name": "Dara S.", "type": "Owner", "verified": true, "since": "2025", "rating": "4.9 (12)", "sold": 7}, "s-mobile": {"name": "Mobile City PP", "type": "Shop", "verified": true, "since": "2024", "rating": "4.7 (88)", "sold": 412}, "u-vannak": {"name": "Vannak", "type": "Owner", "verified": false, "since": "2025", "rating": "4.6 (5)", "sold": 3}, "s-techzone": {"name": "TechZone", "type": "Shop", "verified": true, "since": "2024", "rating": "4.8 (120)", "sold": 238}, "u-sreymom": {"name": "Srey Mom", "type": "Owner", "verified": false, "since": "2026", "rating": "5.0 (2)", "sold": 1}, "a-sreap": {"name": "Angkor Homes", "type": "Agent", "verified": true, "since": "2024", "rating": "4.9 (41)", "sold": 54}, "u-rithy": {"name": "Rithy K.", "type": "Owner", "verified": false, "since": "2025", "rating": "4.7 (9)", "sold": 9}, "s-camera": {"name": "Camera House", "type": "Shop", "verified": true, "since": "2025", "rating": "4.8 (33)", "sold": 131}, "s-kicks": {"name": "Kicks Corner", "type": "Shop", "verified": false, "since": "2025", "rating": "4.5 (17)", "sold": 97}, "u-bopha": {"name": "Bopha", "type": "Owner", "verified": true, "since": "2025", "rating": "5.0 (6)", "sold": 12}, "u-piseth": {"name": "Piseth", "type": "Owner", "verified": false, "since": "2026", "rating": "New", "sold": 0}};
+/* Where each listing sits on the map – PREVIEW (fake) Phnom Penh points per district, shared by Map View (js/map.js) and the
+   map inside the listing popup (js/popup.js), so both show the same spot. Later the real lat/lng comes from Supabase. */
+window.PH_POS=(function(){
+ var PT={'Toul Kork':[11.5772,104.8991],'BKK1':[11.5487,104.9236],'Daun Penh':[11.5702,104.9224],'Sen Sok':[11.6080,104.8700],
+         'Toul Tom Poung':[11.5280,104.9150],'Chroy Changvar':[11.6050,104.9420],'Phnom Penh':[11.5550,104.8850]};
+ var SPARE=[[11.5150,104.9350],[11.6300,104.9050],[11.5420,104.8500],[11.5420,104.9550],[11.4980,104.8950],[11.5850,104.9650],
+            [11.5100,104.8650],[11.6250,104.8550],[11.5650,104.9450],[11.5880,104.9200],[11.5250,104.8820],[11.5980,104.8930]];
+ var sp=0,taken={},out={};
+ (window.PH_LISTINGS||[]).forEach(function(l){var p=PT[l.area];
+  if(!p||taken[p.join(',')])p=SPARE[sp++%SPARE.length];   /* every pin gets its own spot */
+  taken[p.join(',')]=1;out[l.id]=p;});
+ return out;
+})();

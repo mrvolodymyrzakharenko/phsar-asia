@@ -2,7 +2,7 @@
    Any card link to /listing/?id=... opens this popup over the current page; X, Esc, a click on the dark backdrop or the
    browser Back button closes it. The address gets ?l=<id>, so a copied link opens the same popup. Data: js/listings.js. */
 (function(){
-var L=window.PH_LISTINGS||[],S=window.PH_SELLERS||{},dlg=null,cur=null,photo=0,pushed=false,lastFocus=null;
+var L=window.PH_LISTINGS||[],S=window.PH_SELLERS||{},dlg=null,cur=null,photo=0,pushed=false,lastFocus=null,mapOn=false,lmap=null,lmk=null,lcirc=null;
 var I={
  close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
  prev:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -13,6 +13,8 @@ var I={
  wa:'<svg viewBox="0 0 24 24" class="fill"><path d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.7 0 2.2 1 4.2 2.7 5.6l-.7 3.7 3.8-2c.9.3 1.8.4 2.7.4 4.7 0 8.5-3.4 8.5-7.7S16.7 3.5 12 3.5z"/></svg>',
  copy:'<svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>',
  heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke-linejoin="round"/></svg>',
+ map:'<svg viewBox="0 0 24 24"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z" stroke-linejoin="round"/><path d="M9 4v14M15 6v14"/></svg>',
+ photos:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-5-5L7 19" stroke-linejoin="round"/></svg>',
  pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
  badge:'<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
@@ -50,9 +52,13 @@ function build(){
  '<div class="pop-box" role="dialog" aria-modal="true" aria-labelledby="popTitle">'+
   '<div class="pop-gal"><div class="pop-blur"></div><img class="pop-img" alt=""><span class="pop-date"></span>'+
    '<button type="button" class="pop-nav pop-prev" data-pop="prev" aria-label="Previous photo">'+I.prev+'</button>'+
-   '<button type="button" class="pop-nav pop-next" data-pop="next" aria-label="Next photo">'+I.next+'</button><div class="pop-dots"></div></div>'+
+   '<button type="button" class="pop-nav pop-next" data-pop="next" aria-label="Next photo">'+I.next+'</button><div class="pop-dots"></div>'+
+   /* map in place of the photo (owner, 2026-11-30: "váltson át a kép térképre és kell majd vissza gomb") */
+   '<div class="pop-map" aria-label="Map"></div><span class="pop-mnote">Approximate area · preview location</span>'+
+   '<button type="button" class="pop-mback" data-pop="photos">'+I.prev+'<span>Back to photos</span></button></div>'+
   '<div class="pop-side"><div class="pop-scroll"></div>'+
    '<div class="pop-bar"><div><small>Price</small><b class="pr"></b></div><div class="pop-acts">'+
+    '<button type="button" class="pop-mapbtn" data-pop="map" aria-pressed="false" aria-label="Show on map">'+I.map+'<span>Map</span></button>'+
     '<a class="pop-tgo" href="https://t.me/'+TGCH+'" target="_blank" rel="noopener">'+I.tg+'<span>Telegram</span></a>'+
     '<button type="button" class="pop-contact" data-pop="contact">Contact seller</button></div></div>'+
    '<button type="button" class="pop-close" data-pop="close" aria-label="Close">'+I.close+'</button>'+
@@ -67,10 +73,10 @@ function build(){
  document.body.appendChild(dlg);
  dlg.addEventListener('click',onClick);
  var g=dlg.querySelector('.pop-gal'),x0=null;
- g.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+ g.addEventListener('touchstart',function(e){x0=mapOn?null:e.touches[0].clientX},{passive:true});
  g.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
  document.addEventListener('keydown',function(e){if(!dlg||dlg.hidden)return;
-  if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
+  if(e.key==='Escape'){if(mapOn)photos();else close();}else if(mapOn)return;else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
 }
 function showPhoto(){
  /* no dark box + fade-in any more (owner, 2026-11-30: "mobil nézetben bevillan valami"): the card's photo (w=800, already
@@ -89,10 +95,33 @@ function showPhoto(){
 function small(u){return String(u||'').replace('w=1600','w=800')}
 function go(d){var n=(cur&&cur.photos||[]).length;if(n<2)return;photo=(photo+d+n)%n;showPhoto()}
 
+/* ---- map in the photo area ---- */
+function where(l){return (window.PH_POS&&window.PH_POS[l.id])||[11.5640,104.9160]}
+function showMap(){
+ if(!cur)return;var g=dlg.querySelector('.pop-gal'),b=dlg.querySelector('.pop-mapbtn');
+ if(!window.L){window.open('https://www.openstreetmap.org/search?query='+encodeURIComponent(cur.area+', Cambodia'),'_blank','noopener');return}
+ mapOn=true;g.classList.add('mapon');b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Photos';b.firstChild.outerHTML=I.photos;
+ var p=where(cur),LF=window.L;   /* L here = the listings array, Leaflet is window.L */
+ if(!lmap){
+  lmap=LF.map(dlg.querySelector('.pop-map'),{zoomControl:false,attributionControl:true});
+  LF.control.zoom({position:'bottomright'}).addTo(lmap);
+  LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
+   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(lmap);
+ }
+ /* an area circle, not an exact door – the seller's address stays private */
+ if(lcirc)lcirc.remove();if(lmk)lmk.remove();
+ lcirc=LF.circle(p,{radius:450,color:'#e3201b',weight:2,fillColor:'#e3201b',fillOpacity:.12}).addTo(lmap);
+ lmk=LF.marker(p,{icon:LF.divIcon({className:'pop-pinw',iconSize:null,html:'<span class="pop-pin">'+I.pin+'<b>'+esc(cur.area)+'</b></span>'}),keyboard:false}).addTo(lmap);
+ setTimeout(function(){lmap.invalidateSize();lmap.setView(p,15,{animate:false})},0);
+}
+function photos(){
+ mapOn=false;if(!dlg)return;var g=dlg.querySelector('.pop-gal'),b=dlg.querySelector('.pop-mapbtn');
+ g.classList.remove('mapon');b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Map';b.firstChild.outerHTML=I.map;
+}
 function open(id,push){
  var l=find(id);if(!l)return false;
  if(!dlg)build();
- cur=l;photo=0;lastFocus=document.activeElement;
+ cur=l;photo=0;if(push!=='swap')lastFocus=document.activeElement;photos();
  var s=S[l.seller]||{name:'Advertiser',type:'Owner',verified:false,since:'2026',rating:'New'};
  var f=l.specs.slice(0,3),rest=l.specs.slice(3),R=rate(s);
  dlg.querySelector('.pop-date').textContent=l.date;
@@ -155,6 +184,8 @@ function onClick(e){
  if(a==='close')close();
  else if(a==='open')open(b.dataset.id,'swap');
  else if(a==='rev'){var sc2=dlg.querySelector('.pop-scroll'),rv=dlg.querySelector('#popRev');if(rv)sc2.scrollTo({top:rv.offsetTop-20,behavior:'smooth'});}
+ else if(a==='map'){if(mapOn)photos();else showMap();}
+ else if(a==='photos')photos();
  else if(a==='prev')go(-1);else if(a==='next')go(1);
  else if(a==='dot'){photo=+b.dataset.i;showPhoto();}
  else if(a==='share'){if(navigator.share)navigator.share({title:cur.title,text:text,url:u}).catch(function(){});else copy(u);}

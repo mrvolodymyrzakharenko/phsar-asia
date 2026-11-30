@@ -122,6 +122,23 @@ html.pop-on{overflow:hidden}
 .pop-toast{position:absolute;left:50%;bottom:110px;margin:0;padding:10px 18px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:13px;font-weight:700;transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:4}
 .pop-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:1200px){.pop-side{flex-basis:480px}.pop-scroll{padding:36px 88px 24px 30px}}
+/* map in place of the photo (owner, 2026-11-30) – Map button in the price bar, "Back to photos" top-left */
+.pop .pop-tgo{color:#fff}
+.pop-mapbtn{display:inline-flex;align-items:center;gap:7px;height:48px;padding:0 16px;border:1.5px solid #D5DCEA;border-radius:999px;background:#fff;color:#0b1d51;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pop-mapbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.pop-mapbtn:hover{border-color:var(--blue,#1b3a9e);color:var(--blue,#1b3a9e)}
+.pop-mapbtn[aria-pressed=true]{background:#0b1d51;border-color:#0b1d51;color:#fff}
+.pop-map,.pop-mback,.pop-mnote{display:none}
+.pop-gal.mapon .pop-map{display:block;position:absolute;inset:0;z-index:2;background:#e8edf3}
+.pop-gal.mapon .pop-mback{display:inline-flex;position:absolute;left:26px;top:26px;z-index:1001;align-items:center;gap:6px;height:44px;padding:0 18px 0 12px;border:0;border-radius:999px;background:#fff;color:#0b1d51;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.22)}
+.pop-mback svg{width:18px;height:18px}
+.pop-gal.mapon .pop-mnote{display:block;position:absolute;left:26px;bottom:26px;z-index:1001;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#4a5568;font-size:12px;font-weight:600}
+.pop-gal.mapon .pop-date,.pop-gal.mapon .pop-nav,.pop-gal.mapon .pop-dots{display:none}
+.pop-pinw{background:none;border:0}
+.pop-pin{position:relative;display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 8px;border-radius:999px;background:#e3201b;color:#fff;font-size:13px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.28);border:2px solid #fff;transform:translate(-50%,-130%)}
+.pop-pin::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:#e3201b;border-bottom:0}
+.pop-pin svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+.pop-pin b{color:#fff;font-weight:800}
 @media (max-width:900px){
  .pop{padding:0}
  .pop-box{flex-direction:column;width:100%;height:100%;height:100dvh;border-radius:0}
@@ -143,5 +160,8 @@ html.pop-on{overflow:hidden}
  .pop-box{opacity:1;transform:translateY(100%);transition:transform .34s cubic-bezier(.22,.61,.36,1)}
  .pop.open .pop-box{transform:none}
 }
-@media (max-width:600px){.pop-tgo span{display:none}.pop-tgo{padding:0 13px}.pop-facts b{font-size:14px}}
+@media (max-width:900px){.pop-gal.mapon .pop-mback{left:14px;top:14px;height:40px}.pop-gal.mapon .pop-mnote{left:14px;bottom:36px}}
+@media (max-width:600px){.pop-tgo span{display:none}.pop-tgo{padding:0 13px}.pop-mapbtn{padding:0 13px}.pop-acts{gap:6px}.pop-bar{gap:10px}.pop-facts b{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.pop-back,.pop-box,.pop-img,.pop-blur{transition:none}}
+.pop-contact{white-space:nowrap}
+@media (max-width:440px){.pop-mapbtn span{display:none}.pop-mapbtn{padding:0 13px}.pop-contact{padding:0 16px;font-size:14px}}
