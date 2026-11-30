@@ -31,7 +31,7 @@
       <a href="/account" class="rb" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
       <a href="/post" class="btn red hdr-post">+ <span class="mf-l">Post for free</span><span class="mf-s hp-short">Post</span><span class="hp-pf">Post free</span></a>
       <a href="/shops" class="btn ghost hdr-partner hdr-prj">Shops</a>
-      <a href="/partners" class="btn ghost hdr-partner">Become a partner</a>
+      <a href="/search?view=map" class="btn ghost hdr-partner hdr-view" id="viewBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map View</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     </div>
   </div>
@@ -99,7 +99,7 @@
         <label>Seller<select name="by"><option value="">Any</option><option value="owner">Owner</option><option value="shop">Shop</option><option value="agent">Agent</option></select></label>
         <label>Listed within<select name="days"><option value="">Any time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label>
       </div>
-      <div class="ph-pfoot"><div class="vsw" role="group" aria-label="View"><a href="/search" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Listing</span></a><a href="/search?view=map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a></div><button type="button" class="btn ghost sm" id="resetBtn">Reset</button></div>
+      <div class="ph-pfoot"><button type="button" class="btn ghost sm" id="resetBtn">Reset</button></div>
     </div>
   </section>
 
@@ -352,6 +352,17 @@ b.addEventListener('click',function(e){e.stopPropagation();d.hidden=!d.hidden;if
 document.addEventListener('click',function(e){if(!d.hidden&&!d.contains(e.target))d.hidden=true;});
 window.addEventListener('hashchange',function(){d.hidden=true;});
 document.getElementById('drClose').addEventListener('click',function(e){e.stopPropagation();d.hidden=true;});})();
+/* Header view toggle (owner, 2026-11-30): replaces "Become a partner" and the Listing/Map switch that was in More filters.
+   Shows "Map View"; on the map view it turns into "Listing View" and leads back to the listings. Current search filters are kept. */
+(function(){var v=document.getElementById('viewBtn');if(!v)return;
+var q=new URLSearchParams(location.search),isMap=q.get('view')==='map';
+var MAP='<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
+    LIST='<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>';
+if(isMap)q.delete('view');else q.set('view','map');var s=q.toString();
+v.href='/search'+(s?'?'+s:'');
+v.querySelector('svg').innerHTML=isMap?LIST:MAP;
+v.querySelector('span').textContent=isMap?'Listing View':'Map View';
+v.classList.toggle('on',isMap);})();
 </script>
 <script>
 /* card photo slider: arrows + swipe, dots follow; whole-row scroller for "Newest listings" */

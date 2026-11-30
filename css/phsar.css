@@ -114,7 +114,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .ph-pchips .chip::before{display:none!important}
 .ph-hero .ph-pchips .chip.on{background:var(--blue-l)!important;border-color:#c7d2fe!important;color:var(--blue)!important}
 .ph-panel .mp-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
-.ph-pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.ph-pfoot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:14px}
 .ph-pfoot .vsw{margin:0}
 @media (max-width:720px){.ph-hero .ph-pchips .chip{padding:6px 11px!important;font-size:12px!important}.ph-hero .ph-panel{padding:12px!important}}
 
