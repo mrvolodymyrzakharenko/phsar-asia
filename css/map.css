@@ -1,6 +1,6 @@
 /* PHSAR.ASIA Map View – /start/?view=map (js/map.js) */
 body.ph-mapmode main section.block{display:none}            /* map replaces the listing rows */
-body.ph-mapmode .ph-hero h1,body.ph-mapmode .ph-hero .km{display:none}
+/* map view: the motto line (PHSAR.ASIA – Khmer slogan) stays visible, as on the listing view (owner, 2026-11-30) */
 body.ph-mapmode .hero.ph-hero{padding-top:16px}
 
 .ph-mapv{margin:6px 0 24px;box-sizing:content-box}
