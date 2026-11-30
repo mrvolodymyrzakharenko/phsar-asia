@@ -189,3 +189,5 @@ main section.block{margin:18px 0 4px}
 main .block .bh{margin-bottom:10px}
 .ph-more,.ph-srow + .ph-more{margin:12px 0 0}
 @media (max-width:720px){main .row-scroll,main .row4.ph-row6:not(.ph-scroll){gap:14px}}
+/* mobile: gap filter → "Newest listings" = gap heading → first card (10px), no wasted space (owner 2026-11-30) */
+@media (max-width:720px){.hero.ph-hero{padding-bottom:0}.hero.ph-hero + section.block,.hero.ph-hero + .ph-empty[hidden] + section.block{margin-top:10px}}
