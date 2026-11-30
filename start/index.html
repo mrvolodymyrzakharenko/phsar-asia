@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=1">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=5">
+<link rel="stylesheet" href="/css/phsar.css?v=7">
 </head>
 <body>
 <header class="hdr">
@@ -87,127 +87,211 @@
       <div class="f"><label>Category</label><select name="cat" aria-label="Category"><option value="">Any</option><option value="cars">Cars</option><option value="property">Property</option><option value="phones">Phones</option><option value="electronics">Electronics</option><option value="motorbikes">Motorbikes</option><option value="jobs">Jobs</option><option value="services">Services</option><option value="fashion">Fashion</option><option value="furniture">Furniture</option><option value="more">More</option></select></div>
       <div class="f"><label>Condition</label><select name="cond" aria-label="Condition"><option value="">Any</option><option value="new">New</option><option value="used">Used</option></select></div>
       <div class="f"><label>Budget</label><select name="max" aria-label="Budget"><option value="">Any</option><option value="50">≤ $50</option><option value="200">≤ $200</option><option value="500">≤ $500</option><option value="1000">≤ $1,000</option><option value="5000">≤ $5,000</option><option value="20000">≤ $20,000</option></select></div>
-      <div class="sbtns"><a href="/post" class="btn red sb-post">+ Post listing</a><button class="btn blue">Search →</button></div>
+      <div class="sbtns"><button type="button" class="btn sb-post sb-more" id="moreBtn" aria-expanded="false" aria-controls="morePanel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="mf-l">More filters</span><span class="mf-s">Filters</span></button><button class="btn blue">Search →</button></div>
     </form>
-    <div class="chipbox home" id="chipBox">
-      <div class="chips qrow">
-        <button type="button" class="chip">New</button><button type="button" class="chip">Used</button><button type="button" class="chip">With photos</button><button type="button" class="chip q-x">Negotiable</button><button type="button" class="chip q-x">From owner</button>
+    <div class="more-panel ph-panel" id="morePanel" hidden>
+      <div class="chips ph-pchips">
+        <button type="button" class="chip">New</button><button type="button" class="chip">Used</button><button type="button" class="chip">With photos</button><button type="button" class="chip">Negotiable</button><button type="button" class="chip">From owner</button><button type="button" class="chip">Delivery</button>
       </div>
-      <div class="frow"><button type="button" class="chip more"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="mf-l">More filters</span><span class="mf-s">Filters</span></button><div class="vsw" role="group" aria-label="View"><a href="/search" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Listing</span></a><a href="/search?view=map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a></div></div>
+      <div class="mp-grid">
+        <label>Sort by<select name="sort"><option value="">Newest</option><option value="cheap">Cheapest first</option><option value="exp">Most expensive first</option></select></label>
+        <label>Min. price<select name="min"><option value="">Any</option><option value="10">≥ $10</option><option value="100">≥ $100</option><option value="500">≥ $500</option><option value="1000">≥ $1,000</option></select></label>
+        <label>Seller<select name="by"><option value="">Any</option><option value="owner">Owner</option><option value="shop">Shop</option><option value="agent">Agent</option></select></label>
+        <label>Listed within<select name="days"><option value="">Any time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label>
+      </div>
+      <div class="ph-pfoot"><div class="vsw" role="group" aria-label="View"><a href="/search" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Listing</span></a><a href="/search?view=map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a></div><button type="button" class="btn ghost sm" id="resetBtn">Reset</button></div>
     </div>
   </section>
 
   <section class="block">
     <div class="bh"><h2>Recommended for you</h2><a class="more" href="/search?sort=new">See all →</a></div>
-    <div class="row4 ph-row6">
+    <div class="row4 ph-cards ph-row6">
     <a class="card" href="#">
-      <div class="ph"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option" loading="lazy">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=600&h=450&q=70" alt="Ford Mustang 2019, low mileage, full option" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&h=450&q=70" alt="Ford Mustang 2019, low mileage, full option – photo 2" loading="lazy" decoding="async"></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>2</span>
         <span class="date">Today</span>
         <span class="tags"><span class="tag top">TOP</span></span>
         <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
         <div class="pov">$32,500<small></small></div>
-        <span class="ybadges"><span class="yb yb-top">TOP</span><span class="yb yb-beds">Cars</span><span class="yb yb-type">Used</span></span>
-        <span class="ydate">Today</span>
-        <div class="yprice">$32,500</div>
       </div>
       <div class="cb">
         <h3 class="ct">Ford Mustang 2019, low mileage, full option</h3>
         <div class="loc"><b>●</b> Cars · Toul Kork</div>
-        <p class="yname"><span class="yn1">Ford Mustang 2019, low mileage, full option</span></p>
-        <p class="yl1"><b>Cars</b><em>Used</em><b>Owner</b><b>Today</b></p>
-        <div class="yfoot"><p class="ymeta"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="yaddr"><span class="ya1">Phnom Penh,</span> <span class="ya2">Toul Kork</span></span></p>
-        <span class="ylink">Click to view <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div></a>
     <a class="card" href="#">
-      <div class="ph"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=70" alt="Modern 1-bedroom condo for rent in BKK1" loading="lazy">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&h=450&q=70" alt="Modern 1-bedroom condo for rent in BKK1" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&h=450&q=70" alt="Modern 1-bedroom condo for rent in BKK1 – photo 2" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=600&h=450&q=70" alt="Modern 1-bedroom condo for rent in BKK1 – photo 3" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&h=450&q=70" alt="Modern 1-bedroom condo for rent in BKK1 – photo 4" loading="lazy" decoding="async"></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>4</span>
         <span class="date">Today</span>
         <span class="tags"><span class="tag top">TOP</span></span>
         <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
         <div class="pov">$450<small>/month</small></div>
-        <span class="ybadges"><span class="yb yb-top">TOP</span><span class="yb yb-beds">Property</span><span class="yb yb-type">Furnished</span></span>
-        <span class="ydate">Today</span>
-        <div class="yprice">$450<small>/month</small></div>
       </div>
       <div class="cb">
         <h3 class="ct">Modern 1-bedroom condo for rent in BKK1</h3>
         <div class="loc"><b>●</b> Property · BKK1</div>
-        <p class="yname"><span class="yn1">Modern 1-bedroom condo for rent in BKK1</span></p>
-        <p class="yl1"><b>Property</b><em>Furnished</em><b>Agent</b><b>Today</b></p>
-        <div class="yfoot"><p class="ymeta"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="yaddr"><span class="ya1">Phnom Penh,</span> <span class="ya2">BKK1</span></span></p>
-        <span class="ylink">Click to view <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div></a>
     <a class="card" href="#">
-      <div class="ph"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=70" alt="iPhone 15 Pro 256GB, like new, with box" loading="lazy">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&h=450&q=70" alt="iPhone 15 Pro 256GB, like new, with box" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&h=450&q=70" alt="iPhone 15 Pro 256GB, like new, with box – photo 2" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=600&h=450&q=70" alt="iPhone 15 Pro 256GB, like new, with box – photo 3" loading="lazy" decoding="async"></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>3</span>
         <span class="date">Yesterday</span>
         <span class="tags"></span>
         <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
         <div class="pov">$690<small></small></div>
-        <span class="ybadges"><span class="yb yb-beds">Phones</span><span class="yb yb-type">Like new</span></span>
-        <span class="ydate">Yesterday</span>
-        <div class="yprice">$690</div>
       </div>
       <div class="cb">
         <h3 class="ct">iPhone 15 Pro 256GB, like new, with box</h3>
         <div class="loc"><b>●</b> Phones · Daun Penh</div>
-        <p class="yname"><span class="yn1">iPhone 15 Pro 256GB, like new, with box</span></p>
-        <p class="yl1"><b>Phones</b><em>Like new</em><b>Owner</b><b>Yesterday</b></p>
-        <div class="yfoot"><p class="ymeta"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="yaddr"><span class="ya1">Phnom Penh,</span> <span class="ya2">Daun Penh</span></span></p>
-        <span class="ylink">Click to view <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div></a>
     <a class="card" href="#">
-      <div class="ph"><img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=70" alt="Honda motorbike 2021, papers ready, good condition" loading="lazy">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=600&h=450&q=70" alt="Honda motorbike 2021, papers ready, good condition" loading="lazy" decoding="async"></div>
         <span class="date">Yesterday</span>
         <span class="tags"></span>
         <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
         <div class="pov">$2,150<small></small></div>
-        <span class="ybadges"><span class="yb yb-beds">Motorbikes</span><span class="yb yb-type">Used</span></span>
-        <span class="ydate">Yesterday</span>
-        <div class="yprice">$2,150</div>
       </div>
       <div class="cb">
         <h3 class="ct">Honda motorbike 2021, papers ready, good condition</h3>
-        <div class="loc"><b>●</b> Motorbikes · Svay Dangkum</div>
-        <p class="yname"><span class="yn1">Honda motorbike 2021, papers ready, good condition</span></p>
-        <p class="yl1"><b>Motorbikes</b><em>Used</em><b>Owner</b><b>Yesterday</b></p>
-        <div class="yfoot"><p class="ymeta"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="yaddr"><span class="ya1">Siem Reap,</span> <span class="ya2">Svay Dangkum</span></span></p>
-        <span class="ylink">Click to view <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="loc"><b>●</b> Motorbikes · Siem Reap</div>
       </div></a>
     <a class="card" href="#">
-      <div class="ph"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=70" alt="MacBook Air M2 13&quot; 8/256GB, battery 96%" loading="lazy">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&h=450&q=70" alt="MacBook Air M2 13&quot; 8/256GB, battery 96%" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&h=450&q=70" alt="MacBook Air M2 13&quot; 8/256GB, battery 96% – photo 2" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=600&h=450&q=70" alt="MacBook Air M2 13&quot; 8/256GB, battery 96% – photo 3" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=600&h=450&q=70" alt="MacBook Air M2 13&quot; 8/256GB, battery 96% – photo 4" loading="lazy" decoding="async"></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>4</span>
         <span class="date">2 days ago</span>
         <span class="tags"></span>
         <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
         <div class="pov">$820<small></small></div>
-        <span class="ybadges"><span class="yb yb-beds">Electronics</span><span class="yb yb-type">Used</span></span>
-        <span class="ydate">2 days ago</span>
-        <div class="yprice">$820</div>
       </div>
       <div class="cb">
         <h3 class="ct">MacBook Air M2 13&quot; 8/256GB, battery 96%</h3>
         <div class="loc"><b>●</b> Electronics · Sen Sok</div>
-        <p class="yname"><span class="yn1">MacBook Air M2 13&quot; 8/256GB, battery 96%</span></p>
-        <p class="yl1"><b>Electronics</b><em>Used</em><b>Shop</b><b>2 days ago</b></p>
-        <div class="yfoot"><p class="ymeta"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="yaddr"><span class="ya1">Phnom Penh,</span> <span class="ya2">Sen Sok</span></span></p>
-        <span class="ylink">Click to view <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div></a>
     <a class="card" href="#">
-      <div class="ph"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=70" alt="Grey 3-seat fabric sofa, almost new" loading="lazy">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&h=450&q=70" alt="Grey 3-seat fabric sofa, almost new" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=600&h=450&q=70" alt="Grey 3-seat fabric sofa, almost new – photo 2" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&h=450&q=70" alt="Grey 3-seat fabric sofa, almost new – photo 3" loading="lazy" decoding="async"></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>3</span>
         <span class="date">3 days ago</span>
         <span class="tags"></span>
         <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
         <div class="pov">$260<small></small></div>
-        <span class="ybadges"><span class="yb yb-beds">Furniture</span><span class="yb yb-type">Like new</span></span>
-        <span class="ydate">3 days ago</span>
-        <div class="yprice">$260</div>
       </div>
       <div class="cb">
         <h3 class="ct">Grey 3-seat fabric sofa, almost new</h3>
-        <div class="loc"><b>●</b> Furniture · Sangkat 4</div>
-        <p class="yname"><span class="yn1">Grey 3-seat fabric sofa, almost new</span></p>
-        <p class="yl1"><b>Furniture</b><em>Like new</em><b>Owner</b><b>3 days ago</b></p>
-        <div class="yfoot"><p class="ymeta"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="yaddr"><span class="ya1">Sihanoukville,</span> <span class="ya2">Sangkat 4</span></span></p>
-        <span class="ylink">Click to view <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="loc"><b>●</b> Furniture · Sihanoukville</div>
       </div></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="bh"><h2>Newest listings</h2><a class="more" href="/search?sort=new">See all →</a></div>
+    <div class="ph-srow">
+      <button type="button" class="ph-sarr ph-sprev" data-sarr="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="row4 ph-cards ph-scroll" id="newRow">
+      <a class="card" href="#">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&h=450&q=70" alt="Pool villa with 4 bedrooms for rent" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&h=450&q=70" alt="Pool villa with 4 bedrooms for rent – photo 2" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=600&h=450&q=70" alt="Pool villa with 4 bedrooms for rent – photo 3" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=600&h=450&q=70" alt="Pool villa with 4 bedrooms for rent – photo 4" loading="lazy" decoding="async"></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>4</span>
+        <span class="date">Today</span>
+        <span class="tags"><span class="tag top">TOP</span></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
+        <div class="pov">$1,800<small>/month</small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Pool villa with 4 bedrooms for rent</h3>
+        <div class="loc"><b>●</b> Property · Siem Reap</div>
+      </div></a>
+      <a class="card" href="#">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&h=450&q=70" alt="Ducati SuperSport 2020, 8,000 km" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=600&h=450&q=70" alt="Ducati SuperSport 2020, 8,000 km – photo 2" loading="lazy" decoding="async"><img src="https://images.unsplash.com/photo-1558980664-10e7170b5df9?auto=format&fit=crop&w=600&h=450&q=70" alt="Ducati SuperSport 2020, 8,000 km – photo 3" loading="lazy" decoding="async"></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>3</span>
+        <span class="date">Today</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
+        <div class="pov">$9,900<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Ducati SuperSport 2020, 8,000 km</h3>
+        <div class="loc"><b>●</b> Motorbikes · BKK1</div>
+      </div></a>
+      <a class="card" href="#">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&h=450&q=70" alt="Sony mirrorless camera with 2 lenses" loading="lazy" decoding="async"></div>
+        <span class="date">Today</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
+        <div class="pov">$540<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Sony mirrorless camera with 2 lenses</h3>
+        <div class="loc"><b>●</b> Electronics · Toul Tom Poung</div>
+      </div></a>
+      <a class="card" href="#">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=600&h=450&q=70" alt="PlayStation 5 with 2 controllers" loading="lazy" decoding="async"></div>
+        <span class="date">Yesterday</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
+        <div class="pov">$420<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">PlayStation 5 with 2 controllers</h3>
+        <div class="loc"><b>●</b> Electronics · Chroy Changvar</div>
+      </div></a>
+      <a class="card" href="#">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&h=450&q=70" alt="Nike running shoes, size 42, new" loading="lazy" decoding="async"></div>
+        <span class="date">Yesterday</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
+        <div class="pov">$45<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Nike running shoes, size 42, new</h3>
+        <div class="loc"><b>●</b> Fashion · Daun Penh</div>
+      </div></a>
+      <a class="card" href="#">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&h=450&q=70" alt="City bicycle, light aluminium frame" loading="lazy" decoding="async"></div>
+        <span class="date">Yesterday</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
+        <div class="pov">$180<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">City bicycle, light aluminium frame</h3>
+        <div class="loc"><b>●</b> More · Kampot</div>
+      </div></a>
+      <a class="card" href="#">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&h=450&q=70" alt="55&quot; 4K smart TV, 1 year old" loading="lazy" decoding="async"></div>
+        <span class="date">2 days ago</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
+        <div class="pov">$350<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">55&quot; 4K smart TV, 1 year old</h3>
+        <div class="loc"><b>●</b> Electronics · Sen Sok</div>
+      </div></a>
+      <a class="card" href="#">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&h=450&q=70" alt="Wireless headphones, noise cancelling" loading="lazy" decoding="async"></div>
+        <span class="date">2 days ago</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
+        <div class="pov">$65<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Wireless headphones, noise cancelling</h3>
+        <div class="loc"><b>●</b> Electronics · Battambang</div>
+      </div></a>
+      <a class="card" href="#">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&h=450&q=70" alt="Smart watch, white strap, with charger" loading="lazy" decoding="async"></div>
+        <span class="date">3 days ago</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
+        <div class="pov">$90<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Smart watch, white strap, with charger</h3>
+        <div class="loc"><b>●</b> Fashion · Phnom Penh</div>
+      </div></a>
+      <a class="card" href="#">
+      <div class="ph"><div class="pg"><img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=600&h=450&q=70" alt="Classic scooter, fresh paint, papers ready" loading="lazy" decoding="async"></div>
+        <span class="date">3 days ago</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg></button>
+        <div class="pov">$1,350<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Classic scooter, fresh paint, papers ready</h3>
+        <div class="loc"><b>●</b> Motorbikes · Kep</div>
+      </div></a>
+      </div>
+      <button type="button" class="ph-sarr ph-snext" data-sarr="1" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="ph-more"><a class="btn ghost" href="/search">See all listings →</a></div>
   </section>
@@ -268,6 +352,31 @@ b.addEventListener('click',function(e){e.stopPropagation();d.hidden=!d.hidden;if
 document.addEventListener('click',function(e){if(!d.hidden&&!d.contains(e.target))d.hidden=true;});
 window.addEventListener('hashchange',function(){d.hidden=true;});
 document.getElementById('drClose').addEventListener('click',function(e){e.stopPropagation();d.hidden=true;});})();
+</script>
+<script>
+/* card photo slider: arrows + swipe, dots follow; whole-row scroller for "Newest listings" */
+(function(){
+function idx(g){return Math.round(g.scrollLeft/Math.max(1,g.clientWidth))}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('.pa');
+  if(a){e.preventDefault();e.stopPropagation();var g=a.closest('.ph').querySelector('.pg'),n=g.children.length,i=(idx(g)+Number(a.dataset.pa)+n)%n;
+    g.scrollTo({left:g.clientWidth*i,behavior:Math.abs(i-idx(g))>1?'auto':'smooth'});return;}
+  var mb=e.target.closest('#moreBtn');if(mb){var p=document.getElementById('morePanel');p.hidden=!p.hidden;mb.setAttribute('aria-expanded',!p.hidden);mb.classList.toggle('on',!p.hidden);return;}
+  var ch=e.target.closest('.ph-pchips .chip');if(ch){ch.classList.toggle('on');return;}
+  if(e.target.closest('#resetBtn')){document.querySelectorAll('.ph-pchips .chip.on').forEach(function(c){c.classList.remove('on')});document.querySelectorAll('#morePanel select').forEach(function(s){s.selectedIndex=0});return;}
+  var h=e.target.closest('.heart');if(h){e.preventDefault();e.stopPropagation();h.classList.toggle('on');return;}
+  var s=e.target.closest('[data-sarr]');
+  if(s){var r=document.getElementById('newRow'),c=r.querySelector('.card'),step=c?c.getBoundingClientRect().width+14:300;
+    r.scrollBy({left:Number(s.dataset.sarr)*step*(innerWidth>720?2:1),behavior:'smooth'});}
+},true);
+document.addEventListener('scroll',function(e){var g=e.target;if(!g.classList)return;
+  if(g.classList.contains('pg')){var i=idx(g);g.parentElement.querySelectorAll('.pdots i').forEach(function(d,k){d.classList.toggle('on',k===i)});}
+  if(g.id==='newRow')edges();
+},true);
+function edges(){var r=document.getElementById('newRow');if(!r)return;var w=r.parentElement;
+  w.classList.toggle('at-start',r.scrollLeft<4);w.classList.toggle('at-end',r.scrollLeft+r.clientWidth>=r.scrollWidth-4);}
+addEventListener('load',edges);addEventListener('resize',edges);edges();
+})();
 </script>
 </body>
 </html>

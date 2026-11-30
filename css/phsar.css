@@ -39,7 +39,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* 6 listings in ONE row on PC, 3 + 3 on tablets, 1 per row on phones (yourhome rule) */
 .row4.ph-row6{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .ph-row6 .cb{padding:9px 10px 11px}
-.ph-row6 .ct{white-space:normal!important;text-overflow:clip;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.ph-row6 .ct{white-space:normal!important;text-overflow:clip;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:2.6em;max-height:2.6em}
 .ph-row6 .loc{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph-row6 .pov{font-size:15px;left:8px;bottom:8px}
 .ph-row6 .date{font-size:10.5px}
@@ -49,3 +49,70 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 /* search card + filter row as wide as the categories and the 6 cards */
 .ph-hero .sbox,.ph-hero .chipbox.home,.ph-hero #chipBox{max-width:none!important;width:100%}
+
+/* ---- card photo slider (3–4 photos on some listings) ---- */
+.ph-cards .card .ph .pg{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;z-index:0}
+.ph-cards .card .ph .pg::-webkit-scrollbar{display:none}
+.ph-cards .card .ph .pg img{position:static!important;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
+.ph-cards .card:hover .ph .pg img{transform:none}
+.pa{position:absolute;top:50%;z-index:3;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(15,23,42,.25);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s;padding:0}
+.pa svg{width:16px;height:16px;fill:none;stroke:#0f172a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pa-prev{left:8px}.pa-next{right:8px}
+.card:hover .pa{opacity:1}
+@media (hover:none){.pa{opacity:.9;width:26px;height:26px;margin-top:-13px}.pa svg{width:14px;height:14px}}
+.pdots{position:absolute;left:0;right:0;bottom:8px;z-index:3;display:flex;justify-content:center;gap:4px;pointer-events:none}
+.pdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.3);transition:background .2s,transform .2s}
+.pdots i.on{background:#fff;transform:scale(1.2)}
+.pcnt{position:absolute;right:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:3px;background:rgba(15,23,42,.6);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px}
+.pcnt svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2}
+.ph-cards .card .ph .heart,.ph-cards .card .ph .tags,.ph-cards .card .ph .date,.ph-cards .card .ph .pov{z-index:4}
+.ph-cards .card .heart.on svg path{fill:#e3201b;stroke:#e3201b}
+
+/* ---- second row: scrolls left / right ---- */
+.ph-srow{position:relative}
+.row4.ph-scroll{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 5*14px)/6);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 14px;margin:-4px -2px -14px}
+.row4.ph-scroll::-webkit-scrollbar{display:none}
+.ph-scroll>.card{scroll-snap-align:start}
+.ph-sarr{position:absolute;top:calc(50% - 40px);z-index:6;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.18);display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .2s}
+.ph-sarr svg{width:20px;height:20px;fill:none;stroke:var(--blue-d);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ph-sprev{left:-18px}.ph-snext{right:-18px}
+.ph-srow.at-start .ph-sprev,.ph-srow.at-end .ph-snext{opacity:0;pointer-events:none}
+@media (max-width:1100px){.row4.ph-scroll{grid-auto-columns:calc((100% - 2*14px)/3)}}
+
+/* ---- phones: 2 cards side by side, compact (yourhome's phone card hides these – we bring them back) ---- */
+@media (max-width:720px){
+  .row4.ph-row6{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .row4.ph-scroll{grid-auto-columns:calc((100% - 10px)/2.15)!important;gap:10px!important}
+  .ph-sprev{left:-6px}.ph-snext{right:-6px}.ph-sarr{width:34px;height:34px}
+  .ph-cards .card .pov,.ph-cards .card .date,.ph-cards .card .tags,.ph-cards .card:not([href="#/post"]) .ct,.ph-cards .card:not([href="#/post"]) .loc{display:block!important}
+  .ph-cards .card .tags{display:flex!important}
+  .ph-cards .card{border-radius:16px!important}
+  .ph-cards .card .ph{aspect-ratio:1/1!important;border-radius:16px 16px 0 0!important}
+  .ph-cards .card .cb{padding:8px 9px 10px!important}
+  .ph-cards .card .ct{font-size:12.5px!important;line-height:1.3!important;margin:0 0 3px!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:2.6em;max-height:2.6em}
+  .ph-cards .card .loc{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ph-cards .card .pov{font-size:13px!important;left:7px!important;bottom:7px!important;padding:3px 8px!important}
+  .ph-cards .card .pov small{font-size:10px}
+  .ph-cards .card .date{font-size:10px!important;top:7px!important;left:7px!important}
+  .ph-cards .card .tags{top:7px!important;right:40px!important}
+  .ph-cards .card .heart{width:28px!important;height:28px!important;top:6px!important;right:6px!important}
+  .ph-cards .card .heart svg{width:15px;height:13px}
+  .ph-cards .pdots{bottom:auto;top:auto;bottom:36px}
+  .ph-cards .pcnt{display:none}
+}
+
+/* ---- More filters button (replaces + Post listing) and its panel ---- */
+.sbtns .sb-more{color:var(--blue-d)!important;gap:7px}
+.sbtns .sb-more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sbtns .sb-more.on{background:var(--blue-l)!important}
+.sbtns .sb-more:hover{background:#f1f5ff!important}
+.ph-hero .ph-panel{text-align:left;background:#fff!important;box-shadow:var(--shadow)!important;border:0!important;border-radius:20px!important;padding:16px!important;margin:12px 0 0!important}
+.ph-panel[hidden]{display:none}
+.ph-hero .ph-pchips{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:8px!important;margin:0 0 14px!important;overflow:visible!important}
+.ph-hero .ph-pchips .chip{border:1px solid var(--line)!important;background:#fff!important;border-radius:99px!important;padding:7px 14px!important;font-size:13px!important;font-weight:600;color:var(--ink)!important;cursor:pointer;margin:0!important}
+.ph-pchips .chip::before{display:none!important}
+.ph-hero .ph-pchips .chip.on{background:var(--blue-l)!important;border-color:#c7d2fe!important;color:var(--blue)!important}
+.ph-panel .mp-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.ph-pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.ph-pfoot .vsw{margin:0}
+@media (max-width:720px){.ph-hero .ph-pchips .chip{padding:6px 11px!important;font-size:12px!important}.ph-hero .ph-panel{padding:12px!important}}
