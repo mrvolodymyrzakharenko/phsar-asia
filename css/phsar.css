@@ -265,3 +265,6 @@ main .block .bh{margin-bottom:10px}
   .ph-seeall:hover .sa-stack img:nth-child(4){transform:rotate(-10deg) translate(3px,3px)}
 }
 @media (max-width:720px){.ph-seeall .sa-stack{aspect-ratio:.78}.ph-seeall .sa-stack img{width:68%}.ph-seeall .sa-t{font-size:15px}}
+/* Footer logo: the cart, then "PHSAR.ASIA" in plain thin letters, not italic (owner, 2026-12-01) */
+.yft-logo.ph-logo img.ph-lc{width:60px;height:46px}
+.yft-logo.ph-logo b{display:inline!important;font-family:"Plus Jakarta Sans",Montserrat,sans-serif;font-weight:300;font-style:normal;font-size:22px;letter-spacing:.02em}
