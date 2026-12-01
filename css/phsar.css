@@ -247,3 +247,19 @@ main .block .bh{margin-bottom:10px}
 .hero.ph-hero h1.ph-motto{align-items:center!important}
 .ph-motto .ph-mlogo img{height:1.6em}
 .ph-motto .km{line-height:1.3}
+
+/* ---- Newest listings: "See all" card at the end of the row (three stacked, tilted photos) ---- */
+.ph-scroll>.ph-seeall{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff;border-radius:24px;box-shadow:0 10px 30px -6px rgba(15,23,42,.12),0 4px 10px -4px rgba(15,23,42,.06);text-decoration:none;color:#0f172a;min-height:100%;padding:20px 10px;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s}
+.ph-seeall .sa-stack{position:relative;width:118px;height:96px}
+.ph-seeall .sa-stack img{position:absolute;width:72px;height:72px;object-fit:cover;border-radius:12px;border:3px solid #fff;background:#e5e7eb;box-shadow:0 6px 16px rgba(15,23,42,.22);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.ph-seeall .sa-stack img:nth-child(1){left:22px;top:0;transform:rotate(-4deg)}
+.ph-seeall .sa-stack img:nth-child(2){right:0;top:12px;transform:rotate(7deg)}
+.ph-seeall .sa-stack img:nth-child(3){left:0;top:22px;transform:rotate(-9deg);z-index:2}
+.ph-seeall .sa-t{font-weight:800;font-size:16px}
+@media (hover:hover){
+  .ph-seeall:hover{box-shadow:0 16px 36px -8px rgba(15,23,42,.2)}
+  .ph-seeall:hover .sa-stack img:nth-child(1){transform:rotate(-6deg) translateY(-4px)}
+  .ph-seeall:hover .sa-stack img:nth-child(2){transform:rotate(11deg) translateX(4px)}
+  .ph-seeall:hover .sa-stack img:nth-child(3){transform:rotate(-13deg) translateX(-4px)}
+}
+@media (max-width:720px){.ph-seeall .sa-stack{transform:scale(.9)}.ph-seeall .sa-t{font-size:15px}}
