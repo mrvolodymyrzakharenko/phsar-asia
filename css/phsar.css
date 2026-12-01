@@ -243,3 +243,7 @@ main .block .bh{margin-bottom:10px}
 .ph-motto .ph-mlogo{display:inline-flex;align-self:center;flex:none}
 .ph-motto .ph-mlogo img{display:block;height:2.1em;width:auto}
 .hdr .hdr-r{margin-left:auto}
+/* motto: PHSAR.ASIA text removed, smaller cart, cart and Khmer slogan centred on one line (owner, 2026-12-01) */
+.hero.ph-hero h1.ph-motto{align-items:center!important}
+.ph-motto .ph-mlogo img{height:1.6em}
+.ph-motto .km{line-height:1.3}
