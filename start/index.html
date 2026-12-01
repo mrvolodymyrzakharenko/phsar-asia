@@ -24,7 +24,6 @@
 <body>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a href="/" class="ph-logo" aria-label="PHSAR.ASIA – home"><img class="ph-lc" src="/logo-cart.webp" width="60" height="46" alt="PHSAR.ASIA"></a>
     <div class="hdr-r">
       <select id="lang" hidden aria-hidden="true" tabindex="-1">
         <option value="en">EN</option><option value="km">KM</option><option value="zh">ZH</option><option value="fr">FR</option><option value="ja">JA</option><option value="ru">RU</option><option value="vi">VI</option><option value="ko">KO</option>
@@ -67,7 +66,7 @@
 
 <main id="app"><div class="wrap">
   <section class="hero ph-hero">
-    <h1 class="ph-motto"><span class="en"><i>PHSAR</i><em>.ASIA</em></span><span class="sep" aria-hidden="true">–</span><span class="km" lang="km">ទិញ និងលក់គ្រប់យ៉ាង នៅកម្ពុជា</span></h1>
+    <h1 class="ph-motto"><a href="/" class="ph-mlogo" aria-label="PHSAR.ASIA – home"><img src="/logo-cart.webp" width="42" height="32" alt="PHSAR.ASIA"></a><span class="en"><i>PHSAR</i><em>.ASIA</em></span><span class="sep" aria-hidden="true">–</span><span class="km" lang="km">ទិញ និងលក់គ្រប់យ៉ាង នៅកម្ពុជា</span></h1>
 
     <ul class="ph-cats" aria-label="Categories">
       <li><a href="/cars"><svg viewBox="0 0 24 24" stroke="#1b3a9e" aria-hidden="true"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v5H4zM6 16v2M18 16v2"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><b>Cars</b><span lang="km">ឡាន</span></a></li>
@@ -548,7 +547,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden&&
 </script>
 <script src="/js/picker.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
-(function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;if(s>w){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important')}}fit();if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
+(function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
 <script>/* currency: header button (phones), drawer buttons and #cur stay in sync; remembered per browser */
 (function(){var sel=document.getElementById('cur'),btn=document.getElementById('curBtn');if(!sel)return;
 function show(v){if(btn)btn.querySelector('.lcd').textContent=v;[].forEach.call(document.querySelectorAll('[data-cur]'),function(b){b.classList.toggle('on',b.dataset.cur===v)});try{localStorage.setItem('phCur',v)}catch(e){}}

@@ -238,3 +238,8 @@ main .block .bh{margin-bottom:10px}
 .ph-logo img.ph-lc{display:block;width:60px;height:46px;object-fit:contain;flex:none;border-radius:0;box-shadow:none;background:none}
 @media (max-width:760px){.ph-logo img.ph-lc{width:52px;height:40px}}
 @media (max-width:500px){.ph-logo img.ph-lc{width:42px;height:32px}}
+
+/* Logo moved out of the header into the motto line: logo, then "PHSAR.ASIA – slogan"; account icon takes its place in the header (owner, 2026-12-01) */
+.ph-motto .ph-mlogo{display:inline-flex;align-self:center;flex:none}
+.ph-motto .ph-mlogo img{display:block;height:2.1em;width:auto}
+.hdr .hdr-r{margin-left:auto}

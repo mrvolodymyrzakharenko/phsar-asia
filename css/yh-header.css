@@ -186,4 +186,3 @@ body .hdr .drawer .dr-curs button{padding-left:10px!important;padding-right:10px
 @media (max-width:500px){body .hdr .hdr-r{gap:3px!important}}
 @media (max-width:379px){body .hdr .hdr-r{gap:2px!important}}
 @media (max-width:339px){body .hdr .drawer .dr-curs button{padding-left:8px!important;padding-right:8px!important}}
-@media (max-width:429px){.hdr-r a.rb[aria-label="Account"]{display:none!important}}
