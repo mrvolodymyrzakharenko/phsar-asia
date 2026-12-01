@@ -78,7 +78,7 @@ a.card[href="#/post"] .ph{background:#fff0f2!important}
   .hdr .hdr-r{flex:1 1 auto!important;min-width:0;margin-left:4px!important}
   .hdr .hdr-r .menu-btn{flex:1 1 auto!important;min-width:58px;justify-content:center;padding:8px 12px!important;gap:0!important;border-color:#d9dee8}
   .hdr .hdr-r .menu-btn svg{display:none!important}
-  .hdr-r a.rb[aria-label="Account"]{display:none!important}   /* account = bottom menu on phones (the old #/account selector missed the clean /account link) */
+  /* account icon back on phones (owner, 2026-12-01) – only from 430px, below that it would slide onto the logo */
   body .hdr .hdr-r .menu-btn span{display:inline!important;font-size:13px!important;font-weight:600!important;letter-spacing:-.01em}
 }
 /* Menu list: "Become a partner" spans both columns as the LAST row – never cut off with "…" (owner, 2026-11-25) */
@@ -186,3 +186,4 @@ body .hdr .drawer .dr-curs button{padding-left:10px!important;padding-right:10px
 @media (max-width:500px){body .hdr .hdr-r{gap:3px!important}}
 @media (max-width:379px){body .hdr .hdr-r{gap:2px!important}}
 @media (max-width:339px){body .hdr .drawer .dr-curs button{padding-left:8px!important;padding-right:8px!important}}
+@media (max-width:429px){.hdr-r a.rb[aria-label="Account"]{display:none!important}}

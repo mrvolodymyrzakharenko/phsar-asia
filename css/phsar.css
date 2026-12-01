@@ -233,3 +233,8 @@ main .block .bh{margin-bottom:10px}
 @keyframes phUp{from{opacity:0;translate:0 26px}to{opacity:1;translate:none}}
 .ph-scroll>.card.ph-up{animation:phUp .55s cubic-bezier(.2,.7,.2,1) backwards}
 @media (prefers-reduced-motion:reduce){.ph-scroll>.card.ph-up{animation-name:none}}
+
+/* Header logo: owner's cart logo (Angkor Wat in the cart, flag colours) – replaces the flag-coloured Angkor Wat (owner, 2026-12-01) */
+.ph-logo img.ph-lc{display:block;width:60px;height:46px;object-fit:contain;flex:none;border-radius:0;box-shadow:none;background:none}
+@media (max-width:760px){.ph-logo img.ph-lc{width:52px;height:40px}}
+@media (max-width:500px){.ph-logo img.ph-lc{width:42px;height:32px}}
