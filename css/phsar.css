@@ -318,17 +318,17 @@ main .block .bh{margin-bottom:10px}
   .ph-sub .ps-l span{font-size:10px;font-weight:700;color:var(--blue-d);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
   .ph-sub .ps-l.on{box-shadow:inset 0 0 0 2px var(--red),0 3px 10px rgba(15,36,112,.10)}
   .ph-sub .ps-l.on span{color:var(--red)}
-  /* Cars (owner, 2026-12-02): type buttons and brand tiles have the same corner rounding as the category tiles */
-  .ph-sub[data-cat="cars"] .ps-t,.ph-sub .ps-l{border-radius:14px}
+  /* Cars and Phones (owner, 2026-12-02): type buttons and brand tiles have the same corner rounding as the category tiles */
+  .ph-sub[data-cat="cars"] .ps-t,.ph-sub[data-cat="phones"] .ps-t,.ph-sub .ps-l{border-radius:14px}
   /* Cars (owner, 2026-12-02): no red glow under the chosen type; shadows are never cut off (rows get room below and
      overlap the next row/section with negative margins), and the listings start closer under the brand tiles */
-  .ph-sub[data-cat="cars"] .ps-t.on{box-shadow:0 3px 10px rgba(15,36,112,.10)}
-  .ph-sub[data-cat="cars"] .ps-types{padding-bottom:22px}
+  .ph-sub[data-cat="cars"] .ps-t.on,.ph-sub[data-cat="phones"] .ps-t.on{box-shadow:0 3px 10px rgba(15,36,112,.10)}
+  .ph-sub[data-cat="cars"] .ps-types,.ph-sub[data-cat="phones"] .ps-types{padding-bottom:22px}
   .ph-sub.ps-logos .ps-brands{padding-bottom:30px}
-  .ph-hero.ph-cars .ph-sub[data-cat="cars"]{margin-bottom:-16px}
-  .ph-hero.ph-cars + .ph-empty{margin-top:16px}   /* "No listings" note: same 14px gap under the tiles as in the other categories */
+  .ph-hero.ph-cars .ph-sub[data-cat="cars"],.ph-hero.ph-phones .ph-sub[data-cat="phones"]{margin-bottom:-16px}
+  .ph-hero.ph-cars + .ph-empty,.ph-hero.ph-phones + .ph-empty{margin-top:16px}   /* "No listings" note: same 14px gap under the tiles as in the other categories */
 }
-@media (max-width:560px){.ph-sub[data-cat="cars"] .ps-t,.ph-sub .ps-l{border-radius:12px}}
+@media (max-width:560px){.ph-sub[data-cat="cars"] .ps-t,.ph-sub[data-cat="phones"] .ps-t,.ph-sub .ps-l{border-radius:12px}}
 /* Category rows (owner, 2026-12-02): no visible band and no cut-off colours – every swipe row has room for the
    tiles' shadows/glow inside it (extra padding), taken back with negative margins so the spacing stays the same */
 @keyframes phsub{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}

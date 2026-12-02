@@ -585,19 +585,24 @@ if(!done){t0=setTimeout(function(){nudge();t1=setInterval(nudge,4000)},3000);
 /* Category sub-rows on mobile (owner, 2026-12-02): tapping Phones or Cars swaps the search box for two thin rows:
    type and brand. Phones: brand chips; the brand row changes with the type (Accessories -> kinds, SIM -> operators).
    Cars (owner, 2026-12-02): types as on Khmer24's Cars & Vehicles; brands as rounded square logo tiles like the category tiles.
+   Phones (owner, 2026-12-02): same as Cars – brand logos in rounded square tiles, same corner rounding and layout.
    Later type/brand come from Supabase (listings.subcategory / listings.brand); for now read from the card title. */
 (function(){
 var hero=document.querySelector('.ph-hero'),wrap=document.querySelector('.ph-cwrap');if(!hero||!wrap)return;
 var CONF={
- phones:{label:'Phone categories',
+ phones:{label:'Phone categories',logos:true,
+  ICON:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
   TYPES:[['all','All phones'],['smartphones','Smartphones'],['tablets','Tablets'],['watches','Smartwatches'],['accessories','Accessories'],['parts','Parts & repair'],['keypad','Keypad phones'],['sim','SIM & numbers']],
-  BRANDS:['Apple','Samsung','OPPO','vivo','Xiaomi','Huawei','Realme','Honor','Google','OnePlus','Tecno','Other'],
+  /* [name, logo file in /img/brands/] (owner, 2026-12-02: logo tiles like Cars) */
+  BRANDS:[['Apple','apple'],['Samsung','samsung'],['OPPO','oppo'],['vivo','vivo'],['Xiaomi','xiaomi'],['Huawei','huawei'],['Realme','realme'],
+   ['Honor','honor'],['Google','google'],['OnePlus','oneplus'],['Tecno','tecno'],['Other','']],
   SECOND:{accessories:['Cases & screen','Chargers & cables','Power banks','Earphones'],sim:['Smart','Cellcard','Metfone']},
   TRX:[['tablets',/ipad|tablet|galaxy tab|\btab\b/],['watches',/watch/],['accessories',/case|cover|charger|cable|power ?bank|earphone|earbud|airpods|screen protector|glass/],
    ['parts',/repair|screen replacement|battery replacement|\bparts?\b/],['keypad',/keypad|nokia 1|feature phone/],['sim',/\bsim\b|number|lucky/],['smartphones',/./]],
   BRX:{Apple:/iphone|ipad|apple|airpods/,Samsung:/samsung|galaxy/,OPPO:/oppo/,vivo:/vivo/,Xiaomi:/xiaomi|redmi|poco/,Huawei:/huawei/,Realme:/realme/,Honor:/honor/,Google:/pixel|google/,OnePlus:/oneplus/,Tecno:/tecno/},
   SRX:{'Cases & screen':/case|cover|screen protector|glass/,'Chargers & cables':/charger|cable/,'Power banks':/power ?bank/,'Earphones':/earphone|earbud|airpods|headphone/,Smart:/smart/,Cellcard:/cellcard/,Metfone:/metfone/}},
  cars:{label:'Car categories',logos:true,
+  ICON:'<path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v5H4zM6 16v2M18 16v2"/>',
   TYPES:[['all','All cars'],['sale','Cars for sale'],['rent','For rent'],['trucks','Vans & trucks'],['tuktuk','Tuk tuk & remork'],['parts','Parts & accessories'],['repair','Repair & service'],['finance','Finance & insurance']],
   /* [name, logo file in /img/brands/] – most listed brands in Cambodia first */
   BRANDS:[['Toyota','toyota'],['Lexus','lexus'],['Ford','ford'],['Hyundai','hyundai'],['Kia','kia'],['Land Rover','land-rover'],['Mercedes-Benz','mercedes-benz'],['BMW','bmw'],
@@ -630,7 +635,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   function tile(n,f){return '<button type="button" class="ps-l" data-b="'+(n==='All brands'?'':n)+'">'+
     (f?'<img src="/img/brands/'+f+'.webp" alt="" width="56" height="36" loading="lazy" decoding="async">':
      n==='All brands'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>':
-     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v5H4zM6 16v2M18 16v2"/></svg>')+
+     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg>')+
     '<span>'+n+'</span></button>';}
   function brands(){var sec=C.SECOND[st.t],list=sec||C.BRANDS;brow.hidden=!!sec&&!sec.length;
     if(C.logos&&!sec)brow.innerHTML=tile('All brands','')+list.map(function(x){return tile(x[0],x[1]);}).join('');
