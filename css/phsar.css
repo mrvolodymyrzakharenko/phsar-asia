@@ -368,6 +368,11 @@ main .block .bh{margin-bottom:10px}
   .ph-sub[data-cat] .ps-brands{margin-top:-14px}
   .ph-hero.ph-cars .ph-sub[data-cat="cars"],.ph-hero.ph-phones .ph-sub[data-cat="phones"],.ph-hero.ph-property .ph-sub[data-cat="property"]{margin-bottom:20px}
 }
+@media (min-width:821px) and (max-width:1100px){   /* tablet (owner, 2026-12-02): whole labels on the narrower tiles, e.g. Apartments, Commercial */
+  .ph-sub[data-cat] .ps-l{padding-left:1px;padding-right:1px}
+  .ph-sub[data-cat] .ps-l span{font-size:10.5px;letter-spacing:-.2px}
+  .ph-sub[data-cat] .ps-back small{font-size:9.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
 @media (max-width:560px){
   .ph-sub[data-cat="cars"] .ps-l>svg,.ph-sub[data-cat="phones"] .ps-l>svg,.ph-sub[data-cat="property"] .ps-l>svg{width:21.2px;height:21.2px}
   .ph-sub[data-cat="cars"] .ps-l span,.ph-sub[data-cat="phones"] .ps-l span,.ph-sub[data-cat="property"] .ps-l span{font-size:10.3px}
