@@ -23,7 +23,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 .hero.ph-hero{padding:22px 0 8px}
 /* motto: one small line – Khmer first, then English */
 .hero.ph-hero h1.ph-motto{font-size:clamp(8px,2.4vw,17px)!important;line-height:1.5;margin:0 auto 14px;letter-spacing:-.01em;font-weight:700;color:var(--blue-d);white-space:nowrap;display:flex;justify-content:center;align-items:baseline;gap:.4em}
-.ph-motto .km{font-family:"Noto Sans Khmer",sans-serif;font-weight:600;letter-spacing:0}
+.ph-motto .ms{font-weight:700;letter-spacing:-.01em}
 .ph-motto .en{font-size:.92em;font-weight:800;letter-spacing:-.01em}
 .ph-motto .sep{color:#9aa6c8;font-weight:400}
 .hero .ph-motto i{font-style:normal;color:var(--blue-d)}
@@ -259,7 +259,7 @@ main .block .bh{margin-bottom:10px}
 /* motto: PHSAR.ASIA text removed, smaller cart, cart and Khmer slogan centred on one line (owner, 2026-12-01) */
 .hero.ph-hero h1.ph-motto{align-items:center!important}
 .ph-motto .ph-mlogo img{height:1.6em}
-.ph-motto .km{line-height:1.3}
+.ph-motto .ms{line-height:1.3}
 
 /* ---- Newest listings: "See all" card at the end of the row (four big, scattered, tilted photos) ---- */
 .ph-scroll>.ph-seeall{scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;background:#fff;border-radius:24px;box-shadow:0 10px 30px -6px rgba(15,23,42,.12),0 4px 10px -4px rgba(15,23,42,.06);text-decoration:none;color:#0f172a;min-height:100%;padding:14px 10px 16px;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s}
@@ -479,10 +479,7 @@ main .block .bh{margin-bottom:10px}
   .ps-mf .ps-c{font-size:12.5px;padding:9px 4px;border-radius:12px}
   .ps-mf .mf-foot{padding:10px 14px 14px}
 }
-/* ---- Category tiles, simpler: one language at a time, one colour ---- */
-html:not([lang="km"]) .ph-cats a>span[lang="km"]{display:none}
-html[lang="km"] .ph-cats a>b{display:none}
-html[lang="km"] .ph-cats a>span[lang="km"]{font-size:12px;color:var(--blue-d);font-weight:600}
+/* ---- Category tiles, simpler: English only, one colour ---- */
 .ph-cats svg{stroke:var(--blue-d)!important;width:20px!important;height:20px!important;padding:8px;border-radius:50%;background:#eaf0ff;box-sizing:content-box;margin-bottom:5px}
 .ph-cats a{padding-top:10px!important;padding-bottom:9px!important}
 .ph-cats b{font-size:12.5px!important;font-weight:650}
