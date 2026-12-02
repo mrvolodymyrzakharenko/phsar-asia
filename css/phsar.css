@@ -429,6 +429,7 @@ main .block .bh{margin-bottom:10px}
   .ph-sub[data-cat="property"] .ps-types>button{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;text-align:center;justify-content:center}
   .ph-sub[data-cat="property"] .ps-mfb{gap:4px}
   .ph-sub .ps-mfb em{display:none}
+  .ph-sub .ps-mfb span{display:inline-block}.ph-sub .ps-mfb span::first-letter{text-transform:uppercase}
 }
 @media (max-width:400px){.ph-sub[data-cat="property"] .ps-types>button{font-size:12px}.ph-sub[data-cat="property"] .ps-mfb svg{width:14px;height:14px}}
 .ph-sub .ps-mfb.on{box-shadow:inset 0 0 0 2px var(--red),0 3px 10px rgba(15,36,112,.10);color:var(--red)}
