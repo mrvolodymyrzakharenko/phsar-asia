@@ -148,3 +148,17 @@ html.sp-open .bnav .bs{background:var(--red)}
   .hs-chips{order:3;flex:0 0 100%}
   .hs-chips[hidden]{display:none}
 }
+/* PC & tablet: the search box under the categories is one compact row – Filters · input · Search (owner, 2026-12-02:
+   "túl nagy a filter a kategóriák alatt"). Active filter chips wrap onto a line below only when there are any.
+   Phones (≤720px) unchanged. */
+@media (min-width:721px){
+  .hs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border-radius:20px}
+  .hs-top,.hs-bot{display:contents}
+  .hs-f{order:1;height:46px}
+  .hs-in{order:2;flex:1 1 auto;height:46px;border-radius:14px;padding-left:14px}
+  .hs-in input{font-size:15.5px}
+  .hs-in>svg{width:19px;height:19px}
+  .hs-go{order:3;height:46px}
+  .hs-chips{order:4;flex:0 0 100%;padding:0}
+  .hs-chips[hidden],.hs-chips:empty{display:none}
+}
