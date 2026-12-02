@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=51">
+<link rel="stylesheet" href="/css/phsar.css?v=52">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -591,7 +591,8 @@ if(!done){t0=setTimeout(function(){nudge();t1=setInterval(nudge,4000)},3000);
    type and brand. Phones: brand chips; the brand row changes with the type (Accessories -> kinds, SIM -> operators).
    Cars (owner, 2026-12-02): types as on Khmer24's Cars & Vehicles; brands as rounded square logo tiles like the category tiles.
    Phones (owner, 2026-12-02): same as Cars – brand logos in rounded square tiles, same corner rounding and layout.
-   Property (owner, 2026-12-02): same as Cars/Phones – property-type icon tiles on top, For sale / For rent under them.
+   Property (owner, 2026-12-02): same as Cars/Phones – property-type icon tiles on top, For rent / For sale under them,
+   then City · District · Budget pickers and quick chips (beds, Furnished, Pool, Gym) like yourhome.asia.
    Later type/brand come from Supabase (listings.subcategory / listings.brand); for now read from the card title. */
 (function(){
 var hero=document.querySelector('.ph-hero'),wrap=document.querySelector('.ph-cwrap');if(!hero||!wrap)return;
@@ -636,31 +637,93 @@ var CONF={
    Geely:/geely/,Zeekr:/zeekr/},
   SRX:{}},
  /* Property (owner, 2026-12-02): works like Cars and Phones – tapping Property swaps the category row for the property-type
-    tiles (same size, first tile = red Property with × to go back), For sale / For rent underneath. Types as on yourhome.asia. */
- property:{label:'Property categories',logos:true,swap:true,ALL:'All types',
+    tiles (same size, first tile = red Property with × to go back). Filters as on yourhome.asia (owner, 2026-12-02):
+    All / For rent / For sale, then City · District · Budget pickers and quick chips 1+ / 2+ / 3+ beds, Furnished, Pool, Gym. */
+ property:{label:'Property categories',logos:true,swap:true,ALL:'All types',EXTRA:true,
   ICON:'<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
-  TYPES:[['all','All property'],['sale','For sale'],['rent','For rent']],
-  /* [name, '', icon] – icon tiles in the brand tiles' place */
+  TYPES:[['all','All property'],['rent','For rent'],['sale','For sale']],
+  /* [name, '', icon] – icon tiles in the brand tiles' place; types as on yourhome.asia */
   BRANDS:[['Houses','','<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>'],
    ['Apartments','','<path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 7h1M11 7h1M8 10.5h1M11 10.5h1M8 14h1M11 14h1M8 17.5h1M11 17.5h1"/>'],
    ['Condos','','<path d="M8 21V3h8v18M5 21h14M10.5 6h3M10.5 9h3M10.5 12h3M10.5 15h3"/>'],
    ['Villas','','<path d="M3 10l6-5 6 5M4.5 9v6h9V9M8 15v-3h2v3M3 19c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0M18 15V8M18 8c-1.5-1.5-3.5-1-4 0M18 8c1.5-1.5 3.5-1 4 0"/>'],
-   ['Commercial','','<path d="M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5 12v8h14v-8M10 20v-5h4v5"/>'],
-   ['Land','','<path d="M3 19l5-9 4 6 3-4 6 7zM15 4v5M15 4l4 1.5-4 1.5"/>'],
-   ['Studios','','<path d="M3 6v13M3 14h18M21 19v-6.5a2 2 0 0 0-2-2h-8v3.5M7 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>']],
+   ['Studios','','<path d="M3 6v13M3 14h18M21 19v-6.5a2 2 0 0 0-2-2h-8v3.5M7 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>'],
+   ['Rooms','','<path d="M6 21V3.5h12V21M3.5 21h17M14.5 12.5v.01"/>'],
+   ['Shops','','<path d="M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5 12v8h14v-8M10 20v-5h4v5"/>'],
+   ['Offices','','<path d="M3.5 8h17v11h-17zM9 8V5.5h6V8M3.5 13h17M11 12v2.5h2V12"/>'],
+   ['Hotels','','<path d="M5 21V4h14v17M3 21h18M10 21v-4h4v4M9.5 7.5v5M14.5 7.5v5M9.5 10h5"/>'],
+   ['Hostels','','<path d="M4.5 3v18M19.5 3v18M4.5 10h15M4.5 17h15M8.5 7.5h7.5M8.5 14.5h7.5"/>'],
+   ['Projects','','<path d="M7 21V4M3 4h17M7 4l4.5 4.5M17 4v5.5M15.5 9.5h3V12h-3zM3.5 21h7M7 12h3"/>'],
+   ['Warehouses','','<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 16.5h10"/>'],
+   ['Land','','<path d="M3 19l5-9 4 6 3-4 6 7zM15 4v5M15 4l4 1.5-4 1.5"/>']],
   SECOND:{},
-  TRX:[['rent',/\brent|for lease|per month|\/ ?mo\b/],['sale',/./]],
-  BRX:{Villas:/villa/,Studios:/studio|\broom\b/,Condos:/condo/,Commercial:/shop ?house|\bshop\b|office|warehouse|commercial|retail|hotel|guesthouse/,
-   Apartments:/apartment|\bflat\b|serviced/,Land:/\bland\b|\bplots?\b|hectare/,Houses:/house|borey|townhouse|\bhome\b/},
+  TRX:[['rent',/\brent|for lease|per month|\/ ?mo/],['sale',/./]],
+  BRX:{Projects:/project|development|pre-?sale|off-?plan/,Hostels:/hostel|dormitor/,Hotels:/hotel|guest ?house|resort/,Villas:/villa/,Studios:/studio/,
+   Rooms:/\brooms?\b/,Offices:/office|co-?working/,Warehouses:/warehouse|factory/,Shops:/shop ?house|\bshops?\b|retail|restaurant|commercial/,Condos:/condo/,
+   Apartments:/apartment|\bflat\b|serviced/,Land:/\bland\b|\bplots?\b|hectare/,Houses:/house|borey|\bhome\b/},
   SRX:{}}
 };
 function txt(c){var t=c.querySelector('h3,.t,.title,b');return ((t?t.textContent:c.textContent)||'').toLowerCase();}
 function bname(x){return typeof x==='string'?x:x[0];}
+/* ---- Property extras (owner, 2026-12-02, yourhome.asia filter): City · District · Budget pickers (centred picker cards,
+   js/picker.js via data-picker) and quick chips. Values come from the listing data (window.PH_LISTINGS); later from Supabase. */
+var CITIES=['Phnom Penh','Siem Reap','Sihanoukville','Kampot','Battambang','Kep'];
+var DISTRICTS=['BKK1','BKK2','BKK3','Chamkarmon','Chroy Changvar','Daun Penh','Toul Kork','Toul Tom Poung','Tonle Bassac','Sen Sok','7 Makara','Russey Keo','Chbar Ampov','Mean Chey','Por Sen Chey'];
+var CITY_OF={};DISTRICTS.forEach(function(d){CITY_OF[d]='Phnom Penh';});
+var BUD={rent:[['r0-300','Under $300 /mo'],['r300-600','$300 – 600 /mo'],['r600-1000','$600 – 1,000 /mo'],['r1000-2000','$1,000 – 2,000 /mo'],['r2000-','$2,000+ /mo']],
+ sale:[['s0-50000','Under $50k'],['s50000-100000','$50k – 100k'],['s100000-250000','$100k – 250k'],['s250000-500000','$250k – 500k'],['s500000-','$500k+']]};
+function X0(){return {city:'',dist:'',bud:'',beds:0,furn:false,pool:false,gym:false};}
+function extOn(x){return !!(x.city||x.dist||x.bud||x.beds||x.furn||x.pool||x.gym);}
+var CARET='<svg class="ps-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+var EXTH='<div class="ps-row ps-dds">'+
+  '<button type="button" class="ps-dd" data-picker="pxCity" aria-label="City"><small>City</small><span class="lcd">Any</span>'+CARET+'</button>'+
+  '<button type="button" class="ps-dd" data-picker="pxDist" aria-label="District"><small>District</small><span class="lcd">Any</span>'+CARET+'</button>'+
+  '<button type="button" class="ps-dd" data-picker="pxBud" aria-label="Budget"><small>Budget</small><span class="lcd">Any</span>'+CARET+'</button>'+
+  '<select id="pxCity" data-x="city" hidden></select><select id="pxDist" data-x="dist" hidden></select><select id="pxBud" data-x="bud" hidden></select></div>'+
+  '<div class="ps-row ps-chips">'+[['b1','1+ bed'],['b2','2+ beds'],['b3','3+ beds'],['furn','Furnished'],['pool','Pool'],['gym','Gym']].map(function(x){
+    return '<button type="button" class="ps-c" data-x="'+x[0]+'">'+x[1]+'</button>';}).join('')+
+  '<button type="button" class="ps-c ps-reset" data-x="reset" hidden>Reset</button></div>';
+function opts(list,cur){return '<option value="">Any</option>'+list.map(function(o){var v=typeof o==='string'?o:o[0],l=typeof o==='string'?o:o[1];
+  return '<option value="'+v+'"'+(v===cur?' selected':'')+'>'+l+'</option>';}).join('');}
+function extUI(box,st){var x=st.x,q=function(id){return box.querySelector('#'+id);};
+  q('pxCity').innerHTML=opts(CITIES,x.city);
+  q('pxDist').innerHTML=!x.city||x.city==='Phnom Penh'?opts(DISTRICTS,x.dist):'<option value="">Any</option>';
+  var bl=st.t==='rent'?BUD.rent:st.t==='sale'?BUD.sale:null;
+  q('pxBud').innerHTML=bl?opts(bl,x.bud):'<option value="">Any</option><optgroup label="For rent">'+opts(BUD.rent,x.bud).replace('<option value="">Any</option>','')+
+    '</optgroup><optgroup label="For sale">'+opts(BUD.sale,x.bud).replace('<option value="">Any</option>','')+'</optgroup>';
+  box.querySelectorAll('.ps-dd').forEach(function(b){var sl=q(b.dataset.picker),o=sl.options[sl.selectedIndex],on=!!sl.value;
+    b.querySelector('.lcd').textContent=on?o.textContent:'Any';b.classList.toggle('on',on);});
+  box.querySelectorAll('.ps-c').forEach(function(b){var k=b.dataset.x,on=k.charAt(0)==='b'?x.beds===+k.slice(1):!!x[k];
+    if(k!=='reset'){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}});
+  box.querySelector('.ps-reset').hidden=!extOn(x);}
+function extOk(c,x){var d=c.dataset;
+  if(x.city&&d.city!==x.city)return false;if(x.dist&&d.dist!==x.dist)return false;
+  if(x.bud){var m=x.bud.match(/^([rs])(\d+)-(\d*)$/),p=+d.price||0;if(!m||d.ptype!==(m[1]==='r'?'rent':'sale')||p<+m[2]||m[3]&&p>=+m[3])return false;}
+  if(x.beds&&!(+d.beds>=x.beds))return false;
+  if(x.furn&&d.furn!=='1')return false;if(x.pool&&d.pool!=='1')return false;if(x.gym&&d.gym!=='1')return false;return true;}
+function extUrl(q,x){[['city','city'],['district','dist'],['budget','bud']].forEach(function(k){if(x[k[1]])q.set(k[0],x[k[1]]);else q.delete(k[0]);});
+  if(x.beds)q.set('beds',x.beds);else q.delete('beds');
+  var f=['furn','pool','gym'].filter(function(k){return x[k];});if(f.length)q.set('feat',f.join(','));else q.delete('feat');}
+function extFromUrl(q){var x=X0(),f=(q.get('feat')||'').split(',');x.city=q.get('city')||'';x.dist=q.get('district')||'';x.bud=q.get('budget')||'';
+  x.beds=+q.get('beds')||0;x.furn=f.indexOf('furn')>=0;x.pool=f.indexOf('pool')>=0;x.gym=f.indexOf('gym')>=0;return x;}
+function propData(){var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id]=l;});
+  document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!=='property')return;
+    var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&L[m[1]];if(!l)return;
+    var sp={};(l.specs||[]).forEach(function(r){sp[r[0].toLowerCase()]=String(r[1]);});
+    var all=(l.title+' '+(sp.type||'')+' '+(l.desc||'')).toLowerCase(),head=(l.title+' '+(sp.type||'')).toLowerCase();
+    c.dataset.ptype=/month|\/mo/.test(l.unit||'')||/\brent\b/.test(l.title.toLowerCase())?'rent':'sale';
+    var C=CONF.property,b='Other';for(var k in C.BRX)if(C.BRX[k].test(head)){b=k;break;}c.dataset.brand=b;
+    var a=l.area||'';if(CITY_OF[a]){c.dataset.dist=a;c.dataset.city='Phnom Penh';}else c.dataset.city=CITIES.indexOf(a)>=0?a:'';
+    c.dataset.price=String(l.price||'').replace(/[^\d.]/g,'');
+    var bd=sp.bedrooms||((l.title.match(/(\d+)[- ]?(?:bed|br\b)/i)||[])[1])||(/studio/.test(head)?'0':'');c.dataset.beds=/studio/i.test(bd)?'0':parseInt(bd,10)||(bd==='0'?0:'');
+    c.dataset.furn=sp.furnished&&!/^(no|un)/i.test(sp.furnished)||/\bfurnished\b/.test(all)&&!/unfurnished/.test(all)?'1':'';
+    c.dataset.pool=/\bpool\b/.test(all)?'1':'';c.dataset.gym=/\bgym\b|fitness/.test(all)?'1':'';});}
 var last=wrap;
 Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!==cat)return;var t=txt(c);
     for(var i=0;i<C.TRX.length;i++)if(C.TRX[i][1].test(t)){c.dataset.ptype=C.TRX[i][0];break;}
     var b='Other';for(var k in C.BRX)if(C.BRX[k].test(t)){b=k;break;}c.dataset.brand=b;c.dataset.t=t;});
+  if(C.EXTRA)propData();
   var box=document.createElement('div');box.className='ph-sub'+(C.logos?' ps-logos':'');box.dataset.cat=cat;box.setAttribute('aria-label',C.label);
   var TYPESH=C.TYPES.map(function(x){return '<button type="button" class="ps-t" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('');
   /* swap: brand tiles on top (in the category row's place), types under them; the first tile is the red category tile with × to go back */
@@ -670,8 +733,9 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   var catA=document.querySelector('.ph-cats a[href="/'+cat+'"]'),catB=catA&&catA.querySelector('b'),catK=catA&&catA.querySelector('span');
   var BACK=C.swap?'<button type="button" class="ps-l ps-back" aria-label="Back to all categories"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+(catK?'<small lang="km">'+catK.textContent+'</small>':'')+'</button>':'';
+  if(C.EXTRA)box.querySelector('.ps-types').insertAdjacentHTML('afterend',EXTH);
   last.after(box);last=box;
-  var st={t:'all',b:''},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
+  var st={t:'all',b:'',x:X0()},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
   function tile(n,f,ic){return '<button type="button" class="ps-l" data-b="'+(n==='All brands'?'':n)+'">'+
     (ic?'<svg viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>':f?'<img src="/img/brands/'+f+'.webp?v=2" alt="" width="56" height="36" loading="lazy" decoding="async">':
      n==='All brands'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>':
@@ -713,6 +777,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   function filter(){var on=hero.classList.contains('ph-'+cat),total=0;
     document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!==cat)return;var hide=false;
       if(on){if(st.t!=='all'&&c.dataset.ptype!==st.t)hide=true;
+        if(C.EXTRA)hide=hide||!extOk(c,st.x);
         if(st.b&&C.ACC&&C.ACC.indexOf(st.b)>=0)hide=hide||c.dataset.ptype!=='accessories'||!C.SRX[st.b].test(c.dataset.t||'');
         else if(st.b){if(C.SECOND[st.t])hide=hide||!(C.SRX[st.b]&&C.SRX[st.b].test(c.dataset.t||''));else hide=hide||c.dataset.brand!==st.b;}}
       c.classList.toggle('ph-shide',hide);});
@@ -720,22 +785,30 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     document.querySelectorAll('.ph-cards').forEach(function(row){var n=0;
       row.querySelectorAll('.card').forEach(function(c){if(!c.classList.contains('ph-shide')&&!c.classList.contains('ph-chide')&&!c.classList.contains('ph-hide'))n++;});
       var blk=row.closest('.block');if(blk)blk.hidden=n===0;total+=n;});
-    var em=document.getElementById('phEmpty');if(em){em.hidden=total>0;em.textContent=on&&(st.t!=='all'||st.b)?'No listings here yet.':'No listings in this category yet.';}
+    var em=document.getElementById('phEmpty');if(em){em.hidden=total>0;em.textContent=on&&(st.t!=='all'||st.b||C.EXTRA&&extOn(st.x))?'No listings here yet.':'No listings in this category yet.';}
     var q=new URLSearchParams(location.search);
     if(on&&st.t!=='all')q.set('type',st.t);else q.delete('type');if(on&&st.b)q.set('brand',st.b);else q.delete('brand');
+    if(C.EXTRA)extUrl(q,on?st.x:X0());
     var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
   var first=true;   /* type/brand are read from the address only on page load; switching category starts fresh */
   function sync(){var on=new URLSearchParams(location.search).get('cat')===cat,was=hero.classList.contains('ph-'+cat);
-    if(on&&!was){var q=new URLSearchParams(location.search);st.t=first&&q.get('type')||'all';st.b=first&&q.get('brand')||'';brands();mark();}
+    if(on&&!was){var q=new URLSearchParams(location.search);st.t=first&&q.get('type')||'all';st.b=first&&q.get('brand')||'';
+      if(C.EXTRA){st.x=first?extFromUrl(q):X0();extUI(box,st);}brands();mark();}
     if(C.swap&&on&&!was){var li=wrap.querySelector('.ph-cats a');if(li&&li.offsetHeight)box.style.setProperty('--cath',li.offsetHeight+'px');}
     if(C.swap&&was&&!on){wrap.classList.remove('ph-cin');void wrap.offsetWidth;wrap.classList.add('ph-cin');}
     first=false;hero.classList.toggle('ph-'+cat,on);if(on||was)filter();
-    if(was&&!on){var q2=new URLSearchParams(location.search);q2.delete('type');q2.delete('brand');var s2=q2.toString();history.replaceState(null,'',location.pathname+(s2?'?'+s2:'')+location.hash);}}
+    if(was&&!on){var q2=new URLSearchParams(location.search);q2.delete('type');q2.delete('brand');extUrl(q2,X0());var s2=q2.toString();history.replaceState(null,'',location.pathname+(s2?'?'+s2:'')+location.hash);}}
   box.addEventListener('click',function(e){
     if(e.target.closest('.ps-more')){openMB();return;}
     if(e.target.closest('.ps-x,.ps-back')){var a=document.querySelector('.ph-cats a[href="/'+cat+'"]');if(a)a.click();return;}
-    var t=e.target.closest('.ps-t');if(t){st.t=t.dataset.t;st.b='';brands();mark();filter();return;}
+    var t=e.target.closest('.ps-t');if(t){st.t=t.dataset.t;st.b='';if(C.EXTRA){st.x.bud='';extUI(box,st);}brands();mark();filter();return;}
+    var xc=e.target.closest('.ps-c');if(xc){var k=xc.dataset.x;
+      if(k==='reset')st.x=X0();else if(k.charAt(0)==='b'){var n=+k.slice(1);st.x.beds=st.x.beds===n?0:n;}else st.x[k]=!st.x[k];
+      extUI(box,st);filter();return;}
     var b=e.target.closest('[data-b]');if(b){st.b=st.b===b.dataset.b?'':b.dataset.b;mark();filter();}});
+  if(C.EXTRA)box.addEventListener('change',function(e){var sl=e.target;if(!sl.dataset||!sl.dataset.x)return;
+    st.x[sl.dataset.x]=sl.value;if(sl.dataset.x==='city')st.x.dist='';if(sl.dataset.x==='dist'&&sl.value)st.x.city=CITY_OF[sl.value]||st.x.city;
+    extUI(box,st);filter();});
   addEventListener('ph-cat',sync);sync();
 });
 })();
