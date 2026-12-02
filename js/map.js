@@ -122,10 +122,18 @@ function pick(id,scroll,pan){
 }
 
 /* ---- category: driven by the category tiles and the Category select above (no second filter row – owner, 2026-11-30) ---- */
+/* Map shows exactly what the listing view shows (owner, 2026-12-02): every filter set on the page – search words, city,
+   price, seller, listed within, the quick chips, More sub-category, Cars/Phones type and brand – already hides the
+   listing's cards (ph-qhide / ph-chide / ph-shide / ph-hide). A pin is shown only if that listing has a card that is not
+   hidden, so the map can never disagree with the list. */
+var HIDE=['ph-qhide','ph-chide','ph-shide','ph-hide'];
+function passes(id){var cs=document.querySelectorAll('main .ph-cards .card[href*="id='+id+'"]');if(!cs.length)return true;
+  return [].some.call(cs,function(c){var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/);
+    return m&&m[1]===id&&!HIDE.some(function(h){return c.classList.contains(h)});});}
 function filter(cat){
   active=cat=(cat||'').toLowerCase();var shown=[];
   sec.querySelectorAll('.mv-chip').forEach(function(b){b.classList.toggle('on',b.dataset.mvcat===cat)});
-  Object.keys(M).forEach(function(id){var m=M[id],ok=!cat||m.l.cat.toLowerCase()===cat;
+  Object.keys(M).forEach(function(id){var m=M[id],ok=(!cat||m.l.cat.toLowerCase()===cat)&&passes(id);
     m.card.hidden=!ok;if(ok){if(!map.hasLayer(m.mk))m.mk.addTo(map);shown.push(m.mk.getLatLng())}else if(map.hasLayer(m.mk))map.removeLayer(m.mk);});
   document.getElementById('mvN').textContent=shown.length+(shown.length===1?' listing':' listings')+' in Phnom Penh';
   document.getElementById('mvEmpty').hidden=shown.length>0;strip.hidden=!shown.length;
@@ -142,6 +150,9 @@ if(csel)csel.addEventListener('change',sync);
 sec.addEventListener('click',function(e){var b=e.target.closest('[data-mvcat]');if(!b)return;
   if(csel){csel.value=b.dataset.mvcat;csel.dispatchEvent(new Event('change',{bubbles:true}))}else filter(b.dataset.mvcat)});
 addEventListener('ph-cat',sync);
+/* any filter change on the page (Filters box, chips, search, Cars/Phones type & brand tiles) refreshes the pins */
+var rf;function later(){clearTimeout(rf);rf=setTimeout(sync,60)}
+['click','change','submit'].forEach(function(t){document.addEventListener(t,function(e){if(!sec.contains(e.target))later()},true)});
 filter(active);
 /* the map is laid out after the CSS of the page settles */
 /* Fit the map between the sticky header and the floating bottom bar, so the card strip is never hidden behind the

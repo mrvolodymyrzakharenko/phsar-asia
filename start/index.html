@@ -386,7 +386,12 @@ v.href='/start/'+(s?'?'+s:'');
 if(isMap){var bn=document.querySelectorAll('.bnav a');bn.forEach(function(a){a.classList.toggle('on',a.dataset.nav==='map')});}
 v.querySelector('svg').innerHTML=isMap?LIST:MAP;
 v.querySelector('span').textContent=isMap?'Listing View':'Map View';
-v.classList.toggle('on',isMap);})();
+v.classList.toggle('on',isMap);
+/* Map View / Listing View keep every filter that is set right now (category, search, Filters box, type, brand):
+   the address is read at the moment of the click, not when the page loaded (owner, 2026-12-02) */
+document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,a[href^="/start/?view=map"]');if(!a)return;
+  var u=new URLSearchParams(location.search);u.delete('l');if(a.id==='viewBtn'&&isMap)u.delete('view');else u.set('view','map');
+  var s=u.toString();a.href='/start/'+(s?'?'+s:'');},true);})();
 </script>
 <script>
 /* card photo slider: arrows + swipe, dots follow; whole-row scroller for "Newest listings" */
@@ -548,7 +553,7 @@ apply(cur);
 <script src="/js/popup.js?v=8"></script>
 <script src="/js/search.js?v=7"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
-<script src="/js/map.js?v=8"></script>
+<script src="/js/map.js?v=9"></script>
 <script src="/js/picker.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
