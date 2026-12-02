@@ -364,6 +364,9 @@ main .block .bh{margin-bottom:10px}
   .ph-sub[data-cat] .ps-types,.ph-sub[data-cat] .ps-sec{gap:8px}
   .ph-sub[data-cat] .ps-t{font-size:14px;padding:8px 15px}
   .ph-sub button{cursor:pointer}
+  /* tiles exactly where the category tiles were; under the types the same gap as under the search box */
+  .ph-sub[data-cat] .ps-brands{margin-top:-14px}
+  .ph-hero.ph-cars .ph-sub[data-cat="cars"],.ph-hero.ph-phones .ph-sub[data-cat="phones"],.ph-hero.ph-property .ph-sub[data-cat="property"]{margin-bottom:20px}
 }
 @media (max-width:560px){
   .ph-sub[data-cat="cars"] .ps-l>svg,.ph-sub[data-cat="phones"] .ps-l>svg,.ph-sub[data-cat="property"] .ps-l>svg{width:21.2px;height:21.2px}
