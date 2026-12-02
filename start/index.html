@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=5">
-<link rel="stylesheet" href="/css/reveal.css?v=1">
+<link rel="stylesheet" href="/css/reveal.css?v=2">
 <link rel="stylesheet" href="/css/search.css?v=10">
 </head>
 <body>
@@ -353,7 +353,7 @@
   <a href="/start/?view=map" data-nav="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
   <a href="/account" data-nav="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Account</span></a>
 </nav>
-<script src="/js/reveal.js?v=1"></script>
+<script src="/js/reveal.js?v=2"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),d=document.getElementById('drawer');
 /* phones/tablets: the menu is 10% wider than its content needs (owner, 2026-11-27 08:49) */
@@ -517,10 +517,32 @@ function apply(cat){
   var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
   dispatchEvent(new Event('ph-cat'));
 }
+/* entering / leaving a category (owner, 2026-12-02): the listings (or Map View) fade out drifting up a little,
+   then the new set fades in sliding up a little from below. Same for every category, tile, More box and select. */
+var cx=0,cxT=0,rm=matchMedia('(prefers-reduced-motion:reduce)');
+function cxEls(){var m=document.body.classList.contains('ph-mapmode');
+  return [].filter.call(document.querySelectorAll(m?'.ph-mapv':'main section.block,#phEmpty'),function(e){return !e.hidden&&e.offsetParent!==null;});}
+function go(cat){
+  var id=++cx;clearTimeout(cxT);
+  if(rm.matches){apply(cat);return;}
+  var out=cxEls();
+  out.forEach(function(e){e.classList.remove('cx-pre');e.classList.add('cx-out');});
+  cxT=setTimeout(function(){
+    if(id!==cx)return;
+    out.forEach(function(e){e.classList.remove('cx-out');e.classList.add('cx-pre');});
+    apply(cat);
+    var inn=cxEls();
+    out.forEach(function(e){if(inn.indexOf(e)<0)e.classList.remove('cx-pre');});
+    inn.forEach(function(e){e.classList.add('cx-pre');});
+    void document.body.offsetHeight;
+    inn.forEach(function(e,i){e.style.transitionDelay=Math.min(i*70,280)+'ms';e.classList.remove('cx-pre');e.classList.add('cx-in');});
+    setTimeout(function(){if(id!==cx)return;inn.forEach(function(e){e.classList.remove('cx-in');e.style.transitionDelay='';});},800);
+  },out.length?200:0);
+}
 var cur=new URLSearchParams(location.search).get('cat')||'';
 cats.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();
   if(a===moreA){openMore();return;}
-  cur=cur===a.dataset.cat?'':a.dataset.cat;apply(cur);});
+  cur=cur===a.dataset.cat?'':a.dataset.cat;go(cur);});
 /* the More box: same centred card as every picker (css/picker.css .pk), with a grid of category tiles */
 var mc;
 function closeMore(){if(!mc)return;mc.classList.remove('open');document.documentElement.classList.remove('pk-open');
@@ -535,8 +557,8 @@ function openMore(){
     var ul=mc.querySelector('.mc-grid');
     SUBS.forEach(function(x){ul.insertAdjacentHTML('beforeend','<li><button type="button" class="mc-t" data-sub="'+x[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+x[4]+'"/></svg><b>'+x[1]+'</b><span lang="km">'+x[3]+'</span></button></li>');});
     mc.querySelector('.pk-back').addEventListener('click',closeMore);mc.querySelector('.pk-x').addEventListener('click',closeMore);
-    mc.querySelector('.mc-clear').addEventListener('click',function(){cur='';apply(cur);closeMore();});
-    ul.addEventListener('click',function(e){var b=e.target.closest('.mc-t');if(!b)return;sub=b.dataset.sub;cur='more';apply(cur);closeMore();});
+    mc.querySelector('.mc-clear').addEventListener('click',function(){cur='';go(cur);closeMore();});
+    ul.addEventListener('click',function(e){var b=e.target.closest('.mc-t');if(!b)return;sub=b.dataset.sub;cur='more';go(cur);closeMore();});
     mc.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closeMore();}});
   }
   var on=cur==='more'?(sub||'all'):'';
@@ -545,7 +567,7 @@ function openMore(){
   mc.hidden=false;document.documentElement.classList.add('pk-open');
   requestAnimationFrame(function(){mc.classList.add('open');var f=mc.querySelector('.mc-t[aria-pressed="true"]')||mc.querySelector('.mc-t');f.focus({preventScroll:true});});
 }
-if(sel)sel.addEventListener('change',function(){if(sel.value!==cur)sub='';cur=sel.value;apply(cur);});
+if(sel)sel.addEventListener('change',function(){if(sel.value!==cur)sub='';cur=sel.value;go(cur);});
 apply(cur);
 })();
 </script>

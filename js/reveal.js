@@ -51,13 +51,7 @@ scan(document.body);
 new MutationObserver(function(ms){
   ms.forEach(function(m){[].forEach.call(m.addedNodes,scan);});
 }).observe(document.body,{childList:true,subtree:true});
-/* category filter: the listings that are now shown fade in again */
-addEventListener('ph-cat',function(){
-  [].forEach.call(document.querySelectorAll('.ph-cards .card.rv-done'),function(c){
-    if(c.offsetParent===null)return;
-    c.classList.remove('rv-done');arm(c);
-  });
-});
+/* category changes: the listings fade out and back in as a whole (start/index.html go(), css/reveal.css .cx-*) */
 /* the popup is reused: its old content is replaced on every open, the new nodes are armed by the observer above */
 window.PHReveal={scan:scan};
 })();
