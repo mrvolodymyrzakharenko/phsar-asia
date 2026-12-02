@@ -116,6 +116,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
   .ph-cards .card{border-radius:16px!important}
   .ph-cards .card .ph{aspect-ratio:1/1!important;border-radius:16px 16px 0 0!important}
   .ph-cards .card .cb{padding:8px 9px 10px!important}
+  .ph-cards .card .cb{gap:6px!important}.ph-cards .card .loc{margin-bottom:0!important}   /* listing card bottom: no empty gap above the seller line (owner 2026-12-02) */
   .ph-cards .card .ct{font-size:12.5px!important;line-height:1.3!important;margin:0 0 3px!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:2.6em;max-height:2.6em}
   .ph-cards .card .loc{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ph-cards .card .pov{font-size:13px!important;left:7px!important;bottom:7px!important;padding:3px 8px!important}
