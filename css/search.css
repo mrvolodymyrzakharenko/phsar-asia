@@ -1,11 +1,11 @@
 /* PHSAR.ASIA search panel – opens from the round Search button in the bottom bar (owner, 2026-12-02).
-   Not full screen: 25% is left free at the top, on the left and on the right; it ends just above the Search button.
+   Not full screen: 10% is left free at the top, on the left and on the right (owner, 16:45; was 25%); it ends just above the Search button.
    Category chips are white and turn red when tapped. Live results inside the panel. */
 html.sp-open{overflow:hidden}
 .sp{position:fixed;inset:0;z-index:1400}
 .sp[hidden]{display:none}
 .sp-back{position:absolute;inset:0;background:rgba(15,23,42,.28);opacity:0;transition:opacity .25s ease}
-.sp-box{position:fixed;top:25vh;left:25vw;right:25vw;bottom:calc(112px + env(safe-area-inset-bottom));z-index:1600;
+.sp-box{position:fixed;top:10vh;left:10vw;right:10vw;bottom:calc(112px + env(safe-area-inset-bottom));z-index:1600;
   display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;
   box-shadow:0 30px 80px rgba(15,23,42,.22),0 4px 14px rgba(15,23,42,.08);
   opacity:0;transform:translateY(18px) scale(.97);transform-origin:50% 100%;transition:opacity .25s ease,transform .3s cubic-bezier(.22,.61,.36,1)}
