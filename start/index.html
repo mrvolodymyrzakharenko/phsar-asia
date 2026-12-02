@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=54">
+<link rel="stylesheet" href="/css/phsar.css?v=55">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -691,7 +691,7 @@ var EXTH='<div class="ps-row ps-dds">'+
   '<select id="pxCity" data-x="city" hidden></select><select id="pxDist" data-x="dist" hidden></select><select id="pxBud" data-x="bud" hidden></select></div>'+
   '';
 /* "More filters" (owner, 2026-12-02): bedrooms and features in the centred card, like the site's other pickers */
-var MFB='<button type="button" class="ps-mfb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>More filters</span><b hidden></b></button>';
+var MFB='<button type="button" class="ps-mfb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><em>More </em>filters</span><b hidden></b></button>';
 var MFH='<div class="pk-head"><p class="pk-title">More filters</p><button type="button" class="pk-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
   '<div class="mf-body"><p class="mf-h">Bedrooms</p><div class="mf-row">'+[['b1','1+'],['b2','2+'],['b3','3+'],['b4','4+']].map(function(x){
     return '<button type="button" class="ps-c" data-x="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>'+
