@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=53">
+<link rel="stylesheet" href="/css/phsar.css?v=54">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -679,7 +679,7 @@ var DISTRICTS=['BKK1','BKK2','BKK3','Chamkarmon','Chroy Changvar','Daun Penh','T
 var CITY_OF={};DISTRICTS.forEach(function(d){CITY_OF[d]='Phnom Penh';});
 var BUD={rent:[['r0-300','Under $300 /mo'],['r300-600','$300 – 600 /mo'],['r600-1000','$600 – 1,000 /mo'],['r1000-2000','$1,000 – 2,000 /mo'],['r2000-','$2,000+ /mo']],
  sale:[['s0-50000','Under $50k'],['s50000-100000','$50k – 100k'],['s100000-250000','$100k – 250k'],['s250000-500000','$250k – 500k'],['s500000-','$500k+']]};
-var FEAT=[['furn','Furnished'],['pool','Pool'],['gym','Gym'],['park','Parking'],['balc','Balcony'],['pets','Pet friendly']];
+var FEAT=[['furn','Furnished'],['pool','Pool'],['gym','Gym'],['park','Parking'],['balc','Balcony'],['gard','Garden'],['lift','Elevator'],['pets','Pet friendly']];   /* 8 = 2 full rows of 4 in the card */
 function X0(){var x={city:'',dist:'',bud:'',beds:0};FEAT.forEach(function(f){x[f[0]]=false;});return x;}
 function nMore(x){return (x.beds?1:0)+FEAT.filter(function(f){return x[f[0]];}).length;}   /* filters inside "More filters" */
 function extOn(x){return !!(x.city||x.dist||x.bud||nMore(x));}
@@ -733,7 +733,7 @@ function propData(){var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id
     var bd=sp.bedrooms||((l.title.match(/(\d+)[- ]?(?:bed|br\b)/i)||[])[1])||(/studio/.test(head)?'0':'');c.dataset.beds=/studio/i.test(bd)?'0':parseInt(bd,10)||(bd==='0'?0:'');
     c.dataset.furn=sp.furnished&&!/^(no|un)/i.test(sp.furnished)||/\bfurnished\b/.test(all)&&!/unfurnished/.test(all)?'1':'';
     c.dataset.pool=/\bpool\b/.test(all)?'1':'';c.dataset.gym=/\bgym\b|fitness/.test(all)?'1':'';
-    c.dataset.park=/parking|garage|car ?park/.test(all)?'1':'';c.dataset.balc=/balcon|terrace/.test(all)?'1':'';c.dataset.pets=/pet[- ]?friendly|pets? (are )?(allowed|welcome)/.test(all)?'1':'';});}
+    c.dataset.park=/parking|garage|car ?park/.test(all)?'1':'';c.dataset.balc=/balcon|terrace/.test(all)?'1':'';c.dataset.gard=/garden|\byard\b/.test(all)?'1':'';c.dataset.lift=/elevator|\blifts?\b/.test(all)?'1':'';c.dataset.pets=/pet[- ]?friendly|pets? (are )?(allowed|welcome)/.test(all)?'1':'';});}
 var last=wrap;
 Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!==cat)return;var t=txt(c);
