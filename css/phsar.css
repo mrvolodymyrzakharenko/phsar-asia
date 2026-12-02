@@ -326,6 +326,7 @@ main .block .bh{margin-bottom:10px}
   .ph-sub[data-cat="cars"] .ps-types{padding-bottom:22px}
   .ph-sub.ps-logos .ps-brands{padding-bottom:30px}
   .ph-hero.ph-cars .ph-sub[data-cat="cars"]{margin-bottom:-16px}
+  .ph-hero.ph-cars + .ph-empty{margin-top:16px}   /* "No listings" note: same 14px gap under the tiles as in the other categories */
 }
 @media (max-width:560px){.ph-sub[data-cat="cars"] .ps-t,.ph-sub .ps-l{border-radius:12px}}
 /* Category rows (owner, 2026-12-02): no visible band and no cut-off colours – every swipe row has room for the
