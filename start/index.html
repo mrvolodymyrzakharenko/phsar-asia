@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=48">
+<link rel="stylesheet" href="/css/phsar.css?v=49">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -618,14 +618,15 @@ var CONF={
    'Earphones':/earphone|earbud|airpods|headphone|headset/,'Holders':/holder|mount|tripod|selfie|\bstand\b/,Smart:/smart/,Cellcard:/cellcard/,Metfone:/metfone/}},
  cars:{label:'Car categories',logos:true,swap:true,   /* swap (owner, 2026-12-02): the brand tiles take the place of the category row */
   ICON:'<path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v5H4zM6 16v2M18 16v2"/>',
-  TYPES:[['all','All cars'],['sale','Cars for sale'],['rent','For rent'],['trucks','Vans & trucks'],['tuktuk','Tuk tuk & remork'],['parts','Parts & accessories'],['repair','Repair & service'],['finance','Finance & insurance']],
+  TYPES:[['all','All cars'],['sale','Cars for sale'],['rent','For rent'],['trucks','Vans & trucks'],['tuktuk','Tuk tuk & remork'],['parts','Parts & accessories'],['repair','Repair & service'],['finance','Finance & insurance'],['bicycles','Bicycles'],['others','Other vehicles']],   /* 10 like Khmer24's Cars & Vehicles (owner, 2026-12-02); Motorcycles have their own category */
   /* [name, logo file in /img/brands/] – most listed brands in Cambodia first */
   BRANDS:[['Toyota','toyota'],['Lexus','lexus'],['Ford','ford'],['Hyundai','hyundai'],['Kia','kia'],['Land Rover','land-rover'],['Mercedes-Benz','mercedes-benz'],['BMW','bmw'],
    ['Mazda','mazda'],['Honda','honda'],['Nissan','nissan'],['Mitsubishi','mitsubishi'],['BYD','byd'],['Porsche','porsche'],['Audi','audi'],['Isuzu','isuzu'],['Rolls-Royce','rolls-royce'],
    ['Tesla','tesla'],['Chevrolet','chevrolet'],['Volkswagen','volkswagen'],['Suzuki','suzuki'],['Geely','geely'],['Zeekr','zeekr'],['Other','']],
   SECOND:{tuktuk:[],repair:[],finance:[]},   /* no brand row for these */
   TRX:[['finance',/loan|insurance|financ|leasing/],['repair',/repair|service|car wash|tint|garage|mechanic/],['tuktuk',/tuk ?tuk|remork|rickshaw/],
-   ['parts',/\bparts?\b|tyres?|tires?|\brims?\b|accessor|dash ?cam|bumper|headlight/],['rent',/\brent|for hire/],['trucks',/truck|lorry|\bvans?\b|tractor|canter|dump|excavator/],['sale',/./]],
+   ['parts',/\bparts?\b|tyres?|tires?|\brims?\b|accessor|dash ?cam|bumper|headlight/],['rent',/\brent|for hire/],['trucks',/truck|lorry|\bvans?\b|tractor|canter|dump|excavator/],['bicycles',/bicycle|\bbikes?\b|mtb|e-?bike/],
+   ['others',/boat|jet ?ski|golf cart|trailer|caravan|camper|atv|quad/],['sale',/./]],
   BRX:{Lexus:/lexus|luxes/,'Land Rover':/land ?rover|range ?rover|rang ?rover|defender|discovery/,'Mercedes-Benz':/mercedes|benz|maybach/,
    'Rolls-Royce':/rolls/,Toyota:/toyota|prius|camry|hilux|fortuner|land ?cruiser|prado|alphard|highlander|rav ?4|corolla|vigo|sienna|tacoma|tundra/,
    Ford:/ford|ranger|everest|raptor|f-?150|ecosport|territory|wildtrak/,Hyundai:/hyundai|starex|santa ?fe|palisade|tucson|elantra|sonata|creta/,
