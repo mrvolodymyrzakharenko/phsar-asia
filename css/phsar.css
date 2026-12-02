@@ -480,7 +480,7 @@ main .block .bh{margin-bottom:10px}
   .ps-mf .mf-foot{padding:10px 14px 14px}
 }
 /* ---- Category tiles, simpler: English only, one colour ---- */
-.ph-cats svg{stroke:var(--blue-d)!important;width:20px!important;height:20px!important;padding:8px;border-radius:50%;background:#eaf0ff;box-sizing:content-box;margin-bottom:5px}
+.ph-cats svg{stroke:var(--red)!important;width:20px!important;height:20px!important;padding:8px;border-radius:50%;background:#eaf0ff;box-sizing:content-box;margin-bottom:5px}
 .ph-cats a{padding-top:10px!important;padding-bottom:9px!important}
 .ph-cats b{font-size:12.5px!important;font-weight:650}
 .ph-cats a.on svg{stroke:var(--red)!important;background:#fff}
