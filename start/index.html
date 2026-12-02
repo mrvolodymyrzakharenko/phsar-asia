@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=33">
+<link rel="stylesheet" href="/css/phsar.css?v=34">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -585,6 +585,53 @@ function nudge(){if(done||!nx||r.scrollLeft>4||matchMedia('(prefers-reduced-moti
 if(!done){t0=setTimeout(function(){nudge();t1=setInterval(nudge,4000)},3000);
   r.addEventListener('scroll',function(){if(r.scrollLeft>4)stop()},{passive:true});
   w.addEventListener('click',function(e){if(e.target.closest('[data-carr]'))stop()});}
+})();
+</script>
+<script>
+/* Phones sub-categories (owner, 2026-12-02): tapping Phones on mobile swaps the search box for two thin rows:
+   type and brand. Brand row changes with the type (Accessories -> kinds, SIM -> operators).
+   Later type/brand come from Supabase (listings.subcategory / listings.brand); for now read from the card title. */
+(function(){
+var hero=document.querySelector('.ph-hero'),wrap=document.querySelector('.ph-cwrap');if(!hero||!wrap)return;
+var TYPES=[['all','All phones'],['smartphones','Smartphones'],['tablets','Tablets'],['watches','Smartwatches'],['accessories','Accessories'],['parts','Parts & repair'],['keypad','Keypad phones'],['sim','SIM & numbers']];
+var BRANDS=['Apple','Samsung','OPPO','vivo','Xiaomi','Huawei','Realme','Honor','Google','OnePlus','Tecno','Other'];
+var SECOND={accessories:['Cases & screen','Chargers & cables','Power banks','Earphones'],sim:['Smart','Cellcard','Metfone']};
+var TRX=[['tablets',/ipad|tablet|galaxy tab|\btab\b/],['watches',/watch/],['accessories',/case|cover|charger|cable|power ?bank|earphone|earbud|airpods|screen protector|glass/],
+  ['parts',/repair|screen replacement|battery replacement|\bparts?\b/],['keypad',/keypad|nokia 1|feature phone/],['sim',/\bsim\b|number|lucky/],['smartphones',/./]];
+var BRX={Apple:/iphone|ipad|apple|airpods/,Samsung:/samsung|galaxy/,OPPO:/oppo/,vivo:/vivo/,Xiaomi:/xiaomi|redmi|poco/,Huawei:/huawei/,Realme:/realme/,Honor:/honor/,Google:/pixel|google/,OnePlus:/oneplus/,Tecno:/tecno/};
+var SRX={'Cases & screen':/case|cover|screen protector|glass/,'Chargers & cables':/charger|cable/,'Power banks':/power ?bank/,'Earphones':/earphone|earbud|airpods|headphone/,Smart:/smart/,Cellcard:/cellcard/,Metfone:/metfone/};
+function txt(c){var t=c.querySelector('h3,.t,.title,b');return ((t?t.textContent:c.textContent)||'').toLowerCase();}
+document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!=='phones')return;var t=txt(c);
+  for(var i=0;i<TRX.length;i++)if(TRX[i][1].test(t)){c.dataset.ptype=TRX[i][0];break;}
+  var b='Other';for(var k in BRX)if(BRX[k].test(t)){b=k;break;}c.dataset.brand=b;c.dataset.t=t;});
+var box=document.createElement('div');box.className='ph-sub';box.setAttribute('aria-label','Phone categories');
+box.innerHTML='<div class="ps-row ps-types"><button type="button" class="ps-x" aria-label="Back to all categories"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+
+  TYPES.map(function(x){return '<button type="button" class="ps-t" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div><div class="ps-row ps-brands"></div>';
+wrap.after(box);
+var st={t:'all',b:''},brow=box.querySelector('.ps-brands');
+function brands(){var list=SECOND[st.t]||BRANDS,all=SECOND[st.t]?'All':'All brands';
+  brow.innerHTML=['<button type="button" class="ps-b" data-b="">'+all+'</button>'].concat(list.map(function(b){return '<button type="button" class="ps-b" data-b="'+b+'">'+b+'</button>';})).join('');brow.scrollLeft=0;}
+function mark(){box.querySelectorAll('.ps-t').forEach(function(b){var on=b.dataset.t===st.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  brow.querySelectorAll('.ps-b').forEach(function(b){var on=b.dataset.b===st.b;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+function filter(){var on=hero.classList.contains('ph-phones'),total=0;
+  document.querySelectorAll('.ph-cards').forEach(function(row){var n=0;
+    row.querySelectorAll('.card').forEach(function(c){var hide=false;
+      if(on&&c.dataset.cat==='phones'){if(st.t!=='all'&&c.dataset.ptype!==st.t)hide=true;
+        if(st.b){if(SECOND[st.t])hide=hide||!(SRX[st.b]&&SRX[st.b].test(c.dataset.t||''));else hide=hide||c.dataset.brand!==st.b;}}
+      c.classList.toggle('ph-shide',hide);if(!hide&&!c.classList.contains('ph-chide')&&!c.classList.contains('ph-hide'))n++;});
+    var blk=row.closest('.block');if(blk)blk.hidden=n===0;total+=n;});
+  var em=document.getElementById('phEmpty');if(em){em.hidden=total>0;em.textContent=on&&(st.t!=='all'||st.b)?'No listings here yet.':'No listings in this category yet.';}
+  var q=new URLSearchParams(location.search);
+  if(on&&st.t!=='all')q.set('type',st.t);else q.delete('type');if(on&&st.b)q.set('brand',st.b);else q.delete('brand');
+  var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
+function sync(){var on=new URLSearchParams(location.search).get('cat')==='phones';
+  if(on&&!hero.classList.contains('ph-phones')){var q=new URLSearchParams(location.search);st.t=q.get('type')||'all';st.b=q.get('brand')||'';brands();mark();}
+  hero.classList.toggle('ph-phones',on);filter();}
+box.addEventListener('click',function(e){
+  if(e.target.closest('.ps-x')){var a=document.querySelector('.ph-cats a[href="/phones"]');if(a)a.click();return;}
+  var t=e.target.closest('.ps-t');if(t){st.t=t.dataset.t;st.b='';brands();mark();filter();return;}
+  var b=e.target.closest('.ps-b');if(b){st.b=st.b===b.dataset.b?'':b.dataset.b;mark();filter();}});
+addEventListener('ph-cat',sync);sync();
 })();
 </script>
 </body>
