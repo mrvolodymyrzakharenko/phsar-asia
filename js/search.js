@@ -15,16 +15,16 @@ function build(){
   sp=document.createElement('div');sp.className='sp';sp.hidden=true;
   sp.innerHTML='<div class="sp-back"></div>'+
   '<div class="sp-box" role="dialog" aria-modal="true" aria-label="Search">'+
-   '<div class="sp-head"><label class="sp-in">'+I.s+'<input type="search" placeholder="What are you looking for" autocomplete="off" enterkeyhint="search" aria-label="Search">'+
-   '<button type="button" class="sp-clr" hidden aria-label="Clear">'+I.x+'</button></label>'+
-   '<button type="button" class="sp-x" aria-label="Close search">'+I.x+'</button></div>'+
-   '<p class="sp-hint">e.g. Samsung S25 Ultra, Honda Dream, condo BKK1</p>'+
+   '<button type="button" class="sp-close">'+I.x+'<span>Close search</span></button>'+
+   '<div class="sp-head"><label class="sp-in">'+I.s+'<input type="search" placeholder="Search…" autocomplete="off" enterkeyhint="search" aria-label="Search">'+
+   '<button type="button" class="sp-clr" hidden aria-label="Clear">'+I.x+'</button></label></div>'+
+   '<p class="sp-hint">Type what you are looking for, e.g. <b>Samsung</b>, <b>phone</b>, <b>tablet</b>, <b>Honda Dream</b></p>'+
    '<ul class="sp-res"></ul>'+
   '</div>';
   document.body.appendChild(sp);
   box=sp.querySelector('.sp-box');q=sp.querySelector('input');clr=sp.querySelector('.sp-clr');res=sp.querySelector('.sp-res');hint=sp.querySelector('.sp-hint');
   sp.querySelector('.sp-back').addEventListener('click',close);
-  sp.querySelector('.sp-x').addEventListener('click',close);
+  sp.querySelector('.sp-close').addEventListener('click',close);
   q.addEventListener('input',run);
   q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();q.blur();}});
   clr.addEventListener('click',function(){q.value='';run();q.focus();});
