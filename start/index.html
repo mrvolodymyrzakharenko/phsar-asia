@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=42">
+<link rel="stylesheet" href="/css/phsar.css?v=43">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -591,6 +591,7 @@ if(!done){t0=setTimeout(function(){nudge();t1=setInterval(nudge,4000)},3000);
    type and brand. Phones: brand chips; the brand row changes with the type (Accessories -> kinds, SIM -> operators).
    Cars (owner, 2026-12-02): types as on Khmer24's Cars & Vehicles; brands as rounded square logo tiles like the category tiles.
    Phones (owner, 2026-12-02): same as Cars – brand logos in rounded square tiles, same corner rounding and layout.
+   Property (owner, 2026-12-02): same as Cars/Phones – property-type icon tiles on top, For sale / For rent under them.
    Later type/brand come from Supabase (listings.subcategory / listings.brand); for now read from the card title. */
 (function(){
 var hero=document.querySelector('.ph-hero'),wrap=document.querySelector('.ph-cwrap');if(!hero||!wrap)return;
@@ -623,6 +624,24 @@ var CONF={
    Nissan:/nissan|navara|x-?trail/,Mitsubishi:/mitsubishi|pajero|triton|outlander/,BYD:/\bbyd\b|atto|seal\b|dolphin/,Porsche:/porsche|cayenne|macan|panamera/,
    Audi:/\baudi\b/,Isuzu:/isuzu|d-?max|mu-?x/,Tesla:/tesla/,Chevrolet:/chevrolet|chevy|colorado/,Volkswagen:/volkswagen|\bvw\b/,Suzuki:/suzuki|swift|jimny/,
    Geely:/geely/,Zeekr:/zeekr/},
+  SRX:{}},
+ /* Property (owner, 2026-12-02): works like Cars and Phones – tapping Property swaps the category row for the property-type
+    tiles (same size, first tile = red Property with × to go back), For sale / For rent underneath. Types as on yourhome.asia. */
+ property:{label:'Property categories',logos:true,swap:true,ALL:'All types',
+  ICON:'<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
+  TYPES:[['all','All property'],['sale','For sale'],['rent','For rent']],
+  /* [name, '', icon] – icon tiles in the brand tiles' place */
+  BRANDS:[['Houses','','<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>'],
+   ['Apartments','','<path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 7h1M11 7h1M8 10.5h1M11 10.5h1M8 14h1M11 14h1M8 17.5h1M11 17.5h1"/>'],
+   ['Condos','','<path d="M8 21V3h8v18M5 21h14M10.5 6h3M10.5 9h3M10.5 12h3M10.5 15h3"/>'],
+   ['Villas','','<path d="M3 10l6-5 6 5M4.5 9v6h9V9M8 15v-3h2v3M3 19c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0M18 15V8M18 8c-1.5-1.5-3.5-1-4 0M18 8c1.5-1.5 3.5-1 4 0"/>'],
+   ['Commercial','','<path d="M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5 12v8h14v-8M10 20v-5h4v5"/>'],
+   ['Land','','<path d="M3 19l5-9 4 6 3-4 6 7zM15 4v5M15 4l4 1.5-4 1.5"/>'],
+   ['Studios','','<path d="M3 6v13M3 14h18M21 19v-6.5a2 2 0 0 0-2-2h-8v3.5M7 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>']],
+  SECOND:{},
+  TRX:[['rent',/\brent|for lease|per month|\/ ?mo\b/],['sale',/./]],
+  BRX:{Villas:/villa/,Studios:/studio|\broom\b/,Condos:/condo/,Commercial:/shop ?house|\bshop\b|office|warehouse|commercial|retail|hotel|guesthouse/,
+   Apartments:/apartment|\bflat\b|serviced/,Land:/\bland\b|\bplots?\b|hectare/,Houses:/house|borey|townhouse|\bhome\b/},
   SRX:{}}
 };
 function txt(c){var t=c.querySelector('h3,.t,.title,b');return ((t?t.textContent:c.textContent)||'').toLowerCase();}
@@ -643,13 +662,13 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+(catK?'<small lang="km">'+catK.textContent+'</small>':'')+'</button>':'';
   last.after(box);last=box;
   var st={t:'all',b:''},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
-  function tile(n,f){return '<button type="button" class="ps-l" data-b="'+(n==='All brands'?'':n)+'">'+
-    (f?'<img src="/img/brands/'+f+'.webp" alt="" width="56" height="36" loading="lazy" decoding="async">':
+  function tile(n,f,ic){return '<button type="button" class="ps-l" data-b="'+(n==='All brands'?'':n)+'">'+
+    (ic?'<svg viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>':f?'<img src="/img/brands/'+f+'.webp" alt="" width="56" height="36" loading="lazy" decoding="async">':
      n==='All brands'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>':
      '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg>')+
-    '<span>'+n+'</span></button>';}
+    '<span>'+(n==='All brands'&&C.ALL||n)+'</span></button>';}
   function brands(){var sec=C.swap?null:C.SECOND[st.t],list=sec||C.BRANDS;brow.hidden=!!sec&&!sec.length;   /* swap: the top row always stays (it holds the way back) */
-    if(C.logos&&!sec)brow.innerHTML=BACK+tile('All brands','')+list.map(function(x){return tile(x[0],x[1]);}).join('');
+    if(C.logos&&!sec)brow.innerHTML=BACK+tile('All brands','')+list.map(function(x){return tile(x[0],x[1],x[2]);}).join('');
     else brow.innerHTML=['<button type="button" class="ps-b" data-b="">'+(sec?'All':'All brands')+'</button>'].concat(list.map(function(x){var b=bname(x);return '<button type="button" class="ps-b" data-b="'+b+'">'+b+'</button>';})).join('');
     if(srow){var s2=C.SECOND[st.t];srow.hidden=!(s2&&s2.length);
       srow.innerHTML=s2&&s2.length?['<button type="button" class="ps-b" data-b="">All</button>'].concat(s2.map(function(x){return '<button type="button" class="ps-b" data-b="'+x+'">'+x+'</button>';})).join(''):'';srow.scrollLeft=0;}
