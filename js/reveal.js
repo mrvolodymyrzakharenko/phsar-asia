@@ -47,11 +47,54 @@ function scan(root){
   [].forEach.call(root.querySelectorAll(SEL),arm);
 }
 scan(document.body);
+document.documentElement.classList.remove('rv-wait');
 /* content that scripts add later (popup, Map View, listings) */
 new MutationObserver(function(ms){
   ms.forEach(function(m){[].forEach.call(m.addedNodes,scan);});
 }).observe(document.body,{childList:true,subtree:true});
 /* category changes: the listings fade out and back in as a whole (start/index.html go(), css/reveal.css .cx-*) */
 /* the popup is reused: its old content is replaced on every open, the new nodes are armed by the observer above */
+/* Listings change – category, sub-filters, Filters box, search, Verified, Clear (owner, 2026-12-02: "minden"):
+   PHSwap(fn) fades the shown listings out (drifting up a little), runs fn, then fades the new content in piece by piece –
+   headings, every listing card, the result bar, the empty note – sliding up a little from below. What is on screen
+   animates right away; cards further down or further along a row fade in when they come into view.
+   Nothing is shown before its fade starts, so nothing flashes. Calls made during the fade-out are merged into one change;
+   calls made while fn runs (or while the page is still loading) just run. */
+var sw={id:0,st:0,fns:[],t:0,e:0},ready=false,rm=matchMedia('(prefers-reduced-motion:reduce)');
+addEventListener('DOMContentLoaded',function(){setTimeout(function(){ready=true;},0);});
+function vis(e){return !e.hidden&&e.offsetParent!==null;}
+function mapOn(){return document.body.classList.contains('ph-mapmode');}
+function swOut(){return [].filter.call(document.querySelectorAll(mapOn()?'.ph-mapv':'main section.block,#phEmpty,.sp-bar'),vis);}
+function swIn(){return [].filter.call(document.querySelectorAll(mapOn()?'.ph-mapv':'.sp-bar,#phEmpty,main section.block > .bh,main section.block .ph-cards .card'),vis);}
+function inView(e){var r=e.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight*.97||r.right<0||r.left>innerWidth)return false;
+  var row=e.closest('.ph-cards');if(row){var q=row.getBoundingClientRect();if(r.left>=q.right-2||r.right<=q.left+2)return false;}
+  return true;}
+function run(){var f=sw.fns;sw.fns=[];sw.st=2;try{f.forEach(function(x){x();});}finally{sw.st=0;}}
+window.PHSwap=function(fn){
+  if(sw.st===2||!ready||rm.matches){fn();return;}
+  sw.fns.push(fn);if(sw.st===1)return;
+  var id=++sw.id;sw.st=1;clearTimeout(sw.e);
+  var out=swOut();
+  out.forEach(function(e){e.classList.remove('cx-pre','cx-in');e.style.transitionDelay='';e.classList.add('cx-out');});
+  sw.t=setTimeout(function(){
+    run();
+    var now=[];
+    swIn().forEach(function(e){
+      e.classList.remove('cx-in','cx-out');e.style.transitionDelay='';
+      if(inView(e)){if(!e.classList.contains('rv-in')){io.unobserve(e);e.classList.remove('rv');if(e.classList.contains('card'))e.classList.add('rv-done');}
+        e.classList.add('cx-pre');now.push(e);}
+      else if(e.classList.contains('card')&&!e.classList.contains('rv')){e.classList.remove('rv-done');e.classList.add('rv');io.observe(e);}
+    });
+    /* containers come back at once – their content is still hidden */
+    [].forEach.call(document.querySelectorAll('.cx-out'),function(e){e.classList.add('cx-hold');e.classList.remove('cx-out');});
+    void document.body.offsetHeight;
+    [].forEach.call(document.querySelectorAll('.cx-hold'),function(e){e.classList.remove('cx-hold');});
+    now.sort(function(a,b){var r=a.getBoundingClientRect(),q=b.getBoundingClientRect();return (r.top-q.top)||(r.left-q.left)});
+    requestAnimationFrame(function(){if(id!==sw.id)return;
+      now.forEach(function(e,i){e.style.transitionDelay=Math.min(i*50,450)+'ms';e.classList.add('cx-in');e.classList.remove('cx-pre');});});
+    sw.e=setTimeout(function(){if(id!==sw.id)return;now.forEach(function(e){e.classList.remove('cx-in');e.style.transitionDelay='';});},1100);
+  },out.length?200:0);
+};
 window.PHReveal={scan:scan};
 })();

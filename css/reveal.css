@@ -8,4 +8,7 @@
 /* entering / leaving a category (owner, 2026-12-02): out = fade + drift up 8px, in = fade + slide up 12px from below */
 .cx-out{opacity:0!important;translate:0 -8px;transition:opacity .2s ease-in,translate .2s ease-in!important}
 .cx-pre{opacity:0!important;translate:0 12px;transition:none!important}
+.cx-hold{transition:none!important}
 .cx-in{opacity:1;translate:none;transition:opacity .45s cubic-bezier(.2,.7,.2,1),translate .45s cubic-bezier(.2,.7,.2,1)!important}
+/* until js/reveal.js has marked the content, keep it hidden so nothing flashes before the fade-in */
+.rv-wait main,.rv-wait footer{opacity:0}

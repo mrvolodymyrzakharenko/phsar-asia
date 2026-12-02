@@ -94,11 +94,12 @@ function applyPage(scroll){var s=read(),srt=sel('sort').value;
   var em=document.getElementById('phEmpty');if(em&&on){em.hidden=shown>0;em.textContent='No listings match this search.';}
   if(scroll&&on&&bar){var y=bar.getBoundingClientRect().top+scrollY-80;scrollTo({top:Math.max(0,y),behavior:'smooth'});}
   writeUrl();}
-function update(scroll){renderChips();applyPage(scroll);if(done)done.innerHTML=boxBtn();}
+/* every filter change fades the listings out and back in (js/reveal.js PHSwap) */
+function update(scroll){renderChips();if(window.PHSwap)PHSwap(function(){applyPage(scroll)});else applyPage(scroll);if(done)done.innerHTML=boxBtn();}
 function boxBtn(){var n=count(read());return n?I.s+'<span>Show '+nL(n)+'</span>':'<span>No listings found</span>';}
 function clearAll(){hq.value='';hclr.hidden=true;chips().forEach(function(c){c.classList.remove('on')});
   ['want','city','max','min','by','days','sort'].forEach(function(n){sel(n).selectedIndex=0;});
-  var vc=panel.querySelector('[data-vonly]');if(vc)document.querySelectorAll('.card.ph-hide').forEach(function(c){c.classList.remove('ph-hide')});
+  var vc=panel.querySelector('[data-vonly]');function unV(){if(vc)document.querySelectorAll('.card.ph-hide').forEach(function(c){c.classList.remove('ph-hide')});}if(window.PHSwap)PHSwap(unV);else unV();
   update(false);}
 
 /* URL keeps the search, so a link or reload shows the same results */
