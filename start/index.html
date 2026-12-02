@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=52">
+<link rel="stylesheet" href="/css/phsar.css?v=53">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -655,12 +655,19 @@ var CONF={
    ['Hostels','','<path d="M4.5 3v18M19.5 3v18M4.5 10h15M4.5 17h15M8.5 7.5h7.5M8.5 14.5h7.5"/>'],
    ['Projects','','<path d="M7 21V4M3 4h17M7 4l4.5 4.5M17 4v5.5M15.5 9.5h3V12h-3zM3.5 21h7M7 12h3"/>'],
    ['Warehouses','','<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 16.5h10"/>'],
-   ['Land','','<path d="M3 19l5-9 4 6 3-4 6 7zM15 4v5M15 4l4 1.5-4 1.5"/>']],
+   ['Land','','<path d="M3 19l5-9 4 6 3-4 6 7zM15 4v5M15 4l4 1.5-4 1.5"/>'],
+   /* + 5 Cambodian types so the tiles fill 2 whole rows on PC (owner, 2026-12-02: no half rows) */
+   ['Townhouses','','<path d="M2.5 11l5-4.5 5 4.5 5-4.5 5 4.5M4 9.5V20h16V9.5M12.5 11v9M6.5 20v-4h2v4M15.5 20v-4h2v4"/>'],
+   ['Shophouses','','<path d="M5 21V4h14v17M3 21h18M5 13h14M7.5 13v-2.5h9V13M10 21v-4h4v4M8 7h2M14 7h2"/>'],
+   ['Boreys','','<path d="M3 21V9M21 21V9M3 9h18M2 21h20M6 21v-5l2.5-2 2.5 2v5M13 21v-5l2.5-2 2.5 2v5"/>'],
+   ['Penthouses','','<path d="M7 21V9h10v12M5 21h14M7 9l1.5-4 2 2L12 4l1.5 3 2-2L17 9M10 12h1M13 12h1M10 15h1M13 15h1M10 18h1M13 18h1"/>'],
+   ['Serviced apts','','<path d="M5 21V5h11v16M3 21h18M8 8h1M12 8h1M8 11.5h1M12 11.5h1M9.5 21v-4h2v4M16 12h4v9M18 7.5v2M17 8.5h2"/>']],
   SECOND:{},
   TRX:[['rent',/\brent|for lease|per month|\/ ?mo/],['sale',/./]],
-  BRX:{Projects:/project|development|pre-?sale|off-?plan/,Hostels:/hostel|dormitor/,Hotels:/hotel|guest ?house|resort/,Villas:/villa/,Studios:/studio/,
-   Rooms:/\brooms?\b/,Offices:/office|co-?working/,Warehouses:/warehouse|factory/,Shops:/shop ?house|\bshops?\b|retail|restaurant|commercial/,Condos:/condo/,
-   Apartments:/apartment|\bflat\b|serviced/,Land:/\bland\b|\bplots?\b|hectare/,Houses:/house|borey|\bhome\b/},
+  BRX:{Projects:/project|development|pre-?sale|off-?plan/,Hostels:/hostel|dormitor/,Hotels:/hotel|guest ?house|resort/,Villas:/villa/,Penthouses:/penthouse/,
+   'Serviced apts':/serviced/,Studios:/studio/,Rooms:/\brooms?\b/,Offices:/office|co-?working/,Warehouses:/warehouse|factory/,Shophouses:/shop ?house/,
+   Shops:/\bshops?\b|retail|restaurant|commercial/,Condos:/condo/,Boreys:/borey/,Townhouses:/town ?house|link ?house|flat ?house/,
+   Apartments:/apartment|\bflat\b/,Land:/\bland\b|\bplots?\b|hectare/,Houses:/house|villa|\bhome\b/},
   SRX:{}}
 };
 function txt(c){var t=c.querySelector('h3,.t,.title,b');return ((t?t.textContent:c.textContent)||'').toLowerCase();}
@@ -672,17 +679,24 @@ var DISTRICTS=['BKK1','BKK2','BKK3','Chamkarmon','Chroy Changvar','Daun Penh','T
 var CITY_OF={};DISTRICTS.forEach(function(d){CITY_OF[d]='Phnom Penh';});
 var BUD={rent:[['r0-300','Under $300 /mo'],['r300-600','$300 – 600 /mo'],['r600-1000','$600 – 1,000 /mo'],['r1000-2000','$1,000 – 2,000 /mo'],['r2000-','$2,000+ /mo']],
  sale:[['s0-50000','Under $50k'],['s50000-100000','$50k – 100k'],['s100000-250000','$100k – 250k'],['s250000-500000','$250k – 500k'],['s500000-','$500k+']]};
-function X0(){return {city:'',dist:'',bud:'',beds:0,furn:false,pool:false,gym:false};}
-function extOn(x){return !!(x.city||x.dist||x.bud||x.beds||x.furn||x.pool||x.gym);}
+var FEAT=[['furn','Furnished'],['pool','Pool'],['gym','Gym'],['park','Parking'],['balc','Balcony'],['pets','Pet friendly']];
+function X0(){var x={city:'',dist:'',bud:'',beds:0};FEAT.forEach(function(f){x[f[0]]=false;});return x;}
+function nMore(x){return (x.beds?1:0)+FEAT.filter(function(f){return x[f[0]];}).length;}   /* filters inside "More filters" */
+function extOn(x){return !!(x.city||x.dist||x.bud||nMore(x));}
 var CARET='<svg class="ps-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 var EXTH='<div class="ps-row ps-dds">'+
   '<button type="button" class="ps-dd" data-picker="pxCity" aria-label="City"><small>City</small><span class="lcd">Any</span>'+CARET+'</button>'+
   '<button type="button" class="ps-dd" data-picker="pxDist" aria-label="District"><small>District</small><span class="lcd">Any</span>'+CARET+'</button>'+
   '<button type="button" class="ps-dd" data-picker="pxBud" aria-label="Budget"><small>Budget</small><span class="lcd">Any</span>'+CARET+'</button>'+
   '<select id="pxCity" data-x="city" hidden></select><select id="pxDist" data-x="dist" hidden></select><select id="pxBud" data-x="bud" hidden></select></div>'+
-  '<div class="ps-row ps-chips">'+[['b1','1+ bed'],['b2','2+ beds'],['b3','3+ beds'],['furn','Furnished'],['pool','Pool'],['gym','Gym']].map(function(x){
-    return '<button type="button" class="ps-c" data-x="'+x[0]+'">'+x[1]+'</button>';}).join('')+
-  '<button type="button" class="ps-c ps-reset" data-x="reset" hidden>Reset</button></div>';
+  '';
+/* "More filters" (owner, 2026-12-02): bedrooms and features in the centred card, like the site's other pickers */
+var MFB='<button type="button" class="ps-mfb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>More filters</span><b hidden></b></button>';
+var MFH='<div class="pk-head"><p class="pk-title">More filters</p><button type="button" class="pk-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+  '<div class="mf-body"><p class="mf-h">Bedrooms</p><div class="mf-row">'+[['b1','1+'],['b2','2+'],['b3','3+'],['b4','4+']].map(function(x){
+    return '<button type="button" class="ps-c" data-x="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>'+
+  '<p class="mf-h">Features</p><div class="mf-row">'+FEAT.map(function(x){return '<button type="button" class="ps-c" data-x="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div></div>'+
+  '<div class="mf-foot"><button type="button" class="ps-c ps-reset" data-x="reset">Reset</button><button type="button" class="mf-go">Show listings</button></div>';
 function opts(list,cur){return '<option value="">Any</option>'+list.map(function(o){var v=typeof o==='string'?o:o[0],l=typeof o==='string'?o:o[1];
   return '<option value="'+v+'"'+(v===cur?' selected':'')+'>'+l+'</option>';}).join('');}
 function extUI(box,st){var x=st.x,q=function(id){return box.querySelector('#'+id);};
@@ -693,19 +707,20 @@ function extUI(box,st){var x=st.x,q=function(id){return box.querySelector('#'+id
     '</optgroup><optgroup label="For sale">'+opts(BUD.sale,x.bud).replace('<option value="">Any</option>','')+'</optgroup>';
   box.querySelectorAll('.ps-dd').forEach(function(b){var sl=q(b.dataset.picker),o=sl.options[sl.selectedIndex],on=!!sl.value;
     b.querySelector('.lcd').textContent=on?o.textContent:'Any';b.classList.toggle('on',on);});
-  box.querySelectorAll('.ps-c').forEach(function(b){var k=b.dataset.x,on=k.charAt(0)==='b'?x.beds===+k.slice(1):!!x[k];
-    if(k!=='reset'){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}});
-  box.querySelector('.ps-reset').hidden=!extOn(x);}
+  [box,box._mf].forEach(function(r){if(r)r.querySelectorAll('.ps-c').forEach(function(b){var k=b.dataset.x,on=k.charAt(0)==='b'?x.beds===+k.slice(1):!!x[k];
+    if(k!=='reset'){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}});});
+  var n=nMore(x),mf=box.querySelector('.ps-mfb');if(mf){mf.classList.toggle('on',n>0);var bn=mf.querySelector('b');bn.hidden=!n;bn.textContent=n;}
+  if(box._mf)box._mf.querySelector('.ps-reset').disabled=!n;}
 function extOk(c,x){var d=c.dataset;
   if(x.city&&d.city!==x.city)return false;if(x.dist&&d.dist!==x.dist)return false;
   if(x.bud){var m=x.bud.match(/^([rs])(\d+)-(\d*)$/),p=+d.price||0;if(!m||d.ptype!==(m[1]==='r'?'rent':'sale')||p<+m[2]||m[3]&&p>=+m[3])return false;}
   if(x.beds&&!(+d.beds>=x.beds))return false;
-  if(x.furn&&d.furn!=='1')return false;if(x.pool&&d.pool!=='1')return false;if(x.gym&&d.gym!=='1')return false;return true;}
+  for(var i=0;i<FEAT.length;i++)if(x[FEAT[i][0]]&&d[FEAT[i][0]]!=='1')return false;return true;}
 function extUrl(q,x){[['city','city'],['district','dist'],['budget','bud']].forEach(function(k){if(x[k[1]])q.set(k[0],x[k[1]]);else q.delete(k[0]);});
   if(x.beds)q.set('beds',x.beds);else q.delete('beds');
-  var f=['furn','pool','gym'].filter(function(k){return x[k];});if(f.length)q.set('feat',f.join(','));else q.delete('feat');}
+  var f=FEAT.map(function(k){return k[0];}).filter(function(k){return x[k];});if(f.length)q.set('feat',f.join(','));else q.delete('feat');}
 function extFromUrl(q){var x=X0(),f=(q.get('feat')||'').split(',');x.city=q.get('city')||'';x.dist=q.get('district')||'';x.bud=q.get('budget')||'';
-  x.beds=+q.get('beds')||0;x.furn=f.indexOf('furn')>=0;x.pool=f.indexOf('pool')>=0;x.gym=f.indexOf('gym')>=0;return x;}
+  x.beds=+q.get('beds')||0;FEAT.forEach(function(k){x[k[0]]=f.indexOf(k[0])>=0;});return x;}
 function propData(){var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id]=l;});
   document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!=='property')return;
     var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&L[m[1]];if(!l)return;
@@ -717,7 +732,8 @@ function propData(){var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id
     c.dataset.price=String(l.price||'').replace(/[^\d.]/g,'');
     var bd=sp.bedrooms||((l.title.match(/(\d+)[- ]?(?:bed|br\b)/i)||[])[1])||(/studio/.test(head)?'0':'');c.dataset.beds=/studio/i.test(bd)?'0':parseInt(bd,10)||(bd==='0'?0:'');
     c.dataset.furn=sp.furnished&&!/^(no|un)/i.test(sp.furnished)||/\bfurnished\b/.test(all)&&!/unfurnished/.test(all)?'1':'';
-    c.dataset.pool=/\bpool\b/.test(all)?'1':'';c.dataset.gym=/\bgym\b|fitness/.test(all)?'1':'';});}
+    c.dataset.pool=/\bpool\b/.test(all)?'1':'';c.dataset.gym=/\bgym\b|fitness/.test(all)?'1':'';
+    c.dataset.park=/parking|garage|car ?park/.test(all)?'1':'';c.dataset.balc=/balcon|terrace/.test(all)?'1':'';c.dataset.pets=/pet[- ]?friendly|pets? (are )?(allowed|welcome)/.test(all)?'1':'';});}
 var last=wrap;
 Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!==cat)return;var t=txt(c);
@@ -733,7 +749,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   var catA=document.querySelector('.ph-cats a[href="/'+cat+'"]'),catB=catA&&catA.querySelector('b'),catK=catA&&catA.querySelector('span');
   var BACK=C.swap?'<button type="button" class="ps-l ps-back" aria-label="Back to all categories"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+(catK?'<small lang="km">'+catK.textContent+'</small>':'')+'</button>':'';
-  if(C.EXTRA)box.querySelector('.ps-types').insertAdjacentHTML('afterend',EXTH);
+  if(C.EXTRA){box.querySelector('.ps-types').insertAdjacentHTML('afterend',EXTH);box.querySelector('.ps-types').insertAdjacentHTML('beforeend',MFB);}
   last.after(box);last=box;
   var st={t:'all',b:'',x:X0()},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
   function tile(n,f,ic){return '<button type="button" class="ps-l" data-b="'+(n==='All brands'?'':n)+'">'+
@@ -771,6 +787,21 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
         (img?'<img src="'+img.getAttribute('src')+'" alt="">':sv?sv.outerHTML:'')+'<b>'+t.dataset.b+'</b></button></li>');});
     mb.hidden=false;document.documentElement.classList.add('pk-open');
     requestAnimationFrame(function(){mb.classList.add('open');var f=mb.querySelector('[aria-pressed="true"]')||mb.querySelector('.mc-t');if(f)f.focus({preventScroll:true});});}
+  function shown(){var u={};document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat===cat&&!c.classList.contains('ph-shide')&&!c.classList.contains('ph-chide')&&!c.classList.contains('ph-hide'))u[c.getAttribute('href')]=1;});return Object.keys(u).length;}
+  function mfCount(){if(!box._mf)return;var n=shown();box._mf.querySelector('.mf-go').textContent=n?'Show '+n+' listing'+(n>1?'s':''):'No listings yet';}
+  function closeMF(){var m=box._mf;if(!m)return;m.classList.remove('open');document.documentElement.classList.remove('pk-open');
+    setTimeout(function(){if(!m.classList.contains('open'))m.hidden=true;},260);var b=box.querySelector('.ps-mfb');if(b)b.focus({preventScroll:true});}
+  function openMF(){var m=box._mf;
+    if(!m){m=box._mf=document.createElement('div');m.className='pk ps-mf';m.hidden=true;
+      m.innerHTML='<div class="pk-back"></div><div class="pk-box" role="dialog" aria-modal="true" aria-label="More filters">'+MFH+'</div>';
+      document.body.appendChild(m);
+      m.querySelector('.pk-back').addEventListener('click',closeMF);m.querySelector('.pk-x').addEventListener('click',closeMF);m.querySelector('.mf-go').addEventListener('click',closeMF);
+      m.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closeMF();}});
+      m.addEventListener('click',function(e){var xc=e.target.closest('.ps-c');if(!xc)return;var k=xc.dataset.x;
+        if(k==='reset'){st.x.beds=0;FEAT.forEach(function(f){st.x[f[0]]=false;});}else if(k.charAt(0)==='b'){var n=+k.slice(1);st.x.beds=st.x.beds===n?0:n;}else st.x[k]=!st.x[k];
+        extUI(box,st);filter();mfCount();});}
+    extUI(box,st);mfCount();m.hidden=false;document.documentElement.classList.add('pk-open');
+    requestAnimationFrame(function(){m.classList.add('open');var f=m.querySelector('.ps-c');if(f)f.focus({preventScroll:true});});}
   function mark(){box.querySelectorAll('.ps-t').forEach(function(b){var on=b.dataset.t===st.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
     box.querySelectorAll('[data-b]').forEach(function(b){var on=b.dataset.b===st.b;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});moreMark();}
   /* only this category's cards are touched, so Phones and Cars never undo each other */
@@ -800,6 +831,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     if(was&&!on){var q2=new URLSearchParams(location.search);q2.delete('type');q2.delete('brand');extUrl(q2,X0());var s2=q2.toString();history.replaceState(null,'',location.pathname+(s2?'?'+s2:'')+location.hash);}}
   box.addEventListener('click',function(e){
     if(e.target.closest('.ps-more')){openMB();return;}
+    if(e.target.closest('.ps-mfb')){openMF();return;}
     if(e.target.closest('.ps-x,.ps-back')){var a=document.querySelector('.ph-cats a[href="/'+cat+'"]');if(a)a.click();return;}
     var t=e.target.closest('.ps-t');if(t){st.t=t.dataset.t;st.b='';if(C.EXTRA){st.x.bud='';extUI(box,st);}brands();mark();filter();return;}
     var xc=e.target.closest('.ps-c');if(xc){var k=xc.dataset.x;

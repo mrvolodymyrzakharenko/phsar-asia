@@ -417,14 +417,35 @@ main .block .bh{margin-bottom:10px}
   .ph-sub[data-cat="property"] .ps-types{padding-bottom:22px}
 }
 @media (max-width:380px){.ph-sub .ps-dd{padding-left:9px;padding-right:22px}.ph-sub .ps-dd .lcd{font-size:12px}.ph-sub .ps-dd .ps-car{right:6px}}
-/* PC & tablet: deal buttons and the 3 pickers in one line (as on yourhome.asia), quick chips under them */
+/* "More filters" button (owner, 2026-12-02): bedrooms + features open in the centred card */
+.ph-sub .ps-mfb{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;color:var(--blue-d);background:#fff;
+  border-radius:14px;padding:7px 13px;box-shadow:0 3px 10px rgba(15,36,112,.10)}
+.ph-sub .ps-mfb svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ph-sub .ps-mfb b{min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 5px;box-sizing:border-box}
+.ph-sub .ps-mfb b[hidden]{display:none}
+.ph-sub .ps-mfb.on{box-shadow:inset 0 0 0 2px var(--red),0 3px 10px rgba(15,36,112,.10);color:var(--red)}
+.ps-mf .pk-box{width:min(460px,100%);max-height:min(560px,88vh)}
+.ps-mf .mf-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 22px 8px}
+.ps-mf .mf-h{margin:10px 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A93A6}
+.ps-mf .mf-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:10px}
+.ps-mf .ps-c{font:inherit;font-size:14px;font-weight:600;color:var(--blue-d);background:#fff;border:0;border-radius:14px;padding:11px 8px;cursor:pointer;
+  box-shadow:inset 0 0 0 1.5px #e3e8f3}
+.ps-mf .ps-c.on{box-shadow:inset 0 0 0 2px var(--red);color:var(--red);background:#fff5f5}
+.ps-mf .mf-foot{flex:none;display:flex;gap:10px;padding:12px 22px 20px;border-top:1px solid #eef1f7}
+.ps-mf .mf-foot .ps-reset{flex:0 0 auto;padding:12px 18px;background:#F1F3F8;box-shadow:none;color:var(--blue-d)}
+.ps-mf .mf-foot .ps-reset:disabled{opacity:.45;cursor:default}
+.ps-mf .mf-go{flex:1;font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:14px;padding:12px;cursor:pointer}
+/* PC & tablet (owner, 2026-12-02: no half rows): tiles in 2 full rows; under them ONE full row in the same 10 columns –
+   All property · For rent · For sale · City (2) · District (2) · Budget (2) · More filters */
 @media (min-width:821px){
-  .ph-hero.ph-property .ph-sub[data-cat="property"]{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px}
-  .ph-sub[data-cat="property"] .ps-brands{grid-column:1/-1}
-  .ph-sub[data-cat="property"] .ps-types{grid-column:1;flex-wrap:nowrap}
-  .ph-sub[data-cat="property"] .ps-dds{grid-column:2;flex-wrap:nowrap;gap:14px}
-  .ph-sub[data-cat="property"] .ps-dds .ps-dd{flex:1 1 0}
-  .ph-sub[data-cat="property"] .ps-chips{grid-column:1/-1;gap:8px}
+  .ph-hero.ph-property .ph-sub[data-cat="property"]{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:14px;row-gap:0}
+  .ph-sub[data-cat="property"] .ps-brands{grid-column:1/-1;order:0}
+  .ph-sub[data-cat="property"] .ps-types,.ph-sub[data-cat="property"] .ps-dds{display:contents}
+  .ph-sub[data-cat="property"] .ps-t,.ph-sub[data-cat="property"] .ps-dd,.ph-sub[data-cat="property"] .ps-mfb{height:52px;margin:2px 0 4px;min-width:0;box-sizing:border-box}
+  .ph-sub[data-cat="property"] .ps-t{order:1;grid-column:span 1;width:100%;padding:6px 4px;font-size:13px;white-space:normal;line-height:1.2;text-align:center;display:flex;align-items:center;justify-content:center}
+  .ph-sub[data-cat="property"] .ps-dd{order:2;grid-column:span 2}
+  .ph-sub[data-cat="property"] .ps-mfb{order:3;grid-column:span 1;flex-direction:column;gap:2px;padding:4px;font-size:12px;line-height:1.15;position:relative}
+  .ph-sub[data-cat="property"] .ps-mfb b{position:absolute;top:5px;right:6px}
   .ph-sub .ps-dd .lcd{font-size:14px}
-  .ph-sub .ps-c{font-size:13px;padding:7px 14px}
 }
+@media (min-width:821px) and (max-width:1100px){.ph-sub[data-cat="property"] .ps-t{font-size:12px}.ph-sub[data-cat="property"] .ps-mfb{font-size:11px}.ph-sub .ps-dd .lcd{font-size:13px}}
