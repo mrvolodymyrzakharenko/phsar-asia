@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=47">
+<link rel="stylesheet" href="/css/phsar.css?v=48">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -668,13 +668,37 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
      '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg>')+
     '<span>'+(n==='All brands'&&C.ALL||n)+'</span></button>';}
   function brands(){var sec=C.swap?null:C.SECOND[st.t],list=sec||C.BRANDS;brow.hidden=!!sec&&!sec.length;   /* swap: the top row always stays (it holds the way back) */
-    if(C.logos&&!sec)brow.innerHTML=BACK+tile('All brands','')+list.map(function(x){return tile(x[0],x[1],x[2]);}).join('');
+    if(C.logos&&!sec){brow.innerHTML=BACK+tile('All brands','')+list.map(function(x,i){return tile(x[0],x[1],x[2]).replace('class="ps-l"',i>=FIT&&list.length>FIT+1?'class="ps-l ps-ovf"':'class="ps-l"');}).join('')+
+      (list.length>FIT+1?'<button type="button" class="ps-l ps-more" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/></svg><span>More</span></button>':'');}
     else brow.innerHTML=['<button type="button" class="ps-b" data-b="">'+(sec?'All':'All brands')+'</button>'].concat(list.map(function(x){var b=bname(x);return '<button type="button" class="ps-b" data-b="'+b+'">'+b+'</button>';})).join('');
     if(srow){var s2=C.SECOND[st.t];srow.hidden=!(s2&&s2.length);
       srow.innerHTML=s2&&s2.length?['<button type="button" class="ps-b" data-b="">All</button>'].concat(s2.map(function(x){return '<button type="button" class="ps-b" data-b="'+x+'">'+x+'</button>';})).join(''):'';srow.scrollLeft=0;}
     brow.scrollLeft=0;}
+  /* PC & tablet (owner, 2026-12-02): only 2 rows of tiles – red category, All, 17 brands and a "More" tile at the end of
+     the 2nd row; More opens the rest in the centred box (same card as More categories). Phones keep swiping all of them. */
+  var FIT=17,mb;
+  function moreMark(){var m=brow.querySelector('.ps-more');if(!m)return;var sel=brow.querySelector('.ps-ovf.on');
+    m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?sel.dataset.b:'More';}
+  function closeMB(){if(!mb)return;mb.classList.remove('open');document.documentElement.classList.remove('pk-open');
+    setTimeout(function(){if(!mb.classList.contains('open'))mb.hidden=true;},260);var m=brow.querySelector('.ps-more');if(m)m.focus({preventScroll:true});}
+  function openMB(){
+    if(!mb){mb=document.createElement('div');mb.className='pk ph-mc ps-mb';mb.hidden=true;
+      mb.innerHTML='<div class="pk-back"></div><div class="pk-box" role="dialog" aria-modal="true" aria-label="More '+(C.ALL?'types':'brands')+'">'+
+        '<div class="pk-head"><p class="pk-title">More '+(C.ALL?'types':'brands')+'</p><button type="button" class="pk-x" aria-label="Close">'+
+        '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="mc-grid"></ul></div>';
+      document.body.appendChild(mb);
+      mb.querySelector('.pk-back').addEventListener('click',closeMB);mb.querySelector('.pk-x').addEventListener('click',closeMB);
+      mb.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closeMB();}});
+      mb.querySelector('.mc-grid').addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(!b)return;
+        st.b=st.b===b.dataset.b?'':b.dataset.b;mark();filter();closeMB();});}
+    var ul=mb.querySelector('.mc-grid');ul.innerHTML='';
+    brow.querySelectorAll('.ps-ovf').forEach(function(t){var img=t.querySelector('img'),sv=t.querySelector('svg');
+      ul.insertAdjacentHTML('beforeend','<li><button type="button" class="mc-t ps-mt" data-b="'+t.dataset.b+'" aria-pressed="'+(t.dataset.b===st.b)+'">'+
+        (img?'<img src="'+img.getAttribute('src')+'" alt="">':sv?sv.outerHTML:'')+'<b>'+t.dataset.b+'</b></button></li>');});
+    mb.hidden=false;document.documentElement.classList.add('pk-open');
+    requestAnimationFrame(function(){mb.classList.add('open');var f=mb.querySelector('[aria-pressed="true"]')||mb.querySelector('.mc-t');if(f)f.focus({preventScroll:true});});}
   function mark(){box.querySelectorAll('.ps-t').forEach(function(b){var on=b.dataset.t===st.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
-    box.querySelectorAll('[data-b]').forEach(function(b){var on=b.dataset.b===st.b;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+    box.querySelectorAll('[data-b]').forEach(function(b){var on=b.dataset.b===st.b;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});moreMark();}
   /* only this category's cards are touched, so Phones and Cars never undo each other */
   function filter(){var on=hero.classList.contains('ph-'+cat),total=0;
     document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!==cat)return;var hide=false;
@@ -697,6 +721,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     first=false;hero.classList.toggle('ph-'+cat,on);if(on||was)filter();
     if(was&&!on){var q2=new URLSearchParams(location.search);q2.delete('type');q2.delete('brand');var s2=q2.toString();history.replaceState(null,'',location.pathname+(s2?'?'+s2:'')+location.hash);}}
   box.addEventListener('click',function(e){
+    if(e.target.closest('.ps-more')){openMB();return;}
     if(e.target.closest('.ps-x,.ps-back')){var a=document.querySelector('.ph-cats a[href="/'+cat+'"]');if(a)a.click();return;}
     var t=e.target.closest('.ps-t');if(t){st.t=t.dataset.t;st.b='';brands();mark();filter();return;}
     var b=e.target.closest('[data-b]');if(b){st.b=st.b===b.dataset.b?'':b.dataset.b;mark();filter();}});

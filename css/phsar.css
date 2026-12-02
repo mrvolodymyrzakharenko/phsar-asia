@@ -366,6 +366,7 @@ main .block .bh{margin-bottom:10px}
   .ph-sub button{cursor:pointer}
   /* tiles exactly where the category tiles were; under the types the same gap as under the search box */
   .ph-sub[data-cat] .ps-brands{margin-top:-14px}
+  .ph-sub[data-cat] .ps-ovf{display:none}   /* 2 rows only (owner, 2026-12-02); the rest are behind the More tile */
   .ph-hero.ph-cars .ph-sub[data-cat="cars"],.ph-hero.ph-phones .ph-sub[data-cat="phones"],.ph-hero.ph-property .ph-sub[data-cat="property"]{margin-bottom:20px}
 }
 @media (min-width:821px) and (max-width:1100px){   /* tablet (owner, 2026-12-02): whole labels on the narrower tiles, e.g. Apartments, Commercial */
@@ -384,3 +385,8 @@ main .block .bh{margin-bottom:10px}
    tiles' shadows/glow inside it (extra padding), taken back with negative margins so the spacing stays the same */
 @keyframes phsub{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .card.ph-shide{display:none!important}
+
+/* "More" tile + box for the brands that don't fit in 2 rows on PC/tablet (owner, 2026-12-02); phones swipe all tiles, no More tile */
+.ph-sub .ps-more{display:none}
+@media (min-width:821px){.ph-sub[data-cat] .ps-more{display:flex}.ph-sub[data-cat] .ps-more.on span{color:var(--red)}}
+.ps-mb .mc-t img{width:64px;height:40px;object-fit:contain;margin-bottom:4px}
