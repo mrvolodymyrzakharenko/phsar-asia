@@ -603,19 +603,19 @@ var CONF={
   BRANDS:[['Apple','apple'],['Samsung','samsung'],['OPPO','oppo'],['vivo','vivo'],['Xiaomi','xiaomi'],['Huawei','huawei'],['Realme','realme'],
    ['Honor','honor'],['Google','google'],['OnePlus','oneplus'],['Tecno','tecno'],['Other',''],
    /* accessories fill the 2nd row on PC (owner, 2026-12-02): [name, '', icon] */
-   ['Cases & covers','','<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><circle cx="10" cy="6.5" r="1.4"/>'],
-   ['Screen protectors','','<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M9.5 8l3-3M9.5 12.5l5-5M10.5 16l4-4"/>'],
-   ['Chargers & cables','','<path d="M9 3v4M15 3v4M7 7h10v3.5a5 5 0 0 1-10 0zM12 15.5V21"/>'],
+   ['Cases','','<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><circle cx="10" cy="6.5" r="1.4"/>'],
+   ['Screen glass','','<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M9.5 8l3-3M9.5 12.5l5-5M10.5 16l4-4"/>'],
+   ['Chargers','','<path d="M9 3v4M15 3v4M7 7h10v3.5a5 5 0 0 1-10 0zM12 15.5V21"/>'],
    ['Power banks','','<rect x="3.5" y="6.5" width="15" height="11" rx="2"/><path d="M18.5 10.5h2v3h-2M11.5 8.5l-2.5 3.5h4l-2.5 3.5"/>'],
    ['Earphones','','<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>'],
-   ['Holders & stands','','<rect x="8.5" y="2.5" width="7" height="12" rx="1.5"/><path d="M12 14.5V19M8 21h8M6 8.5h2.5M15.5 8.5H18"/>']],
-  ACC:['Cases & covers','Screen protectors','Chargers & cables','Power banks','Earphones','Holders & stands'],   /* these tiles show accessories only */
-  SECOND:{accessories:['Cases & covers','Screen protectors','Chargers & cables','Power banks','Earphones','Holders & stands'],sim:['Smart','Cellcard','Metfone']},
+   ['Holders','','<rect x="8.5" y="2.5" width="7" height="12" rx="1.5"/><path d="M12 14.5V19M8 21h8M6 8.5h2.5M15.5 8.5H18"/>']],
+  ACC:['Cases','Screen glass','Chargers','Power banks','Earphones','Holders'],   /* these tiles show accessories only */
+  SECOND:{accessories:['Cases','Screen glass','Chargers','Power banks','Earphones','Holders'],sim:['Smart','Cellcard','Metfone']},
   TRX:[['tablets',/ipad|tablet|galaxy tab|\btab\b/],['watches',/watch/],['accessories',/\bcase\b|cover|charger|cable|adapter|power ?bank|earphone|earbud|airpods|headphone|headset|screen protector|tempered|glass|holder|mount|tripod|selfie/],
    ['parts',/repair|screen replacement|battery replacement|\bparts?\b/],['keypad',/keypad|nokia 1|feature phone/],['sim',/\bsim\b|number|lucky/],['smartphones',/./]],
   BRX:{Apple:/iphone|ipad|apple|airpods/,Samsung:/samsung|galaxy/,OPPO:/oppo/,vivo:/vivo/,Xiaomi:/xiaomi|redmi|poco/,Huawei:/huawei/,Realme:/realme/,Honor:/honor/,Google:/pixel|google/,OnePlus:/oneplus/,Tecno:/tecno/},
-  SRX:{'Cases & covers':/\bcase\b|cover/,'Screen protectors':/screen protector|tempered|glass/,'Chargers & cables':/charger|cable|adapter/,'Power banks':/power ?bank/,
-   'Earphones':/earphone|earbud|airpods|headphone|headset/,'Holders & stands':/holder|mount|tripod|selfie|\bstand\b/,Smart:/smart/,Cellcard:/cellcard/,Metfone:/metfone/}},
+  SRX:{'Cases':/\bcase\b|cover/,'Screen glass':/screen protector|tempered|glass/,'Chargers':/charger|cable|adapter/,'Power banks':/power ?bank/,
+   'Earphones':/earphone|earbud|airpods|headphone|headset/,'Holders':/holder|mount|tripod|selfie|\bstand\b/,Smart:/smart/,Cellcard:/cellcard/,Metfone:/metfone/}},
  cars:{label:'Car categories',logos:true,swap:true,   /* swap (owner, 2026-12-02): the brand tiles take the place of the category row */
   ICON:'<path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v5H4zM6 16v2M18 16v2"/>',
   TYPES:[['all','All cars'],['sale','Cars for sale'],['rent','For rent'],['trucks','Vans & trucks'],['tuktuk','Tuk tuk & remork'],['parts','Parts & accessories'],['repair','Repair & service'],['finance','Finance & insurance']],
