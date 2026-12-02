@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=41">
+<link rel="stylesheet" href="/css/phsar.css?v=42">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -595,7 +595,7 @@ if(!done){t0=setTimeout(function(){nudge();t1=setInterval(nudge,4000)},3000);
 (function(){
 var hero=document.querySelector('.ph-hero'),wrap=document.querySelector('.ph-cwrap');if(!hero||!wrap)return;
 var CONF={
- phones:{label:'Phone categories',logos:true,
+ phones:{label:'Phone categories',logos:true,swap:true,   /* swap like Cars (owner, 2026-12-02) */
   ICON:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
   TYPES:[['all','All phones'],['smartphones','Smartphones'],['tablets','Tablets'],['watches','Smartwatches'],['accessories','Accessories'],['parts','Parts & repair'],['keypad','Keypad phones'],['sim','SIM & numbers']],
   /* [name, logo file in /img/brands/] (owner, 2026-12-02: logo tiles like Cars) */
@@ -635,13 +635,14 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   var box=document.createElement('div');box.className='ph-sub'+(C.logos?' ps-logos':'');box.dataset.cat=cat;box.setAttribute('aria-label',C.label);
   var TYPESH=C.TYPES.map(function(x){return '<button type="button" class="ps-t" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('');
   /* swap: brand tiles on top (in the category row's place), types under them; the first tile is the red category tile with × to go back */
-  box.innerHTML=C.swap?'<div class="ps-row ps-brands"></div><div class="ps-row ps-types">'+TYPESH+'</div>':
+  /* swap + a type with its own kinds (Phones: Accessories, SIM): those kinds sit as small chips in a third row under the types */
+  box.innerHTML=C.swap?'<div class="ps-row ps-brands"></div><div class="ps-row ps-types">'+TYPESH+'</div><div class="ps-row ps-sec" hidden></div>':
     '<div class="ps-row ps-types"><button type="button" class="ps-x" aria-label="Back to all categories"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+TYPESH+'</div><div class="ps-row ps-brands"></div>';
   var catA=document.querySelector('.ph-cats a[href="/'+cat+'"]'),catB=catA&&catA.querySelector('b'),catK=catA&&catA.querySelector('span');
   var BACK=C.swap?'<button type="button" class="ps-l ps-back" aria-label="Back to all categories"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+(catK?'<small lang="km">'+catK.textContent+'</small>':'')+'</button>':'';
   last.after(box);last=box;
-  var st={t:'all',b:''},brow=box.querySelector('.ps-brands');
+  var st={t:'all',b:''},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
   function tile(n,f){return '<button type="button" class="ps-l" data-b="'+(n==='All brands'?'':n)+'">'+
     (f?'<img src="/img/brands/'+f+'.webp" alt="" width="56" height="36" loading="lazy" decoding="async">':
      n==='All brands'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>':
@@ -650,9 +651,11 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   function brands(){var sec=C.swap?null:C.SECOND[st.t],list=sec||C.BRANDS;brow.hidden=!!sec&&!sec.length;   /* swap: the top row always stays (it holds the way back) */
     if(C.logos&&!sec)brow.innerHTML=BACK+tile('All brands','')+list.map(function(x){return tile(x[0],x[1]);}).join('');
     else brow.innerHTML=['<button type="button" class="ps-b" data-b="">'+(sec?'All':'All brands')+'</button>'].concat(list.map(function(x){var b=bname(x);return '<button type="button" class="ps-b" data-b="'+b+'">'+b+'</button>';})).join('');
+    if(srow){var s2=C.SECOND[st.t];srow.hidden=!(s2&&s2.length);
+      srow.innerHTML=s2&&s2.length?['<button type="button" class="ps-b" data-b="">All</button>'].concat(s2.map(function(x){return '<button type="button" class="ps-b" data-b="'+x+'">'+x+'</button>';})).join(''):'';srow.scrollLeft=0;}
     brow.scrollLeft=0;}
   function mark(){box.querySelectorAll('.ps-t').forEach(function(b){var on=b.dataset.t===st.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
-    brow.querySelectorAll('[data-b]').forEach(function(b){var on=b.dataset.b===st.b;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+    box.querySelectorAll('[data-b]').forEach(function(b){var on=b.dataset.b===st.b;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
   /* only this category's cards are touched, so Phones and Cars never undo each other */
   function filter(){var on=hero.classList.contains('ph-'+cat),total=0;
     document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!==cat)return;var hide=false;
