@@ -138,7 +138,9 @@ html.sp-open .bnav .bs{background:var(--red)}
 @media (max-width:720px){
   .hs{padding:8px;border-radius:20px}
   .hs-top{gap:6px}
-  .hs-in{height:54px;padding-left:12px;gap:8px}
+  .hs-in{height:41px;padding-left:12px;gap:8px;border-radius:14px}/* same height as Filters / Search under it (owner, 2026-12-02) */
+  .hs-in>svg{width:19px;height:19px}
+  .hs-clr{width:28px;height:28px}
   .hs-in input{font-size:16px}
   .hs-city{min-width:0;width:112px;padding:0 10px;gap:6px}
   .hs-city>svg{display:none}
