@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=44">
+<link rel="stylesheet" href="/css/phsar.css?v=46">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -655,10 +655,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   var TYPESH=C.TYPES.map(function(x){return '<button type="button" class="ps-t" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('');
   /* swap: brand tiles on top (in the category row's place), types under them; the first tile is the red category tile with × to go back */
   /* swap + a type with its own kinds (Phones: Accessories, SIM): those kinds sit as small chips in a third row under the types */
-  /* PC/tablet (owner, 2026-12-02): the top row gets ‹ › arrows to scroll the tiles (hidden on phones, where it is swiped) */
-  var ARR=function(d,c,l,pth){return '<button type="button" class="ps-arr '+c+'" data-arr="'+d+'" aria-label="'+l+'"><svg viewBox="0 0 24 24"><path d="'+pth+'"/></svg></button>';};
-  box.innerHTML=C.swap?'<div class="ps-bw at-start">'+ARR(-1,'ps-aprev','Previous','M15 5l-7 7 7 7')+'<div class="ps-row ps-brands"></div>'+ARR(1,'ps-anext','More','M9 5l7 7-7 7')+'</div>'+
-    '<div class="ps-row ps-types">'+TYPESH+'</div><div class="ps-row ps-sec" hidden></div>':
+  box.innerHTML=C.swap?'<div class="ps-row ps-brands"></div><div class="ps-row ps-types">'+TYPESH+'</div><div class="ps-row ps-sec" hidden></div>':
     '<div class="ps-row ps-types"><button type="button" class="ps-x" aria-label="Back to all categories"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+TYPESH+'</div><div class="ps-row ps-brands"></div>';
   var catA=document.querySelector('.ph-cats a[href="/'+cat+'"]'),catB=catA&&catA.querySelector('b'),catK=catA&&catA.querySelector('span');
   var BACK=C.swap?'<button type="button" class="ps-l ps-back" aria-label="Back to all categories"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
@@ -675,11 +672,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     else brow.innerHTML=['<button type="button" class="ps-b" data-b="">'+(sec?'All':'All brands')+'</button>'].concat(list.map(function(x){var b=bname(x);return '<button type="button" class="ps-b" data-b="'+b+'">'+b+'</button>';})).join('');
     if(srow){var s2=C.SECOND[st.t];srow.hidden=!(s2&&s2.length);
       srow.innerHTML=s2&&s2.length?['<button type="button" class="ps-b" data-b="">All</button>'].concat(s2.map(function(x){return '<button type="button" class="ps-b" data-b="'+x+'">'+x+'</button>';})).join(''):'';srow.scrollLeft=0;}
-    brow.scrollLeft=0;edges();}
-  var bw=box.querySelector('.ps-bw');
-  function edges(){if(!bw)return;bw.classList.toggle('at-start',brow.scrollLeft<4);bw.classList.toggle('at-end',brow.scrollLeft+brow.clientWidth>=brow.scrollWidth-4);}
-  if(bw){brow.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);
-    bw.addEventListener('click',function(e){var a=e.target.closest('[data-arr]');if(a)brow.scrollBy({left:a.dataset.arr*brow.clientWidth*.8,behavior:'smooth'});});}
+    brow.scrollLeft=0;}
   function mark(){box.querySelectorAll('.ps-t').forEach(function(b){var on=b.dataset.t===st.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
     box.querySelectorAll('[data-b]').forEach(function(b){var on=b.dataset.b===st.b;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
   /* only this category's cards are touched, so Phones and Cars never undo each other */
@@ -701,7 +694,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     if(on&&!was){var q=new URLSearchParams(location.search);st.t=first&&q.get('type')||'all';st.b=first&&q.get('brand')||'';brands();mark();}
     if(C.swap&&on&&!was){var li=wrap.querySelector('.ph-cats a');if(li&&li.offsetHeight)box.style.setProperty('--cath',li.offsetHeight+'px');}
     if(C.swap&&was&&!on){wrap.classList.remove('ph-cin');void wrap.offsetWidth;wrap.classList.add('ph-cin');}
-    first=false;hero.classList.toggle('ph-'+cat,on);if(on||was)filter();if(on)requestAnimationFrame(edges);
+    first=false;hero.classList.toggle('ph-'+cat,on);if(on||was)filter();
     if(was&&!on){var q2=new URLSearchParams(location.search);q2.delete('type');q2.delete('brand');var s2=q2.toString();history.replaceState(null,'',location.pathname+(s2?'?'+s2:'')+location.hash);}}
   box.addEventListener('click',function(e){
     if(e.target.closest('.ps-x,.ps-back')){var a=document.querySelector('.ph-cats a[href="/'+cat+'"]');if(a)a.click();return;}
