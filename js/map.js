@@ -133,7 +133,7 @@ function filter(cat){
   if(sel&&M[sel]&&M[sel].card.hidden){M[sel].card.classList.remove('on');sel=null}
   strip.scrollLeft=0;
 }
-var csel=document.querySelector('#sbox select[name="cat"]');
+var csel=document.getElementById('fCat');
 function sync(){setTimeout(function(){filter(csel?csel.value:new URLSearchParams(location.search).get('cat'))},0)}
 var tiles=document.querySelector('.ph-cats');if(tiles)tiles.addEventListener('click',function(e){if(e.target.closest('a'))sync()});
 if(csel)csel.addEventListener('change',sync);

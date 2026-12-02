@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=5">
 <link rel="stylesheet" href="/css/reveal.css?v=1">
-<link rel="stylesheet" href="/css/search.css?v=7">
+<link rel="stylesheet" href="/css/search.css?v=8">
 </head>
 <body>
 <header class="hdr">
@@ -86,22 +86,32 @@
       <button type="button" class="ph-carr ph-cnext" data-carr="1" aria-label="More categories"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
 
-    <form class="sbox" id="sbox" action="/search">
-      <div class="f f-want"><label><span class="mf-l">I want to</span><span class="mf-s">I want</span></label><select name="want" aria-label="I want to"><option value="buy" selected>Buy</option><option value="sell">Sell</option></select></div>
-      <div class="f"><label>City</label><select name="city" aria-label="City"><option value="">Any</option><option value="all">All Cambodia</option><option>Phnom Penh</option><option>Siem Reap</option><option>Sihanoukville</option><option>Battambang</option><option>Kampot</option><option>Kep</option><option>Kampong Cham</option><option>Poipet</option><option>Bavet</option><option>Koh Kong</option><option>Takeo</option></select></div>
-      <div class="f"><label>Category</label><select name="cat" aria-label="Category"><option value="">Any</option><option value="cars">Cars</option><option value="property">Property</option><option value="phones">Phones</option><option value="electronics">Electronics</option><option value="motorbikes">Motorbikes</option><option value="jobs">Jobs</option><option value="services">Services</option><option value="fashion">Fashion</option><option value="furniture">Furniture</option><option value="more">More</option></select></div>
-      <div class="f"><label>Condition</label><select name="cond" aria-label="Condition"><option value="">Any</option><option value="new">New</option><option value="used">Used</option></select></div>
-      <div class="f"><label>Budget</label><select name="max" aria-label="Budget"><option value="">Any</option><option value="50">≤ $50</option><option value="200">≤ $200</option><option value="500">≤ $500</option><option value="1000">≤ $1,000</option><option value="5000">≤ $5,000</option><option value="20000">≤ $20,000</option></select></div>
-      <div class="sbtns"><button type="button" class="btn sb-post sb-more" id="moreBtn" aria-expanded="false" aria-controls="morePanel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="mf-l">More filters</span><span class="mf-s">Filters</span></button><button class="btn blue">Search →</button></div>
+    <!-- Hero search (owner, 2026-12-02): one big input with the city next to it; under it Filters (all other filters in the
+         centred box) and Search. Active filters show as small chips with ×. The round Search button in the bottom bar uses the
+         same search (js/search.js). -->
+    <form class="hs" id="sbox" action="/search" role="search">
+      <div class="hs-top">
+        <label class="hs-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" name="q" id="hsQ" placeholder="What are you looking for?" autocomplete="off" enterkeyhint="search" aria-label="Search"><button type="button" class="hs-clr" hidden aria-label="Clear text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
+        <button type="button" class="hs-city" data-picker="fCity" aria-label="City"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span class="hs-cv"><span class="hs-cl">City</span><span class="lcd">Any</span></span><svg class="hs-dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
+      </div>
+      <div class="hs-bot">
+        <button type="button" class="hs-f" id="moreBtn" aria-expanded="false" aria-controls="moreModal" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filters</span><b class="hs-n" hidden></b></button>
+        <div class="hs-chips" aria-label="Active filters"></div>
+        <button type="submit" class="hs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><span>Search</span></button>
+      </div>
     </form>
     <div class="fm" id="moreModal" hidden><div class="fm-back" data-fm-close></div>
     <div class="fm-box" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
-    <div class="fm-head"><p class="fm-title" id="fmTitle">More filters</p><button type="button" class="pk-x" data-fm-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="fm-head"><p class="fm-title" id="fmTitle">Filters</p><button type="button" class="pk-x" data-fm-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="more-panel fm-body" id="morePanel">
       <div class="chips ph-pchips">
         <button type="button" class="chip">New</button><button type="button" class="chip">Used</button><button type="button" class="chip">With photos</button><button type="button" class="chip">Negotiable</button><button type="button" class="chip">From owner</button><button type="button" class="chip ph-vchip" data-vonly><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>Verified sellers</button><button type="button" class="chip">Delivery</button>
       </div>
       <div class="mp-grid">
+        <label>I want to<select name="want" aria-label="I want to"><option value="buy" selected>Buy</option><option value="sell">Sell</option></select></label>
+        <label>City<select name="city" id="fCity" aria-label="City"><option value="">Any</option><option value="all">All Cambodia</option><option>Phnom Penh</option><option>Siem Reap</option><option>Sihanoukville</option><option>Battambang</option><option>Kampot</option><option>Kep</option><option>Kampong Cham</option><option>Poipet</option><option>Bavet</option><option>Koh Kong</option><option>Takeo</option></select></label>
+        <label>Category<select name="cat" id="fCat" aria-label="Category"><option value="">Any</option><option value="cars">Cars</option><option value="property">Property</option><option value="phones">Phones</option><option value="electronics">Electronics</option><option value="motorbikes">Motorbikes</option><option value="jobs">Jobs</option><option value="services">Services</option><option value="fashion">Fashion</option><option value="furniture">Furniture</option><option value="more">More</option></select></label>
+        <label>Budget<select name="max" aria-label="Budget"><option value="">Any</option><option value="50">≤ $50</option><option value="200">≤ $200</option><option value="500">≤ $500</option><option value="1000">≤ $1,000</option><option value="5000">≤ $5,000</option><option value="20000">≤ $20,000</option></select></label>
         <label>Sort by<select name="sort"><option value="">Newest</option><option value="cheap">Cheapest first</option><option value="exp">Most expensive first</option></select></label>
         <label>Min. price<select name="min"><option value="">Any</option><option value="10">≥ $10</option><option value="100">≥ $100</option><option value="500">≥ $500</option><option value="1000">≥ $1,000</option></select></label>
         <label>Seller<select name="by"><option value="">Any</option><option value="owner">Owner</option><option value="shop">Shop</option><option value="agent">Agent</option></select></label>
@@ -458,7 +468,7 @@ document.addEventListener('click',function(e){if(e.target.closest('.ph-pchips .c
    Later the category comes from Supabase (listings.category); for now it is read from the card's ".loc" line. */
 (function(){
 var cats=document.querySelector('.ph-cats');if(!cats)return;
-var sel=document.querySelector('#sbox select[name="cat"]');
+var sel=document.getElementById('fCat');
 document.querySelectorAll('.ph-cards .card').forEach(function(c){
   var l=c.querySelector('.loc');if(!l)return;
   c.dataset.cat=l.textContent.replace('●','').split('·')[0].trim().toLowerCase();});
@@ -537,24 +547,9 @@ apply(cur);
 </script>
 <script src="/js/listings.js?v=5"></script>
 <script src="/js/popup.js?v=8"></script>
-<script src="/js/search.js?v=5"></script>
+<script src="/js/search.js?v=6"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
-<script src="/js/map.js?v=7"></script>
-<script>
-/* More filters = a centred box over the page like every picker (owner, 2026-11-30: "nem lent, hanem boxban").
-   Closes with × / Show results / click outside / Esc. */
-(function(){
-var m=document.getElementById('moreModal'),mb=document.getElementById('moreBtn');if(!m)return;
-document.body.appendChild(m);
-window.phMore=function(on){
-  if(on===!m.hidden)return;
-  if(on){m.hidden=false;document.documentElement.classList.add('fm-open');requestAnimationFrame(function(){m.classList.add('open');});}
-  else{m.classList.remove('open');document.documentElement.classList.remove('fm-open');setTimeout(function(){if(!m.classList.contains('open'))m.hidden=true;},260);if(mb)mb.focus({preventScroll:true});}
-  if(mb){mb.setAttribute('aria-expanded',on);mb.classList.toggle('on',on);}
-};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden&&!document.documentElement.classList.contains('pk-open'))window.phMore(false);});
-})();
-</script>
+<script src="/js/map.js?v=8"></script>
 <script src="/js/picker.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
