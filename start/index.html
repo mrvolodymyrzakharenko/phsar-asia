@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=29">
+<link rel="stylesheet" href="/css/phsar.css?v=30">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -68,6 +68,8 @@
   <section class="hero ph-hero">
     <h1 class="ph-motto"><a href="/" class="ph-mlogo" aria-label="PHSAR.ASIA – home"><img src="/logo-cart.webp" width="42" height="32" alt="PHSAR.ASIA"></a><span class="km" lang="km">ទិញ និងលក់គ្រប់យ៉ាង នៅកម្ពុជា</span></h1>
 
+    <div class="ph-cwrap at-start">
+      <button type="button" class="ph-carr ph-cprev" data-carr="-1" aria-label="Previous categories"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <ul class="ph-cats" aria-label="Categories">
       <li><a href="/phones"><svg viewBox="0 0 24 24" stroke="#7b3fe4" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><b>Phones</b><span lang="km">ទូរស័ព្ទ</span></a></li>
       <li><a href="/motorbikes"><svg viewBox="0 0 24 24" stroke="#e3201b" aria-hidden="true"><circle cx="5.5" cy="16" r="3"/><circle cx="18.5" cy="16" r="3"/><path d="M8.5 16h5l3-6h-4l-2 3H7M14 6h3l1.5 4"/></svg><b>Motorbikes</b><span lang="km">ម៉ូតូ</span></a></li>
@@ -80,6 +82,8 @@
       <li><a href="/furniture"><svg viewBox="0 0 24 24" stroke="#8a5a2b" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2"/></svg><b>Furniture</b><span lang="km">គ្រឿងសង្ហារិម</span></a></li>
       <li><a href="/more"><svg viewBox="0 0 24 24" stroke="#1b8fd6" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/></svg><b>More</b><span lang="km">ផ្សេងៗ</span></a></li>
     </ul>
+      <button type="button" class="ph-carr ph-cnext" data-carr="1" aria-label="More categories"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
 
     <form class="sbox" id="sbox" action="/search">
       <div class="f f-want"><label><span class="mf-l">I want to</span><span class="mf-s">I want</span></label><select name="want" aria-label="I want to"><option value="buy" selected>Buy</option><option value="sell">Sell</option></select></div>
@@ -564,5 +568,12 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 (function(){var h=document.querySelector('.hdr'),r=h&&h.querySelector('.hdr-r');if(!r)return;
 function f(){var x=[].filter.call(r.children,function(e){return e.offsetParent})[0];if(x)h.style.setProperty('--hfade',Math.round(x.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px');}
 f();addEventListener('resize',f);addEventListener('load',f);})();</script>
+<script>
+/* Category row (mobile): arrows show there are more categories to the right; hidden at the ends */
+(function(){var w=document.querySelector('.ph-cwrap'),r=w&&w.querySelector('.ph-cats');if(!r)return;
+function edges(){w.classList.toggle('at-start',r.scrollLeft<4);w.classList.toggle('at-end',r.scrollLeft+r.clientWidth>=r.scrollWidth-4);}
+w.addEventListener('click',function(e){var b=e.target.closest('[data-carr]');if(!b)return;r.scrollBy({left:b.dataset.carr*r.clientWidth*.7,behavior:'smooth'});});
+r.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);addEventListener('load',edges);edges();})();
+</script>
 </body>
 </html>

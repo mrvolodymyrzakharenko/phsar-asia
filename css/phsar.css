@@ -44,11 +44,8 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 @media (max-width:820px){
   .ph-cats{display:flex;gap:8px;max-width:none;margin:0 -20px 6px;padding:4px 20px 10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .ph-cats::-webkit-scrollbar{display:none}
-  .ph-cats>li{flex:0 0 84px;scroll-snap-align:start}
-  .ph-cats a{border-radius:14px;padding:10px 4px 8px;height:100%;box-sizing:border-box}
-  .ph-cats svg{width:28px;height:28px}
-  .ph-cats b{font-size:12px}
-  .ph-cats span{font-size:10.5px}
+  .ph-cats>li{flex:0 0 clamp(64px,calc((100vw - 52px)/4.5),90px);scroll-snap-align:start}   /* 4 whole + half of the 5th visible, so it is obvious the row continues */
+  .ph-cats a{height:100%;box-sizing:border-box}
 }
 
 /* search card colours follow the PHSAR blue/red */
@@ -278,3 +275,12 @@ main .block .bh{margin-bottom:10px}
 /* Footer logo: the cart, then "PHSAR.ASIA" in plain thin letters, not italic (owner, 2026-12-01) */
 .yft-logo.ph-logo img.ph-lc{width:60px;height:46px}
 .yft-logo.ph-logo b{display:inline!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-style:normal;font-size:22px;letter-spacing:-.025em}   /* same letters as the footer "Categories" heading (owner, 2026-12-01) */
+/* ---- category row arrows (mobile/tablet only): makes it obvious the row can be swiped ---- */
+.ph-cwrap{position:relative}
+.ph-carr{display:none}
+@media (max-width:820px){
+  .ph-carr{display:grid;place-items:center;position:absolute;top:calc(50% - 19px);z-index:6;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.22);cursor:pointer;padding:0;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+  .ph-carr svg{width:18px;height:18px;fill:none;stroke:var(--blue-d);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .ph-cprev{left:-8px}.ph-cnext{right:-8px}
+  .ph-cwrap.at-start .ph-cprev,.ph-cwrap.at-end .ph-cnext{opacity:0;pointer-events:none}
+}
