@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=5">
 <link rel="stylesheet" href="/css/reveal.css?v=1">
-<link rel="stylesheet" href="/css/search.css?v=8">
+<link rel="stylesheet" href="/css/search.css?v=9">
 </head>
 <body>
 <header class="hdr">
@@ -86,13 +86,12 @@
       <button type="button" class="ph-carr ph-cnext" data-carr="1" aria-label="More categories"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
 
-    <!-- Hero search (owner, 2026-12-02): one big input with the city next to it; under it Filters (all other filters in the
+    <!-- Hero search (owner, 2026-12-02): one big input (no City field next to it – owner, 18:17; City is in Filters); under it Filters (all other filters in the
          centred box) and Search. Active filters show as small chips with ×. The round Search button in the bottom bar uses the
          same search (js/search.js). -->
     <form class="hs" id="sbox" action="/search" role="search">
       <div class="hs-top">
         <label class="hs-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" name="q" id="hsQ" placeholder="What are you looking for?" autocomplete="off" enterkeyhint="search" aria-label="Search"><button type="button" class="hs-clr" hidden aria-label="Clear text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
-        <button type="button" class="hs-city" data-picker="fCity" aria-label="City"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span class="hs-cv"><span class="hs-cl">City</span><span class="lcd">Any</span></span><svg class="hs-dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
       </div>
       <div class="hs-bot">
         <button type="button" class="hs-f" id="moreBtn" aria-expanded="false" aria-controls="moreModal" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filters</span><b class="hs-n" hidden></b></button>
@@ -547,7 +546,7 @@ apply(cur);
 </script>
 <script src="/js/listings.js?v=5"></script>
 <script src="/js/popup.js?v=8"></script>
-<script src="/js/search.js?v=6"></script>
+<script src="/js/search.js?v=7"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/map.js?v=8"></script>
 <script src="/js/picker.js?v=3"></script>

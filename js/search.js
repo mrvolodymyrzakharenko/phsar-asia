@@ -1,6 +1,6 @@
 /* PHSAR.ASIA search – one search for the whole page (owner, 2026-12-02).
    Three places, one search:
-   1. Hero: big input + City button; under it Filters (count badge), the active filters as chips with ×, and Search.
+   1. Hero: one big input; under it Filters (count badge), the active filters as chips with ×, and Search.
    2. Filters box (#moreModal, centred card like every picker): I want to, City, Category, Budget, Min. price, Sort by,
       Seller, Listed within + the quick chips (New, Used, With photos, …). Its red button shows the live count.
       Filters apply on the page right away; typed words apply on Search / Enter.
@@ -57,10 +57,10 @@ function match(l,s,withCat){var se=SE[l.seller]||{},h=norm(l.title+' '+l.desc+' 
 function count(s){return L.filter(function(l){return match(l,s,true)}).length;}
 function nL(n){return n.toLocaleString('en-US')+' listing'+(n===1?'':'s');}
 
-/* active filters as chips under the hero input (City and Category have their own button / tiles) */
+/* active filters as chips under the hero input (Category has its own tiles) */
 function actives(){var a=[];
   chips().forEach(function(c){if(c.classList.contains('on'))a.push({t:chipName(c),off:function(){c.click();}});});
-  ['max','min','by','days','sort'].forEach(function(n){var x=sel(n);if(x&&x.value)a.push({t:x.options[x.selectedIndex].textContent,off:function(){x.selectedIndex=0;x.dispatchEvent(new Event('change',{bubbles:true}));}});});
+  ['city','max','min','by','days','sort'].forEach(function(n){var x=sel(n);if(x&&x.value)a.push({t:x.options[x.selectedIndex].textContent,off:function(){x.selectedIndex=0;x.dispatchEvent(new Event('change',{bubbles:true}));}});});
   if(sel('want').value==='sell')a.push({t:'Sell',off:function(){var x=sel('want');x.selectedIndex=0;x.dispatchEvent(new Event('change',{bubbles:true}));}});
   return a;}
 var ACT=[];
@@ -68,7 +68,7 @@ function renderChips(){ACT=actives();
   chipsBox.innerHTML=ACT.map(function(a,i){return '<button type="button" class="hs-chip" data-i="'+i+'" aria-label="Remove '+esc(a.t)+'"><span>'+esc(a.t)+'</span>'+I.x+'</button>';}).join('');
   chipsBox.hidden=!ACT.length;form.classList.toggle('has-chips',!!ACT.length);
   fn.hidden=!ACT.length;fn.textContent=ACT.length;
-  var c=sel('city');cityBtn.querySelector('.lcd').textContent=c.options[c.selectedIndex].textContent;cityBtn.classList.toggle('on',!!c.value);}
+}
 chipsBox.addEventListener('click',function(e){var b=e.target.closest('.hs-chip');if(b&&ACT[+b.dataset.i])ACT[+b.dataset.i].off();});
 
 /* the page: only matching cards stay; empty rows disappear; sort by price if asked */
