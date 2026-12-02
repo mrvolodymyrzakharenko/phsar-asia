@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=32">
+<link rel="stylesheet" href="/css/phsar.css?v=33">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -573,7 +573,17 @@ f();addEventListener('resize',f);addEventListener('load',f);})();</script>
 (function(){var w=document.querySelector('.ph-cwrap'),r=w&&w.querySelector('.ph-cats');if(!r)return;
 function edges(){w.classList.toggle('at-start',r.scrollLeft<4);w.classList.toggle('at-end',r.scrollLeft+r.clientWidth>=r.scrollWidth-4);}
 w.addEventListener('click',function(e){var b=e.target.closest('[data-carr]');if(!b)return;r.scrollBy({left:b.dataset.carr*r.clientWidth*.7,behavior:'smooth'});});
-r.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);addEventListener('load',edges);edges();})();
+r.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);addEventListener('load',edges);edges();
+/* Nudge: if the visitor has not swiped the categories after 3 s, the right arrow wiggles gently every 4 s.
+   Once they swipe or tap an arrow it stops for good (remembered in this browser). */
+var K='ph-cats-swiped',done=false,t0,t1,nx=w.querySelector('.ph-cnext');
+try{done=localStorage.getItem(K)==='1'}catch(e){}
+function stop(){if(done)return;done=true;clearTimeout(t0);clearInterval(t1);try{localStorage.setItem(K,'1')}catch(e){}}
+function nudge(){if(done||!nx||r.scrollLeft>4||matchMedia('(prefers-reduced-motion:reduce)').matches)return;nx.classList.remove('ph-nudge');void nx.offsetWidth;nx.classList.add('ph-nudge');}
+if(!done){t0=setTimeout(function(){nudge();t1=setInterval(nudge,4000)},3000);
+  r.addEventListener('scroll',function(){if(r.scrollLeft>4)stop()},{passive:true});
+  w.addEventListener('click',function(e){if(e.target.closest('[data-carr]'))stop()});}
+})();
 </script>
 </body>
 </html>
