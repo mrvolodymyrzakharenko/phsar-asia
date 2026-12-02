@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=1">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=50">
+<link rel="stylesheet" href="/css/phsar.css?v=51">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -598,7 +598,7 @@ var hero=document.querySelector('.ph-hero'),wrap=document.querySelector('.ph-cwr
 var CONF={
  phones:{label:'Phone categories',logos:true,swap:true,   /* swap like Cars (owner, 2026-12-02) */
   ICON:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
-  TYPES:[['all','All phones'],['smartphones','Smartphones'],['tablets','Tablets'],['watches','Smartwatches'],['accessories','Accessories'],['parts','Parts & repair'],['keypad','Keypad phones'],['sim','SIM & numbers']],
+  TYPES:[['all','All phones'],['smartphones','Smartphones'],['tablets','Tablets'],['watches','Smartwatches'],['accessories','Accessories'],['parts','Parts & repair'],['keypad','Keypad phones'],['sim','SIM & numbers'],['refurb','Refurbished'],['tradein','Trade-in & swap']],
   /* [name, logo file in /img/brands/] (owner, 2026-12-02: logo tiles like Cars) */
   BRANDS:[['Apple','apple'],['Samsung','samsung'],['OPPO','oppo'],['vivo','vivo'],['Xiaomi','xiaomi'],['Huawei','huawei'],['Realme','realme'],
    ['Honor','honor'],['Google','google'],['OnePlus','oneplus'],['Tecno','tecno'],['Other',''],
@@ -612,7 +612,7 @@ var CONF={
   ACC:['Cases','Screen glass','Chargers','Power banks','Earphones','Holders'],   /* these tiles show accessories only */
   SECOND:{accessories:['Cases','Screen glass','Chargers','Power banks','Earphones','Holders'],sim:['Smart','Cellcard','Metfone']},
   TRX:[['tablets',/ipad|tablet|galaxy tab|\btab\b/],['watches',/watch/],['accessories',/\bcase\b|cover|charger|cable|adapter|power ?bank|earphone|earbud|airpods|headphone|headset|screen protector|tempered|glass|holder|mount|tripod|selfie/],
-   ['parts',/repair|screen replacement|battery replacement|\bparts?\b/],['keypad',/keypad|nokia 1|feature phone/],['sim',/\bsim\b|number|lucky/],['smartphones',/./]],
+   ['parts',/repair|screen replacement|battery replacement|\bparts?\b/],['keypad',/keypad|nokia 1|feature phone/],['sim',/\bsim\b|number|lucky/],['tradein',/trade.?in|\bswap|exchange/],['refurb',/refurbish|renewed/],['smartphones',/./]],
   BRX:{Apple:/iphone|ipad|apple|airpods/,Samsung:/samsung|galaxy/,OPPO:/oppo/,vivo:/vivo/,Xiaomi:/xiaomi|redmi|poco/,Huawei:/huawei/,Realme:/realme/,Honor:/honor/,Google:/pixel|google/,OnePlus:/oneplus/,Tecno:/tecno/},
   SRX:{'Cases':/\bcase\b|cover/,'Screen glass':/screen protector|tempered|glass/,'Chargers':/charger|cable|adapter/,'Power banks':/power ?bank/,
    'Earphones':/earphone|earbud|airpods|headphone|headset/,'Holders':/holder|mount|tripod|selfie|\bstand\b/,Smart:/smart/,Cellcard:/cellcard/,Metfone:/metfone/}},

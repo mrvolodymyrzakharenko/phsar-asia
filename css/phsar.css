@@ -393,13 +393,7 @@ main .block .bh{margin-bottom:10px}
 /* Cars on PC & tablet (owner, 2026-12-02): the 10 types sit in the same 10-column grid as the brand tiles above,
    so the row is exactly as wide as the two rows of tiles; long names wrap to 2 lines */
 @media (min-width:821px){
-  .ph-sub[data-cat="cars"] .ps-types{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:14px}
-  .ph-sub[data-cat="cars"] .ps-t{width:100%;min-width:0;white-space:normal;text-align:center;line-height:1.2;padding:8px 4px;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .ph-sub[data-cat="cars"] .ps-types,.ph-sub[data-cat="phones"] .ps-types{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:14px}
+  .ph-sub[data-cat="cars"] .ps-t,.ph-sub[data-cat="phones"] .ps-t{width:100%;min-width:0;white-space:normal;text-align:center;line-height:1.2;padding:8px 4px;font-size:13px;display:flex;align-items:center;justify-content:center}
 }
-@media (min-width:821px) and (max-width:1100px){.ph-sub[data-cat="cars"] .ps-t{font-size:12px}}
-/* Phones on PC & tablet (owner, 2026-12-02): the type buttons stretch to the full width of the tile rows above */
-@media (min-width:821px){
-  .ph-sub[data-cat="phones"] .ps-types{flex-wrap:nowrap;gap:14px}
-  .ph-sub[data-cat="phones"] .ps-t{flex:1 1 auto;min-width:0;text-align:center;padding-left:6px;padding-right:6px}
-}
-@media (min-width:821px) and (max-width:1100px){.ph-sub[data-cat="phones"] .ps-types{gap:8px}.ph-sub[data-cat="phones"] .ps-t{font-size:12px}}
+@media (min-width:821px) and (max-width:1100px){.ph-sub[data-cat="cars"] .ps-t,.ph-sub[data-cat="phones"] .ps-t{font-size:12px}}
