@@ -318,6 +318,9 @@ main .block .bh{margin-bottom:10px}
   .ph-sub .ps-l span{font-size:10px;font-weight:700;color:var(--blue-d);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
   .ph-sub .ps-l.on{box-shadow:inset 0 0 0 2px var(--red),0 5px 14px rgba(227,32,27,.22)}
   .ph-sub .ps-l.on span{color:var(--red)}
+  /* Cars (owner, 2026-12-02): type buttons and brand tiles have the same corner rounding as the category tiles */
+  .ph-sub[data-cat="cars"] .ps-t,.ph-sub .ps-l{border-radius:14px}
 }
+@media (max-width:560px){.ph-sub[data-cat="cars"] .ps-t,.ph-sub .ps-l{border-radius:12px}}
 @keyframes phsub{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .card.ph-shide{display:none!important}
