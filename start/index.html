@@ -673,7 +673,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   last.after(box);last=box;
   var st={t:'all',b:''},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
   function tile(n,f,ic){return '<button type="button" class="ps-l" data-b="'+(n==='All brands'?'':n)+'">'+
-    (ic?'<svg viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>':f?'<img src="/img/brands/'+f+'.webp" alt="" width="56" height="36" loading="lazy" decoding="async">':
+    (ic?'<svg viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>':f?'<img src="/img/brands/'+f+'.webp?v=2" alt="" width="56" height="36" loading="lazy" decoding="async">':
      n==='All brands'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>':
      '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg>')+
     '<span>'+(n==='All brands'&&C.ALL||n)+'</span></button>';}
