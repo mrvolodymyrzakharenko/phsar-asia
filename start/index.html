@@ -18,22 +18,10 @@
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
-<link rel="stylesheet" href="/css/map.css?v=6">
-<link rel="stylesheet" href="/css/reveal.css?v=9">
+<link rel="stylesheet" href="/css/map.css?v=7">
+<link rel="stylesheet" href="/css/reveal.css?v=10">
 <script>/* no flash before the fade-in starts (js/reveal.js removes this) */document.documentElement.classList.add('rv-wait');setTimeout(function(){document.documentElement.classList.remove('rv-wait')},1500)</script>
 <link rel="stylesheet" href="/css/search.css?v=11">
-<script>/* Map View <-> Listing View (owner, 2026-12-03: "a képernyő többször bevillan, szüntesd meg, fadeout, fade in"):
-   clicking the switch fades the page content out, then opens the other view; the new view stays hidden until it is fully
-   built (map placed, scrolled, first map tiles drawn) and then fades in once – nothing flashes in between. */
-(function(){var h=document.documentElement,K='phVT';
-try{if(sessionStorage.getItem(K)){sessionStorage.removeItem(K);h.classList.add('vt-hold','vt-norv');setTimeout(function(){h.classList.remove('vt-hold','vt-norv')},845);}}catch(e){}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a#viewBtn,a[href^="/start/?view=map"]');
-  if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank')return;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  e.preventDefault();var u=a.href;try{sessionStorage.setItem(K,'1');}catch(x){}
-  h.classList.add('vt-out');setTimeout(function(){location.href=u;},40);});
-/* back/forward from the cache: show the page normally */
-addEventListener('pageshow',function(e){if(e.persisted)h.classList.remove('vt-out','vt-hold','vt-in','vt-norv');});})();</script>
 </head>
 <body>
 <header class="hdr">
@@ -51,10 +39,6 @@ addEventListener('pageshow',function(e){if(e.persisted)h.classList.remove('vt-ou
       <a href="/post" class="btn red hdr-post">+ <span class="mf-l">Post for free</span><span class="mf-s hp-short">Post</span><span class="hp-pf">Post free</span></a>
       <a href="/shops" class="btn ghost hdr-partner hdr-prj">Shops</a>
       <a href="/start/?view=map" class="btn ghost hdr-partner hdr-view" id="viewBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map View</span></a>
-      <script>/* set the label right away so it never shows "Map View" for a moment on the map view */
-      (function(){if(new URLSearchParams(location.search).get('view')!=='map')return;var v=document.getElementById('viewBtn');v.classList.add('on');
-      v.querySelector('svg').innerHTML='<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>';
-      v.querySelector('span').textContent='Listing View';})();</script>
       <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     </div>
   </div>
@@ -370,8 +354,6 @@ addEventListener('pageshow',function(e){if(e.persisted)h.classList.remove('vt-ou
   <a href="/start/?view=map" data-nav="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
   <a href="/account" data-nav="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Account</span></a>
 </nav>
-<script>/* bottom bar: on the map view the Map tab is active from the very first paint – before, Home was lit first and then faded over to Map, so the bar flashed on every switch (owner, 2026-12-03) */
-if(new URLSearchParams(location.search).get('view')==='map')document.querySelectorAll('.bnav a').forEach(function(a){a.classList.toggle('on',a.dataset.nav==='map')});</script>
 <script src="/js/reveal.js?v=3"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),d=document.getElementById('drawer');
@@ -393,24 +375,12 @@ b.addEventListener('click',function(e){e.stopPropagation();d.hidden=!d.hidden;if
 document.addEventListener('click',function(e){if(!d.hidden&&!d.contains(e.target))d.hidden=true;});
 window.addEventListener('hashchange',function(){d.hidden=true;});
 document.getElementById('drClose').addEventListener('click',function(e){e.stopPropagation();d.hidden=true;});})();
-/* Header view toggle (owner, 2026-11-30): replaces "Become a partner" and the Listing/Map switch that was in More filters.
-   Shows "Map View"; on the map view it turns into "Listing View" and leads back to the listings. Current search filters are kept. */
-(function(){var v=document.getElementById('viewBtn');if(!v)return;
-var q=new URLSearchParams(location.search),isMap=q.get('view')==='map';
-var MAP='<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
-    LIST='<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>';
-if(isMap)q.delete('view');else q.set('view','map');var s=q.toString();
-v.href='/start/'+(s?'?'+s:'');
-/* bottom bar: Map is the active tab on the map view */
-if(isMap){var bn=document.querySelectorAll('.bnav a');bn.forEach(function(a){a.classList.toggle('on',a.dataset.nav==='map')});}
-v.querySelector('svg').innerHTML=isMap?LIST:MAP;
-v.querySelector('span').textContent=isMap?'Listing View':'Map View';
-v.classList.toggle('on',isMap);
-/* Map View / Listing View keep every filter that is set right now (category, search, Filters box, type, brand):
-   the address is read at the moment of the click, not when the page loaded (owner, 2026-12-02) */
-document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,a[href^="/start/?view=map"]');if(!a)return;
-  var u=new URLSearchParams(location.search);u.delete('l');if(a.id==='viewBtn'&&isMap)u.delete('view');else u.set('view','map');
-  var s=u.toString();a.href='/start/'+(s?'?'+s:'');},true);})();
+/* Header "Map View" button, menu "Map" and bottom-bar "Map": open the map as a window over the listings (js/map.js PHMap),
+   closed with the X in the top right corner, Esc or Back (owner, 2026-12-03). The listings, the filters and the scroll position
+   stay as they were underneath, so there is no page change – nothing flashes or jumps. */
+document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,a[href^="/start/?view=map"]');
+  if(!a||!window.PHMap||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();var d=document.getElementById('drawer');if(d)d.hidden=true;window.PHMap.open(true);});
 </script>
 <script>
 /* card photo slider: arrows + swipe, dots follow; whole-row scroller for "Newest listings" */
@@ -574,13 +544,7 @@ apply(cur);
 <script src="/js/popup.js?v=8"></script>
 <script src="/js/search.js?v=8"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
-<script src="/js/map.js?v=16"></script>
-<script>/* view switch: fade the new view in once it is ready (see the vt- script in <head>) */
-(function(){var h=document.documentElement;if(!h.classList.contains('vt-hold'))return;
-function show(){requestAnimationFrame(function(){h.classList.add('vt-in');h.classList.remove('vt-hold');
-  setTimeout(function(){h.classList.remove('vt-in','vt-norv');},100);});}
-if(document.body.classList.contains('ph-mapmode'))addEventListener('load',function(){setTimeout(function(){(window.PHMapTiles||Promise.resolve()).then(show);},0);});
-else if(document.readyState==='loading')addEventListener('DOMContentLoaded',show);else show();})();</script>
+<script src="/js/map.js?v=17"></script>
 <script src="/js/picker.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>

@@ -12,9 +12,3 @@
 .cx-in{opacity:1;translate:none;transition:opacity .45s cubic-bezier(.2,.7,.2,1),translate .45s cubic-bezier(.2,.7,.2,1)!important}
 /* until js/reveal.js has marked the content, keep it hidden so nothing flashes before the fade-in */
 .rv-wait main,.rv-wait footer{opacity:0}
-/* Map View <-> Listing View switch (owner, 2026-12-03): fade out, new view hidden until built, then one fade-in */
-.vt-out main,.vt-out footer{opacity:0!important;transition:opacity .04s ease-in!important}
-.vt-hold main,.vt-hold footer{opacity:0!important;transition:none!important}
-.vt-in main,.vt-in footer{transition:opacity .08s cubic-bezier(.2,.7,.2,1)!important}
-/* 2026-12-03 ("túl sok az effektus, legyen majdnem azonnali"): after a view switch the blocks on screen appear at once, without their own fade-in */
-.vt-norv .rv{transition:none!important}

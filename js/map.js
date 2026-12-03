@@ -1,14 +1,16 @@
 /* PHSAR.ASIA Map View (owner, 2026-11-30: "élesítsd a map view-t, legyen valami kamu phnom penhi megjelölés,
    de olyan kártya, hogy legyen rajta a kategória, ár, termék neve").
-   /start/?view=map hides the listing rows and shows a map of Phnom Penh. Every listing gets a price pin;
+   Opens as a window over the listings (owner, 2026-12-03: "egy új lap rányílik X-el a jobb sarokban így visszamehet akármikor"):
+   header "Map View", menu "Map" and bottom-bar "Map" call PHMap.open(); X / Esc / Back close it. /start/?view=map opens it straight away.
+   It shows a map of Phnom Penh. Every listing gets a price pin;
    the card strip at the bottom of the map shows photo, category, product name and price.
    Pin positions are PREVIEW (fake) Phnom Penh points – later the real lat/lng comes from Supabase.
    Data: window.PH_LISTINGS (js/listings.js). Clicking a card opens the listing popup (js/popup.js). */
 (function(){
 var q=new URLSearchParams(location.search);
-if(q.get('view')!=='map'||!window.L)return;
+if(!window.L)return;
 var LIST=window.PH_LISTINGS||[],SELL=window.PH_SELLERS||{};
-document.body.classList.add('ph-mapmode');
+var ov=null,api=null,pushed=false;
 
 /* category colours = the icon colours of the category tiles */
 var COL={Cars:'#1b3a9e',Property:'#f26a1b',Phones:'#7b3fe4',Electronics:'#0b7fc1',Motorbikes:'#e3201b',Jobs:'#0e8a5f',
@@ -61,7 +63,8 @@ function unit(u){return u==='/month'?'/mo':(u||'')}
 function thumb(l){return (l.photos&&l.photos[0]||'').replace('w=1600','w=500')}
 var BADGE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-/* ---- markup: goes right after the search box ---- */
+/* ---- built the first time the map is opened ---- */
+function build(){
 var active=(q.get('cat')||'').toLowerCase();
 var cats=[];LIST.forEach(function(l){if(cats.indexOf(l.cat)<0)cats.push(l.cat)});
 var sec=document.createElement('section');sec.className='ph-mapv';sec.id='mapView';
@@ -77,8 +80,12 @@ sec.innerHTML=
  '<div class="mv-strip" id="mvStrip" aria-label="Listings on the map"></div>'+
  '<button type="button" class="mv-arr mv-aprev" data-mvarr="-1" aria-label="Previous listings"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>'+
  '<button type="button" class="mv-arr mv-anext" data-mvarr="1" aria-label="More listings"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>';
-var hero=document.querySelector('.ph-hero');
-(hero?hero.parentNode:document.getElementById('app')).insertBefore(sec,hero?hero.nextSibling:null);
+/* the window: almost full screen, square corners, X in the top right corner */
+ov=document.createElement('div');ov.className='ph-mapov';ov.id='mapOv';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Map View');
+ov.innerHTML='<div class="mov-panel"><button type="button" class="mov-x" aria-label="Close map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>';
+ov.firstChild.appendChild(sec);document.body.appendChild(ov);
+ov.querySelector('.mov-x').addEventListener('click',close);
+ov.addEventListener('click',function(e){if(e.target===ov)close();});
 
 /* ---- map ---- */
 var map=L.map('mvMap',{zoomControl:false,scrollWheelZoom:false,tap:true,attributionControl:true}).setView([11.5640,104.9160],13);
@@ -88,8 +95,6 @@ var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   maxZoom:19,
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
 }).addTo(map);
-/* the Map View / Listing View fade-in waits for the first tiles (max 0.05s) so the map doesn't pop in (start/index.html) */
-window.PHMapTiles=new Promise(function(r){tiles.once('load',r);setTimeout(r,50);});
 /* wheel zoom only after the user clicks into the map, so scrolling the page never gets stuck on it */
 map.on('click focus',function(){map.scrollWheelZoom.enable()});
 sec.querySelector('.mv-map').addEventListener('mouseleave',function(){map.scrollWheelZoom.disable()});
@@ -166,21 +171,43 @@ addEventListener('ph-cat',sync);
 var rf;function later(){clearTimeout(rf);rf=setTimeout(sync,60)}
 ['click','change','submit'].forEach(function(t){document.addEventListener(t,function(e){if(!sec.contains(e.target))later()},true)});
 filter(active);
-/* the map is laid out after the CSS of the page settles */
-/* Fit the map between the sticky header and the floating bottom bar, so the card strip is never hidden behind the
-   bottom menu (owner, 2026-11-30). The page also scrolls the map into that window when the map view opens. */
-var box=sec.querySelector('.mv-box'),head=sec.querySelector('.mv-head');
-function gaps(){var h=document.querySelector('.hdr'),b=document.querySelector('.bnav');
-  var top=h?h.getBoundingClientRect().height:0,bot=0;
-  if(b&&getComputedStyle(b).display!=='none'){var t=b.getBoundingClientRect().top,bs=b.querySelector('.bs');   /* the round Search button sticks out above the bar */
-    if(bs)t=Math.min(t,bs.getBoundingClientRect().top);bot=Math.max(0,innerHeight-t);}
-  return {top:top,bot:bot};}
-function fit(){var g=gaps(),hh=head.getBoundingClientRect().height+10;
-  var h=Math.max(380,Math.min(820,innerHeight-g.top-g.bot-hh-24));
-  sec.querySelector('.mv-map').style.height=h+'px';sec.style.paddingBottom=g.bot+'px';
-  sec.style.scrollMarginTop=(g.top+8)+'px';map.invalidateSize();return g;}
-fit();
-addEventListener('load',function(){fit();filter(active);
-  if(!new URLSearchParams(location.search).get('l'))sec.scrollIntoView({block:'start'});});
-var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,120)});
+api={map:map,filter:filter,cat:function(){return csel?csel.value:new URLSearchParams(location.search).get('cat')}};
+}
+
+/* ---- open / close ---- */
+function addr(on){var u=new URLSearchParams(location.search);u.delete('l');if(on)u.set('view','map');else u.delete('view');
+  var t=u.toString();return location.pathname+(t?'?'+t:'');}
+function show(){
+  if(!api)build();
+  if(!ov.hidden&&ov.classList.contains('open'))return;
+  ov.hidden=false;document.documentElement.classList.add('mapov-on');
+  api.map.invalidateSize();api.filter(api.cat());
+  requestAnimationFrame(function(){ov.classList.add('open');ov.querySelector('.mov-x').focus({preventScroll:true});});
+}
+function shut(){
+  if(!ov||ov.hidden)return;
+  ov.classList.remove('open');document.documentElement.classList.remove('mapov-on');
+  setTimeout(function(){if(!ov.classList.contains('open'))ov.hidden=true;},160);
+}
+function open(push){
+  if(ov&&!ov.hidden&&ov.classList.contains('open'))return;
+  if(push){history.pushState({phMap:1},'',addr(true));pushed=true;}
+  show();
+}
+function close(){
+  if(!ov||ov.hidden)return;
+  if(pushed&&history.state&&history.state.phMap){history.back();return;}   /* popstate closes it */
+  shut();pushed=false;history.replaceState(null,'',addr(false));
+}
+addEventListener('popstate',function(){
+  if(new URLSearchParams(location.search).get('view')==='map'){show();pushed=!!(history.state&&history.state.phMap);}
+  else if(new URLSearchParams(location.search).get('l'))return;   /* the listing popup on top of the map: map stays */
+  else shut();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&ov&&!ov.hidden&&!document.documentElement.classList.contains('pop-on'))close();});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(api&&ov&&!ov.hidden)api.map.invalidateSize();},120)});
+window.PHMap={open:open,close:close};
+/* a link to /start/?view=map opens the map straight away */
+if(q.get('view')==='map')show();
 })();
