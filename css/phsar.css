@@ -491,9 +491,9 @@ main .block .bh{margin-bottom:10px}
 .ph-cclose{display:none}
 @media (max-width:820px){
   .ph-hero.ph-catsel h1.ph-motto{display:none!important}
-  .ph-hero.ph-catsel .ph-cclose{display:flex;align-items:center;gap:5px;margin:0 auto 8px;height:34px;border:0;border-radius:999px;padding:0 15px 0 11px;
-    background:#fff;color:#1b2a4a;font:700 13.5px/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 4px 14px rgba(15,36,112,.16);cursor:pointer;animation:phsub .25s ease-out}
-  .ph-cclose svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+  .ph-hero.ph-catsel .ph-cclose{display:flex;align-items:center;gap:11px;margin:0 auto 8px;height:36px;border:0;border-radius:12px;padding:0 16px 0 13px;   /* owner 2026-12-03: red, Menu-button corners, X further from the text */
+    background:var(--red);color:#fff;font:700 13.5px/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 4px 14px rgba(227,32,27,.25);cursor:pointer;animation:phsub .25s ease-out}
+  .ph-cclose svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;flex:none}
 }
 
 /* Slogan line removed entirely (owner, 2026-12-03): the cart logo goes back to the header's left end on PC/tablet;
