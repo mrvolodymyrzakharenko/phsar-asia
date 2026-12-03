@@ -370,6 +370,8 @@ addEventListener('pageshow',function(e){if(e.persisted)h.classList.remove('vt-ou
   <a href="/start/?view=map" data-nav="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
   <a href="/account" data-nav="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Account</span></a>
 </nav>
+<script>/* bottom bar: on the map view the Map tab is active from the very first paint – before, Home was lit first and then faded over to Map, so the bar flashed on every switch (owner, 2026-12-03) */
+if(new URLSearchParams(location.search).get('view')==='map')document.querySelectorAll('.bnav a').forEach(function(a){a.classList.toggle('on',a.dataset.nav==='map')});</script>
 <script src="/js/reveal.js?v=3"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),d=document.getElementById('drawer');
