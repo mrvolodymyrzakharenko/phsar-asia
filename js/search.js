@@ -39,7 +39,7 @@ function read(o){o=o||{};
   var lo=o.lo!=null?o.lo:(+sel('min').value||0),hi=o.hi!=null?o.hi:(+sel('max').value||Infinity);
   var cd=on['new']&&!on['used']?'new':(on['used']&&!on['new']?'used':'');
   return {q:o.q!=null?o.q:hq.value,words:norm(o.q!=null?o.q:hq.value).split(/\s+/).filter(Boolean),
-    city:norm(sel('city').value),cat:norm(sel('cat').value),lo:lo,hi:hi,cond:cd,by:norm(sel('by').value),dd:+sel('days').value||0,
+    city:norm(o.city!=null?o.city:sel('city').value),cat:norm(sel('cat').value),lo:lo,hi:hi,cond:cd,by:norm(sel('by').value),dd:+sel('days').value||0,
     owner:!!on['from owner'],verified:!!on['verified sellers'],photos:!!on['with photos'],nego:!!on['negotiable'],deliv:!!on['delivery']};}
 function match(l,s,withCat){var se=SE[l.seller]||{},h=norm(l.title+' '+l.desc+' '+l.cat+' '+l.area+' '+(se.name||'')),p=num(l.price);
   if(withCat&&s.cat&&norm(l.cat)!==s.cat)return false;
@@ -136,25 +136,52 @@ window.phMore=function(on){if(!modal||on===!modal.hidden)return;
 if(modal)document.body.appendChild(modal);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal&&!modal.hidden&&!root.classList.contains('pk-open'))window.phMore(false);});
 
-/* ---------- bottom-bar card: same input + price slider ---------- */
+/* ---------- bottom-bar card (owner, 2026-12-03: "extra szuper", works on phones too) ----------
+   Empty input: Recent searches (this browser) + Popular chips.  Typing: live results – category chips with counts and
+   up to 3 listings (tap = opens the listing popup).  Under it: City chips, price slider with a small histogram and
+   4 quick price chips.  The red button counts up live; with 0 results it turns into a Telegram button.
+   Phone keyboard open: City + Price step aside, the card fills the space and the button sits right above the keyboard.
+   Never scrolls: chips and rows that do not fit are left out. Drag the card up or down to close it. */
 var btn=document.querySelector('.bnav-search');
-var sp,q,clr,box,hint,r1,r2,fl,pl,go;
+var sp,q,clr,mic,box,sug,locBox,hist,preBox,r1,r2,fl,pl,go,city='',shownN=0,raf=0;
+var POP=['iPhone','Honda','Condo','PlayStation','MacBook','Camera','Sofa','Headphones'];
+var CITY4=['Phnom Penh','Siem Reap','Battambang'];
+var PRE=[[0,4,'Up to $100'],[4,6,'$100–500'],[6,8,'$500–2.5k'],[8,TOP,'$2.5k+']];
+var J={clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  tg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg>',
+  go:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'};
+function recent(){try{return JSON.parse(localStorage.getItem('ph_recent')||'[]')}catch(e){return []}}
+function setRecent(a){try{localStorage.setItem('ph_recent',JSON.stringify(a.slice(0,8)))}catch(e){}}
+function remember(t){t=t.trim();if(!t)return;setRecent([t].concat(recent().filter(function(x){return norm(x)!==norm(t)})));}
+function hl(t,words){t=esc(t);words.forEach(function(w){if(w.length<2)return;var e=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');t=t.replace(new RegExp('('+e+')','ig'),'<mark>$1</mark>');});return t;}
+function catKey(c){return norm(c).replace(/\s+/g,'-');}
+function range(){var a=+r1.value,b=+r2.value;return {a:a,b:b,lo:STEPS[a],hi:b<TOP?STEPS[b]:Infinity};}
+function cur(){var r=range();return read({q:q.value,lo:r.lo,hi:r.hi,city:city});}
+
 function build(){
   sp=document.createElement('div');sp.className='sp';sp.hidden=true;
   sp.innerHTML='<div class="sp-back"></div>'+
   '<div class="sp-box" role="dialog" aria-modal="true" aria-label="Search">'+
    '<button type="button" class="sp-close">'+I.x+'<span>Close search</span></button>'+
-   '<div class="sp-head"><label class="sp-in">'+I.s+'<input type="search" placeholder="Search…" autocomplete="off" enterkeyhint="search" aria-label="Search">'+
-   '<button type="button" class="sp-clr" hidden aria-label="Clear">'+I.x+'</button></label></div>'+
-   '<p class="sp-hint">Type what you are looking for, e.g. <b>Samsung</b>, <b>phone</b>, <b>tablet</b>, <b>Honda Dream</b></p>'+
+   '<div class="sp-head"><label class="sp-in">'+I.s+'<input type="search" placeholder="Search…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" enterkeyhint="search" aria-label="Search">'+
+   '<button type="button" class="sp-clr" hidden aria-label="Clear">'+I.x+'</button>'+
+   '<button type="button" class="sp-mic" hidden aria-label="Search by voice">'+J.mic+'</button></label></div>'+
+   '<div class="sp-sug" aria-live="polite"></div>'+
+   '<div class="sp-loc" role="group" aria-label="City"></div>'+
    '<div class="sp-price"><p class="sp-ph"><span>Price</span><b class="sp-pl">Any price</b></p>'+
+    '<div class="sp-hist" aria-hidden="true"></div>'+
     '<div class="sp-rng"><span class="tr"></span><span class="fl"></span>'+
     '<input type="range" class="r1" min="0" max="'+TOP+'" step="1" value="0" aria-label="Minimum price">'+
-    '<input type="range" class="r2" min="0" max="'+TOP+'" step="1" value="'+TOP+'" aria-label="Maximum price"></div></div>'+
+    '<input type="range" class="r2" min="0" max="'+TOP+'" step="1" value="'+TOP+'" aria-label="Maximum price"></div>'+
+    '<div class="sp-pre">'+PRE.map(function(p,i){return '<button type="button" data-p="'+i+'">'+p[2]+'</button>'}).join('')+'</div></div>'+
    '<button type="button" class="sp-go"></button>'+
   '</div>';
   document.body.appendChild(sp);
-  box=sp.querySelector('.sp-box');q=sp.querySelector('input[type=search]');clr=sp.querySelector('.sp-clr');hint=sp.querySelector('.sp-hint');
+  box=sp.querySelector('.sp-box');q=sp.querySelector('input[type=search]');clr=sp.querySelector('.sp-clr');mic=sp.querySelector('.sp-mic');
+  sug=sp.querySelector('.sp-sug');locBox=sp.querySelector('.sp-loc');hist=sp.querySelector('.sp-hist');preBox=sp.querySelector('.sp-pre');
   r1=sp.querySelector('.r1');r2=sp.querySelector('.r2');fl=sp.querySelector('.fl');pl=sp.querySelector('.sp-pl');go=sp.querySelector('.sp-go');
   sp.querySelector('.sp-back').addEventListener('click',close);
   sp.querySelector('.sp-close').addEventListener('click',close);
@@ -163,35 +190,110 @@ function build(){
   clr.addEventListener('click',function(){q.value='';run();q.focus();});
   function slide(e){var a=+r1.value,b=+r2.value;if(a>b){if(e.target===r1)r1.value=b;else r2.value=a;}run();}
   r1.addEventListener('input',slide);r2.addEventListener('input',slide);
-  go.addEventListener('click',function(){if(go.disabled)return;var a=+r1.value,b=+r2.value;
-    hq.value=q.value;hclr.hidden=!hq.value;
-    if(a>0)setSel(sel('min'),STEPS[a],'≥ '+fmt(STEPS[a]));else sel('min').value='';
-    if(b<TOP)setSel(sel('max'),STEPS[b],'≤ '+fmt(STEPS[b]));else sel('max').value='';
-    update(true);close();});
+  preBox.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=PRE[+b.dataset.p];
+    if(b.classList.contains('on')){r1.value=0;r2.value=TOP;}else{r1.value=p[0];r2.value=p[1];}run();});
+  locBox.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;city=b.dataset.c;run();});
+  /* chips and live results */
+  sug.addEventListener('click',function(e){
+    var x=e.target.closest('[data-rx]');if(x){setRecent(recent().filter(function(t){return t!==x.dataset.rx}));run();q.focus({preventScroll:true});return;}
+    var t=e.target.closest('[data-q]');if(t){q.value=t.dataset.q;run();q.focus({preventScroll:true});return;}
+    var c=e.target.closest('[data-cat]');if(c){apply(c.dataset.cat);return;}
+    var r=e.target.closest('[data-id]');if(r){remember(q.value);close();if(window.PHPopup)setTimeout(function(){PHPopup.open(r.dataset.id,true)},120);else location.href='/listing/?id='+r.dataset.id;}
+  });
+  go.addEventListener('click',function(){
+    if(go.classList.contains('tg')){window.open('https://t.me/phsarasia','_blank','noopener');return;}
+    apply('');});
   sp.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.querySelector('.pop:not([hidden])')){e.preventDefault();close();}});
-  /* the card never reaches under the phone keyboard */
-  if(window.visualViewport){var vv=window.visualViewport;sp._fit=function(){if(!sp||sp.hidden)return;var top=box.getBoundingClientRect().top;
-    box.style.maxHeight=Math.max(160,Math.min(vv.height+vv.offsetTop,innerHeight-112)-top-10)+'px';};
-    vv.addEventListener('resize',sp._fit);vv.addEventListener('scroll',sp._fit);}
+  /* voice search where the browser has it */
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){mic.hidden=false;var rec=null;
+    mic.addEventListener('click',function(){if(rec){rec.stop();return;}
+      try{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=1;}catch(err){rec=null;return;}
+      mic.classList.add('on');
+      rec.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;q.value=t.replace(/[.?!]$/,'');run();};
+      rec.onend=rec.onerror=function(){mic.classList.remove('on');rec=null;};
+      rec.start();});}
+  /* drag the card up or down (from anywhere but the controls) to close it */
+  var y0=null,dy=0;
+  box.addEventListener('touchstart',function(e){if(e.target.closest('input,button,a,.sp-rng')&&!e.target.closest('.sp-close'))return;y0=e.touches[0].clientY;dy=0;box.style.transition='none';},{passive:true});
+  box.addEventListener('touchmove',function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;box.style.transform='translateY('+dy*.6+'px)';box.style.opacity=String(Math.max(.4,1-Math.abs(dy)/400));},{passive:true});
+  box.addEventListener('touchend',function(){if(y0==null)return;y0=null;box.style.transition='';box.style.transform='';box.style.opacity='';if(Math.abs(dy)>70)close();});
+  /* the card never reaches under the phone keyboard; with the keyboard open it fills the space above it */
+  if(window.visualViewport){var vv=window.visualViewport;sp._fit=function(){if(!sp||sp.hidden)return;
+    var kb=matchMedia('(pointer:coarse)').matches&&vv.height<innerHeight-140&&document.activeElement===q;
+    sp.classList.toggle('kb',kb);
+    var top=box.getBoundingClientRect().top,mh=Math.max(160,Math.min(vv.height+vv.offsetTop,kb?1e5:innerHeight-112)-top-10);
+    box.style.maxHeight=mh+'px';box.style.height=kb?mh+'px':'';trim();};
+    vv.addEventListener('resize',sp._fit);vv.addEventListener('scroll',sp._fit);
+    q.addEventListener('focus',function(){setTimeout(sp._fit,60)});q.addEventListener('blur',function(){setTimeout(sp._fit,60)});}
 }
+/* write the card's search to the page and close (cat: also open that category) */
+function apply(cat){var r=range();
+  remember(q.value);hq.value=q.value;hclr.hidden=!hq.value;
+  if(r.a>0)setSel(sel('min'),STEPS[r.a],'≥ '+fmt(STEPS[r.a]));else sel('min').value='';
+  if(r.b<TOP)setSel(sel('max'),STEPS[r.b],'≤ '+fmt(STEPS[r.b]));else sel('max').value='';
+  sel('city').value=city==='all'?'':city;
+  if(cat){var t=document.querySelector('.ph-cats a[data-cat="'+cat+'"]');if(t&&!t.classList.contains('on'))t.click();}
+  update(true);close();}
 function near(v){var i=0;for(var k=0;k<STEPS.length;k++)if(STEPS[k]<=v)i=k;return i;}
+/* chips that do not fit their single row are left out; result rows too if the card is full */
+function trim(){if(!sp||sp.hidden)return;
+  sp.querySelectorAll('.sp-chs').forEach(function(row){var k=[].slice.call(row.children);k.forEach(function(c){c.hidden=false;});
+    var w=row.clientWidth;k.forEach(function(c){if(c.offsetLeft-row.offsetLeft+c.offsetWidth>w+1)c.hidden=true;});});
+  var rows=[].slice.call(sug.querySelectorAll('.sp-r'));rows.forEach(function(r){r.hidden=false;});
+  var cap=parseFloat(box.style.maxHeight)||box.clientHeight;
+  while(rows.length>1&&box.scrollHeight>cap+1){rows.pop().hidden=true;}}
+function renderSug(s){var v=q.value.trim(),h='';
+  if(!v){var rc=recent();
+    if(rc.length)h+='<div class="sp-row"><span class="sp-lb">Recent</span><div class="sp-chs">'+rc.map(function(t){
+      return '<span class="sp-ch sp-rc"><button type="button" data-q="'+esc(t)+'">'+J.clock+'<span>'+esc(t)+'</span></button><button type="button" class="sp-rx" data-rx="'+esc(t)+'" aria-label="Remove '+esc(t)+'">'+I.x+'</button></span>';}).join('')+'</div></div>';
+    h+='<div class="sp-row"><span class="sp-lb">Popular</span><div class="sp-chs">'+POP.map(function(t){
+      return '<button type="button" class="sp-ch" data-q="'+esc(t)+'">'+J.up+'<span>'+esc(t)+'</span></button>';}).join('')+'</div></div>';
+  }else{
+    var all=L.filter(function(l){return match(l,s,false)}).sort(function(a,b){return (b.top?1:0)-(a.top?1:0)}),cats={},order=[];
+    all.forEach(function(l){var k=catKey(l.cat);if(!cats[k]){cats[k]={n:0,t:l.cat};order.push(k);}cats[k].n++;});
+    if(all.length){
+      h+='<div class="sp-chs sp-cats">'+order.map(function(k){return '<button type="button" class="sp-ch sp-cat" data-cat="'+k+'"><span>'+esc(cats[k].t)+'</span><b>'+cats[k].n+'</b></button>';}).join('')+'</div>';
+      h+='<div class="sp-res">'+all.slice(0,3).map(function(l,i){var ph=(l.photos||[])[0];
+        return '<button type="button" class="sp-r" data-id="'+l.id+'" style="animation-delay:'+(i*45)+'ms">'+(ph?'<img src="'+esc(ph.replace(/w=\d+/,'w=200'))+'" alt="" loading="lazy">':'<i class="sp-ni"></i>')+
+          '<span class="t"><b>'+hl(l.title,s.words)+'</b><span>'+esc(l.area)+' · '+esc(l.date)+'</span></span><em>'+esc(l.price)+(l.unit?'<small>'+esc(l.unit)+'</small>':'')+'</em>'+J.go+'</button>';}).join('')+'</div>';
+    }else h+='<p class="sp-none">Nothing for “'+esc(v)+'” yet – new listings arrive every day.</p>';
+  }
+  if(sug._h!==h){sug._h=h;sug.innerHTML=h;}}
+function renderLoc(){var c=city&&city!=='all'?city:'',list=CITY4.slice();
+  if(c&&!list.some(function(x){return norm(x)===norm(c)}))list[2]=c;
+  locBox.innerHTML='<button type="button" data-c=""'+(!c?' class="on"':'')+'>'+J.pin+'<span>All</span></button>'+
+    list.map(function(x){return '<button type="button" data-c="'+esc(x)+'"'+(norm(x)===norm(c)?' class="on"':'')+'><span>'+esc(x)+'</span></button>';}).join('');}
+function renderHist(a,b,s){var o={};for(var k in s)o[k]=s[k];o.lo=0;o.hi=Infinity;
+  var n=[];for(var i=0;i<TOP;i++)n.push(0);
+  L.forEach(function(l){if(!match(l,o,true))return;var p=num(l.price),i=Math.min(TOP-1,near(p));n[i]++;});
+  var mx=Math.max.apply(null,n)||1;
+  hist.innerHTML=n.map(function(v,i){return '<i class="'+(i>=a&&i<b?'in':'')+'" style="height:'+(v?Math.max(18,v/mx*100):6)+'%"></i>';}).join('');}
+function countTo(n){cancelAnimationFrame(raf);var from=shownN,t0=performance.now(),el=go.querySelector('.sp-n');shownN=n;if(!el)return;
+  if(from===n||matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=n.toLocaleString('en-US');return;}
+  (function step(t){var k=Math.min(1,(t-t0)/380),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(n-from)*e).toLocaleString('en-US');if(k<1)raf=requestAnimationFrame(step);})(t0);}
 function run(){
-  var v=q.value,a=+r1.value,b=+r2.value,lo=STEPS[a],hi=b<TOP?STEPS[b]:Infinity;
-  fl.style.left=(a/TOP*100)+'%';fl.style.right=(100-b/TOP*100)+'%';
-  pl.textContent=(lo<=0&&hi===Infinity)?'Any price':(lo<=0?'Up to '+fmt(hi):(hi===Infinity?'From '+fmt(lo):fmt(lo)+' – '+fmt(hi)));
-  clr.hidden=!v;hint.hidden=!!v.trim();
-  var n=count(read({q:v,lo:lo,hi:hi}));
-  go.disabled=!n;
-  go.innerHTML=n?I.s+'<span>Show '+nL(n)+(v.trim()?' for “'+esc(v.trim())+'”':'')+'</span>':'<span>No listings found</span>';
+  var r=range(),v=q.value;
+  fl.style.left=(r.a/TOP*100)+'%';fl.style.right=(100-r.b/TOP*100)+'%';
+  pl.textContent=(r.lo<=0&&r.hi===Infinity)?'Any price':(r.lo<=0?'Up to '+fmt(r.hi):(r.hi===Infinity?'From '+fmt(r.lo):fmt(r.lo)+' – '+fmt(r.hi)));
+  preBox.querySelectorAll('button').forEach(function(b){var p=PRE[+b.dataset.p];b.classList.toggle('on',r.a===p[0]&&r.b===p[1]);});
+  clr.hidden=!v;mic.classList.toggle('gone',!!v);
+  var s=cur();renderSug(s);renderLoc();renderHist(r.a,r.b,s);
+  var n=count(s);go.classList.toggle('tg',!n);
+  go.innerHTML=n?I.s+'<span>Show <b class="sp-n">'+shownN.toLocaleString('en-US')+'</b> listing'+(n===1?'':'s')+(v.trim()?' for “'+esc(v.trim())+'”':'')+'</span>'
+    :J.tg+'<span>Get new listings on Telegram</span>';
+  if(n)countTo(n);else shownN=0;
+  trim();
 }
 function open(){if(!sp)build();
-  q.value=hq.value;var mn=+sel('min').value||0,mx=+sel('max').value||0;r1.value=near(mn);r2.value=mx?Math.max(near(mx),+r1.value):TOP;
-  run();sp.hidden=false;root.classList.add('sp-open');btn.setAttribute('aria-expanded','true');
-  requestAnimationFrame(function(){sp.classList.add('open');q.focus({preventScroll:true});if(sp._fit)sp._fit();});}
-function close(){if(!sp||sp.hidden)return;q.blur();sp.classList.remove('open');root.classList.remove('sp-open');btn.setAttribute('aria-expanded','false');
+  q.value=hq.value;city=sel('city').value||'';var mn=+sel('min').value||0,mx=+sel('max').value||0;r1.value=near(mn);r2.value=mx?Math.max(near(mx),+r1.value):TOP;
+  shownN=0;sp.hidden=false;root.classList.add('sp-open');btn.setAttribute('aria-expanded','true');run();
+  requestAnimationFrame(function(){sp.classList.add('open');q.focus({preventScroll:true});if(sp._fit)sp._fit();trim();});}
+function close(){if(!sp||sp.hidden)return;q.blur();sp.classList.remove('open','kb');root.classList.remove('sp-open');btn.setAttribute('aria-expanded','false');
   setTimeout(function(){if(!sp.classList.contains('open'))sp.hidden=true;},260);}
 if(btn){btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-expanded','false');
   btn.addEventListener('click',function(e){e.preventDefault();if(sp&&!sp.hidden)close();else open();});}
+addEventListener('resize',function(){trim();});
 window.PHSearch={open:open,close:close,update:update,clear:clearAll};
 
 update(false);

@@ -63,35 +63,84 @@ html.sp-open .bnav .bs{background:var(--red)}
 .sp-bt svg,.sp-bc svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round}
 .sp-bc{flex:none;display:flex;align-items:center;gap:6px;padding:10px 14px;border:0;border-radius:14px;background:#ffe6ea;color:var(--red);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 
-/* results */
-.sp-res{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0 10px 12px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
-.sp-res:empty{display:none}
-.sp-r{display:flex;align-items:center;gap:10px;width:100%;padding:6px;border:0;border-radius:14px;background:#F6F8FC;font:inherit;text-align:left;cursor:pointer;
-  transition:background .15s;animation:spUp .35s ease-out both}
+/* ---------- the "extra" card (owner, 2026-12-03): live results, Recent / Popular, City, histogram + quick prices ---------- */
+.sp-back{background:rgba(15,23,42,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sp-box{transform:translateY(-14px) scale(.94);transition:opacity .22s ease,transform .42s cubic-bezier(.34,1.45,.64,1)}
+.sp-in:focus-within{border-color:var(--red);box-shadow:0 0 0 4px rgba(227,32,27,.12)}
+.sp-in:focus-within>svg{stroke:var(--red)}
+.sp-in input{font-size:18px}
+.sp-mic{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.1);transition:transform .15s}
+.sp-mic[hidden],.sp-mic.gone{display:none}
+.sp-mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.sp-mic.on{background:var(--red);color:#fff;animation:spPulse 1.1s ease-in-out infinite}
+@keyframes spPulse{0%,100%{box-shadow:0 0 0 0 rgba(227,32,27,.45)}50%{box-shadow:0 0 0 9px rgba(227,32,27,0)}}
+.sp-sug{flex:none;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;padding:10px 10px 0}
+.sp-sug:empty{display:none}
+.sp-row{display:flex;align-items:center;gap:8px;min-width:0}
+.sp-lb{flex:none;width:62px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A93A6}
+.sp-chs{flex:1 1 auto;min-width:0;display:flex;gap:6px;overflow:hidden}
+.sp-chs>[hidden]{display:none!important}
+.sp-ch{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 13px;border:0;border-radius:12px;background:#F1F3F8;color:#0b1d51;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .15s,transform .1s;animation:spUp .3s ease-out both}
+.sp-ch:hover{background:#E6E9F1}.sp-ch:active{transform:scale(.96)}
+.sp-ch svg{width:15px;height:15px;fill:none;stroke:#8A93A6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sp-rc{padding:0 4px 0 0;gap:0}
+.sp-rc>button{display:flex;align-items:center;gap:6px;height:100%;padding:0 6px 0 13px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.sp-rx{width:24px!important;height:24px!important;padding:0!important;border-radius:50%;justify-content:center;background:#E3E7F0!important}
+.sp-rx svg{width:11px;height:11px;stroke:#6B7590;stroke-width:2.8}
+.sp-cat{background:#FDE4E7;color:var(--red)}
+.sp-cat:hover{background:#fbd2d8}
+.sp-cat b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--red);color:#fff;font-size:12px}
+.sp-res{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden}
+.sp-r{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px 6px 6px;border:0;border-radius:14px;background:#F6F8FC;font:inherit;text-align:left;cursor:pointer;transition:background .15s;animation:spUp .35s ease-out both}
+.sp-r[hidden]{display:none}
 .sp-r:hover{background:#EEF1F7}
-.sp-r img{flex:none;width:58px;height:58px;border-radius:10px;object-fit:contain;background:#E9EDF5}
-.sp-r .t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
-.sp-r .t b{font-size:13.5px;font-weight:700;color:#0b1d51;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-r img,.sp-r .sp-ni{flex:none;width:58px;height:58px;border-radius:10px;object-fit:contain;background:#E9EDF5}
+.sp-r .t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sp-r .t b{font-size:14px;font-weight:700;color:#0b1d51;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sp-r .t mark{background:#FDE4E7;color:var(--red);border-radius:3px;padding:0 1px}
-.sp-r .t span{font-size:12px;font-weight:600;color:#6B7590;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-r .t em{font-style:normal;font-size:14px;font-weight:800;color:var(--red)}
-.sp-r .t em small{font-size:11px;color:#6B7590;font-weight:600}
-.sp-none{padding:14px 10px;border-radius:14px;background:#F6F8FC;text-align:center;font-size:13px;font-weight:600;color:#6B7590}
+.sp-r .t span{font-size:12px;font-weight:600;color:#8A93A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-r em{flex:none;font-style:normal;font-size:15px;font-weight:800;color:var(--red);white-space:nowrap}
+.sp-r em small{font-size:11px;color:#6B7590;font-weight:600}
+.sp-r>svg{flex:none;width:16px;height:16px;fill:none;stroke:#B4BBCB;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sp-none{margin:0;padding:12px 10px;border-radius:14px;background:#F6F8FC;text-align:center;font-size:13.5px;font-weight:600;color:#6B7590}
 @keyframes spUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
+/* City: 4 equal chips in one row */
+.sp-loc{flex:none;display:grid;grid-template-columns:.7fr 1fr 1fr 1fr;gap:6px;margin:10px 10px 0}
+.sp-loc button,.sp-pre button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;height:38px;padding:0 6px;border:2px solid transparent;border-radius:12px;background:#F1F3F8;color:#0b1d51;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.sp-loc button span,.sp-pre button{overflow:hidden;text-overflow:ellipsis}
+.sp-loc button:hover,.sp-pre button:hover{background:#E6E9F1}
+.sp-loc button.on,.sp-pre button.on{background:#FFF5F6;border-color:#ffc2cb;color:var(--red)}
+.sp-loc svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
+/* price histogram above the slider + quick price chips */
+.sp-price{margin-top:10px}
+.sp-hist{display:flex;align-items:flex-end;gap:3px;height:34px;margin:8px 13px -14px;pointer-events:none}
+.sp-hist i{flex:1 1 0;border-radius:3px 3px 0 0;background:#DDE3EE;transition:height .3s ease,background .2s}
+.sp-hist i.in{background:#f6a3a7}
+.sp-pre{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 6px}
+.sp-pre button{background:#fff;height:36px;font-size:13px}
+/* the button: live count, Telegram when nothing matches */
+.sp-go .sp-n{display:inline-block;min-width:1ch;font-variant-numeric:tabular-nums}
+.sp-go b{font-weight:800}
+.sp-go.tg{background:#229ED9;box-shadow:0 8px 20px rgba(34,158,217,.3)}
+.sp-go.tg:hover{background:#1b8cc2}
+.sp-go.tg svg{fill:currentColor;stroke:none}
+/* phone keyboard open: the card fills the space, City + Price step aside, button right above the keyboard */
+.sp.kb .sp-loc,.sp.kb .sp-price{display:none}
+.sp.kb .sp-sug{flex:1 1 auto}
+.sp.kb .sp-go{margin-top:auto}
 @media (max-width:520px){
-  .sp-box{border-radius:20px}
-  .sp-close{width:calc(100% - 12px);margin:6px 6px 0}
-  .sp-head{padding:8px 6px 0}
-  .sp-in{height:64px;padding-left:14px}
-  .sp-hint{padding:8px 10px 10px}
-  .sp-price{margin:0 6px}
-  .sp-go{width:calc(100% - 12px);margin:8px 6px}
-  .sp-hint[hidden]+.sp-price{margin-top:8px}
-  .sp-res{padding:0 6px 8px}
-  .sp-r img{width:48px;height:48px}
+  .sp-sug{padding:8px 6px 0;gap:6px}
+  .sp-lb{width:54px;font-size:10.5px}
+  .sp-loc{margin:8px 6px 0}
+  .sp-price{margin-top:8px}
+  .sp-loc button,.sp-pre button{font-size:12.5px;padding:0 3px;letter-spacing:-.01em}
+  .sp-loc{grid-template-columns:.55fr 1fr 1fr 1fr}
+  .sp-loc svg{display:none}
+  .sp-r img,.sp-r .sp-ni{width:50px;height:50px}
+  .sp-r .t b{font-size:13.5px}
+  .sp-r>svg{display:none}
 }
-@media (prefers-reduced-motion:reduce){.sp-back,.sp-box{transition:none}.sp-r{animation:none}}
+@media (prefers-reduced-motion:reduce){.sp-back,.sp-box{transition:none}.sp-r,.sp-ch{animation:none}}
 
 /* ---------- Hero search (owner, 2026-12-02): one big input, under it Filters · active chips · Search (buttons 10% smaller, 18:17) ---------- */
 .hs{width:100%;margin:0 auto;padding:10px;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(15,36,112,.08),0 2px 8px rgba(15,36,112,.05);text-align:left}
