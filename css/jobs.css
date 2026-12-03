@@ -10,7 +10,7 @@
 .hero.jb-hero .jb-lead{white-space:normal!important;margin:6px auto 0;max-width:640px;color:#4a5878;font-size:15px;line-height:1.45}
 
 /* ---------- search box: input, then 7 pickers + Search = 2 full rows of 4 (phone: 4 rows of 2) ---------- */
-main#app .jb-hero .jb-search{display:block;max-width:980px;margin:var(--g) auto 0!important;padding:10px}
+main#app .jb-hero .jb-search{display:block;max-width:none;width:100%;box-sizing:border-box;margin:var(--g) auto 0!important;padding:10px}
 .jb-search .hs-in{height:52px;border-radius:14px}
 .jb-search .hs-in input{font-size:16px}
 .jb-fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
