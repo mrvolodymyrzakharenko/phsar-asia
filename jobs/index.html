@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/css/reveal.css?v=10">
 <script>/* no flash before the fade-in starts (js/reveal.js removes this) */document.documentElement.classList.add('rv-wait');setTimeout(function(){document.documentElement.classList.remove('rv-wait')},1500)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/jobs.css?v=5">
+<link rel="stylesheet" href="/css/jobs.css?v=6">
 </head>
 <body>
 <header class="hdr">
@@ -71,8 +71,9 @@
 
 <main id="app"><div class="wrap">
   <!-- Jobs (owner, 2026-12-03) – built after studyandworkingeorgia.com/jobs by the PHSAR.ASIA rules. Data + logic: js/jobs.js -->
-  <section class="hero ph-hero jb-hero">
+  <section class="hero ph-hero jb-hero ph-catsel">
     <h1 class="vh">Jobs in Cambodia</h1>
+    <a class="ph-cclose" href="/start/" aria-label="Close – back to main page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close – Back to main page</span></a>
     <ul class="jb-cats" aria-label="Job categories">
       <li><button type="button" class="jb-cat" data-c="hospitality" aria-pressed="false" style="--c:#e3201b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/></svg><b>Hospitality</b><small>(0)</small></button></li>
       <li><button type="button" class="jb-cat" data-c="sales" aria-pressed="false" style="--c:#f26a1b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>Sales &amp; Retail</b><small>(0)</small></button></li>
