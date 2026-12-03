@@ -877,7 +877,7 @@ function build(){
   document.body.appendChild(ov);
   panel=ov.querySelector('.pco-panel');titleEl=ov.querySelector('.pco-t');nEl=ov.querySelector('.pco-n');grid=ov.querySelector('.pco-grid');emptyEl=ov.querySelector('.pco-empty');
   ov.querySelector('.pco-x').addEventListener('click',close);
-  new MutationObserver(function(){clearTimeout(count.t);count.t=setTimeout(count,0);}).observe(grid,{subtree:true,attributes:true,attributeFilter:['class']});
+  new MutationObserver(function(){cancelAnimationFrame(count.t);count.t=requestAnimationFrame(count);}).observe(grid,{subtree:true,attributes:true,attributeFilter:['class']});
 }
 function count(){var n=0;grid.querySelectorAll('.card').forEach(function(c){if(!c.classList.contains('ph-shide')&&!c.classList.contains('ph-chide'))n++;});
   nEl.textContent=n+' listing'+(n===1?'':'s');emptyEl.hidden=n>0;}
