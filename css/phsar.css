@@ -495,3 +495,8 @@ main .block .bh{margin-bottom:10px}
     background:#fff;color:#1b2a4a;font:700 13.5px/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 4px 14px rgba(15,36,112,.16);cursor:pointer;animation:phsub .25s ease-out}
   .ph-cclose svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 }
+
+/* Slogan line removed entirely (owner, 2026-12-03): the cart logo goes back to the header's left end on PC/tablet;
+   phones have no free room in the header, so the logo is hidden there */
+.hdr-in>.ph-logo{flex:none;margin-right:auto}
+@media (max-width:500px){.hdr-in>.ph-logo{display:none}}
