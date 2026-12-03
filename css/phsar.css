@@ -516,5 +516,14 @@ main .block .bh{margin-bottom:10px}
    between the category tiles. The rows under it carry extra room for shadows, taken back here. */
 @media (max-width:820px){
   .ph-hero.ph-catsel .ph-cclose{position:relative;z-index:2;margin-top:0;margin-bottom:-14px}
-  .ph-hero.ph-catsel.ph-cars .ph-cclose,.ph-hero.ph-catsel.ph-phones .ph-cclose,.ph-hero.ph-catsel.ph-property .ph-cclose{margin-bottom:6px}
+  .ph-hero.ph-catsel.ph-cars .ph-cclose,.ph-hero.ph-catsel.ph-phones .ph-cclose,.ph-hero.ph-catsel.ph-property .ph-cclose{margin-bottom:4px}
+}
+
+/* Listings much closer (owner, 2026-12-03, base rule 8px): on phones Close · tiles · type buttons · (Property pickers) ·
+   first listing heading are each 8px apart, like the gap between the category tiles */
+@media (max-width:820px){
+  .ph-hero .ph-sub[data-cat] .ps-brands{margin-bottom:-22px!important}
+  .ph-hero.ph-cars .ph-sub[data-cat="cars"],.ph-hero.ph-phones .ph-sub[data-cat="phones"]{margin-bottom:-14px!important}
+  .ph-sub[data-cat="property"] .ps-dds{margin-top:-8px}
+  .ph-hero.ph-property .ph-sub[data-cat="property"]{margin-bottom:-12px!important}
 }
