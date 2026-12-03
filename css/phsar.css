@@ -179,7 +179,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 .mc-grid{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:6px 18px 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mc-t{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 6px 11px;border:1px solid #EEF1F7;border-radius:16px;background:#fff;font:inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
 .mc-t:hover{background:#F6F8FC;transform:translateY(-1px)}
-.mc-t svg{width:26px;height:26px;fill:none;stroke:#1b3a9e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}
+.mc-t svg{width:26px;height:26px;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}
 .mc-t b{font-size:13px;font-weight:700;color:#0b1d51;line-height:1.25}
 .mc-t span{font-family:"Noto Sans Khmer",sans-serif;font-size:11px;color:#4a5f96}
 .mc-t[aria-pressed="true"]{background:#FDE4E7;border-color:#FDE4E7}
@@ -314,7 +314,7 @@ main .block .bh{margin-bottom:10px}
   .ph-sub.ps-logos .ps-brands{gap:7px;padding-top:14px}
   .ph-sub .ps-l{width:66px;height:62px;box-sizing:border-box;padding:6px 3px 5px;background:#fff;border-radius:12px;box-shadow:0 3px 10px rgba(15,36,112,.10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:box-shadow .15s}
   .ph-sub .ps-l img{width:44px;height:28px;object-fit:contain;display:block}
-  .ph-sub .ps-l svg{width:26px;height:26px;fill:none;stroke:var(--blue-d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin:1px 0}
+  .ph-sub .ps-l svg{width:26px;height:26px;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin:1px 0}
   .ph-sub .ps-l span{font-size:10px;font-weight:700;color:var(--blue-d);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
   .ph-sub .ps-l.on{box-shadow:inset 0 0 0 2px var(--red),0 3px 10px rgba(15,36,112,.10)}
   .ph-sub .ps-l.on span{color:var(--red)}
