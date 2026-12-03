@@ -13,6 +13,6 @@
 /* until js/reveal.js has marked the content, keep it hidden so nothing flashes before the fade-in */
 .rv-wait main,.rv-wait footer{opacity:0}
 /* Map View <-> Listing View switch (owner, 2026-12-03): fade out, new view hidden until built, then one fade-in */
-.vt-out main,.vt-out footer{opacity:0!important;transition:opacity .22s ease-in!important}
+.vt-out main,.vt-out footer{opacity:0!important;transition:opacity .12s ease-in!important}
 .vt-hold main,.vt-hold footer{opacity:0!important;transition:none!important}
-.vt-in main,.vt-in footer{transition:opacity .4s cubic-bezier(.2,.7,.2,1)!important}
+.vt-in main,.vt-in footer{transition:opacity .25s cubic-bezier(.2,.7,.2,1)!important}
