@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=65">
+<link rel="stylesheet" href="/css/phsar.css?v=64">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -872,7 +872,7 @@ function name(c){var a=document.querySelector('.ph-cats a[href="/'+c+'"] b');ret
 function build(){
   ov=document.createElement('div');ov.className='ph-catov';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
   ov.innerHTML='<div class="pco-panel"><div class="pco-head"><h2><span class="pco-t"></span> <span class="pco-n"></span></h2>'+
-    '<button type="button" class="pco-x" aria-label="Close category"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close</span></button></div>'+
+    '<button type="button" class="pco-x" aria-label="Close category"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
     '<div class="pco-sub"></div><div class="row4 ph-cards pco-grid"></div><p class="pco-empty" hidden>No listings here yet.</p></div>';
   document.body.appendChild(ov);
   panel=ov.querySelector('.pco-panel');titleEl=ov.querySelector('.pco-t');nEl=ov.querySelector('.pco-n');grid=ov.querySelector('.pco-grid');emptyEl=ov.querySelector('.pco-empty');
