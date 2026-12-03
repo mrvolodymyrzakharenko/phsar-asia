@@ -338,7 +338,7 @@ main .block .bh{margin-bottom:10px}
   .ph-sub[data-cat="cars"] .ps-brands,.ph-sub[data-cat="phones"] .ps-brands,.ph-sub[data-cat="property"] .ps-brands{gap:8px;padding:14px 20px 28px;margin:-12px 0 -12px;scroll-snap-type:x proximity;scroll-padding:0 20px}
   .ph-sub[data-cat="cars"] .ps-l,.ph-sub[data-cat="phones"] .ps-l,.ph-sub[data-cat="property"] .ps-l{flex:0 0 clamp(65px,calc((100vw - 52px)/4.5*1.01),91px);width:auto;height:var(--cath,70px);scroll-snap-align:start;
     padding:7px 2px 6px;gap:3px;box-shadow:0 4px 14px rgba(15,36,112,.10);position:relative}
-  .ph-sub[data-cat="cars"] .ps-l img,.ph-sub[data-cat="phones"] .ps-l img,.ph-sub[data-cat="property"] .ps-l img{width:78%;height:auto;max-height:calc(var(--cath,70px) - 30px);flex:1 1 auto;min-height:0}
+  .ph-sub[data-cat="cars"] .ps-l img,.ph-sub[data-cat="phones"] .ps-l img,.ph-sub[data-cat="property"] .ps-l img{width:72%;height:auto;max-height:calc(var(--cath,70px) - 35px);flex:1 1 auto;min-height:0}
   .ph-sub[data-cat="cars"] .ps-l>svg,.ph-sub[data-cat="phones"] .ps-l>svg,.ph-sub[data-cat="property"] .ps-l>svg{width:26.3px;height:26.3px;flex:none}
   .ph-sub[data-cat="cars"] .ps-l span,.ph-sub[data-cat="phones"] .ps-l span,.ph-sub[data-cat="property"] .ps-l span{font-size:12.8px}
   .ph-sub[data-cat="cars"] .ps-l.on,.ph-sub[data-cat="phones"] .ps-l.on,.ph-sub[data-cat="property"] .ps-l.on{box-shadow:inset 0 0 0 2px var(--red),0 4px 14px rgba(15,36,112,.10)}
