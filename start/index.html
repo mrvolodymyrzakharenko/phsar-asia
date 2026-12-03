@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=6">
-<link rel="stylesheet" href="/css/reveal.css?v=8">
+<link rel="stylesheet" href="/css/reveal.css?v=9">
 <script>/* no flash before the fade-in starts (js/reveal.js removes this) */document.documentElement.classList.add('rv-wait');setTimeout(function(){document.documentElement.classList.remove('rv-wait')},1500)</script>
 <link rel="stylesheet" href="/css/search.css?v=11">
 <script>/* Map View <-> Listing View (owner, 2026-12-03: "a képernyő többször bevillan, szüntesd meg, fadeout, fade in"):
@@ -31,7 +31,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank')return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   e.preventDefault();var u=a.href;try{sessionStorage.setItem(K,'1');}catch(x){}
-  h.classList.add('vt-out');setTimeout(function(){location.href=u;},60);});
+  h.classList.add('vt-out');setTimeout(function(){location.href=u;},40);});
 /* back/forward from the cache: show the page normally */
 addEventListener('pageshow',function(e){if(e.persisted)h.classList.remove('vt-out','vt-hold','vt-in','vt-norv');});})();</script>
 </head>
@@ -572,11 +572,11 @@ apply(cur);
 <script src="/js/popup.js?v=8"></script>
 <script src="/js/search.js?v=8"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
-<script src="/js/map.js?v=15"></script>
+<script src="/js/map.js?v=16"></script>
 <script>/* view switch: fade the new view in once it is ready (see the vt- script in <head>) */
 (function(){var h=document.documentElement;if(!h.classList.contains('vt-hold'))return;
 function show(){requestAnimationFrame(function(){h.classList.add('vt-in');h.classList.remove('vt-hold');
-  setTimeout(function(){h.classList.remove('vt-in','vt-norv');},140);});}
+  setTimeout(function(){h.classList.remove('vt-in','vt-norv');},100);});}
 if(document.body.classList.contains('ph-mapmode'))addEventListener('load',function(){setTimeout(function(){(window.PHMapTiles||Promise.resolve()).then(show);},0);});
 else if(document.readyState==='loading')addEventListener('DOMContentLoaded',show);else show();})();</script>
 <script src="/js/picker.js?v=3"></script>
