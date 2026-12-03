@@ -19,6 +19,9 @@
 .hdr-view{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .hdr-view svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hdr-view.on{border-color:#ffc2cb;color:var(--red)}
+/* Map View / Listing View: the button is always as wide as the longer label, so the header never jumps when switching (owner, 2026-12-03) */
+.hdr-view span{display:inline-grid;justify-items:center}
+.hdr-view span::after{content:"Listing View";height:0;visibility:hidden;overflow:hidden}
 .drawer a.dr-partner{color:#032EA1}
 @media (max-width:980px){.hdr-partner{display:none}}
 /* Map View stays in the header on phones/tablets too (owner, 2026-11-30); on phones it is a round map icon like the Telegram button */
