@@ -503,7 +503,7 @@ html.pco-on{overflow:hidden}
 .ph-catov .pco-x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .ph-catov .ph-sub{display:flex!important;flex-direction:column;margin:0 -20px 6px!important;animation:none}
 .ph-catov .ps-back{display:none!important}   /* the X on top takes the red back tile's place */
-.ph-catov .pco-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;padding:4px 0 0;margin:0}
+.ph-catov .pco-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:12px!important;overflow:visible!important;padding:4px 0 0!important;margin:0!important}
 .ph-catov .pco-grid .card{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important}
 .ph-catov .pco-grid .card.ph-shide{display:none!important}
 .ph-catov .pco-empty{margin:24px 0;text-align:center;color:#5b6b95;font-weight:700}
