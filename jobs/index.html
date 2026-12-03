@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/css/reveal.css?v=10">
 <script>/* no flash before the fade-in starts (js/reveal.js removes this) */document.documentElement.classList.add('rv-wait');setTimeout(function(){document.documentElement.classList.remove('rv-wait')},1500)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/jobs.css?v=2">
+<link rel="stylesheet" href="/css/jobs.css?v=3">
 </head>
 <body>
 <header class="hdr">
@@ -72,22 +72,7 @@
 <main id="app"><div class="wrap">
   <!-- Jobs (owner, 2026-12-03) – built after studyandworkingeorgia.com/jobs by the PHSAR.ASIA rules. Data + logic: js/jobs.js -->
   <section class="hero ph-hero jb-hero">
-    <h1 class="jb-h1">Your next job in <em>Cambodia.</em></h1>
-    <p class="jb-lead" data-rv>Jobs for locals and foreigners in Cambodia: hospitality, sales, delivery, office, IT, teaching and more. Applying is free.</p>
-    <form class="hs jb-search" id="jbForm" role="search" data-rv>
-      <label class="hs-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" id="jbQ" placeholder="Job title, company or keyword" autocomplete="off" enterkeyhint="search" aria-label="Search jobs"><button type="button" class="hs-clr" hidden aria-label="Clear text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
-      <div class="jb-fgrid">
-        <label class="jb-sel"><span>City</span><select id="jbCity" aria-label="City"><option value="">All Cambodia</option><option>Phnom Penh</option><option>Siem Reap</option><option>Sihanoukville</option><option>Battambang</option><option>Kampot</option></select></label>
-        <label class="jb-sel"><span>Job category</span><select id="jbCat" aria-label="Job category"><option value="">Any category</option><option value="hospitality">Hospitality</option><option value="sales">Sales &amp; Retail</option><option value="delivery">Delivery &amp; Driving</option><option value="office">Office &amp; Admin</option><option value="it">IT &amp; Tech</option><option value="construction">Construction</option><option value="factory">Factory &amp; Warehouse</option><option value="teaching">Teaching</option><option value="beauty">Beauty &amp; Spa</option><option value="security">Security</option><option value="cleaning">Cleaning &amp; Household</option><option value="other">Other</option></select></label>
-        <label class="jb-sel"><span>Job type</span><select id="jbType" aria-label="Job type"><option value="">Any type</option><option>Full-time</option><option>Part-time</option><option>Seasonal</option><option>Internship</option></select></label>
-        <label class="jb-sel"><span>Monthly salary</span><select id="jbSal" aria-label="Monthly salary"><option value="">Any salary</option><option value="200">$200 or more</option><option value="300">$300 or more</option><option value="500">$500 or more</option><option value="800">$800 or more</option><option value="1200">$1,200 or more</option></select></label>
-        <label class="jb-sel"><span>Language</span><select id="jbLang" aria-label="Language"><option value="">Any language</option><option>English</option><option>Khmer</option><option>Chinese</option></select></label>
-        <label class="jb-sel"><span>Work permit help</span><select id="jbPermit" aria-label="Work permit help"><option value="">Any</option><option value="help">Included</option><option value="no">Not needed</option></select></label>
-        <label class="jb-sel"><span>Start date</span><select id="jbStart" aria-label="Start date"><option value="">Any time</option><option value="now">Immediately</option><option value="1m">Within 1 month</option><option value="3m">Within 3 months</option></select></label>
-        <button type="submit" class="hs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>Search jobs</button>
-      </div>
-      <button type="button" class="jb-reset" id="jbReset" hidden>Clear all filters</button>
-    </form>
+    <h1 class="vh">Jobs in Cambodia</h1>
     <ul class="jb-cats" aria-label="Job categories">
       <li><button type="button" class="jb-cat" data-c="hospitality" aria-pressed="false" style="--c:#e3201b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/></svg><b>Hospitality</b><small>(0)</small></button></li>
       <li><button type="button" class="jb-cat" data-c="sales" aria-pressed="false" style="--c:#f26a1b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>Sales &amp; Retail</b><small>(0)</small></button></li>
@@ -102,6 +87,20 @@
       <li><button type="button" class="jb-cat" data-c="cleaning" aria-pressed="false" style="--c:#0891b2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l-4 9M7 12h8l2 9H5z"/></svg><b>Cleaning &amp; Household</b><small>(0)</small></button></li>
       <li><button type="button" class="jb-cat" data-c="other" aria-pressed="false" style="--c:#8A93A6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><b>Other</b><small>(0)</small></button></li>
     </ul>
+    <form class="hs jb-search" id="jbForm" role="search" data-rv>
+      <label class="hs-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" id="jbQ" placeholder="Job title, company or keyword" autocomplete="off" enterkeyhint="search" aria-label="Search jobs"><button type="button" class="hs-clr" hidden aria-label="Clear text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
+      <div class="jb-fgrid">
+        <label class="jb-sel"><span>City</span><select id="jbCity" aria-label="City"><option value="">All Cambodia</option><option>Phnom Penh</option><option>Siem Reap</option><option>Sihanoukville</option><option>Battambang</option><option>Kampot</option></select></label>
+        <label class="jb-sel"><span>Job category</span><select id="jbCat" aria-label="Job category"><option value="">Any category</option><option value="hospitality">Hospitality</option><option value="sales">Sales &amp; Retail</option><option value="delivery">Delivery &amp; Driving</option><option value="office">Office &amp; Admin</option><option value="it">IT &amp; Tech</option><option value="construction">Construction</option><option value="factory">Factory &amp; Warehouse</option><option value="teaching">Teaching</option><option value="beauty">Beauty &amp; Spa</option><option value="security">Security</option><option value="cleaning">Cleaning &amp; Household</option><option value="other">Other</option></select></label>
+        <label class="jb-sel"><span>Job type</span><select id="jbType" aria-label="Job type"><option value="">Any type</option><option>Full-time</option><option>Part-time</option><option>Seasonal</option><option>Internship</option></select></label>
+        <label class="jb-sel"><span>Monthly salary</span><select id="jbSal" aria-label="Monthly salary"><option value="">Any salary</option><option value="200">$200 or more</option><option value="300">$300 or more</option><option value="500">$500 or more</option><option value="800">$800 or more</option><option value="1200">$1,200 or more</option></select></label>
+        <label class="jb-sel"><span>Language</span><select id="jbLang" aria-label="Language"><option value="">Any language</option><option>English</option><option>Khmer</option><option>Chinese</option></select></label>
+        <label class="jb-sel"><span>Work permit help</span><select id="jbPermit" aria-label="Work permit help"><option value="">Any</option><option value="help">Included</option><option value="no">Not needed</option></select></label>
+        <label class="jb-sel"><span>Start date</span><select id="jbStart" aria-label="Start date"><option value="">Any time</option><option value="now">Immediately</option><option value="1m">Within 1 month</option><option value="3m">Within 3 months</option></select></label>
+        <button type="submit" class="hs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>Search jobs</button>
+      </div>
+      <button type="button" class="jb-reset" id="jbReset" hidden>Clear all filters</button>
+    </form>
   </section>
 
   <section class="jb-list" aria-labelledby="jbListH">
@@ -213,6 +212,6 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 (function(){var h=document.querySelector('.hdr'),r=h&&h.querySelector('.hdr-r');if(!r)return;
 function f(){var x=[].filter.call(r.children,function(e){return e.offsetParent})[0];if(x)h.style.setProperty('--hfade',Math.round(x.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px');}
 f();addEventListener('resize',f);addEventListener('load',f);})();</script>
-<script src="/js/jobs.js?v=2"></script>
+<script src="/js/jobs.js?v=3"></script>
 </body>
 </html>

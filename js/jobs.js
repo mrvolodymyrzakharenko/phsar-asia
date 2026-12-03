@@ -152,6 +152,8 @@ $('jbForm').addEventListener('submit',function(e){e.preventDefault();qIn.blur();
 document.querySelector('.jb-cats').addEventListener('click',function(e){
  var b=e.target.closest('.jb-cat');if(!b)return;
  st.cat=st.cat===b.dataset.c?'':b.dataset.c;syncSel('cat',st.cat);update();
+ /* the jobs must be seen to change: bring the list into view if it is below the screen */
+ var l=$('jbListH');if(l&&l.getBoundingClientRect().top>innerHeight-160)setTimeout(function(){l.scrollIntoView({behavior:'smooth',block:'start'})},220);
 });
 pages.addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b||b.disabled)return;
  st.page=+b.dataset.pg;update(true);var l=$('jbListH');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});});
