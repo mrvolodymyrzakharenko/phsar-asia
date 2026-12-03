@@ -1,0 +1,250 @@
+/* PHSAR.ASIA – Jobs page (/jobs). Owner, 2026-12-03: "JOBS oldal – studyandworkingeorgia.com/jobs e szerint építsd fel,
+   vedd alapul a szabályokat". Same building blocks as the Georgian page – search box with pickers, category tiles with
+   counts, job list with sort and pages, "Example offers" note, candidates box – by the PHSAR.ASIA rules: pickers open as
+   the centred card (js/picker.js), all content fades in (js/reveal.js), tile/filter grids have only complete rows, a job
+   opens as a window over the page (X, Esc, backdrop or Back closes it) with more jobs and categories underneath, and the
+   Verified badge belongs to the employer. ?j=<id> opens a job directly (shareable). The jobs below are EXAMPLES ONLY
+   (owner: keep them until real jobs come in); later everything comes from Supabase. */
+(function(){
+var CATS=[
+ ['hospitality','Hospitality','#e3201b','<path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/>'],
+ ['sales','Sales & Retail','#f26a1b','<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'],
+ ['delivery','Delivery & Driving','#1b3a9e','<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'],
+ ['office','Office & Admin','#7b3fe4','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/>'],
+ ['it','IT & Tech','#0b7fc1','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 9l-2 1.5L9 12M15 9l2 1.5-2 1.5"/>'],
+ ['construction','Construction','#c9861a','<path d="M4 15a8 8 0 0 1 16 0M3 15h18v3H3zM12 7v4M9 8l1 3M15 8l-1 3"/>'],
+ ['factory','Factory & Warehouse','#5b6b8c','<path d="M3 20V10l5 3V10l5 3V10l5 3V5h3v15z"/>'],
+ ['teaching','Teaching','#0e8a5f','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>'],
+ ['beauty','Beauty & Spa','#d63384','<path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/>'],
+ ['security','Security','#334155','<path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],
+ ['cleaning','Cleaning & Household','#0891b2','<path d="M14 3l-4 9M7 12h8l2 9H5z"/>'],
+ ['other','Other','#8A93A6','<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>']
+];
+var CN={};CATS.forEach(function(c){CN[c[0]]=c[1]});
+var CC={};CATS.forEach(function(c){CC[c[0]]=c[2]});
+/* example jobs – salary in USD per month; date = posted (YYYY-MM-DD) */
+var JOBS=[
+ {id:'j101',t:'Food Delivery Rider',co:'FoodPanda Partner Fleet',v:1,city:'Phnom Penh',area:'Toul Kork',cat:'delivery',type:'Part-time',min:250,max:400,lang:['Khmer'],permit:'no',start:'now',date:'2026-12-02',
+  tags:['Flexible hours','No experience','Own motorbike'],d:'Deliver food orders around Toul Kork and BKK with your own motorbike. Choose your own shifts in the app; tips are yours.',req:['Own motorbike and driving licence','Smartphone with mobile data','Basic map reading'],ben:['Weekly pay','Fuel bonus on busy days','Rain gear provided']},
+ {id:'j102',t:'Barista – Riverside Coffee House',co:'Brown Bean Café',v:1,city:'Phnom Penh',area:'Daun Penh',cat:'hospitality',type:'Full-time',min:300,max:380,lang:['English','Khmer'],permit:'help',start:'now',date:'2026-12-02',
+  tags:['Training provided','Free meals'],d:'Prepare espresso drinks and serve guests in a busy riverside café. Full barista training in the first two weeks.',req:['Friendly, on time','Basic English with guests'],ben:['Staff meal every shift','Service charge share','1 day off per week + public holidays']},
+ {id:'j103',t:'Hotel Front Desk Agent',co:'Angkor Riverside Hotel',v:1,city:'Siem Reap',area:'Siem Reap',cat:'hospitality',type:'Full-time',min:400,max:550,lang:['English'],permit:'help',start:'1m',date:'2026-12-01',
+  tags:['English','Accommodation'],d:'Welcome international guests, handle check-in and check-out, book tours and answer questions about Siem Reap.',req:['Good spoken English','1 year in a hotel or tour desk preferred','Shift work incl. weekends'],ben:['Staff room available','Uniform and meals','Work permit support for foreigners']},
+ {id:'j104',t:'Shop Sales Assistant – Phones',co:'Mobile Point Cambodia',v:1,city:'Phnom Penh',area:'Daun Penh',cat:'sales',type:'Full-time',min:280,max:450,lang:['Khmer','English'],permit:'no',start:'now',date:'2026-12-01',
+  tags:['Commission','No experience'],d:'Help customers choose phones and accessories, set up new phones and handle the till.',req:['Interest in phones and gadgets','Basic English'],ben:['Base salary + commission','Staff discount']},
+ {id:'j105',t:'Junior Web Developer',co:'TechZone Digital',v:1,city:'Phnom Penh',area:'Sen Sok',cat:'it',type:'Full-time',min:700,max:1200,lang:['English'],permit:'help',start:'1m',date:'2026-11-30',
+  tags:['Remote days','English'],d:'Build and maintain websites and small web apps for local clients with HTML, CSS, JavaScript and Supabase.',req:['Portfolio or GitHub with real projects','Good written English','Git basics'],ben:['2 remote days a week','Laptop provided','Paid training courses']},
+ {id:'j106',t:'English Teacher (Kids & Teens)',co:'Bright Future School',v:1,city:'Phnom Penh',area:'BKK1',cat:'teaching',type:'Full-time',min:1200,max:1800,lang:['English'],permit:'help',start:'3m',date:'2026-11-30',
+  tags:['Visa support','TEFL'],d:'Teach English to classes of 12–18 students aged 7–16. Curriculum and materials are provided.',req:['Native or fluent English','Bachelor degree','TEFL/TESOL certificate'],ben:['Work permit and visa handled','Paid holidays','Housing allowance']},
+ {id:'j107',t:'Warehouse Packer',co:'KH Express Logistics',v:0,city:'Phnom Penh',area:'Por Sen Chey',cat:'factory',type:'Full-time',min:220,max:260,lang:['Khmer'],permit:'no',start:'now',date:'2026-11-29',
+  tags:['No experience','Overtime paid'],d:'Pick and pack online orders, label parcels and load delivery vans.',req:['Able to lift up to 20 kg','Reliable and on time'],ben:['Overtime paid','Lunch provided']},
+ {id:'j108',t:'Spa Therapist',co:'Lotus Spa & Wellness',v:1,city:'Siem Reap',area:'Siem Reap',cat:'beauty',type:'Full-time',min:250,max:420,lang:['Khmer','English'],permit:'no',start:'1m',date:'2026-11-28',
+  tags:['Tips','Training provided'],d:'Give Khmer massage, foot and body treatments to hotel and spa guests.',req:['Massage experience or willing to learn','Basic English'],ben:['Tips kept by you','Free training','Uniform']},
+ {id:'j109',t:'Office Administrator',co:'Mekong Trading Co.',v:1,city:'Phnom Penh',area:'Chamkar Mon',cat:'office',type:'Full-time',min:450,max:600,lang:['Khmer','English'],permit:'no',start:'1m',date:'2026-11-27',
+  tags:['Mon–Fri','English'],d:'Run the office: documents, invoices, phone calls, meeting rooms and supplies.',req:['Microsoft Office / Google Workspace','Good English and Khmer','Organised'],ben:['Monday–Friday','NSSF','13th month salary']},
+ {id:'j110',t:'Construction Site Worker',co:'Golden Build Construction',v:0,city:'Sihanoukville',area:'Sihanoukville',cat:'construction',type:'Seasonal',min:300,max:400,lang:['Khmer','Chinese'],permit:'no',start:'now',date:'2026-11-26',
+  tags:['Accommodation','Daily overtime'],d:'General site work on a condo project – carrying, concrete, scaffolding support.',req:['Physically fit','Safety rules followed'],ben:['Free dormitory','Helmet, boots and gloves provided']},
+ {id:'j111',t:'Security Guard (Night Shift)',co:'SafeGuard Services',v:1,city:'Phnom Penh',area:'Toul Kork',cat:'security',type:'Full-time',min:260,max:320,lang:['Khmer'],permit:'no',start:'now',date:'2026-11-25',
+  tags:['Night shift','Uniform'],d:'Guard a residential building at night, check visitors and do patrols.',req:['Clean record','Reliable'],ben:['Uniform','Night allowance','NSSF']},
+ {id:'j112',t:'Housekeeper / Cleaner',co:'Sunrise Serviced Apartments',v:1,city:'Phnom Penh',area:'BKK1',cat:'cleaning',type:'Part-time',min:180,max:240,lang:['Khmer'],permit:'no',start:'now',date:'2026-11-24',
+  tags:['Morning shift','No experience'],d:'Clean apartments, change bed linen and keep hallways tidy. Morning shift 7:00–12:00.',req:['Careful and honest'],ben:['Lunch','Annual bonus']},
+ {id:'j113',t:'Tour Guide (English / Chinese)',co:'Temple Trails Tours',v:0,city:'Siem Reap',area:'Siem Reap',cat:'hospitality',type:'Seasonal',min:400,max:700,lang:['English','Chinese'],permit:'help',start:'1m',date:'2026-11-23',
+  tags:['Tips','High season'],d:'Lead small groups through Angkor Wat and the temples during the high season (Dec–Apr).',req:['Licensed guide or willing to get licensed','Fluent English or Chinese'],ben:['Tips','Transport provided']},
+ {id:'j114',t:'Marketing Intern',co:'PHSAR Media Lab',v:0,city:'Phnom Penh',area:'BKK1',cat:'other',type:'Internship',min:150,max:200,lang:['English','Khmer'],permit:'no',start:'1m',date:'2026-11-22',
+  tags:['Students welcome','Certificate'],d:'Help create Facebook, TikTok and Telegram posts, take product photos and track results.',req:['Student or recent graduate','Phone camera skills'],ben:['Certificate','Flexible hours for classes']}
+];
+var START={now:'Immediately','1m':'Within 1 month','3m':'Within 3 months'};
+var BADGE='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="r" d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path class="k" d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>';
+var IC={
+ pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+ cash:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+ tg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg>',
+ call:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ share:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>',
+ close:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ heart:'<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg>'
+};
+var PHONE='+855963068590',PER=6;
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return '$'+n.toLocaleString('en-US')}
+function pay(j){return money(j.min)+(j.max&&j.max!==j.min?'–'+money(j.max):'')+' / month'}
+function day(s){var p=s.split('-');return (+p[2])+' '+MON[+p[1]-1]+' '+p[0]}
+function logo(j){var c=CC[j.cat]||'#1b3a9e';return '<span class="jb-logo" style="--lc:'+c+';--lb:'+c+'1a">'+esc(j.co.charAt(0))+'</span>'}
+var byId={};JOBS.forEach(function(j,i){j.i=i;byId[j.id]=j});
+
+/* ---------- state + filters ---------- */
+var st={q:'',city:'',cat:'',type:'',sal:0,lang:'',permit:'',start:'',sort:'',page:1};
+var $=function(id){return document.getElementById(id)};
+var rows=$('jbRows'),cnt=$('jbCount'),empty=$('jbEmpty'),pages=$('jbPages'),reset=$('jbReset');
+var SELS={city:'jbCity',cat:'jbCat',type:'jbType',sal:'jbSal',lang:'jbLang',permit:'jbPermit',start:'jbStart'};
+function match(j,skipCat){
+ if(st.city&&j.city!==st.city)return false;
+ if(!skipCat&&st.cat&&j.cat!==st.cat)return false;
+ if(st.type&&j.type!==st.type)return false;
+ if(st.sal&&j.max<st.sal)return false;
+ if(st.lang&&j.lang.indexOf(st.lang)<0)return false;
+ if(st.permit&&j.permit!==st.permit)return false;
+ if(st.start){var o={now:1,'1m':2,'3m':3};if(o[j.start]>o[st.start])return false;}
+ if(st.q){var h=(j.t+' '+j.co+' '+j.city+' '+j.area+' '+CN[j.cat]+' '+j.type+' '+j.tags.join(' ')+' '+j.lang.join(' ')).toLowerCase();
+  if(st.q.toLowerCase().split(/\s+/).some(function(w){return w&&h.indexOf(w)<0}))return false;}
+ return true;
+}
+var SORT={
+ '':function(a,b){return b.date.localeCompare(a.date)||a.i-b.i},
+ high:function(a,b){return b.max-a.max||b.min-a.min},
+ low:function(a,b){return a.min-b.min||a.max-b.max}
+};
+function card(j,small){
+ return '<a class="jb-card" href="/jobs?j='+esc(j.id)+'" data-job="'+esc(j.id)+'" data-rv>'+logo(j)+
+  '<span class="jb-mid"><h3 class="jb-t">'+esc(j.t)+'</h3>'+
+   '<span class="jb-co"><span>'+esc(j.co)+'</span>'+(j.v?'<span class="jb-vb" title="Verified employer – company and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</span>'+
+   '<span class="jb-meta"><span>'+IC.pin+esc(j.city)+'</span><span>'+IC.clock+esc(j.type)+'</span><span class="jb-pay">'+IC.cash+esc(pay(j))+'</span>'+(small?'':'<span class="jb-date">'+IC.cal+'Posted '+day(j.date)+'</span>')+'</span>'+
+   (small?'':'<span class="jb-tags"><i class="ex">Example only</i><i class="c">'+esc(CN[j.cat])+'</i>'+j.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+(j.permit==='help'?'<i>Work permit help</i>':'')+'</span>')+
+  '</span>'+
+  (small?'':'<span class="jb-end"><button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button><span class="jb-go">View details</span></span>')+
+ '</a>';
+}
+/* saved jobs, per browser */
+function savedList(){try{return JSON.parse(localStorage.getItem('phJobsSaved')||'[]')}catch(e){return []}}
+function saved(id){return savedList().indexOf(id)>=0}
+function toggleSave(id){var l=savedList(),i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);try{localStorage.setItem('phJobsSaved',JSON.stringify(l))}catch(e){}return i<0}
+
+function tiles(){
+ [].forEach.call(document.querySelectorAll('.jb-cat'),function(b){
+  var k=b.dataset.c,n=JOBS.filter(function(j){return j.cat===k&&match(j,true)}).length;
+  b.querySelector('small').textContent='('+n+')';
+  b.classList.toggle('on',st.cat===k);b.setAttribute('aria-pressed',st.cat===k);
+ });
+}
+function render(){
+ var r=JOBS.filter(function(j){return match(j)}).sort(SORT[st.sort]||SORT['']);
+ var np=Math.max(1,Math.ceil(r.length/PER));if(st.page>np)st.page=np;
+ rows.innerHTML=r.slice((st.page-1)*PER,st.page*PER).map(function(j){return card(j)}).join('');
+ cnt.textContent='('+r.length+')';
+ empty.hidden=!!r.length;rows.hidden=!r.length;
+ var h='';if(np>1){h='<button type="button" data-pg="'+(st.page-1)+'"'+(st.page===1?' disabled':'')+' aria-label="Previous page">‹</button>';
+  for(var i=1;i<=np;i++)h+='<button type="button" data-pg="'+i+'"'+(i===st.page?' class="on" aria-current="page"':'')+'>'+i+'</button>';
+  h+='<button type="button" data-pg="'+(st.page+1)+'"'+(st.page===np?' disabled':'')+' aria-label="Next page">›</button>';}
+ pages.innerHTML=h;pages.hidden=np<2;
+ tiles();
+ var any=st.q||st.city||st.cat||st.type||st.sal||st.lang||st.permit||st.start;reset.hidden=!any;
+ Object.keys(SELS).forEach(function(k){var s=$(SELS[k]);s.closest('.jb-sel').classList.toggle('on',!!s.value);});
+}
+/* filter change: the list fades out, then the new rows fade in (js/reveal.js arms the new nodes) */
+var ft=0;
+function update(keepPage){
+ if(!keepPage)st.page=1;clearTimeout(ft);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){render();return;}
+ rows.classList.add('cx-out');
+ ft=setTimeout(function(){rows.classList.remove('cx-out');render();},200);
+}
+function syncSel(k,v){var s=$(SELS[k]);if(s&&s.value!==String(v||''))s.value=v||'';}
+var qIn=$('jbQ'),qClr=document.querySelector('.jb-search .hs-clr');
+qIn.addEventListener('input',function(){st.q=qIn.value.trim();qClr.hidden=!qIn.value;update();});
+qClr.addEventListener('click',function(){qIn.value='';st.q='';qClr.hidden=true;qIn.focus();update();});
+Object.keys(SELS).forEach(function(k){$(SELS[k]).addEventListener('change',function(){st[k]=k==='sal'?+this.value||0:this.value;update();});});
+$('jbSort').addEventListener('change',function(){st.sort=this.value;update();});
+$('jbForm').addEventListener('submit',function(e){e.preventDefault();qIn.blur();
+ var l=document.getElementById('jbListH');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});});
+document.querySelector('.jb-cats').addEventListener('click',function(e){
+ var b=e.target.closest('.jb-cat');if(!b)return;
+ st.cat=st.cat===b.dataset.c?'':b.dataset.c;syncSel('cat',st.cat);update();
+});
+pages.addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b||b.disabled)return;
+ st.page=+b.dataset.pg;update(true);var l=$('jbListH');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});});
+reset.addEventListener('click',function(){
+ st.q='';qIn.value='';qClr.hidden=true;Object.keys(SELS).forEach(function(k){st[k]=k==='sal'?0:'';syncSel(k,'');});update();
+});
+/* ?q= / ?cat= / ?city= in the address pre-fill the filters (e.g. footer and category links) */
+(function(){var p=new URLSearchParams(location.search);
+ if(p.get('q')){qIn.value=p.get('q');st.q=p.get('q');qClr.hidden=false;}
+ if(p.get('cat')&&CN[p.get('cat')]){st.cat=p.get('cat');syncSel('cat',st.cat);}
+ if(p.get('city')){st.city=p.get('city');syncSel('city',st.city);if($(SELS.city).value!==st.city)st.city='';}})();
+render();
+
+/* ---------- job window ---------- */
+var dlg=null,cur=null,pushed=false,lastFocus=null;
+function build(){
+ dlg=document.createElement('div');dlg.className='jw';dlg.hidden=true;
+ dlg.innerHTML='<div class="jw-back" data-jw="close"></div><div class="jw-box" role="dialog" aria-modal="true" aria-labelledby="jwTitle">'+
+  '<button type="button" class="jw-x" data-jw="close" aria-label="Close">'+IC.close+'</button><div class="jw-scroll"></div>'+
+  '<p class="jw-toast" role="status" aria-live="polite"></p></div>';
+ document.body.appendChild(dlg);
+ dlg.addEventListener('click',onClick);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dlg&&!dlg.hidden&&!document.querySelector('.pk:not([hidden])'))close();});
+}
+function more(j){
+ /* same category first, then same city, then newest – 4 jobs = 2 complete rows */
+ return JOBS.filter(function(x){return x!==j}).sort(function(a,b){
+  return ((b.cat===j.cat)-(a.cat===j.cat))||((b.city===j.city)-(a.city===j.city))||b.date.localeCompare(a.date);}).slice(0,4);
+}
+function fill(j){
+ var sc=dlg.querySelector('.jw-scroll'),msg=encodeURIComponent('Hello, I am interested in the job "'+j.t+'" on PHSAR.ASIA.');
+ sc.innerHTML=
+  '<div class="jw-head">'+logo(j)+'<div class="jw-id"><h2 id="jwTitle">'+esc(j.t)+'</h2>'+
+   '<p class="jw-sub"><span><b>'+esc(j.co)+'</b></span>'+(j.v?'<span class="jb-vb">'+BADGE+'<span>Verified employer</span></span>':'')+'<span>'+IC.pin+esc(j.area&&j.area!==j.city?j.area+', '+j.city:j.city)+'</span><span>'+IC.cal+'Posted '+day(j.date)+'</span></p></div></div>'+
+  '<div class="jw-facts">'+
+   '<div class="pay"><small>Salary</small><b>'+esc(pay(j))+'</b></div>'+
+   '<div><small>Job type</small><b>'+esc(j.type)+'</b></div>'+
+   '<div><small>Category</small><b>'+esc(CN[j.cat])+'</b></div>'+
+   '<div><small>Start</small><b>'+esc(START[j.start])+'</b></div>'+
+   '<div><small>Language</small><b>'+esc(j.lang.join(', '))+'</b></div>'+
+   '<div><small>Work permit help</small><b>'+(j.permit==='help'?'Included':'Not needed')+'</b></div>'+
+  '</div>'+
+  '<div class="jw-acts">'+
+   '<a class="jw-btn tg" href="https://t.me/phsarasia?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span>Apply on Telegram</span></a>'+
+   '<a class="jw-btn call" href="tel:'+PHONE+'">'+IC.call+'<span>Call</span></a>'+
+   '<button type="button" class="jw-btn" data-jw="share">'+IC.share+'<span>Share</span></button></div>'+
+  '<p class="jw-ex"><b>Example offer.</b> This job is only an example – it shows how employers\' offers will look here. Real offers will replace it soon.</p>'+
+  '<div class="jw-sec"><h3>About the job</h3><p>'+esc(j.d)+'</p></div>'+
+  '<div class="jw-sec"><h3>Requirements</h3><ul>'+j.req.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+  '<div class="jw-sec"><h3>What you get</h3><ul>'+j.ben.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+  (j.v?'<p class="jw-ver">'+BADGE+'<span><b>Verified employer.</b> Company and phone number checked by PHSAR.ASIA. The badge shows on every job of this employer.</span></p>':'')+
+  '<h3 class="jw-mh">More jobs</h3><div class="jw-more">'+more(j).map(function(x){return card(x,true)}).join('')+'</div>'+
+  '<h3 class="jw-mh">Job categories</h3><div class="jw-cats">'+CATS.map(function(c){return '<button type="button" data-jc="'+c[0]+'">'+esc(c[1])+'</button>'}).join('')+'</div>'+
+  '<p class="jw-safe">Never pay an employer to get a job. Meet at the company\'s address, and report suspicious offers to PHSAR.ASIA.</p>';
+ sc.scrollTop=0;
+}
+function open(id,push){
+ var j=byId[id];if(!j)return;if(!dlg)build();
+ if(dlg.hidden)lastFocus=document.activeElement;cur=j;fill(j);
+ dlg.hidden=false;document.documentElement.classList.add('jw-lock');
+ requestAnimationFrame(function(){requestAnimationFrame(function(){dlg.classList.add('open');});});
+ if(push){if(pushed)history.replaceState({jw:id},'','/jobs?j='+encodeURIComponent(id));else{history.pushState({jw:id},'','/jobs?j='+encodeURIComponent(id));pushed=true;}}
+ setTimeout(function(){var b=dlg.querySelector('.jw-x');if(b)b.focus({preventScroll:true});},60);
+}
+function shut(){if(!dlg||dlg.hidden)return;dlg.classList.remove('open');document.documentElement.classList.remove('jw-lock');cur=null;
+ setTimeout(function(){if(!dlg.classList.contains('open'))dlg.hidden=true;},350);
+ if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}}
+function close(){if(pushed){pushed=false;history.back();}else{shut();var q=new URLSearchParams(location.search);q.delete('j');q=q.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:''));}}
+function toast(t){var el=dlg.querySelector('.jw-toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},2200)}
+function onClick(e){
+ var a=e.target.closest('[data-job]');
+ if(a&&!e.button&&!e.metaKey&&!e.ctrlKey){e.preventDefault();open(a.dataset.job,true);return;}
+ var c=e.target.closest('[data-jc]');
+ if(c){st.cat=c.dataset.jc;syncSel('cat',st.cat);close();update();
+  setTimeout(function(){var l=$('jbListH');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});},380);return;}
+ var b=e.target.closest('[data-jw]');if(!b)return;
+ if(b.dataset.jw==='close')close();
+ else if(b.dataset.jw==='share'&&cur){var u=location.origin+'/jobs?j='+encodeURIComponent(cur.id);
+  if(navigator.share)navigator.share({title:cur.t+' – '+cur.co+' | PHSAR.ASIA',url:u}).catch(function(){});
+  else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){toast('Link copied')},function(){prompt('',u)});
+  else prompt('',u);}
+}
+rows.addEventListener('click',function(e){
+ var h=e.target.closest('[data-save]');
+ if(h){e.preventDefault();e.stopPropagation();h.classList.toggle('on',toggleSave(h.dataset.save));return;}
+ var a=e.target.closest('[data-job]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();open(a.dataset.job,true);
+});
+addEventListener('popstate',function(){
+ var id=new URLSearchParams(location.search).get('j');
+ if(id&&byId[id]){if(!cur||cur.id!==id)open(id,false);pushed=true;}
+ else{pushed=false;shut();}
+});
+var first=new URLSearchParams(location.search).get('j');if(first&&byId[first])open(first,false);
+window.PHJobs={open:open,close:close};
+})();
