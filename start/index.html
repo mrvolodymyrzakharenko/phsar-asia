@@ -652,30 +652,62 @@ var CONF={
    Yamaha:/yamaha|nmax|xmax|aerox|grand filano|fino|exciter|yzf|r15|nouvo|qbix|\bmt-?\d/,
    Honda:/honda|dream|wave|click|scoopy|pcx|\badv\b|zoomer|\bbeat\b|vario|cbr|\bcb\d|msx|super ?cub|forza|crf|rebel/},
   SRX:{}},
- /* Electronics (owner, 2026-12-03): same rule as Cars/Phones/Motorbikes – tapping Electronics swaps the category row for brand logo
-    tiles (2 full rows on PC: All + 18 brands + Other, no More tile, no red category tile), 10 types underneath like Khmer24's
-    Computers / Electronics & Appliances. Phones, tablets and smartwatches stay under Phones. */
- electronics:{label:'Electronics categories',logos:true,swap:true,
+ /* Electronics (owner, 2026-12-03, Khmer24 style): tapping Electronics swaps the category row for PRODUCT tiles
+    (All + 19 products = 2 full rows on PC, no red category tile); tapping a product shows that product's brands as logo tiles
+    in one full row underneath (All brands + 8 brands + Other = 10 on PC; swipeable on phones). Phones/tablets/watches stay under Phones. */
+ electronics:{label:'Electronics categories',logos:true,swap:true,TT:true,ALL:'All electronics',
   ICON:'<rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20M9 15l-1 4M15 15l1 4"/>',
-  TYPES:[['all','All electronics'],['laptops','Laptops'],['computers','Computers & PCs'],['tv','TVs & projectors'],['audio','Audio & speakers'],['cameras','Cameras & drones'],['gaming','Gaming & consoles'],['appliances','Home appliances'],['parts','Parts & accessories'],['repair','Repair & service']],
-  /* [name, logo file in /img/brands/] – most listed electronics brands in Cambodia first */
-  BRANDS:[['Apple','apple'],['Samsung','samsung'],['Sony','sony'],['LG','lg'],['Xiaomi','xiaomi'],['Dell','dell'],['HP','hp'],['Lenovo','lenovo'],['ASUS','asus'],
-   ['Acer','acer'],['MSI','msi'],['Panasonic','panasonic'],['Toshiba','toshiba'],['Nikon','nikon'],['Fujifilm','fujifilm'],['DJI','dji'],['JBL','jbl'],['Bose','bose'],
-   ['Other','']],   /* exactly 2 full rows on PC like Cars; rarer brands (Canon, TCL, Hisense, Sharp, Nintendo…) go under Other */
-  SECOND:{repair:[]},   /* no brand row for these */
+  /* [key, tile label, line icon, [8 brands: name, logo file in /img/brands/]] */
+  TYPES:[['all','All electronics'],
+   ['laptops','Laptops','<rect x="5" y="5" width="14" height="10" rx="1.2"/><path d="M3 18.5h18"/>',[['Apple','apple'],['Dell','dell'],['HP','hp'],['Lenovo','lenovo'],['ASUS','asus'],['Acer','acer'],['MSI','msi'],['Huawei','huawei']]],
+   ['computers','Computers','<rect x="3" y="4" width="13" height="10" rx="1.2"/><path d="M7 18h5M9.5 14v4M18.5 4h2.5v14h-2.5z"/>',[['Apple','apple'],['Dell','dell'],['HP','hp'],['Lenovo','lenovo'],['ASUS','asus'],['Acer','acer'],['MSI','msi'],['Corsair','corsair']]],
+   ['monitors','Monitors','<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',[['Samsung','samsung'],['LG','lg'],['Dell','dell'],['ASUS','asus'],['Acer','acer'],['MSI','msi'],['ViewSonic','viewsonic'],['HP','hp']]],
+   ['tv','TVs','<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M8 2.5l4 3.5 4-3.5M7 21h10"/>',[['Samsung','samsung'],['LG','lg'],['Sony','sony'],['Xiaomi','xiaomi'],['Panasonic','panasonic'],['Toshiba','toshiba'],['Philips','philips'],['Hitachi','hitachi']]],
+   ['projectors','Projectors','<rect x="3" y="8" width="18" height="9" rx="2"/><circle cx="15.5" cy="12.5" r="2.5"/><path d="M6 12.5h4M6 17v2M18 17v2"/>',[['Epson','epson'],['ViewSonic','viewsonic'],['Sony','sony'],['Panasonic','panasonic'],['LG','lg'],['Samsung','samsung'],['Xiaomi','xiaomi'],['Acer','acer']]],
+   ['audio','Speakers','<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14.5" r="3.2"/><circle cx="12" cy="7.5" r="1.3"/>',[['JBL','jbl'],['Bose','bose'],['Sony','sony'],['Samsung','samsung'],['LG','lg'],['Apple','apple'],['Xiaomi','xiaomi'],['Panasonic','panasonic']]],
+   ['headphones','Headphones','<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>',[['Apple','apple'],['Sony','sony'],['Bose','bose'],['JBL','jbl'],['Samsung','samsung'],['Sennheiser','sennheiser'],['Beats','beats'],['Audio-Technica','audio-technica']]],
+   ['cameras','Cameras','<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',[['Canon','canon'],['Sony','sony'],['Nikon','nikon'],['Fujifilm','fujifilm'],['Panasonic','panasonic'],['DJI','dji'],['GoPro','gopro'],['Insta360','insta360']]],
+   ['gaming','Gaming','<path d="M7 8h10a4 4 0 0 1 4 4l.5 4a2.5 2.5 0 0 1-4.3 2l-2-2.2H8.8l-2 2.2A2.5 2.5 0 0 1 2.5 16L3 12a4 4 0 0 1 4-4zM7.5 11v3M6 12.5h3M15.5 12h.01M17.5 13.5h.01"/>',[['PlayStation','playstation'],['Xbox','xbox'],['Nintendo','nintendo'],['Steam','steam'],['ASUS','asus'],['Razer','razer'],['Logitech','logitech'],['SteelSeries','steelseries']]],
+   ['printers','Printers','<path d="M7 9V3.5h10V9M7 17H4.5v-6.5A1.5 1.5 0 0 1 6 9h12a1.5 1.5 0 0 1 1.5 1.5V17H17M7 14h10v6.5H7z"/>',[['HP','hp'],['Canon','canon'],['Epson','epson'],['Kyocera','kyocera'],['Kodak','kodak'],['Toshiba','toshiba'],['Samsung','samsung'],['Xiaomi','xiaomi']]],
+   ['network','Networking','<rect x="3" y="13" width="18" height="6" rx="1.5"/><path d="M7 16h.01M10 16h.01M8 13L6.5 8M16 13l1.5-5M9.5 7.5a4 4 0 0 1 5 0M8 5a7 7 0 0 1 8 0"/>',[['TP-Link','tp-link'],['Ubiquiti','ubiquiti'],['MikroTik','mikrotik'],['Cisco','cisco'],['Netgear','netgear'],['Huawei','huawei'],['ASUS','asus'],['Xiaomi','xiaomi']]],
+   ['parts','PC parts','<rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',[['Intel','intel'],['AMD','amd'],['NVIDIA','nvidia'],['ASUS','asus'],['MSI','msi'],['Corsair','corsair'],['Kingston','kingston'],['WD','wd']]],
+   ['accessories','Accessories','<rect x="2.5" y="8" width="13" height="8" rx="1.5"/><path d="M5 11h.01M8 11h.01M11 11h.01M6 13.5h6"/><rect x="17.5" y="9" width="4.5" height="7" rx="2.25"/><path d="M19.75 9v2"/>',[['Logitech','logitech'],['Razer','razer'],['SteelSeries','steelseries'],['HyperX','hyperx'],['Corsair','corsair'],['Apple','apple'],['Anker','anker'],['Xiaomi','xiaomi']]],
+   ['aircon','Air con','<rect x="2.5" y="4" width="19" height="8" rx="1.5"/><path d="M5.5 9h13M8 15c-1 1.5-1 3 0 4.5M12 15c-1 1.5-1 3 0 4.5M16 15c-1 1.5-1 3 0 4.5"/>',[['Mitsubishi','mitsubishi'],['Panasonic','panasonic'],['LG','lg'],['Samsung','samsung'],['Toshiba','toshiba'],['Hitachi','hitachi'],['Electrolux','electrolux'],['Xiaomi','xiaomi']]],
+   ['fridges','Fridges','<rect x="6" y="2.5" width="12" height="19" rx="1.5"/><path d="M6 9.5h12M9 5v2.5M9 12v3.5"/>',[['Samsung','samsung'],['LG','lg'],['Panasonic','panasonic'],['Toshiba','toshiba'],['Hitachi','hitachi'],['Electrolux','electrolux'],['Mitsubishi','mitsubishi'],['Bosch','bosch']]],
+   ['washers','Washers','<rect x="4.5" y="2.5" width="15" height="19" rx="1.5"/><path d="M4.5 7h15M7.5 4.8h.01M10 4.8h.01"/><circle cx="12" cy="14" r="4.2"/>',[['Samsung','samsung'],['LG','lg'],['Panasonic','panasonic'],['Toshiba','toshiba'],['Hitachi','hitachi'],['Electrolux','electrolux'],['Bosch','bosch'],['Xiaomi','xiaomi']]],
+   ['kitchen','Kitchen','<path d="M5 10h14v7.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 17.5zM3.5 10h17M9 10V8.5a3 3 0 0 1 6 0V10M3 13.5h2M19 13.5h2"/>',[['Panasonic','panasonic'],['Philips','philips'],['Toshiba','toshiba'],['Electrolux','electrolux'],['Bosch','bosch'],['Xiaomi','xiaomi'],["De'Longhi",'delonghi'],['Samsung','samsung']]],
+   ['cctv','CCTV','<path d="M3 6.5l12.5 4-1.6 4.6L1.4 11zM14.2 14.5l2.3 1.6h3M19.5 13.5v5.5M6.2 12.4L5.3 16H3"/>',[['Imou','imou'],['TP-Link','tp-link'],['Xiaomi','xiaomi'],['Ring','ring'],['Ubiquiti','ubiquiti'],['Bosch','bosch'],['Panasonic','panasonic'],['Huawei','huawei']]],
+   ['repair','Repair','<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>',[]]],   /* repair: no brand row */
+  BRANDS:[],SECOND:{},
   TRX:[['repair',/repair|service|\bfix|install/],
    ['laptops',/laptop|notebook|macbook|thinkpad|chromebook|zenbook|vivobook|ideapad|elitebook|probook|surface pro/],
-   ['gaming',/playstation|\bps[2-5]\b|xbox|nintendo|switch oled|console|gaming|controller|steam deck/],
-   ['cameras',/camera|mirrorless|dslr|\blens(es)?\b|drone|gopro|\bdji\b|lumix|webcam|cctv|gimbal/],
-   ['tv',/\btv\b|television|projector|smart ?tv|\d{2}\s?(?:"|inch|in\b)/],
-   ['audio',/headphone|earphone|earbud|speaker|soundbar|amplifier|headset|audio|microphone|airpods|home theater|karaoke/],
-   ['appliances',/fridge|refrigerator|freezer|washing|washer|air ?con|aircon|\bfans?\b|microwave|oven|rice cooker|vacuum|blender|kettle|water heater|\biron\b|dryer|purifier/],
-   ['computers',/desktop|\bpc\b|imac|computer|monitor|mac mini|printer|scanner|router|server|all-in-one/],
-   ['parts',/\bparts?\b|\bram\b|\bssd\b|\bhdd\b|hard drive|graphics card|\bgpu\b|keyboard|mouse|cable|charger|adapter|battery|ups\b/]],
-  BRX:{Apple:/apple|macbook|imac|mac mini|airpods|homepod|apple tv/,Samsung:/samsung|galaxy/,Sony:/sony|playstation|\bps[2-5]\b|bravia|walkman|\balpha\b/,
-   LG:/\blg\b/,Xiaomi:/xiaomi|redmi|\bmi tv\b/,Dell:/\bdell\b|alienware|\bxps\b|inspiron|latitude/,HP:/\bhp\b|omen|pavilion|elitebook|probook|laserjet|deskjet/,
+   ['gaming',/playstation|\bps[2-5]\b|xbox|nintendo|switch oled|console|controller|steam deck/],
+   ['headphones',/headphone|earphone|earbud|headset|airpods/],
+   ['cameras',/camera|mirrorless|dslr|\blens(es)?\b|drone|gopro|\bdji\b|lumix|gimbal/],
+   ['cctv',/cctv|security cam|ip cam|doorbell|nvr|dvr/],
+   ['projectors',/projector/],
+   ['tv',/\btv\b|television|smart ?tv/],
+   ['audio',/speaker|soundbar|amplifier|audio|microphone|home theater|karaoke|subwoofer/],
+   ['aircon',/air ?con|aircon|\ba\/c\b|inverter ac/],
+   ['fridges',/fridge|refrigerator|freezer/],
+   ['washers',/washing|washer|dryer/],
+   ['kitchen',/microwave|oven|rice cooker|blender|kettle|coffee|air fryer|toaster|induction|cooker/],
+   ['printers',/printer|scanner|copier/],
+   ['network',/router|wi-?fi|mesh|modem|switch\b|access point/],
+   ['monitors',/monitor|display\b/],
+   ['parts',/\bram\b|\bssd\b|\bhdd\b|hard drive|graphics card|\bgpu\b|\bcpu\b|processor|motherboard|power supply|\bpsu\b/],
+   ['accessories',/keyboard|mouse|webcam|cable|charger|adapter|power ?bank|\bhub\b|\bups\b/],
+   ['computers',/desktop|\bpc\b|imac|computer|mac mini|all-in-one/]],
+  BRX:{PlayStation:/playstation|\bps[2-5]\b/,Xbox:/xbox/,Nintendo:/nintendo/,Steam:/steam deck/,Beats:/\bbeats\b/,
+   Apple:/apple|macbook|imac|mac mini|airpods|homepod|apple tv/,Samsung:/samsung|galaxy/,Sony:/sony|bravia|walkman|\balpha\b/,
+   LG:/\blg\b/,Xiaomi:/xiaomi|redmi|\bmi tv\b|mijia/,Dell:/\bdell\b|alienware|\bxps\b|inspiron|latitude/,HP:/\bhp\b|omen|pavilion|elitebook|probook|laserjet|deskjet/,
    Lenovo:/lenovo|thinkpad|legion|ideapad|yoga/,ASUS:/\basus\b|\brog\b|zenbook|vivobook|\btuf\b/,Acer:/\bacer\b|predator|nitro|aspire/,MSI:/\bmsi\b/,
-   Panasonic:/panasonic|lumix/,Toshiba:/toshiba/,Nikon:/nikon/,Fujifilm:/fuji/,DJI:/\bdji\b|mavic|osmo/,JBL:/\bjbl\b/,Bose:/\bbose\b/},
+   Panasonic:/panasonic|lumix/,Toshiba:/toshiba/,Nikon:/nikon/,Fujifilm:/fuji/,DJI:/\bdji\b|mavic|osmo/,JBL:/\bjbl\b/,Bose:/\bbose\b/,
+   Huawei:/huawei|matebook/,Corsair:/corsair/,ViewSonic:/viewsonic/,Philips:/philips/,Hitachi:/hitachi/,Epson:/epson/,Sennheiser:/sennheiser/,
+   'Audio-Technica':/audio-?technica/,Canon:/canon|eos\b/,GoPro:/gopro/,Insta360:/insta ?360/,Razer:/razer/,Logitech:/logitech/,SteelSeries:/steelseries/,
+   Kyocera:/kyocera/,Kodak:/kodak/,'TP-Link':/tp-?link|tapo|deco\b/,Ubiquiti:/ubiquiti|unifi/,MikroTik:/mikrotik/,Cisco:/cisco/,Netgear:/netgear/,
+   Intel:/intel|\bcore i\d/,AMD:/\bamd\b|ryzen|radeon/,NVIDIA:/nvidia|geforce|\brtx\b|\bgtx\b/,Kingston:/kingston/,WD:/western digital|\bwd\b/,
+   HyperX:/hyperx/,Anker:/anker/,Mitsubishi:/mitsubishi/,Electrolux:/electrolux/,Bosch:/bosch/,"De'Longhi":/de'?longhi/,Imou:/imou/,Ring:/\bring\b/},
   SRX:{}},
  /* Property (owner, 2026-12-02): works like Cars and Phones – tapping Property swaps the category row for the property-type
     tiles (same size, first tile = red Property with × to go back). Filters as on yourhome.asia (owner, 2026-12-02):
@@ -807,7 +839,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   var TYPESH=C.TYPES.map(function(x){return '<button type="button" class="ps-t" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('');
   /* swap: brand tiles on top (in the category row's place), types under them; the first tile is the red category tile with × to go back */
   /* swap + a type with its own kinds (Phones: Accessories, SIM): those kinds sit as small chips in a third row under the types */
-  box.innerHTML=C.swap?'<div class="ps-row ps-brands"></div><div class="ps-row ps-types">'+TYPESH+'</div><div class="ps-row ps-sec" hidden></div>':
+  box.innerHTML=C.TT?'<div class="ps-row ps-brands"></div><div class="ps-row ps-brands ps-bb" hidden></div>':C.swap?'<div class="ps-row ps-brands"></div><div class="ps-row ps-types">'+TYPESH+'</div><div class="ps-row ps-sec" hidden></div>':
     '<div class="ps-row ps-types"><button type="button" class="ps-x" aria-label="Back to all categories"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+TYPESH+'</div><div class="ps-row ps-brands"></div>';
   var catA=document.querySelector('.ph-cats a[href="/'+cat+'"]'),catB=catA&&catA.querySelector('b'),catK=null;
   var BACK=C.swap?'<button type="button" class="ps-l ps-back" aria-label="Back to all categories"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
@@ -823,7 +855,17 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
      n==='All brands'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>':
      '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg>')+
     '<span>'+(n==='All brands'&&C.ALL||n)+'</span></button>';}
-  function brands(){var sec=C.swap?null:C.SECOND[st.t],list=sec||C.BRANDS;brow.hidden=!!sec&&!sec.length;   /* swap: the top row always stays (it holds the way back) */
+  /* Electronics (TT): products as tiles on top, the chosen product's brands as one row of logo tiles underneath */
+  var bb=box.querySelector('.ps-bb');
+  function ttype(k){for(var i=0;i<C.TYPES.length;i++)if(C.TYPES[i][0]===k)return C.TYPES[i];return null;}
+  function brandsTT(){brow.innerHTML=C.TYPES.map(function(x){return '<button type="button" class="ps-l ps-tl" data-t="'+x[0]+'">'+
+      (x[2]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+x[2]+'</svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>')+
+      '<span>'+x[1]+'</span></button>';}).join('');
+    var t=ttype(st.t),bl=t&&t[3]||[];bb.hidden=!bl.length;
+    bb.innerHTML=bl.length?'<button type="button" class="ps-l" data-b=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>All brands</span></button>'+
+      bl.map(function(x){return tile(x[0],x[1]);}).join('')+tile('Other',''):'';
+    brow.scrollLeft=0;bb.scrollLeft=0;}
+  function brands(){if(C.TT)return brandsTT();var sec=C.swap?null:C.SECOND[st.t],list=sec||C.BRANDS;brow.hidden=!!sec&&!sec.length;   /* swap: the top row always stays (it holds the way back) */
     if(C.logos&&!sec){brow.innerHTML=BACK+tile('All brands','')+list.map(function(x,i){return tile(x[0],x[1],x[2]).replace('class="ps-l"',i>=FIT&&list.length>FIT+1?'class="ps-l ps-ovf"':'class="ps-l"');}).join('')+
       (list.length>FIT+1?'<button type="button" class="ps-l ps-more" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/></svg><span>More</span></button>':'');}
     else brow.innerHTML=['<button type="button" class="ps-b" data-b="">'+(sec?'All':'All brands')+'</button>'].concat(list.map(function(x){var b=bname(x);return '<button type="button" class="ps-b" data-b="'+b+'">'+b+'</button>';})).join('');
@@ -868,7 +910,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
         extUI(box,st);filter();mfCount();});}
     extUI(box,st);mfCount();m.hidden=false;document.documentElement.classList.add('pk-open');
     requestAnimationFrame(function(){m.classList.add('open');var f=m.querySelector('.ps-c');if(f)f.focus({preventScroll:true});});}
-  function mark(){box.querySelectorAll('.ps-t').forEach(function(b){var on=b.dataset.t===st.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  function mark(){box.querySelectorAll('.ps-t,.ps-tl').forEach(function(b){var on=b.dataset.t===st.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
     box.querySelectorAll('[data-b]').forEach(function(b){var on=b.dataset.b===st.b;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});moreMark();}
   /* only this category's cards are touched, so Phones and Cars never undo each other */
   /* every type / brand / More filters change fades the listings out and back in (js/reveal.js PHSwap) */
@@ -901,7 +943,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     if(e.target.closest('.ps-more')){openMB();return;}
     if(e.target.closest('.ps-mfb')){openMF();return;}
     if(e.target.closest('.ps-x,.ps-back')){var a=document.querySelector('.ph-cats a[href="/'+cat+'"]');if(a)a.click();return;}
-    var t=e.target.closest('.ps-t');if(t){st.t=t.dataset.t;st.b='';if(C.EXTRA){st.x.bud='';extUI(box,st);}brands();mark();filter();return;}
+    var t=e.target.closest('.ps-t,.ps-tl');if(t){st.t=t.dataset.t;st.b='';if(C.EXTRA){st.x.bud='';extUI(box,st);}brands();mark();filter();return;}
     var xc=e.target.closest('.ps-c');if(xc){var k=xc.dataset.x;
       if(k==='reset')st.x=X0();else xTap(st.x,k);
       extUI(box,st);filter();return;}
