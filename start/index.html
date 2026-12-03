@@ -19,21 +19,21 @@
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=5">
-<link rel="stylesheet" href="/css/reveal.css?v=7">
+<link rel="stylesheet" href="/css/reveal.css?v=8">
 <script>/* no flash before the fade-in starts (js/reveal.js removes this) */document.documentElement.classList.add('rv-wait');setTimeout(function(){document.documentElement.classList.remove('rv-wait')},1500)</script>
 <link rel="stylesheet" href="/css/search.css?v=11">
 <script>/* Map View <-> Listing View (owner, 2026-12-03: "a képernyő többször bevillan, szüntesd meg, fadeout, fade in"):
    clicking the switch fades the page content out, then opens the other view; the new view stays hidden until it is fully
    built (map placed, scrolled, first map tiles drawn) and then fades in once – nothing flashes in between. */
 (function(){var h=document.documentElement,K='phVT';
-try{if(sessionStorage.getItem(K)){sessionStorage.removeItem(K);h.classList.add('vt-hold');setTimeout(function(){h.classList.remove('vt-hold')},845);}}catch(e){}
+try{if(sessionStorage.getItem(K)){sessionStorage.removeItem(K);h.classList.add('vt-hold','vt-norv');setTimeout(function(){h.classList.remove('vt-hold','vt-norv')},845);}}catch(e){}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a#viewBtn,a[href^="/start/?view=map"]');
   if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank')return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   e.preventDefault();var u=a.href;try{sessionStorage.setItem(K,'1');}catch(x){}
-  h.classList.add('vt-out');setTimeout(function(){location.href=u;},68);});
+  h.classList.add('vt-out');setTimeout(function(){location.href=u;},60);});
 /* back/forward from the cache: show the page normally */
-addEventListener('pageshow',function(e){if(e.persisted)h.classList.remove('vt-out','vt-hold','vt-in');});})();</script>
+addEventListener('pageshow',function(e){if(e.persisted)h.classList.remove('vt-out','vt-hold','vt-in','vt-norv');});})();</script>
 </head>
 <body>
 <header class="hdr">
@@ -572,11 +572,11 @@ apply(cur);
 <script src="/js/popup.js?v=8"></script>
 <script src="/js/search.js?v=8"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
-<script src="/js/map.js?v=13"></script>
+<script src="/js/map.js?v=14"></script>
 <script>/* view switch: fade the new view in once it is ready (see the vt- script in <head>) */
 (function(){var h=document.documentElement;if(!h.classList.contains('vt-hold'))return;
 function show(){requestAnimationFrame(function(){h.classList.add('vt-in');h.classList.remove('vt-hold');
-  setTimeout(function(){h.classList.remove('vt-in');},170);});}
+  setTimeout(function(){h.classList.remove('vt-in','vt-norv');},140);});}
 if(document.body.classList.contains('ph-mapmode'))addEventListener('load',function(){setTimeout(function(){(window.PHMapTiles||Promise.resolve()).then(show);},0);});
 else if(document.readyState==='loading')addEventListener('DOMContentLoaded',show);else show();})();</script>
 <script src="/js/picker.js?v=3"></script>
