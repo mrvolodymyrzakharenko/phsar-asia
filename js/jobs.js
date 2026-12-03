@@ -195,7 +195,7 @@ function fill(j){
    '<div><small>Work permit help</small><b>'+(j.permit==='help'?'Included':'Not needed')+'</b></div>'+
   '</div>'+
   '<div class="jw-acts">'+
-   '<a class="jw-btn tg" href="https://t.me/phsarasia?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span>Apply on Telegram</span></a>'+
+   '<a class="jw-btn tg" href="https://t.me/phsarasia?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Apply on Telegram</span><span class="s">Telegram</span></a>'+
    '<a class="jw-btn call" href="tel:'+PHONE+'">'+IC.call+'<span>Call</span></a>'+
    '<button type="button" class="jw-btn" data-jw="share">'+IC.share+'<span>Share</span></button></div>'+
   '<p class="jw-ex"><b>Example offer.</b> This job is only an example – it shows how employers\' offers will look here. Real offers will replace it soon.</p>'+
