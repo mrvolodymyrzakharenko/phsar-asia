@@ -82,7 +82,7 @@ sec.innerHTML=
  '<button type="button" class="mv-arr mv-anext" data-mvarr="1" aria-label="More listings"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>';
 /* the window: almost full screen, square corners, X in the top right corner */
 ov=document.createElement('div');ov.className='ph-mapov';ov.id='mapOv';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Map View');
-ov.innerHTML='<div class="mov-panel"><button type="button" class="mov-x" aria-label="Close map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close</span></button></div>';
+ov.innerHTML='<div class="mov-panel"><button type="button" class="mov-x" aria-label="Close map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close – Back to listings</span></button></div>';
 ov.firstChild.appendChild(sec);document.body.appendChild(ov);
 ov.querySelector('.mov-x').addEventListener('click',close);
 ov.addEventListener('click',function(e){if(e.target===ov)close();});

@@ -108,10 +108,14 @@ html.mapov-on{overflow:hidden}
 @media (max-width:760px){
   .ph-mapov{padding:0}
   .mov-panel{padding:12px 10px 10px}
-  /* phones (owner, 2026-12-03): "Close" written out, on the line of "Map View · N listings", so it never covers the category chips */
-  .mov-x{top:9px;right:10px;width:auto;height:34px;border-radius:999px;padding:0 13px 0 10px;gap:5px;font:700 13.5px/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 4px 14px rgba(15,36,112,.16)}
-  .mov-x svg{width:17px;height:17px;stroke-width:2.4}
+  /* phones (owner, 2026-12-03): the exit button sits at the top in the middle, the category chips right under it.
+     Same look as the phone Close button of a category (css/phsar.css .ph-cclose): red, Menu-button corners, X + text */
+  .mov-x{top:10px;left:50%;right:auto;transform:translateX(-50%);width:auto;height:36px;border-radius:12px;padding:0 16px 0 13px;gap:11px;white-space:nowrap;
+    background:var(--red);color:#fff;font:700 13.5px/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 4px 14px rgba(227,32,27,.25)}
+  .mov-x:hover{background:var(--red)}
+  .mov-x svg{width:16px;height:16px;stroke-width:2.6;flex:none}
   .mov-x span{display:inline}
-  .ph-mapov .mv-head{padding-right:0;min-height:0;margin-top:0}
-  .ph-mapov .mv-head h2{min-height:34px;align-items:center;padding-right:100px;box-sizing:border-box}
+  .ph-mapov .mv-head{padding:44px 0 0;min-height:0;margin-top:0}
+  .ph-mapov .mv-head h2{display:none}
+  .ph-mapov .mv-chips{justify-content:flex-start}
 }
