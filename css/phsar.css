@@ -485,26 +485,3 @@ main .block .bh{margin-bottom:10px}
 .ph-cats b{font-size:12.5px!important;font-weight:650}
 .ph-cats a.on svg{stroke:var(--red)!important;background:#fff}
 @media (max-width:560px){.ph-cats svg{width:18px!important;height:18px!important;padding:7px}.ph-cats b{font-size:11px!important}.ph-cats a{padding-top:8px!important;padding-bottom:7px!important}}
-
-/* Category window on mobile (owner, 2026-12-03): like Map View – full screen over the page, title + count and X on top,
-   the category's tiles and filters, then all its listings in 2 columns (start/index.html, "Category window") */
-.ph-catov{position:fixed;inset:0;z-index:2400;background:var(--bg,#eef3fc);opacity:0;transition:opacity .15s ease;display:flex}
-.ph-catov[hidden]{display:none}
-.ph-catov.open{opacity:1}
-html.pco-on{overflow:hidden}
-.ph-catov .pco-panel{flex:1;min-width:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 20px 110px;box-sizing:border-box;
-  background:linear-gradient(180deg,#dcebfd 0,#eef4fc 260px,#f5f8fd 100%)}
-.ph-catov .pco-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -20px 10px;padding:10px 12px 10px 20px;
-  background:rgba(220,235,253,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.ph-catov .pco-head h2{margin:0;font-size:20px;font-weight:800;color:var(--blue-d);letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px;min-width:0}
-.ph-catov .pco-n{font-size:13px;font-weight:600;color:#5b6b95;white-space:nowrap}
-.ph-catov .pco-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1b2a4a;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  box-shadow:0 4px 14px rgba(15,36,112,.14)}
-.ph-catov .pco-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.ph-catov .ph-sub{display:flex!important;flex-direction:column;margin:0 -20px 6px!important;animation:none}
-.ph-catov .ps-back{display:none!important}   /* the X on top takes the red back tile's place */
-.ph-catov .pco-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;padding:4px 0 0;margin:0}
-.ph-catov .pco-grid .card{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important}
-.ph-catov .pco-grid .card.ph-shide{display:none!important}
-.ph-catov .pco-empty{margin:24px 0;text-align:center;color:#5b6b95;font-weight:700}
-@media (min-width:821px){.ph-catov{display:none!important}}
