@@ -669,6 +669,8 @@ var CONF={
    ['Offices','','<path d="M3.5 8h17v11h-17zM9 8V5.5h6V8M3.5 13h17M11 12v2.5h2V12"/>'],
    ['Hotels','','<path d="M5 21V4h14v17M3 21h18M10 21v-4h4v4M9.5 7.5v5M14.5 7.5v5M9.5 10h5"/>'],
    ['Hostels','','<path d="M4.5 3v18M19.5 3v18M4.5 10h15M4.5 17h15M8.5 7.5h7.5M8.5 14.5h7.5"/>'],
+   /* Guesthouses (owner, 2026-12-03, base rule): the red Property tile left the row, so one more type keeps the 2 rows full (20 tiles) */
+   ['Guesthouses','','<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M7.5 20v-4.5h9V20M7.5 15.5v-2.5h3.5v2.5"/>'],
    ['Projects','','<path d="M7 21V4M3 4h17M7 4l4.5 4.5M17 4v5.5M15.5 9.5h3V12h-3zM3.5 21h7M7 12h3"/>'],
    ['Warehouses','','<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 16.5h10"/>'],
    ['Land','','<path d="M3 19l5-9 4 6 3-4 6 7zM15 4v5M15 4l4 1.5-4 1.5"/>'],
@@ -680,7 +682,7 @@ var CONF={
    ['Serviced apts','','<path d="M5 21V5h11v16M3 21h18M8 8h1M12 8h1M8 11.5h1M12 11.5h1M9.5 21v-4h2v4M16 12h4v9M18 7.5v2M17 8.5h2"/>']],
   SECOND:{},
   TRX:[['rent',/\brent|for lease|per month|\/ ?mo/],['sale',/./]],
-  BRX:{Projects:/project|development|pre-?sale|off-?plan/,Hostels:/hostel|dormitor/,Hotels:/hotel|guest ?house|resort/,Villas:/villa/,Penthouses:/penthouse/,
+  BRX:{Projects:/project|development|pre-?sale|off-?plan/,Hostels:/hostel|dormitor/,Guesthouses:/guest ?house/,Hotels:/hotel|resort/,Villas:/villa/,Penthouses:/penthouse/,
    'Serviced apts':/serviced/,Studios:/studio/,Rooms:/\brooms?\b/,Offices:/office|co-?working/,Warehouses:/warehouse|factory/,Shophouses:/shop ?house/,
    Shops:/\bshops?\b|retail|restaurant|commercial/,Condos:/condo/,Boreys:/borey/,Townhouses:/town ?house|link ?house|flat ?house/,
    Apartments:/apartment|\bflat\b/,Land:/\bland\b|\bplots?\b|hectare/,Houses:/house|villa|\bhome\b/},
@@ -787,7 +789,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+'</button>':'';
   /* Phones (owner, 2026-12-03): no red Phones tile in the brand row on any screen – the red Close button above is the way
      back – and one more brand takes its place (18 instead of 17 before More) */
-  if(cat==='phones'||cat==='cars'||cat==='motorbikes')BACK='';   /* Cars and Motorbikes too (owner, 2026-12-03): same rule as Phones */
+  if(cat==='phones'||cat==='cars'||cat==='motorbikes'||cat==='property')BACK='';   /* Cars, Motorbikes and Property too (owner, 2026-12-03): same rule as Phones */
   if(C.EXTRA){box.querySelector('.ps-types').insertAdjacentHTML('afterend',EXTH);box.querySelector('.ps-types').insertAdjacentHTML('beforeend',MFB);}
   last.after(box);last=box;
   var st={t:'all',b:'',x:X0()},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
@@ -805,7 +807,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     brow.scrollLeft=0;}
   /* PC & tablet (owner, 2026-12-02): only 2 rows of tiles – red category, All, 17 brands and a "More" tile at the end of
      the 2nd row; More opens the rest in the centred box (same card as More categories). Phones keep swiping all of them. */
-  var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'?19:17,mb;
+  var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'||cat==='property'?19:17,mb;
   function moreMark(){var m=brow.querySelector('.ps-more');if(!m)return;var sel=brow.querySelector('.ps-ovf.on');
     m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?sel.dataset.b:'More';}
   function closeMB(){if(!mb)return;mb.classList.remove('open');document.documentElement.classList.remove('pk-open');
