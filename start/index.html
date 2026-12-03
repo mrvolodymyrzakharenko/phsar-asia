@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=84">
+<link rel="stylesheet" href="/css/phsar.css?v=85">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -630,6 +630,28 @@ var CONF={
    Nissan:/nissan|navara|x-?trail/,Mitsubishi:/mitsubishi|pajero|triton|outlander/,BYD:/\bbyd\b|atto|seal\b|dolphin/,Porsche:/porsche|cayenne|macan|panamera/,
    Audi:/\baudi\b/,Isuzu:/isuzu|d-?max|mu-?x/,Tesla:/tesla/},
   SRX:{}},
+ /* Motorbikes (owner, 2026-12-03): same rule as Cars/Phones – tapping Motorbikes swaps the category row for brand logo tiles
+    (2 full rows on PC: All + 18 brands + Other, no More tile, no red category tile), types underneath like Khmer24's Motorcycles. */
+ motorbikes:{label:'Motorbike categories',logos:true,swap:true,
+  ICON:'<circle cx="5.5" cy="16" r="3"/><circle cx="18.5" cy="16" r="3"/><path d="M8.5 16h5l3-6h-4l-2 3H7M14 6h3l1.5 4"/>',
+  TYPES:[['all','All motorbikes'],['sale','Motorbikes for sale'],['rent','For rent'],['scooters','Scooters'],['electric','Electric bikes'],['big','Big bikes'],['parts','Parts & accessories'],['gear','Helmets & gear'],['repair','Repair & service'],['plates','Plate numbers']],
+  /* [name, logo file in /img/brands/] – most listed motorbike brands in Cambodia first */
+  BRANDS:[['Honda','honda-moto'],['Yamaha','yamaha'],['Suzuki','suzuki'],['Kawasaki','kawasaki'],['Yadea','yadea'],['Vespa','vespa'],['Piaggio','piaggio'],['SYM','sym'],['Kymco','kymco'],
+   ['Ducati','ducati'],['BMW','bmw'],['KTM','ktm'],['Harley-Davidson','harley-davidson'],['Triumph','triumph'],['Royal Enfield','royal-enfield'],['Benelli','benelli'],['CFMoto','cfmoto'],['Aprilia','aprilia'],
+   ['Other','']],   /* exactly 2 full rows on PC like Cars; rarer brands go under Other */
+  SECOND:{repair:[],plates:[],gear:[]},   /* no brand row for these */
+  TRX:[['repair',/repair|service|garage|mechanic|wash/],['plates',/plate|number/],['gear',/helmet|jacket|gloves?|boots?|rain ?coat|riding gear/],
+   ['parts',/\bparts?\b|tyres?|tires?|\brims?\b|accessor|exhaust|battery|mirror|seat cover/],['rent',/\brent|for hire|per day|\/ ?day/],
+   ['electric',/electric|\be-?bike|e-?scooter|\bev\b|yadea|niu\b|gogoro/],
+   ['scooters',/scooter|vespa|scoopy|click|pcx|nmax|xmax|aerox|grand filano|fino|zoomer|\bbeat\b|vario|liberty|medley|forza|burgman|address/],
+   ['big',/ducati|harley|triumph|bmw|ktm|benelli|cfmoto|royal enfield|kawasaki|ninja|\b(?:[4-9]\d\d|1\d{3})\s?cc\b|supersport|cbr|r1\b|r6\b/],['sale',/./]],
+  BRX:{Yadea:/yadea/,Vespa:/vespa/,Piaggio:/piaggio|liberty|medley/,Ducati:/ducati|panigale|monster|multistrada|supersport|scrambler/,
+   'Harley-Davidson':/harley/,'Royal Enfield':/enfield|himalayan|meteor|classic 350/,Triumph:/triumph|bonneville/,KTM:/\bktm\b|duke/,BMW:/\bbmw\b/,
+   Benelli:/benelli/,CFMoto:/cf ?moto/,Aprilia:/aprilia/,Kymco:/kymco/,SYM:/\bsym\b/,
+   Kawasaki:/kawasaki|ninja|\bklx\b|versys|vulcan/,Suzuki:/suzuki|smash|raider|gsx|burgman|address|v-?strom/,
+   Yamaha:/yamaha|nmax|xmax|aerox|grand filano|fino|exciter|yzf|r15|nouvo|qbix|\bmt-?\d/,
+   Honda:/honda|dream|wave|click|scoopy|pcx|\badv\b|zoomer|\bbeat\b|vario|cbr|\bcb\d|msx|super ?cub|forza|crf|rebel/},
+  SRX:{}},
  /* Property (owner, 2026-12-02): works like Cars and Phones – tapping Property swaps the category row for the property-type
     tiles (same size, first tile = red Property with × to go back). Filters as on yourhome.asia (owner, 2026-12-02):
     All / For rent / For sale, then City · District · Budget pickers and quick chips 1+ / 2+ / 3+ beds, Furnished, Pool, Gym. */
@@ -765,7 +787,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+'</button>':'';
   /* Phones (owner, 2026-12-03): no red Phones tile in the brand row on any screen – the red Close button above is the way
      back – and one more brand takes its place (18 instead of 17 before More) */
-  if(cat==='phones'||cat==='cars')BACK='';   /* Cars too (owner, 2026-12-03): same rule as Phones */
+  if(cat==='phones'||cat==='cars'||cat==='motorbikes')BACK='';   /* Cars and Motorbikes too (owner, 2026-12-03): same rule as Phones */
   if(C.EXTRA){box.querySelector('.ps-types').insertAdjacentHTML('afterend',EXTH);box.querySelector('.ps-types').insertAdjacentHTML('beforeend',MFB);}
   last.after(box);last=box;
   var st={t:'all',b:'',x:X0()},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
@@ -783,7 +805,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     brow.scrollLeft=0;}
   /* PC & tablet (owner, 2026-12-02): only 2 rows of tiles – red category, All, 17 brands and a "More" tile at the end of
      the 2nd row; More opens the rest in the centred box (same card as More categories). Phones keep swiping all of them. */
-  var FIT=cat==='phones'?18:cat==='cars'?19:17,mb;
+  var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'?19:17,mb;
   function moreMark(){var m=brow.querySelector('.ps-more');if(!m)return;var sel=brow.querySelector('.ps-ovf.on');
     m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?sel.dataset.b:'More';}
   function closeMB(){if(!mb)return;mb.classList.remove('open');document.documentElement.classList.remove('pk-open');
