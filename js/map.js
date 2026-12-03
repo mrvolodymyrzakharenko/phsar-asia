@@ -74,7 +74,9 @@ sec.innerHTML=
 
  '<div class="mv-box"><div class="mv-map" id="mvMap" aria-label="Map of listings in Phnom Penh"></div>'+
  '<span class="mv-demo">Preview · sample locations</span><p class="mv-empty" id="mvEmpty" hidden>No listings in this category yet.</p>'+
- '<div class="mv-strip" id="mvStrip" aria-label="Listings on the map"></div></div>';
+ '<div class="mv-strip" id="mvStrip" aria-label="Listings on the map"></div>'+
+ '<button type="button" class="mv-arr mv-aprev" data-mvarr="-1" aria-label="Previous listings"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>'+
+ '<button type="button" class="mv-arr mv-anext" data-mvarr="1" aria-label="More listings"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>';
 var hero=document.querySelector('.ph-hero');
 (hero?hero.parentNode:document.getElementById('app')).insertBefore(sec,hero?hero.nextSibling:null);
 
@@ -93,6 +95,14 @@ map.on('click focus',function(){map.scrollWheelZoom.enable()});
 sec.querySelector('.mv-map').addEventListener('mouseleave',function(){map.scrollWheelZoom.disable()});
 
 var strip=document.getElementById('mvStrip'),M={},sel=null;
+/* card strip: no scrollbar, round arrows like the category row on phones (owner, 2026-12-03); hidden at the ends */
+var mbox=sec.querySelector('.mv-box');
+function aEdges(){mbox.style.setProperty('--sh',strip.offsetHeight+'px');
+  mbox.classList.toggle('a-start',strip.scrollLeft<4);mbox.classList.toggle('a-end',strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4);
+  mbox.classList.toggle('a-none',strip.hidden);}
+mbox.addEventListener('click',function(e){var b=e.target.closest('[data-mvarr]');if(!b)return;e.stopPropagation();
+  strip.scrollBy({left:b.dataset.mvarr*strip.clientWidth*.7,behavior:'smooth'});});
+strip.addEventListener('scroll',aEdges,{passive:true});addEventListener('resize',aEdges);addEventListener('load',function(){setTimeout(aEdges,0)});
 LIST.forEach(function(l){
   var c=COL[l.cat]||'#1b3a9e',p=pos(l);
   var icon=L.divIcon({className:'mv-pinw',iconSize:null,
@@ -141,7 +151,7 @@ function filter(cat){
   document.getElementById('mvEmpty').hidden=shown.length>0;strip.hidden=!shown.length;
   if(shown.length)map.fitBounds(L.latLngBounds(shown),{paddingTopLeft:[50,70],paddingBottomRight:[60,strip.offsetHeight+40],maxZoom:15,animate:false});
   if(sel&&M[sel]&&M[sel].card.hidden){M[sel].card.classList.remove('on');sel=null}
-  strip.scrollLeft=0;
+  strip.scrollLeft=0;aEdges();
 }
 var csel=document.getElementById('fCat');
 function sync(){setTimeout(function(){filter(csel?csel.value:new URLSearchParams(location.search).get('cat'))},0)}

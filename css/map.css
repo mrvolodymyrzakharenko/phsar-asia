@@ -52,7 +52,7 @@ body.ph-mapmode #phEmpty{display:none}
 
 /* card strip over the bottom of the map */
 .mv-strip{position:absolute;left:0;right:0;bottom:0;z-index:600;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;
-  padding:14px 14px 16px;scrollbar-width:thin;background:linear-gradient(180deg,transparent,rgba(15,36,112,.18))}
+  padding:14px 14px 16px;scrollbar-width:none;background:linear-gradient(180deg,transparent,rgba(15,36,112,.18))}
 .mv-card{flex:0 0 300px;scroll-snap-align:center;display:flex;gap:10px;align-items:stretch;text-align:left;border:2px solid transparent;background:#fff;
   border-radius:16px;padding:8px;box-shadow:0 6px 18px rgba(15,36,112,.20);cursor:pointer;font-family:inherit;color:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
 .mv-card[hidden]{display:none}
@@ -79,3 +79,11 @@ body.ph-mapmode #phEmpty{display:none}
   .mv-im{flex-basis:88px;height:84px}
   .mv-strip{padding:10px 10px 12px;gap:10px}
 }
+
+/* card strip arrows instead of the scrollbar (owner, 2026-12-03) – same look as the category row arrows on phones (.ph-carr) */
+.mv-strip::-webkit-scrollbar{display:none}
+.mv-arr{display:grid;place-items:center;position:absolute;bottom:calc(var(--sh,120px)/2 - 16px);z-index:650;width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.22);cursor:pointer;padding:0;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+.mv-arr svg{width:18px;height:18px;fill:none;stroke:var(--blue-d);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mv-aprev{left:6px}.mv-anext{right:6px}
+.mv-box.a-start .mv-aprev,.mv-box.a-end .mv-anext,.mv-box.a-none .mv-arr{opacity:0;pointer-events:none}
