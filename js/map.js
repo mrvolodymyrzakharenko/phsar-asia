@@ -86,8 +86,8 @@ var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   maxZoom:19,
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
 }).addTo(map);
-/* the Map View / Listing View fade-in waits for the first tiles (max 0.3s) so the map doesn't pop in (start/index.html) */
-window.PHMapTiles=new Promise(function(r){tiles.once('load',r);setTimeout(r,300);});
+/* the Map View / Listing View fade-in waits for the first tiles (max 0.225s) so the map doesn't pop in (start/index.html) */
+window.PHMapTiles=new Promise(function(r){tiles.once('load',r);setTimeout(r,225);});
 /* wheel zoom only after the user clicks into the map, so scrolling the page never gets stuck on it */
 map.on('click focus',function(){map.scrollWheelZoom.enable()});
 sec.querySelector('.mv-map').addEventListener('mouseleave',function(){map.scrollWheelZoom.disable()});
