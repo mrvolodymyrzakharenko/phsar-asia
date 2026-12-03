@@ -485,3 +485,13 @@ main .block .bh{margin-bottom:10px}
 .ph-cats b{font-size:12.5px!important;font-weight:650}
 .ph-cats a.on svg{stroke:var(--red)!important;background:#fff}
 @media (max-width:560px){.ph-cats svg{width:18px!important;height:18px!important;padding:7px}.ph-cats b{font-size:11px!important}.ph-cats a{padding-top:8px!important;padding-bottom:7px!important}}
+
+/* Phones (owner, 2026-12-03): while a category is open the slogan line gives way to a centred Close button,
+   so leaving is obvious even after the tiles were swiped to the right */
+.ph-cclose{display:none}
+@media (max-width:820px){
+  .ph-hero.ph-catsel h1.ph-motto{display:none!important}
+  .ph-hero.ph-catsel .ph-cclose{display:flex;align-items:center;gap:5px;margin:0 auto 8px;height:34px;border:0;border-radius:999px;padding:0 15px 0 11px;
+    background:#fff;color:#1b2a4a;font:700 13.5px/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 4px 14px rgba(15,36,112,.16);cursor:pointer;animation:phsub .25s ease-out}
+  .ph-cclose svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+}
