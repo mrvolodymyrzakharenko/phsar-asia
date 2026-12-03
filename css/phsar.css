@@ -511,3 +511,10 @@ main .block .bh{margin-bottom:10px}
   .ph-sub[data-cat] .ps-brands .ps-back{display:none!important}
 }
 }
+
+/* Close button spacing (owner, 2026-12-03, base rule): 8px from the header and 8px to the tiles under it – the same gap as
+   between the category tiles. The rows under it carry extra room for shadows, taken back here. */
+@media (max-width:820px){
+  .ph-hero.ph-catsel .ph-cclose{position:relative;z-index:2;margin-top:0;margin-bottom:-14px}
+  .ph-hero.ph-catsel.ph-cars .ph-cclose,.ph-hero.ph-catsel.ph-phones .ph-cclose,.ph-hero.ph-catsel.ph-property .ph-cclose{margin-bottom:6px}
+}
