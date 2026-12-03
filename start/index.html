@@ -862,5 +862,15 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
 });
 })();
 </script>
+<script>
+/* No flash when a category shows its listings (owner, 2026-12-03): every card's first photo (and its blurred backdrop)
+   is fetched in the background once the page has loaded, so a card that comes into view or into a category
+   already has its picture instead of a dark box that then flashes to the photo */
+addEventListener('load',function(){setTimeout(function(){
+  document.querySelectorAll('.ph-cards .card .pg .sl:first-child').forEach(function(sl){
+    var im=sl.querySelector('img');if(im&&!im.complete){im.loading='eager';}
+    var m=(sl.getAttribute('style')||'').match(/url\('([^']+)'\)/);if(m){var p=new Image();p.src=m[1];}});
+},300);});
+</script>
 </body>
 </html>
