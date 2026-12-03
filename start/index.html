@@ -618,7 +618,7 @@ var CONF={
   /* [name, logo file in /img/brands/] – most listed brands in Cambodia first */
   BRANDS:[['Toyota','toyota'],['Lexus','lexus'],['Ford','ford'],['Hyundai','hyundai'],['Kia','kia'],['Land Rover','land-rover'],['Mercedes-Benz','mercedes-benz'],['BMW','bmw'],
    ['Mazda','mazda'],['Honda','honda'],['Nissan','nissan'],['Mitsubishi','mitsubishi'],['BYD','byd'],['Porsche','porsche'],['Audi','audi'],['Isuzu','isuzu'],['Rolls-Royce','rolls-royce'],
-   ['Tesla','tesla'],['Chevrolet','chevrolet'],['Volkswagen','volkswagen'],['Suzuki','suzuki'],['Geely','geely'],['Zeekr','zeekr'],['Other','']],
+   ['Tesla','tesla'],['Other','']],   /* owner, 2026-12-03: exactly 2 full rows on PC (All + 18 brands + Other), no More tile; rarer brands go under Other */
   SECOND:{tuktuk:[],repair:[],finance:[]},   /* no brand row for these */
   TRX:[['finance',/loan|insurance|financ|leasing/],['repair',/repair|service|car wash|tint|garage|mechanic/],['tuktuk',/tuk ?tuk|remork|rickshaw/],
    ['parts',/\bparts?\b|tyres?|tires?|\brims?\b|accessor|dash ?cam|bumper|headlight/],['rent',/\brent|for hire/],['trucks',/truck|lorry|\bvans?\b|tractor|canter|dump|excavator/],['bicycles',/bicycle|\bbikes?\b|mtb|e-?bike/],
@@ -628,8 +628,7 @@ var CONF={
    Ford:/ford|ranger|everest|raptor|f-?150|ecosport|territory|wildtrak/,Hyundai:/hyundai|starex|santa ?fe|palisade|tucson|elantra|sonata|creta/,
    Kia:/\bkia\b|carnival|morning|picanto|sorento|sportage|\bray\b/,BMW:/\bbmw\b/,Mazda:/mazda|bt-?50|cx-?\d/,Honda:/honda|civic|cr-?v|accord/,
    Nissan:/nissan|navara|x-?trail/,Mitsubishi:/mitsubishi|pajero|triton|outlander/,BYD:/\bbyd\b|atto|seal\b|dolphin/,Porsche:/porsche|cayenne|macan|panamera/,
-   Audi:/\baudi\b/,Isuzu:/isuzu|d-?max|mu-?x/,Tesla:/tesla/,Chevrolet:/chevrolet|chevy|colorado/,Volkswagen:/volkswagen|\bvw\b/,Suzuki:/suzuki|swift|jimny/,
-   Geely:/geely/,Zeekr:/zeekr/},
+   Audi:/\baudi\b/,Isuzu:/isuzu|d-?max|mu-?x/,Tesla:/tesla/},
   SRX:{}},
  /* Property (owner, 2026-12-02): works like Cars and Phones – tapping Property swaps the category row for the property-type
     tiles (same size, first tile = red Property with × to go back). Filters as on yourhome.asia (owner, 2026-12-02):
@@ -766,7 +765,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+'</button>':'';
   /* Phones (owner, 2026-12-03): no red Phones tile in the brand row on any screen – the red Close button above is the way
      back – and one more brand takes its place (18 instead of 17 before More) */
-  if(cat==='phones')BACK='';
+  if(cat==='phones'||cat==='cars')BACK='';   /* Cars too (owner, 2026-12-03): same rule as Phones */
   if(C.EXTRA){box.querySelector('.ps-types').insertAdjacentHTML('afterend',EXTH);box.querySelector('.ps-types').insertAdjacentHTML('beforeend',MFB);}
   last.after(box);last=box;
   var st={t:'all',b:'',x:X0()},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
@@ -784,7 +783,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     brow.scrollLeft=0;}
   /* PC & tablet (owner, 2026-12-02): only 2 rows of tiles – red category, All, 17 brands and a "More" tile at the end of
      the 2nd row; More opens the rest in the centred box (same card as More categories). Phones keep swiping all of them. */
-  var FIT=cat==='phones'?18:17,mb;
+  var FIT=cat==='phones'?18:cat==='cars'?19:17,mb;
   function moreMark(){var m=brow.querySelector('.ps-more');if(!m)return;var sel=brow.querySelector('.ps-ovf.on');
     m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?sel.dataset.b:'More';}
   function closeMB(){if(!mb)return;mb.classList.remove('open');document.documentElement.classList.remove('pk-open');
