@@ -9,20 +9,9 @@
 .jb-h1 em{font-style:normal;color:var(--red)}
 .hero.jb-hero .jb-lead{white-space:normal!important;margin:6px auto 0;max-width:640px;color:#4a5878;font-size:15px;line-height:1.45}
 
-/* ---------- search box: input, then 7 pickers + Search = 2 full rows of 4 (phone: 4 rows of 2) ---------- */
-main#app .jb-hero .jb-search{display:block;max-width:none;width:100%;box-sizing:border-box;margin:var(--g) auto 0!important;padding:10px}
-.jb-search .hs-in{height:52px;border-radius:14px}
-.jb-search .hs-in input{font-size:16px}
-.jb-fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
-.jb-sel{position:relative;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;height:52px;padding:0 30px 0 14px;border-radius:14px;background:#F1F3F8;cursor:pointer;transition:background .15s}
-.jb-sel:hover{background:#E6E9F1}
-.jb-sel.on{background:#FFF5F6;box-shadow:inset 0 0 0 2px #ffc2cb}
-.jb-sel>span{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A93A6;white-space:nowrap}
-.jb-sel select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;border:0;background:transparent;padding:0;height:20px;font:inherit;font-size:14px;font-weight:600;color:#0b1d51;cursor:pointer;outline:0;text-overflow:ellipsis}
-.jb-sel::after{content:"";position:absolute;right:10px;top:50%;width:16px;height:16px;margin-top:-8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A93A6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat;pointer-events:none}
-.jb-search .hs-go{height:52px;width:100%;border-radius:14px;font-size:14.5px}
-.jb-reset{display:block;margin:8px auto 0;padding:4px 10px;border:0;background:none;color:var(--red);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.jb-reset[hidden]{display:none}
+/* ---------- search box: ONE row like the start page – Filters · input · Search (owner, 2026-12-03: "legyen egysoros");
+   the filters open in the centred Filters box (css/picker.css .fm), active ones show as red chips under the row ---------- */
+main#app .jb-hero .jb-search{max-width:none;width:100%;box-sizing:border-box;margin:var(--g) 0 0!important}
 
 /* ---------- category tiles (6 per row PC, 4 tablet, 3 phone – always complete rows) ---------- */
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -159,18 +148,10 @@ html.jw-lock{overflow:hidden}
 }
 @media (max-width:820px){
   .jb-cats{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .jb-search .hs-in,.jb-sel,.jb-search .hs-go{height:48px}
 }
 /* ---------- phone ---------- */
 @media (max-width:720px){
   .hero.jb-hero .jb-lead{font-size:13.5px}
-  main#app .jb-hero .jb-search{padding:8px}
-  .jb-search .hs-in{height:44px}
-  .jb-fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
-  .jb-sel{height:46px;padding-left:12px;border-radius:12px}
-  .jb-sel>span{font-size:9.5px}
-  .jb-sel select{font-size:13px}
-  .jb-search .hs-go{height:46px;border-radius:12px}
   .jb-card{grid-template-columns:auto 1fr;gap:10px;padding:12px;border-radius:20px}
   .jb-logo{width:46px;height:46px;font-size:19px;border-radius:13px;align-self:start}
   .jb-t{font-size:15px;padding-right:40px}

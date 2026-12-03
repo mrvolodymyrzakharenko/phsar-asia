@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/css/reveal.css?v=10">
 <script>/* no flash before the fade-in starts (js/reveal.js removes this) */document.documentElement.classList.add('rv-wait');setTimeout(function(){document.documentElement.classList.remove('rv-wait')},1500)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/jobs.css?v=4">
+<link rel="stylesheet" href="/css/jobs.css?v=5">
 </head>
 <body>
 <header class="hdr">
@@ -88,19 +88,32 @@
       <li><button type="button" class="jb-cat" data-c="other" aria-pressed="false" style="--c:#8A93A6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><b>Other</b><small>(0)</small></button></li>
     </ul>
     <form class="hs jb-search" id="jbForm" role="search" data-rv>
-      <label class="hs-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" id="jbQ" placeholder="Job title, company or keyword" autocomplete="off" enterkeyhint="search" aria-label="Search jobs"><button type="button" class="hs-clr" hidden aria-label="Clear text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
-      <div class="jb-fgrid">
-        <label class="jb-sel"><span>City</span><select id="jbCity" aria-label="City"><option value="">All Cambodia</option><option>Phnom Penh</option><option>Siem Reap</option><option>Sihanoukville</option><option>Battambang</option><option>Kampot</option></select></label>
-        <label class="jb-sel"><span>Job category</span><select id="jbCat" aria-label="Job category"><option value="">Any category</option><option value="hospitality">Hospitality</option><option value="sales">Sales &amp; Retail</option><option value="delivery">Delivery &amp; Driving</option><option value="office">Office &amp; Admin</option><option value="it">IT &amp; Tech</option><option value="construction">Construction</option><option value="factory">Factory &amp; Warehouse</option><option value="teaching">Teaching</option><option value="beauty">Beauty &amp; Spa</option><option value="security">Security</option><option value="cleaning">Cleaning &amp; Household</option><option value="other">Other</option></select></label>
-        <label class="jb-sel"><span>Job type</span><select id="jbType" aria-label="Job type"><option value="">Any type</option><option>Full-time</option><option>Part-time</option><option>Seasonal</option><option>Internship</option></select></label>
-        <label class="jb-sel"><span>Monthly salary</span><select id="jbSal" aria-label="Monthly salary"><option value="">Any salary</option><option value="200">$200 or more</option><option value="300">$300 or more</option><option value="500">$500 or more</option><option value="800">$800 or more</option><option value="1200">$1,200 or more</option></select></label>
-        <label class="jb-sel"><span>Language</span><select id="jbLang" aria-label="Language"><option value="">Any language</option><option>English</option><option>Khmer</option><option>Chinese</option></select></label>
-        <label class="jb-sel"><span>Work permit help</span><select id="jbPermit" aria-label="Work permit help"><option value="">Any</option><option value="help">Included</option><option value="no">Not needed</option></select></label>
-        <label class="jb-sel"><span>Start date</span><select id="jbStart" aria-label="Start date"><option value="">Any time</option><option value="now">Immediately</option><option value="1m">Within 1 month</option><option value="3m">Within 3 months</option></select></label>
-        <button type="submit" class="hs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>Search jobs</button>
+      <div class="hs-top">
+        <label class="hs-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" id="jbQ" placeholder="Job title, company or keyword" autocomplete="off" enterkeyhint="search" aria-label="Search jobs"><button type="button" class="hs-clr" hidden aria-label="Clear text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
       </div>
-      <button type="button" class="jb-reset" id="jbReset" hidden>Clear all filters</button>
+      <div class="hs-bot">
+        <button type="button" class="hs-f" id="jbFBtn" aria-expanded="false" aria-controls="jbFm" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filters</span><b class="hs-n" hidden></b></button>
+        <div class="hs-chips" aria-label="Active filters"></div>
+        <button type="submit" class="hs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><span>Search</span></button>
+      </div>
     </form>
+    <div class="fm" id="jbFm" hidden><div class="fm-back" data-fm-close></div>
+    <div class="fm-box" role="dialog" aria-modal="true" aria-labelledby="jbFmT">
+    <div class="fm-head"><p class="fm-title" id="jbFmT">Filters</p><button type="button" class="pk-x" data-fm-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="more-panel fm-body">
+      <div class="mp-grid">
+        <label>City<select id="jbCity" aria-label="City"><option value="">All Cambodia</option><option>Phnom Penh</option><option>Siem Reap</option><option>Sihanoukville</option><option>Battambang</option><option>Kampot</option></select></label>
+        <label>Job category<select id="jbCat" aria-label="Job category"><option value="">Any category</option><option value="hospitality">Hospitality</option><option value="sales">Sales &amp; Retail</option><option value="delivery">Delivery &amp; Driving</option><option value="office">Office &amp; Admin</option><option value="it">IT &amp; Tech</option><option value="construction">Construction</option><option value="factory">Factory &amp; Warehouse</option><option value="teaching">Teaching</option><option value="beauty">Beauty &amp; Spa</option><option value="security">Security</option><option value="cleaning">Cleaning &amp; Household</option><option value="other">Other</option></select></label>
+        <label>Job type<select id="jbType" aria-label="Job type"><option value="">Any type</option><option>Full-time</option><option>Part-time</option><option>Seasonal</option><option>Internship</option></select></label>
+        <label>Monthly salary<select id="jbSal" aria-label="Monthly salary"><option value="">Any salary</option><option value="200">$200 or more</option><option value="300">$300 or more</option><option value="500">$500 or more</option><option value="800">$800 or more</option><option value="1200">$1,200 or more</option></select></label>
+        <label>Language<select id="jbLang" aria-label="Language"><option value="">Any language</option><option>English</option><option>Khmer</option><option>Chinese</option></select></label>
+        <label>Work permit help<select id="jbPermit" aria-label="Work permit help"><option value="">Any</option><option value="help">Included</option><option value="no">Not needed</option></select></label>
+        <label>Start date<select id="jbStart" aria-label="Start date"><option value="">Any time</option><option value="now">Immediately</option><option value="1m">Within 1 month</option><option value="3m">Within 3 months</option></select></label>
+        <label>Sort by<select id="jbSort2" aria-label="Sort by"><option value="">Most recent</option><option value="high">Highest salary</option><option value="low">Lowest salary</option></select></label>
+      </div>
+    </div>
+    <div class="fm-foot"><button type="button" class="fm-btn fm-reset" id="jbReset">Reset</button><button type="button" class="fm-btn fm-done" data-fm-close><span>Show jobs</span></button></div>
+    </div></div>
   </section>
 
   <section class="jb-list" aria-labelledby="jbListH">
@@ -212,6 +225,6 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 (function(){var h=document.querySelector('.hdr'),r=h&&h.querySelector('.hdr-r');if(!r)return;
 function f(){var x=[].filter.call(r.children,function(e){return e.offsetParent})[0];if(x)h.style.setProperty('--hfade',Math.round(x.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px');}
 f();addEventListener('resize',f);addEventListener('load',f);})();</script>
-<script src="/js/jobs.js?v=3"></script>
+<script src="/js/jobs.js?v=5"></script>
 </body>
 </html>

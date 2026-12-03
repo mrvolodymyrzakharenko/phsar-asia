@@ -78,7 +78,8 @@ var byId={};JOBS.forEach(function(j,i){j.i=i;byId[j.id]=j});
 /* ---------- state + filters ---------- */
 var st={q:'',city:'',cat:'',type:'',sal:0,lang:'',permit:'',start:'',sort:'',page:1};
 var $=function(id){return document.getElementById(id)};
-var rows=$('jbRows'),cnt=$('jbCount'),empty=$('jbEmpty'),pages=$('jbPages'),reset=$('jbReset');
+var rows=$('jbRows'),cnt=$('jbCount'),empty=$('jbEmpty'),pages=$('jbPages'),reset=$('jbReset'),fm=$('jbFm'),fbtn=$('jbFBtn'),
+ chipsBox=document.querySelector('.jb-search .hs-chips'),fn=fbtn.querySelector('.hs-n'),done=fm.querySelector('.fm-done span');
 var SELS={city:'jbCity',cat:'jbCat',type:'jbType',sal:'jbSal',lang:'jbLang',permit:'jbPermit',start:'jbStart'};
 function match(j,skipCat){
  if(st.city&&j.city!==st.city)return false;
@@ -130,9 +131,25 @@ function render(){
   h+='<button type="button" data-pg="'+(st.page+1)+'"'+(st.page===np?' disabled':'')+' aria-label="Next page">›</button>';}
  pages.innerHTML=h;pages.hidden=np<2;
  tiles();
- var any=st.q||st.city||st.cat||st.type||st.sal||st.lang||st.permit||st.start;reset.hidden=!any;
- Object.keys(SELS).forEach(function(k){var s=$(SELS[k]);s.closest('.jb-sel').classList.toggle('on',!!s.value);});
+ chips(r.length);
 }
+/* active filters = red chips under the search row (× removes one), count on the Filters button, live count in the box */
+var ACT=[];
+function chips(n){
+ ACT=[];Object.keys(SELS).forEach(function(k){var s=$(SELS[k]);if(s.value)ACT.push({k:k,t:s.options[s.selectedIndex].textContent});});
+ chipsBox.innerHTML=ACT.map(function(a,i){return '<button type="button" class="hs-chip" data-i="'+i+'" aria-label="Remove '+esc(a.t)+'"><span>'+esc(a.t)+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'}).join('');
+ chipsBox.hidden=!ACT.length;fn.hidden=!ACT.length;fn.textContent=ACT.length;fbtn.classList.toggle('on',!!ACT.length);
+ done.textContent=n?'Show '+n+(n===1?' job':' jobs'):'No jobs – change the filters';
+}
+chipsBox.addEventListener('click',function(e){var b=e.target.closest('.hs-chip');if(!b||!ACT[+b.dataset.i])return;var k=ACT[+b.dataset.i].k;st[k]=k==='sal'?0:'';syncSel(k,'');update();});
+function fmOpen(on){
+ if(on){fm.hidden=false;document.documentElement.classList.add('fm-open');requestAnimationFrame(function(){fm.classList.add('open')});fbtn.setAttribute('aria-expanded','true');}
+ else{if(fm.hidden)return;fm.classList.remove('open');document.documentElement.classList.remove('fm-open');fbtn.setAttribute('aria-expanded','false');
+  setTimeout(function(){if(!fm.classList.contains('open'))fm.hidden=true},260);}
+}
+fbtn.addEventListener('click',function(){fmOpen(true)});
+fm.addEventListener('click',function(e){if(e.target.closest('[data-fm-close]')){fmOpen(false);if(e.target.closest('.fm-done')){var l=$('jbListH');if(l&&l.getBoundingClientRect().top>innerHeight-160)setTimeout(function(){l.scrollIntoView({behavior:'smooth',block:'start'})},280);}}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fm.hidden&&!document.querySelector('.pk:not([hidden])'))fmOpen(false);});
 /* filter change: the list fades out, then the new rows fade in (js/reveal.js arms the new nodes) */
 var ft=0;
 function update(keepPage){
@@ -146,7 +163,7 @@ var qIn=$('jbQ'),qClr=document.querySelector('.jb-search .hs-clr');
 qIn.addEventListener('input',function(){st.q=qIn.value.trim();qClr.hidden=!qIn.value;update();});
 qClr.addEventListener('click',function(){qIn.value='';st.q='';qClr.hidden=true;qIn.focus();update();});
 Object.keys(SELS).forEach(function(k){$(SELS[k]).addEventListener('change',function(){st[k]=k==='sal'?+this.value||0:this.value;update();});});
-$('jbSort').addEventListener('change',function(){st.sort=this.value;update();});
+['jbSort','jbSort2'].forEach(function(id){$(id).addEventListener('change',function(){st.sort=this.value;var o=$(id==='jbSort'?'jbSort2':'jbSort');if(o.value!==this.value)o.value=this.value;update();});});
 $('jbForm').addEventListener('submit',function(e){e.preventDefault();qIn.blur();
  var l=document.getElementById('jbListH');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});});
 document.querySelector('.jb-cats').addEventListener('click',function(e){
