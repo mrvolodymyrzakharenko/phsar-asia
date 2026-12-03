@@ -99,6 +99,8 @@ html.mapov-on{overflow:hidden}
   cursor:pointer;box-shadow:0 8px 24px rgba(15,23,42,.16);z-index:3;padding:0}
 .mov-x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .mov-x:hover{background:#F2F4F8}
+.mov-x span{display:none}
+.mov-x:focus{outline:none}.mov-x:focus-visible{outline:2px solid var(--blue,#1b3a9e);outline-offset:2px}
 .ph-mapov .ph-mapv{flex:1;min-width:0;display:flex;flex-direction:column;margin:0}
 .ph-mapov .mv-head{padding-right:70px;min-height:54px;margin-top:-6px}
 .ph-mapov .mv-box{flex:1;min-height:0;margin:0}
@@ -106,6 +108,10 @@ html.mapov-on{overflow:hidden}
 @media (max-width:760px){
   .ph-mapov{padding:0}
   .mov-panel{padding:12px 10px 10px}
-  .mov-x{top:10px;right:10px;width:44px;height:44px}
-  .ph-mapov .mv-head{padding-right:52px;min-height:44px;margin-top:0}
+  /* phones (owner, 2026-12-03): "Close" written out, on the line of "Map View · N listings", so it never covers the category chips */
+  .mov-x{top:9px;right:10px;width:auto;height:34px;border-radius:999px;padding:0 13px 0 10px;gap:5px;font:700 13.5px/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 4px 14px rgba(15,36,112,.16)}
+  .mov-x svg{width:17px;height:17px;stroke-width:2.4}
+  .mov-x span{display:inline}
+  .ph-mapov .mv-head{padding-right:0;min-height:0;margin-top:0}
+  .ph-mapov .mv-head h2{min-height:34px;align-items:center;padding-right:100px;box-sizing:border-box}
 }
