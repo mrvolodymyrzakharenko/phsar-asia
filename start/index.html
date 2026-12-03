@@ -652,6 +652,31 @@ var CONF={
    Yamaha:/yamaha|nmax|xmax|aerox|grand filano|fino|exciter|yzf|r15|nouvo|qbix|\bmt-?\d/,
    Honda:/honda|dream|wave|click|scoopy|pcx|\badv\b|zoomer|\bbeat\b|vario|cbr|\bcb\d|msx|super ?cub|forza|crf|rebel/},
   SRX:{}},
+ /* Electronics (owner, 2026-12-03): same rule as Cars/Phones/Motorbikes – tapping Electronics swaps the category row for brand logo
+    tiles (2 full rows on PC: All + 18 brands + Other, no More tile, no red category tile), 10 types underneath like Khmer24's
+    Computers / Electronics & Appliances. Phones, tablets and smartwatches stay under Phones. */
+ electronics:{label:'Electronics categories',logos:true,swap:true,
+  ICON:'<rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20M9 15l-1 4M15 15l1 4"/>',
+  TYPES:[['all','All electronics'],['laptops','Laptops'],['computers','Computers & PCs'],['tv','TVs & projectors'],['audio','Audio & speakers'],['cameras','Cameras & drones'],['gaming','Gaming & consoles'],['appliances','Home appliances'],['parts','Parts & accessories'],['repair','Repair & service']],
+  /* [name, logo file in /img/brands/] – most listed electronics brands in Cambodia first */
+  BRANDS:[['Apple','apple'],['Samsung','samsung'],['Sony','sony'],['LG','lg'],['Xiaomi','xiaomi'],['Dell','dell'],['HP','hp'],['Lenovo','lenovo'],['ASUS','asus'],
+   ['Acer','acer'],['MSI','msi'],['Panasonic','panasonic'],['Toshiba','toshiba'],['Nikon','nikon'],['Fujifilm','fujifilm'],['DJI','dji'],['JBL','jbl'],['Bose','bose'],
+   ['Other','']],   /* exactly 2 full rows on PC like Cars; rarer brands (Canon, TCL, Hisense, Sharp, Nintendo…) go under Other */
+  SECOND:{repair:[]},   /* no brand row for these */
+  TRX:[['repair',/repair|service|\bfix|install/],
+   ['laptops',/laptop|notebook|macbook|thinkpad|chromebook|zenbook|vivobook|ideapad|elitebook|probook|surface pro/],
+   ['gaming',/playstation|\bps[2-5]\b|xbox|nintendo|switch oled|console|gaming|controller|steam deck/],
+   ['cameras',/camera|mirrorless|dslr|\blens(es)?\b|drone|gopro|\bdji\b|lumix|webcam|cctv|gimbal/],
+   ['tv',/\btv\b|television|projector|smart ?tv|\d{2}\s?(?:"|inch|in\b)/],
+   ['audio',/headphone|earphone|earbud|speaker|soundbar|amplifier|headset|audio|microphone|airpods|home theater|karaoke/],
+   ['appliances',/fridge|refrigerator|freezer|washing|washer|air ?con|aircon|\bfans?\b|microwave|oven|rice cooker|vacuum|blender|kettle|water heater|\biron\b|dryer|purifier/],
+   ['computers',/desktop|\bpc\b|imac|computer|monitor|mac mini|printer|scanner|router|server|all-in-one/],
+   ['parts',/\bparts?\b|\bram\b|\bssd\b|\bhdd\b|hard drive|graphics card|\bgpu\b|keyboard|mouse|cable|charger|adapter|battery|ups\b/]],
+  BRX:{Apple:/apple|macbook|imac|mac mini|airpods|homepod|apple tv/,Samsung:/samsung|galaxy/,Sony:/sony|playstation|\bps[2-5]\b|bravia|walkman|\balpha\b/,
+   LG:/\blg\b/,Xiaomi:/xiaomi|redmi|\bmi tv\b/,Dell:/\bdell\b|alienware|\bxps\b|inspiron|latitude/,HP:/\bhp\b|omen|pavilion|elitebook|probook|laserjet|deskjet/,
+   Lenovo:/lenovo|thinkpad|legion|ideapad|yoga/,ASUS:/\basus\b|\brog\b|zenbook|vivobook|\btuf\b/,Acer:/\bacer\b|predator|nitro|aspire/,MSI:/\bmsi\b/,
+   Panasonic:/panasonic|lumix/,Toshiba:/toshiba/,Nikon:/nikon/,Fujifilm:/fuji/,DJI:/\bdji\b|mavic|osmo/,JBL:/\bjbl\b/,Bose:/\bbose\b/},
+  SRX:{}},
  /* Property (owner, 2026-12-02): works like Cars and Phones – tapping Property swaps the category row for the property-type
     tiles (same size, first tile = red Property with × to go back). Filters as on yourhome.asia (owner, 2026-12-02):
     All / For rent / For sale, then City · District · Budget pickers and quick chips 1+ / 2+ / 3+ beds, Furnished, Pool, Gym. */
@@ -789,7 +814,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+'</button>':'';
   /* Phones (owner, 2026-12-03): no red Phones tile in the brand row on any screen – the red Close button above is the way
      back – and one more brand takes its place (18 instead of 17 before More) */
-  if(cat==='phones'||cat==='cars'||cat==='motorbikes'||cat==='property')BACK='';   /* Cars, Motorbikes and Property too (owner, 2026-12-03): same rule as Phones */
+  if(cat==='phones'||cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='property')BACK='';   /* Cars, Motorbikes and Property too (owner, 2026-12-03): same rule as Phones */
   if(C.EXTRA){box.querySelector('.ps-types').insertAdjacentHTML('afterend',EXTH);box.querySelector('.ps-types').insertAdjacentHTML('beforeend',MFB);}
   last.after(box);last=box;
   var st={t:'all',b:'',x:X0()},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
@@ -807,7 +832,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     brow.scrollLeft=0;}
   /* PC & tablet (owner, 2026-12-02): only 2 rows of tiles – red category, All, 17 brands and a "More" tile at the end of
      the 2nd row; More opens the rest in the centred box (same card as More categories). Phones keep swiping all of them. */
-  var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'||cat==='property'?19:17,mb;
+  var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='property'?19:17,mb;
   function moreMark(){var m=brow.querySelector('.ps-more');if(!m)return;var sel=brow.querySelector('.ps-ovf.on');
     m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?sel.dataset.b:'More';}
   function closeMB(){if(!mb)return;mb.classList.remove('open');document.documentElement.classList.remove('pk-open');
