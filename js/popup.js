@@ -78,7 +78,7 @@ function build(){
  document.addEventListener('keydown',function(e){if(!dlg||dlg.hidden)return;
   if(e.key==='Escape'){if(mapOn)photos();else close();}else if(mapOn)return;else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
 }
-function showPhoto(){
+function showPhoto(first){
  /* no dark box + fade-in any more (owner, 2026-11-30: "mobil nézetben bevillan valami"): the card's photo (w=800, already
     loaded on the page) shows at once, the sharp w=1600 one replaces it silently when it has arrived */
  var ph=cur.photos||[],n=ph.length,src=n?ph[photo]:'',sm=small(src),img=dlg.querySelector('.pop-img'),bl=dlg.querySelector('.pop-blur');
@@ -87,7 +87,8 @@ function showPhoto(){
  if(sm)img.src=sm;else img.removeAttribute('src');
  img.classList.add('in');bl.classList.add('in');
  /* soft fade-in on every photo change (owner, 2026-11-30) */
- img.classList.remove('fade');bl.classList.remove('fade');void img.offsetWidth;img.classList.add('fade');bl.classList.add('fade');
+ /* but not when the listing opens (owner, 2026-12-03: it flashed on phones) – the photo is simply there with the window */
+ img.classList.remove('fade');bl.classList.remove('fade');if(!first){void img.offsetWidth;img.classList.add('fade');bl.classList.add('fade');}
  bl.style.backgroundImage=sm?'url("'+sm.replace(/"/g,'%22')+'")':'none';
  if(src&&src!==sm){var big=new Image();big.onload=function(){if(showPhoto.t===tok)img.src=src};big.src=src;}
  [].forEach.call(dlg.querySelectorAll('.pop-nav'),function(b){b.hidden=n<2});
@@ -152,7 +153,7 @@ function open(id,push){
  dlg.querySelector('.pr').textContent=l.price+(l.unit||'');
  dlg.querySelector('[data-pop=save]').setAttribute('aria-pressed',saved().indexOf(l.id)>=0);
  dlg.querySelector('.pop-scroll').scrollTop=0;
- showPhoto();
+ showPhoto(true);
  if(push==='swap'){history.replaceState(history.state,'',url(l));}
  else if(push){history.pushState({phPop:1},'',url(l));pushed=true;}else pushed=false;
  if(push!=='swap'&&dlg.hidden)dlg._title=document.title;
