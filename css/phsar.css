@@ -498,9 +498,9 @@ html.pco-on{overflow:hidden}
   background:rgba(220,235,253,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .ph-catov .pco-head h2{margin:0;font-size:20px;font-weight:800;color:var(--blue-d);letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px;min-width:0}
 .ph-catov .pco-n{font-size:13px;font-weight:600;color:#5b6b95;white-space:nowrap}
-.ph-catov .pco-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1b2a4a;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  box-shadow:0 4px 14px rgba(15,36,112,.14)}
-.ph-catov .pco-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.ph-catov .pco-x{flex:none;height:34px;border:0;border-radius:999px;padding:0 13px 0 10px;gap:5px;background:#fff;color:#1b2a4a;display:flex;align-items:center;cursor:pointer;
+  font:700 13.5px/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 4px 14px rgba(15,36,112,.16)}   /* same Close button as Map View on phones */
+.ph-catov .pco-x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .ph-catov .ph-sub{display:flex!important;flex-direction:column;margin:0 -20px 6px!important;animation:none}
 .ph-catov .ps-back{display:none!important}   /* the X on top takes the red back tile's place */
 .ph-catov .pco-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;padding:4px 0 0;margin:0}
