@@ -764,6 +764,9 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   var catA=document.querySelector('.ph-cats a[href="/'+cat+'"]'),catB=catA&&catA.querySelector('b'),catK=null;
   var BACK=C.swap?'<button type="button" class="ps-l ps-back" aria-label="Back to all categories"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+'</button>':'';
+  /* Phones (owner, 2026-12-03): no red Phones tile in the brand row on any screen – the red Close button above is the way
+     back – and one more brand takes its place (18 instead of 17 before More) */
+  if(cat==='phones')BACK='';
   if(C.EXTRA){box.querySelector('.ps-types').insertAdjacentHTML('afterend',EXTH);box.querySelector('.ps-types').insertAdjacentHTML('beforeend',MFB);}
   last.after(box);last=box;
   var st={t:'all',b:'',x:X0()},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
@@ -781,7 +784,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     brow.scrollLeft=0;}
   /* PC & tablet (owner, 2026-12-02): only 2 rows of tiles – red category, All, 17 brands and a "More" tile at the end of
      the 2nd row; More opens the rest in the centred box (same card as More categories). Phones keep swiping all of them. */
-  var FIT=17,mb;
+  var FIT=cat==='phones'?18:17,mb;
   function moreMark(){var m=brow.querySelector('.ps-more');if(!m)return;var sel=brow.querySelector('.ps-ovf.on');
     m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?sel.dataset.b:'More';}
   function closeMB(){if(!mb)return;mb.classList.remove('open');document.documentElement.classList.remove('pk-open');
