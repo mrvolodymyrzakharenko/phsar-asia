@@ -19,9 +19,21 @@
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=5">
-<link rel="stylesheet" href="/css/reveal.css?v=3">
+<link rel="stylesheet" href="/css/reveal.css?v=4">
 <script>/* no flash before the fade-in starts (js/reveal.js removes this) */document.documentElement.classList.add('rv-wait');setTimeout(function(){document.documentElement.classList.remove('rv-wait')},1500)</script>
 <link rel="stylesheet" href="/css/search.css?v=11">
+<script>/* Map View <-> Listing View (owner, 2026-12-03: "a képernyő többször bevillan, szüntesd meg, fadeout, fade in"):
+   clicking the switch fades the page content out, then opens the other view; the new view stays hidden until it is fully
+   built (map placed, scrolled, first map tiles drawn) and then fades in once – nothing flashes in between. */
+(function(){var h=document.documentElement,K='phVT';
+try{if(sessionStorage.getItem(K)){sessionStorage.removeItem(K);h.classList.add('vt-hold');setTimeout(function(){h.classList.remove('vt-hold')},3000);}}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a#viewBtn,a[href^="/start/?view=map"]');
+  if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank')return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  e.preventDefault();var u=a.href;try{sessionStorage.setItem(K,'1');}catch(x){}
+  h.classList.add('vt-out');setTimeout(function(){location.href=u;},230);});
+/* back/forward from the cache: show the page normally */
+addEventListener('pageshow',function(e){if(e.persisted)h.classList.remove('vt-out','vt-hold','vt-in');});})();</script>
 </head>
 <body>
 <header class="hdr">
@@ -39,6 +51,10 @@
       <a href="/post" class="btn red hdr-post">+ <span class="mf-l">Post for free</span><span class="mf-s hp-short">Post</span><span class="hp-pf">Post free</span></a>
       <a href="/shops" class="btn ghost hdr-partner hdr-prj">Shops</a>
       <a href="/start/?view=map" class="btn ghost hdr-partner hdr-view" id="viewBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map View</span></a>
+      <script>/* set the label right away so it never shows "Map View" for a moment on the map view */
+      (function(){if(new URLSearchParams(location.search).get('view')!=='map')return;var v=document.getElementById('viewBtn');v.classList.add('on');
+      v.querySelector('svg').innerHTML='<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>';
+      v.querySelector('span').textContent='Listing View';})();</script>
       <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     </div>
   </div>
@@ -556,7 +572,13 @@ apply(cur);
 <script src="/js/popup.js?v=8"></script>
 <script src="/js/search.js?v=8"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
-<script src="/js/map.js?v=9"></script>
+<script src="/js/map.js?v=10"></script>
+<script>/* view switch: fade the new view in once it is ready (see the vt- script in <head>) */
+(function(){var h=document.documentElement;if(!h.classList.contains('vt-hold'))return;
+function show(){requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('vt-in');h.classList.remove('vt-hold');
+  setTimeout(function(){h.classList.remove('vt-in');},450);});});}
+if(document.body.classList.contains('ph-mapmode'))addEventListener('load',function(){setTimeout(function(){(window.PHMapTiles||Promise.resolve()).then(show);},0);});
+else if(document.readyState==='loading')addEventListener('DOMContentLoaded',show);else show();})();</script>
 <script src="/js/picker.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>

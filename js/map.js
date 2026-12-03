@@ -82,10 +82,12 @@ var hero=document.querySelector('.ph-hero');
 var map=L.map('mvMap',{zoomControl:false,scrollWheelZoom:false,tap:true,attributionControl:true}).setView([11.5640,104.9160],13);
 L.control.zoom({position:'topright'}).addTo(map);
 /* OpenStreetMap tiles: no API key needed (CARTO now shows "API KEY REQUIRED" – owner, 2026-11-30). */
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   maxZoom:19,
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
 }).addTo(map);
+/* the Map View / Listing View fade-in waits for the first tiles (max 0.8s) so the map doesn't pop in (start/index.html) */
+window.PHMapTiles=new Promise(function(r){tiles.once('load',r);setTimeout(r,800);});
 /* wheel zoom only after the user clicks into the map, so scrolling the page never gets stuck on it */
 map.on('click focus',function(){map.scrollWheelZoom.enable()});
 sec.querySelector('.mv-map').addEventListener('mouseleave',function(){map.scrollWheelZoom.disable()});
