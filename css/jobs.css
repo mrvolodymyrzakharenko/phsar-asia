@@ -41,8 +41,12 @@ main#app .jb-hero .jb-search{max-width:none;width:100%;box-sizing:border-box;mar
 .jb-list{margin-top:var(--g)}
 .jb-list .bh{margin:0 0 var(--g)!important}
 .jb-list .bh h2 span{color:var(--muted);font-weight:700}
-.jb-sort{display:flex;align-items:center;gap:6px;height:40px;padding:0 4px 0 12px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.06);color:#8A93A6;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.jb-sort select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A93A6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 6px center/16px no-repeat;padding:0 28px 0 0;height:100%;font:inherit;font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#0b1d51;cursor:pointer;outline:0}
+.jb-list .bh{flex-wrap:nowrap}
+/* Sort on the same line as "Available jobs", in the same letters (owner, 2026-12-04): no box, "Sort by" muted like the count */
+.jb-sort{display:inline-flex;align-items:center;gap:4px;margin:0;padding:0;background:none;box-shadow:none;white-space:nowrap;cursor:pointer;
+  font-size:13px;font-weight:600;letter-spacing:-.025em;color:var(--muted)}
+.jb-sort select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 0 center/14px no-repeat;
+  padding:0 18px 0 0;height:auto;font:inherit;font-size:13px;font-weight:600;letter-spacing:-.025em;color:#0f172a;cursor:pointer;outline:0}
 .jb-note{display:flex;align-items:center;gap:10px;margin:0 0 var(--g);padding:10px 14px;border-radius:16px;background:#FFF5F6;color:#7a2330;font-size:13.5px;line-height:1.4}
 .jb-note b{flex:none;padding:3px 10px;border-radius:99px;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .jb-rows{display:flex;flex-direction:column;gap:var(--g)}
