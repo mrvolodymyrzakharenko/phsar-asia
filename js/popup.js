@@ -13,6 +13,11 @@ var I={
  wa:'<svg viewBox="0 0 24 24" class="fill"><path d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.7 0 2.2 1 4.2 2.7 5.6l-.7 3.7 3.8-2c.9.3 1.8.4 2.7.4 4.7 0 8.5-3.4 8.5-7.7S16.7 3.5 12 3.5z"/></svg>',
  copy:'<svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>',
  heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke-linejoin="round"/></svg>',
+ bell:'<svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>',
+ flag:'<svg viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h11l-2.2 4 2.2 4h-11" stroke-linejoin="round"/></svg>',
+ up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" stroke-linejoin="round"/></svg>',
+ down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linejoin="round"/></svg>',
+ eye:'<svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8"/></svg>',
  map:'<svg viewBox="0 0 24 24"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z" stroke-linejoin="round"/><path d="M9 4v14M15 6v14"/></svg>',
  photos:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-5-5L7 19" stroke-linejoin="round"/></svg>',
  pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
@@ -44,13 +49,26 @@ function reviews(l,s,r){
 function find(id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
 function url(l){var q=new URLSearchParams(location.search);q.set('l',l.id);return location.origin+location.pathname+'?'+q.toString()}
 function saved(){try{return JSON.parse(localStorage.getItem('ph_saved')||'[]')}catch(e){return []}}
+/* owner, 2026-12-04: price alert, report, previous/next listing, views/saves – under the share column on PC,
+   on phones (and short PC screens) under the title / on the photo / as a row on top of the details */
+function alerts(){try{return JSON.parse(localStorage.getItem('ph_alerts')||'[]')}catch(e){return []}}
+function setAlerts(a){try{localStorage.setItem('ph_alerts',JSON.stringify(a))}catch(e){}}
+function hsh(t){var h=7;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h}
+function kfmt(n){return n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':String(n)}
+/* preview counts (sample until Supabase) */
+function stats(l){var h=hsh(l.id),v=180+h%2300,sv=Math.round(v/28)+(h%7)+(saved().indexOf(l.id)>=0?1:0);return {v:v,s:sv}}
+var order=[];
+function listOrder(){var seen={},ids=[];document.querySelectorAll('a[href^="/listing/?id="]').forEach(function(a){if(dlg&&dlg.contains(a))return;
+ var id=new URLSearchParams(a.getAttribute('href').split('?')[1]).get('id');if(id&&!seen[id]&&find(id)){seen[id]=1;ids.push(id)}});
+ return ids.length?ids:L.map(function(x){return x.id})}
+function step(d){if(!cur)return;var i=order.indexOf(cur.id);if(i<0)return;var j=i+d;if(j<0||j>=order.length)return;open(order[j],'swap')}
 function setSaved(a){try{localStorage.setItem('ph_saved',JSON.stringify(a))}catch(e){}}
 
 function build(){
  dlg=document.createElement('div');dlg.className='pop';dlg.hidden=true;
  dlg.innerHTML='<div class="pop-back" data-pop="close"></div>'+
  '<div class="pop-box" role="dialog" aria-modal="true" aria-labelledby="popTitle">'+
-  '<div class="pop-gal"><div class="pop-blur"></div><img class="pop-img" alt=""><span class="pop-date"></span>'+
+  '<div class="pop-gal"><div class="pop-blur"></div><img class="pop-img" alt=""><span class="pop-date"></span><span class="pop-gstat"><span>'+I.eye+'<b class="pv"></b></span><span>'+I.heart+'<b class="ps"></b></span></span>'+
    '<button type="button" class="pop-nav pop-prev" data-pop="prev" aria-label="Previous photo">'+I.prev+'</button>'+
    '<button type="button" class="pop-nav pop-next" data-pop="next" aria-label="Next photo">'+I.next+'</button><div class="pop-dots"></div>'+
    /* map in place of the photo (owner, 2026-11-30: "váltson át a kép térképre és kell majd vissza gomb") */
@@ -69,13 +87,29 @@ function build(){
     '<button type="button" data-pop="wa" aria-label="Share on WhatsApp" title="WhatsApp">'+I.wa+'</button>'+
     '<button type="button" data-pop="copy" aria-label="Copy link" title="Copy link">'+I.copy+'</button>'+
     '<button type="button" data-pop="save" aria-pressed="false" aria-label="Save" title="Save">'+I.heart+'</button></div>'+
-   '<p class="pop-toast" role="status" aria-live="polite"></p></div></div>';
+   '<div class="pop-tools pop-tools2" role="group" aria-label="Listing">'+
+    '<button type="button" data-pop="alert" aria-pressed="false" aria-label="Price alert" title="Price alert – tell me if it gets cheaper">'+I.bell+'</button>'+
+    '<button type="button" data-pop="report" aria-label="Report listing" title="Report listing">'+I.flag+'</button><i class="pop-tsep"></i>'+
+    '<button type="button" data-pop="lprev" aria-label="Previous listing" title="Previous listing">'+I.up+'</button>'+
+    '<button type="button" data-pop="lnext" aria-label="Next listing" title="Next listing">'+I.down+'</button></div>'+
+   '<div class="pop-stats" aria-label="Listing stats"><span title="Views">'+I.eye+'<b class="pv"></b></span><span title="Saved">'+I.heart+'<b class="ps"></b></span></div>'+
+   '<p class="pop-toast" role="status" aria-live="polite"></p></div></div>'+
+ '<div class="pop-rep" hidden><div class="pop-repbox" role="dialog" aria-modal="true" aria-labelledby="popRepT"><h3 id="popRepT">Report this listing</h3>'+
+  ['Scam or fraud','Item already sold','Wrong category or price','Fake or stolen photos','Offensive content','Something else'].map(function(t,i){return '<label><input type="radio" name="poprep" value="'+i+'"'+(i?'':' checked')+'><span>'+t+'</span></label>'}).join('')+
+  '<div class="pop-repbtn"><button type="button" data-pop="repx">Cancel</button><button type="button" class="send" data-pop="repsend">Send report</button></div></div></div>';
  document.body.appendChild(dlg);
  dlg.addEventListener('click',onClick);
+ dlg.querySelector('.pop-rep').addEventListener('click',function(e){if(e.target===this)repShut()});
+ /* phones: swipe the details sideways for the previous / next listing (the photo keeps its own photo swipe) */
+ var sd=dlg.querySelector('.pop-side'),sx=null,sy=0;
+ sd.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ sd.addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+  if(Math.abs(dx)>70&&Math.abs(dy)<40&&!e.target.closest('.pop-more,.pop-cats'))step(dx<0?1:-1)});
  var g=dlg.querySelector('.pop-gal'),x0=null;
  g.addEventListener('touchstart',function(e){x0=mapOn?null:e.touches[0].clientX},{passive:true});
  g.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
  document.addEventListener('keydown',function(e){if(!dlg||dlg.hidden)return;
+  var rp=dlg.querySelector('.pop-rep');if(e.key==='Escape'&&rp&&!rp.hidden){repShut();return;}
   if(e.key==='Escape'){if(mapOn)photos();else close();}else if(mapOn)return;else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
 }
 function showPhoto(first){
@@ -129,9 +163,11 @@ function open(id,push){
  var f=l.specs.slice(0,3),rest=l.specs.slice(3),R=rate(s);
  dlg.querySelector('.pop-date').textContent=l.date;
  dlg.querySelector('.pop-scroll').innerHTML=
+  '<div class="pop-lnav"><button type="button" data-pop="lprev">'+I.prev+'<span>Previous</span></button><small class="pop-lpos"></small><button type="button" data-pop="lnext"><span>Next</span>'+I.next+'</button></div>'+
   '<div class="pop-tags">'+(l.top?'<span class="top">TOP</span>':'')+'<span>'+esc(l.cat)+'</span>'+(s.verified?'<span class="v">'+I.badge+'Verified seller</span>':'')+(s.sold?'<span class="sold">'+s.sold.toLocaleString('en-US')+' sold</span>':'')+'</div>'+
   '<h2 id="popTitle" class="pop-title">'+esc(l.title)+'</h2>'+
   '<p class="pop-loc">'+I.pin+'<b>'+esc(l.area)+'</b>'+(R.n?'<button type="button" class="pop-lrate" data-pop="rev">'+stars(R.avg,'sm')+'<span>'+R.avg.toFixed(1)+'</span></button>':'')+'<small>Posted '+esc(l.date.toLowerCase())+'</small></p>'+
+  '<div class="pop-qa"><button type="button" data-pop="alert" aria-pressed="false">'+I.bell+'<span>Price alert</span></button><button type="button" data-pop="report">'+I.flag+'<span>Report</span></button></div>'+
   '<div class="pop-facts">'+f.map(function(p){return '<div><small>'+esc(p[0])+'</small><b>'+esc(p[1])+'</b></div>'}).join('')+'</div>'+
   '<h3 class="pop-h">Description</h3><p class="pop-desc">'+esc(l.desc)+'</p>'+
   (rest.length?'<h3 class="pop-h">Details</h3><div class="pop-specs">'+rest.map(function(p){return '<div><small>'+esc(p[0])+'</small><b>'+esc(p[1])+'</b></div>'}).join('')+'</div>':'')+
@@ -152,6 +188,14 @@ function open(id,push){
   '<a class="pop-all" href="/start/">See all listings →</a>';
  dlg.querySelector('.pr').textContent=l.price+(l.unit||'');
  dlg.querySelector('[data-pop=save]').setAttribute('aria-pressed',saved().indexOf(l.id)>=0);
+ if(push!=='swap'||order.indexOf(l.id)<0)order=listOrder();
+ var st=stats(l),oi=order.indexOf(l.id),al=alerts().indexOf(l.id)>=0;
+ dlg.querySelectorAll('.pv').forEach(function(e){e.textContent=kfmt(st.v)});dlg.querySelectorAll('.ps').forEach(function(e){e.textContent=kfmt(st.s)});
+ dlg.querySelectorAll('[data-pop=alert]').forEach(function(e){e.setAttribute('aria-pressed',al)});
+ dlg.querySelectorAll('[data-pop=lprev]').forEach(function(e){e.disabled=oi<=0});
+ dlg.querySelectorAll('[data-pop=lnext]').forEach(function(e){e.disabled=oi<0||oi>=order.length-1});
+ dlg.querySelector('.pop-lpos').textContent=oi>=0?(oi+1)+' / '+order.length:'';
+ repShut();
  dlg.querySelector('.pop-scroll').scrollTop=0;
  showPhoto(true);
  if(push==='swap'){history.replaceState(history.state,'',url(l));}
@@ -177,6 +221,7 @@ function close(){
  shut();var q=new URLSearchParams(location.search);q.delete('l');var s=q.toString();
  history.replaceState(null,'',location.pathname+(s?'?'+s:''));
 }
+function repShut(){var r=dlg&&dlg.querySelector('.pop-rep');if(r&&!r.hidden){r.classList.remove('open');r.hidden=true}}
 function toast(t){var el=dlg.querySelector('.pop-toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},2200)}
 function copy(u){var done=function(){toast('Link copied')};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('',u)});else prompt('',u);}
@@ -197,6 +242,13 @@ function onClick(e){
  else if(a==='wa')pop('https://wa.me/?text='+encodeURIComponent(text+' '+u));
  else if(a==='copy')copy(u);
  else if(a==='save'){var sv=saved(),i=sv.indexOf(cur.id),on=i<0;if(on)sv.push(cur.id);else sv.splice(i,1);setSaved(sv);b.setAttribute('aria-pressed',on);toast(on?'Saved ♥':'Removed from saved');}
+ else if(a==='alert'){var al=alerts(),k=al.indexOf(cur.id),on2=k<0;if(on2)al.push(cur.id);else al.splice(k,1);setAlerts(al);
+  dlg.querySelectorAll('[data-pop=alert]').forEach(function(e){e.setAttribute('aria-pressed',on2)});
+  toast(on2?'Price alert on – we\'ll message you on Telegram if it gets cheaper':'Price alert off');}
+ else if(a==='report'){var r=dlg.querySelector('.pop-rep');r.hidden=false;requestAnimationFrame(function(){r.classList.add('open')});r.querySelector('input:checked').focus();}
+ else if(a==='repx')repShut();
+ else if(a==='repsend'){repShut();toast('Thanks – our team will check this listing');}
+ else if(a==='lprev')step(-1);else if(a==='lnext')step(1);
  else if(a==='contact'){var sc=dlg.querySelector('.pop-scroll'),c=dlg.querySelector('#popContact');sc.scrollTo({top:c.offsetTop-20,behavior:'smooth'});}
 }
 /* any card link opens the popup instead of leaving the page (photo arrows and the heart keep their own job) */

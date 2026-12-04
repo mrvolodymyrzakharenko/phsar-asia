@@ -189,3 +189,49 @@ html.pop-on{overflow:hidden}
 }
 /* owner, 2026-12-04: the white price/contact bar at the bottom is ~10px lower on PC/tablet (padding 18/22 → 13/17); everything else unchanged */
 @media (min-width:901px){.pop-bar{padding-top:13px;padding-bottom:17px}}
+/* owner, 2026-12-04: under the share column – price alert, report, previous/next listing (2nd pill), then views/saves.
+   Phones and short PC screens: alert + report under the title, previous/next as a row on top of the details (+ swipe),
+   views/saves as a chip on the photo. js/popup.js */
+.pop-tsep{display:block;width:26px;height:1px;margin:5px auto;background:#E7EAF0}
+.pop-tools button:disabled{opacity:.3;cursor:default;background:transparent;color:#1b2a4a}
+.pop [data-pop=alert][aria-pressed=true]{color:var(--blue,#1b3a9e)}
+.pop [data-pop=alert][aria-pressed=true] svg{fill:currentColor}
+.pop-stats{position:absolute;right:18px;top:639px;width:56px;box-sizing:border-box;padding:12px 0;border-radius:28px;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.13);
+  display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}
+.pop-stats span{display:flex;flex-direction:column;align-items:center;gap:3px;color:#6B7486}
+.pop-stats svg,.pop-gstat svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.pop-stats b{font-size:12px;font-weight:800;color:#0b1d51;line-height:1}
+@media (min-width:901px){.pop-tools2{top:404px}}
+.pop-gstat{display:none;position:absolute;left:26px;bottom:26px;z-index:1;align-items:center;gap:12px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.9);color:#4a5568;font-size:12.5px}
+.pop-gstat span{display:inline-flex;align-items:center;gap:5px}
+.pop-gstat svg{width:15px;height:15px}
+.pop-gstat b{color:#0b1d51;font-weight:800}
+.pop-gal.mapon .pop-gstat{display:none!important}
+.pop-qa{display:none;gap:8px;margin:14px 0 0}
+.pop-qa button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:1.5px solid #DCE2EE;border-radius:12px;background:#fff;color:#0b1d51;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.pop-qa svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.pop-qa [data-pop=alert][aria-pressed=true]{background:var(--blue,#1b3a9e);border-color:var(--blue,#1b3a9e);color:#fff}
+.pop-lnav{display:none;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}
+.pop-lnav button{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border:0;border-radius:12px;background:#F2F5FB;color:#0b1d51;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pop-lnav button svg{width:16px;height:16px}
+.pop-lnav button:disabled{opacity:.35;cursor:default}
+.pop-lpos{font-size:12.5px;font-weight:700;color:#7a8394}
+@media (min-width:901px) and (max-height:859px){.pop-stats{display:none}.pop-gstat{display:inline-flex}}
+@media (max-width:900px),(max-height:745px){
+ .pop-tools2,.pop-stats{display:none}
+ .pop-gstat{display:inline-flex}
+ .pop-qa,.pop-lnav{display:flex}
+}
+@media (max-width:900px){.pop-gstat{left:14px;bottom:36px;padding:6px 12px;font-size:12px}}
+/* report box – centred over the listing */
+.pop-rep{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.45);opacity:0;transition:opacity .15s ease}
+.pop-rep[hidden]{display:none}
+.pop-rep.open{opacity:1}
+.pop-repbox{width:min(400px,100%);box-sizing:border-box;padding:22px 20px 18px;border-radius:20px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.pop-repbox h3{margin:0 0 10px 4px;font-size:18px;font-weight:800;color:#0b1d51}
+.pop-repbox label{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14.5px;color:#1b2a4a}
+.pop-repbox label:hover{background:#F6F8FC}
+.pop-repbox input{accent-color:var(--red,#e3201b);width:17px;height:17px;margin:0}
+.pop-repbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.pop-repbtn button{height:42px;padding:0 18px;border:1.5px solid #DCE2EE;border-radius:999px;background:#fff;color:#0b1d51;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pop-repbtn .send{border:0;background:var(--red,#e3201b);color:#fff}
