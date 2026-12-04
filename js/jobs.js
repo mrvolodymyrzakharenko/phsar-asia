@@ -6,7 +6,8 @@
    Verified badge belongs to the employer. ?j=<id> opens a job directly (shareable). The jobs below are EXAMPLES ONLY
    (owner: keep them until real jobs come in); later everything comes from Supabase. */
 (function(){
-var CATS=[   /* 20 job categories, most popular first (owner, 2026-12-04): 10 per row = 2 full rows on PC */
+var CATS=[   /* 37 job categories (the 36 of Khmer24 + ours). Most popular first: the first 19 are the tiles (2 rows of 10 with More),
+              the rest open from the More tile as the centred card (owner, 2026-12-04) */
  ['sales','Sales & Retail','#f26a1b','<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'],
  ['hospitality','Hospitality','#e3201b','<path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/>'],
  ['restaurant','Restaurant & Kitchen','#b45309','<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2.5-3 6h3M17 3v18"/>'],
@@ -26,8 +27,26 @@ var CATS=[   /* 20 job categories, most popular first (owner, 2026-12-04): 10 pe
  ['health','Healthcare','#dc2626','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],
  ['engineering','Engineering & Technician','#475569','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>'],
  ['agriculture','Agriculture','#15803d','<path d="M12 21V11M12 11c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/>'],
+ ['assistant','Assistant / Secretary','#7c3aed','<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 11h6M9 15h4"/>'],
+ ['audit','Audit / Taxation','#0f766e','<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>'],
+ ['banking','Banking / Insurance','#1d4ed8','<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'],
+ ['cashier','Cashier / Receptionist','#db2777','<rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V5h10v5M7 15h4"/>'],
+ ['consultancy','Consultancy','#0891b2','<path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/>'],
+ ['design','Design','#e11d48','<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>'],
+ ['hr','Human Resources','#9333ea','<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/>'],
+ ['legal','Lawyer / Legal','#0f172a','<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>'],
+ ['management','Management','#b45309','<path d="M5 20V11M10 20V5M15 20v-6M20 20V9M3 20h18"/>'],
+ ['purchasing','Merchandising / Purchasing','#ea580c','<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6"/>'],
+ ['operations','Operations','#475569','<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/>'],
+ ['project','Project Management','#2563eb','<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/>'],
+ ['quality','Quality Control','#15803d','<circle cx="12" cy="10" r="6"/><path d="M9.5 10l2 2 3.5-3.5M8.5 15l-1.5 6 5-2.5 5 2.5-1.5-6"/>'],
+ ['resort','Resort / Casino','#c026d3','<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/>'],
+ ['telecom','Telecommunication','#0284c7','<path d="M12 20v-8M8.5 8.5a5 5 0 0 1 7 0M6 6a8.5 8.5 0 0 1 12 0M10.8 10.8a1.7 1.7 0 0 1 2.4 0"/>'],
+ ['translation','Translation / Interpreting','#65a30d','<path d="M4 5h8M8 3v2M6 5c0 4 2 7 5 8M10 5c0 3-2 6-6 8M13 21l4-10 4 10M14.5 17.5h5"/>'],
+ ['travel','Travel Agent / Tickets','#0d9488','<path d="M21 4 3 11l7 2 2 7z"/><path d="M10 13 21 4"/>'],
  ['other','Other','#8A93A6','<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>']
 ];
+var MORE_KEYS=['assistant','audit','banking','cashier','consultancy','design','hr','legal','management','purchasing','operations','project','quality','resort','telecom','translation','travel','other'];
 var CN={};CATS.forEach(function(c){CN[c[0]]=c[1]});
 var CC={};CATS.forEach(function(c){CC[c[0]]=c[2]});
 /* example jobs – salary in USD per month; date = posted (YYYY-MM-DD) */
@@ -74,6 +93,12 @@ var JOBS=[
   tags:['Tools provided','On-call bonus'],d:'Fix electrical, plumbing and air-con problems in a 30-floor condo building and do monthly checks.',req:['Electrical or technical certificate','2 years of experience'],ben:['Tools and uniform','On-call bonus','NSSF']},
  {id:'j122',t:'Farm Worker – Pepper Plantation',co:'Kampot Pepper Farm',v:1,city:'Kampot',area:'Kampot',cat:'agriculture',type:'Seasonal',min:180,max:240,lang:['Khmer'],permit:'no',start:'1m',date:'2026-11-16',
   tags:['Accommodation','Harvest season'],d:'Pick, sort and dry Kampot pepper during the harvest season (Feb–May).',req:['Able to work outdoors'],ben:['Free room on the farm','Meals']},
+ {id:'j123',t:'Hotel Receptionist / Cashier',co:'Royal Palm Boutique Hotel',v:1,city:'Phnom Penh',area:'BKK1',cat:'cashier',type:'Full-time',min:350,max:450,lang:['English','Khmer'],permit:'no',start:'now',date:'2026-11-15',
+  tags:['English','Uniform'],d:'Welcome guests, take payments at the front desk and the café, answer calls and keep the daily cash report.',req:['Good English','Careful with money','Shift work'],ben:['Meals','Service charge share','NSSF']},
+ {id:'j124',t:'Chinese – Khmer Interpreter',co:'Golden Bridge Trading',v:1,city:'Phnom Penh',area:'Chamkar Mon',cat:'translation',type:'Full-time',min:700,max:1000,lang:['Chinese','Khmer'],permit:'help',start:'1m',date:'2026-11-14',
+  tags:['Chinese','Office hours'],d:'Interpret in meetings and on site visits, translate contracts and messages between Chinese managers and Khmer staff.',req:['Fluent Chinese and Khmer','Good written skills'],ben:['Phone allowance','13th month salary']},
+ {id:'j125',t:'Bank Teller',co:'Mekong Commercial Bank',v:1,city:'Battambang',area:'Battambang',cat:'banking',type:'Full-time',min:400,max:520,lang:['Khmer','English'],permit:'no',start:'1m',date:'2026-11-13',
+  tags:['Mon–Fri','Training provided'],d:'Serve customers at the counter: deposits, withdrawals, transfers and account questions.',req:['Degree in finance or business','Accurate with numbers'],ben:['Health insurance','13th month salary','NSSF']},
  {id:'j114',t:'Marketing Intern',co:'PHSAR Media Lab',v:0,city:'Phnom Penh',area:'BKK1',cat:'marketing',type:'Internship',min:150,max:200,lang:['English','Khmer'],permit:'no',start:'1m',date:'2026-11-22',
   tags:['Students welcome','Certificate'],d:'Help create Facebook, TikTok and Telegram posts, take product photos and track results.',req:['Student or recent graduate','Phone camera skills'],ben:['Certificate','Flexible hours for classes']}
 ];
@@ -152,7 +177,7 @@ function saved(id){return savedList().indexOf(id)>=0}
 function toggleSave(id){var l=savedList(),i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);try{localStorage.setItem('phJobsSaved',JSON.stringify(l))}catch(e){}return i<0}
 
 function tiles(){
- [].forEach.call(document.querySelectorAll('.jb-cat'),function(b){
+ [].forEach.call(document.querySelectorAll('.jb-cat[data-c]'),function(b){
   var k=b.dataset.c,n=JOBS.filter(function(j){return j.cat===k&&match(j,true)}).length;
   b.querySelector('small').textContent='('+n+')';
   b.classList.toggle('on',st.cat===k);b.setAttribute('aria-pressed',st.cat===k);
@@ -170,8 +195,31 @@ function render(){
  pages.innerHTML=h;pages.hidden=np<2;
  tiles();
  chips(r.length);
- fitTags();
+ moreTile();
 }
+/* More tile (owner, 2026-12-04): opens the other categories as the centred card; while one of them is open it shows in red */
+var moreBtn=document.querySelector('.jb-more'),mf=$('jbMore');
+function icon(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][3];return ''}
+function moreTile(){
+ var on=MORE_KEYS.indexOf(st.cat)>=0,n=JOBS.filter(function(j){return MORE_KEYS.indexOf(j.cat)>=0&&match(j,true)}).length;
+ moreBtn.classList.toggle('on',on);moreBtn.setAttribute('aria-pressed',on);
+ moreBtn.querySelector('b').textContent=on?CN[st.cat]:'More';
+ moreBtn.querySelector('small').textContent='('+(on?JOBS.filter(function(j){return j.cat===st.cat&&match(j,true)}).length:n)+')';
+ moreBtn.querySelector('svg').innerHTML=on?icon(st.cat):'<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>';
+ moreBtn.style.setProperty('--c',on?CC[st.cat]:'#1b3a9e');
+}
+function mfOpen(on){
+ if(on){mf.hidden=false;document.documentElement.classList.add('fm-open');requestAnimationFrame(function(){mf.classList.add('open')});moreBtn.setAttribute('aria-expanded','true');}
+ else{if(mf.hidden)return;mf.classList.remove('open');document.documentElement.classList.remove('fm-open');moreBtn.setAttribute('aria-expanded','false');
+  setTimeout(function(){if(!mf.classList.contains('open'))mf.hidden=true},260);}
+}
+mf.addEventListener('click',function(e){
+ if(e.target.closest('[data-mf-close]')){mfOpen(false);return;}
+ var b=e.target.closest('.jb-cat[data-c]');if(!b)return;
+ st.cat=st.cat===b.dataset.c?'':b.dataset.c;syncSel('cat',st.cat);mfOpen(false);update();
+ var l=$('jbListH');if(l&&l.getBoundingClientRect().top>innerHeight-160)setTimeout(function(){l.scrollIntoView({behavior:'smooth',block:'start'})},300);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mf.hidden)mfOpen(false);});
 /* the tags stay on ONE line (owner, 2026-12-04) – only the tags that fit whole are shown (all of them are in the job window) */
 function fitTags(){
  [].forEach.call(rows.querySelectorAll('.jb-tags'),function(t){
@@ -217,6 +265,7 @@ $('jbForm').addEventListener('submit',function(e){e.preventDefault();qIn.blur();
  var l=document.getElementById('jbListH');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});});
 document.querySelector('.jb-cats').addEventListener('click',function(e){
  var b=e.target.closest('.jb-cat');if(!b)return;
+ if(b.classList.contains('jb-more')){if(b.classList.contains('on')){st.cat='';syncSel('cat','');update();}else mfOpen(true);return;}
  st.cat=st.cat===b.dataset.c?'':b.dataset.c;syncSel('cat',st.cat);update();
  /* the jobs must be seen to change: bring the list into view if it is below the screen */
  var l=$('jbListH');if(l&&l.getBoundingClientRect().top>innerHeight-160)setTimeout(function(){l.scrollIntoView({behavior:'smooth',block:'start'})},220);
