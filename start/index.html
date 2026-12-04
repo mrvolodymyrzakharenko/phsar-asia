@@ -512,7 +512,7 @@ function apply(cat){
 function go(cat){if(window.PHSwap)PHSwap(function(){apply(cat)});else apply(cat);}
 var cur=new URLSearchParams(location.search).get('cat')||'';
 cats.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
-  if(a.dataset.cat==='jobs')return;   /* Jobs has its own page (/jobs, owner 2026-12-03) – the tile opens it */
+  if(a.dataset.cat==='jobs'||a.dataset.cat==='services')return;   /* Jobs (owner 2026-12-03) and Services (owner 2026-12-04) have their own pages (/jobs, /services) – the tile opens it */
   e.preventDefault();
   if(a===moreA){openMore();return;}
   cur=cur===a.dataset.cat?'':a.dataset.cat;go(cur);});

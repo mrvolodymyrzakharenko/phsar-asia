@@ -1,0 +1,44 @@
+/* PHSAR.ASIA – Services page (/services, js/services.js). Owner, 2026-12-04. Built on the Jobs page blocks (css/jobs.css),
+   only what is different lives here. Base rule: every gap = the gap between the category tiles (--g). */
+
+/* 24 categories = 3 full rows of 8 on PC and tablet (no half rows); one swipeable row on phones (css/jobs.css) */
+.sv-cats{grid-template-columns:repeat(8,minmax(0,1fr))}
+
+/* the open category's own services: one row of chips under the tiles, rounded like the tiles, no red glow (owner rules).
+   On PC/tablet the chips share the width, so every line is complete and as wide as the tile rows */
+.sv-subs{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--g)}
+.sv-subs[hidden]{display:none}
+.sv-sub{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:40px;padding:0 14px;border:0;border-radius:14px;background:#fff;
+  color:var(--blue-d);font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(15,36,112,.10);transition:background .15s,color .15s}
+.sv-sub small{font-size:11.5px;font-weight:600;color:#8A93A6}
+.sv-sub:hover{background:var(--blue-l,#eaf0ff)}
+.sv-sub.on{background:var(--red);color:#fff}.sv-sub.on small{color:#fff}
+
+/* provider logo = the category's icon in its colour */
+.sv-logo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.jw-head .sv-logo svg{width:34px;height:34px}
+
+/* rating stars beside the provider */
+.sv-rate{flex:none;display:inline-flex;align-items:center;gap:3px;color:#33415c;font-size:12.5px;font-weight:700}
+.sv-rate svg{width:15px;height:15px;flex:none}
+.sv-rate .st{fill:#f5b400;stroke:none}
+.sv-rate small{font-size:11.5px;font-weight:600;color:#8A93A6}
+
+/* "Ask for price" is not a number: blue instead of green */
+.jb-pay.q{color:var(--blue)}
+.jb-pay.q b{font-size:15px}
+/* the sub-service tag in the category's colour */
+.sv-card .jb-tags i.c{background:color-mix(in srgb,var(--tc,#0e8a5f) 12%,#fff);color:var(--tc,#0e8a5f)}
+
+/* request box: the red button on the right like the Jobs candidates box */
+.sv-req .jb-lock svg{fill:currentColor;stroke:none}
+
+@media (max-width:720px){
+  .sv-logo svg{width:23px;height:23px}
+  .jw-head .sv-logo svg{width:28px;height:28px}
+  .sv-rate{font-size:11.5px}
+  /* phones: the chips sit in one swipeable row like the tiles above them */
+  .sv-subs{flex-wrap:nowrap;margin:calc(var(--g) - 10px) -20px -12px;padding:10px 20px 12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .sv-subs::-webkit-scrollbar{display:none}
+  .sv-sub{flex:0 0 auto;height:36px;padding:0 12px;border-radius:12px;font-size:12.5px;scroll-snap-align:start}
+}
