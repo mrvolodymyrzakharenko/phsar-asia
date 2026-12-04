@@ -24,8 +24,8 @@ main#app .jb-hero .jb-search{max-width:none;width:100%;box-sizing:border-box;mar
 /* ---------- category tiles (6 per row PC, 4 tablet, 3 phone – always complete rows) ---------- */
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* portal rule (owner, 2026-12-03): no page title – category tiles first, the search box under them, then the jobs */
-/* 14 categories = 2 full rows of 7 on PC and tablet (owner, 2026-12-04: at least one more tile per row, 2 rows: one up, one down) */
-.jb-cats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--g);list-style:none;margin:0;padding:0}
+/* 16 categories = 2 full rows of 8 on PC and tablet (owner, 2026-12-04: more tiles per row, 2 rows: one up, one down) */
+.jb-cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--g);list-style:none;margin:0;padding:0}
 .jb-cat{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 10px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(15,36,112,.10);font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
 .jb-cat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,36,112,.16)}
 .jb-cat svg{width:28px;height:28px;fill:none;stroke:var(--c,#0e8a5f);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}

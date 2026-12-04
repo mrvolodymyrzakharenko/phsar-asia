@@ -20,6 +20,8 @@ var CATS=[
  ['cleaning','Cleaning & Household','#0891b2','<path d="M14 3l-4 9M7 12h8l2 9H5z"/>'],
  ['health','Healthcare','#dc2626','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],
  ['finance','Finance & Accounting','#0f766e','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h0"/>'],
+ ['garment','Garment & Textile','#9333ea','<path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/>'],
+ ['marketing','Marketing & Media','#ea580c','<path d="M3 10v4h3l7 5V5L6 10zM16 9a3 3 0 0 1 0 6M18.5 6.5a7 7 0 0 1 0 11"/>'],
  ['other','Other','#8A93A6','<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>']
 ];
 var CN={};CATS.forEach(function(c){CN[c[0]]=c[1]});
@@ -56,7 +58,11 @@ var JOBS=[
   tags:['Training provided','Day shift'],d:'Help customers at the counter, find medicines on the pharmacist\'s instructions, keep shelves and stock in order.',req:['High school diploma','Careful with names and numbers','Basic English'],ben:['Training by the pharmacist','NSSF','Uniform']},
  {id:'j116',t:'Junior Accountant',co:'Angkor Supply Co.',v:1,city:'Siem Reap',area:'Siem Reap',cat:'finance',type:'Full-time',min:450,max:650,lang:['Khmer','English'],permit:'no',start:'1m',date:'2026-11-22',
   tags:['Mon–Fri','Excel'],d:'Record sales and purchases, prepare invoices, reconcile bank statements and help with monthly tax filing.',req:['Degree in accounting or finance','Excel','Good English'],ben:['Monday–Friday','13th month salary','NSSF']},
- {id:'j114',t:'Marketing Intern',co:'PHSAR Media Lab',v:0,city:'Phnom Penh',area:'BKK1',cat:'other',type:'Internship',min:150,max:200,lang:['English','Khmer'],permit:'no',start:'1m',date:'2026-11-22',
+ {id:'j117',t:'Sewing Machine Operator',co:'Mekong Garment Factory',v:1,city:'Phnom Penh',area:'Por Sen Chey',cat:'garment',type:'Full-time',min:210,max:260,lang:['Khmer'],permit:'no',start:'now',date:'2026-11-21',
+  tags:['Overtime paid','Free transport'],d:'Sew T-shirts and sportswear on an industrial sewing machine in a modern export factory. New workers are trained on the line.',req:['Sewing experience or willing to learn','Good eyesight and patience'],ben:['Overtime paid','Free factory bus','Attendance bonus','NSSF']},
+ {id:'j118',t:'Tuk-tuk / Car Driver for Guesthouse',co:'Green Palm Guesthouse',v:0,city:'Kampot',area:'Kampot',cat:'other',type:'Part-time',min:200,max:300,lang:['Khmer','English'],permit:'no',start:'1m',date:'2026-11-20',
+  tags:['Tips','Flexible hours'],d:'Pick up guests from the bus station, drive them to Kep, Bokor and the pepper farms, and help at the reception when quiet.',req:['Driving licence','Basic English'],ben:['Tips','Meals']},
+ {id:'j114',t:'Marketing Intern',co:'PHSAR Media Lab',v:0,city:'Phnom Penh',area:'BKK1',cat:'marketing',type:'Internship',min:150,max:200,lang:['English','Khmer'],permit:'no',start:'1m',date:'2026-11-22',
   tags:['Students welcome','Certificate'],d:'Help create Facebook, TikTok and Telegram posts, take product photos and track results.',req:['Student or recent graduate','Phone camera skills'],ben:['Certificate','Flexible hours for classes']}
 ];
 var START={now:'Immediately','1m':'Within 1 month','3m':'Within 3 months'};
