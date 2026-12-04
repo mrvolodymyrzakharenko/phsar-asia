@@ -30,6 +30,8 @@ main#app .jb-hero .jb-search{max-width:none;width:100%;box-sizing:border-box;mar
 .jb-cat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,36,112,.16)}
 .jb-cat svg{width:28px;height:28px;fill:none;stroke:var(--c,#0e8a5f);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}
 .jb-cat b{font-size:13px;font-weight:700;color:var(--blue-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* every tile in a row is the same height, even when a name runs to two lines */
+.jb-cats>li{display:flex}.jb-cat{height:100%;justify-content:center}
 @media (max-width:1180px){.jb-cat b{white-space:normal;text-align:center;line-height:1.2;font-size:12.5px}}
 .jb-cat small{font-size:11.5px;font-weight:600;color:#8A93A6}
 .jb-cat.on{background:var(--red)}
