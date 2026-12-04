@@ -198,3 +198,5 @@ html.shw-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.shw-back,.shw-box{transition:none}}
 /* PC & tablet: the search box is one flex row (css/search.css) – input first, type buttons + City/Sort underneath */
 @media (min-width:721px){.sh-search .sh-fbar{order:5;flex:0 0 100%;margin-top:0}}
+/* Close – Back to main page button on top, as on the Jobs / Services pages (owner, 2026-12-04) */
+.sh-hero .ph-cclose{width:max-content;text-decoration:none}
