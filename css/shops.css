@@ -200,3 +200,5 @@ html.shw-lock{overflow:hidden}
 @media (min-width:721px){.sh-search .sh-fbar{order:5;flex:0 0 100%;margin-top:0}}
 /* Close – Back to main page button on top, as on the Jobs / Services pages (owner, 2026-12-04) */
 .sh-hero .ph-cclose{width:max-content;text-decoration:none}
+/* big "Shops & sellers" title removed from view (owner, 2026-12-04) – kept for search engines / screen readers */
+.sh-hero .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
