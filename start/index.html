@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=89">
+<link rel="stylesheet" href="/css/phsar.css?v=90">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -651,7 +651,58 @@ var CONF={
    Nissan:/nissan|navara|x-?trail/,Mitsubishi:/mitsubishi|pajero|triton|outlander/,BYD:/\bbyd\b|atto|seal\b|dolphin/,Porsche:/porsche|cayenne|macan|panamera/,
    Audi:/\baudi\b/,Isuzu:/isuzu|d-?max|mu-?x/,Tesla:/tesla/},
   /* brand page (owner, 2026-12-04, like Khmer24): tapping a brand shows its models as tiles – 2 rows of 10 on PC, the rest behind More */
-  MODELS:{'Toyota':['Prius','Camry','Highlander','Land Cruiser','Prado','RAV4','Alphard','Corolla','Avalon','Sienna','Tacoma','Tundra','Fortuner','Hilux','Vios','Yaris','Venza','4Runner','Sequoia','C-HR','Crown','Innova','Hiace','Raize','Veloz','Corolla Cross','Vellfire','Rush','Avanza','Previa'],'Lexus':['RX','LX','GX','ES','NX','IS','LS','UX','LM','RC','GS','TX','CT','RZ','LC','SC','HS','LBX'],'Ford':['Ranger','Everest','Raptor','Explorer','F-150','Territory','Mustang','Ecosport','Escape','Transit','Edge','Expedition','Bronco','Focus','Fiesta','Fusion','Tourneo','F-250','Maverick'],'Hyundai':['Santa Fe','Tucson','Palisade','Starex','Elantra','Sonata','Creta','Accent','Kona','Stargazer','Grand i10','Staria','H100','Ioniq 5','Venue','Custin','Veloster','Genesis','Azera'],'Honda':['CR-V','Civic','Accord','HR-V','City','Pilot','Odyssey','Fit','Jazz','BR-V','WR-V','Insight','Element','Ridgeline','Passport','Brio','Crosstour','Stepwgn','ZR-V'],'Kia':['Sorento','Sportage','Carnival','Seltos','Morning','Sonet','K5','Rio','Picanto','Ray','Soul','Telluride','Carens','Mohave','K2700','EV6','Optima','Cerato','Stinger'],'Mercedes-Benz':['C-Class','E-Class','S-Class','GLC','GLE','GLS','G-Class','GLA','GLB','CLA','A-Class','V-Class','Maybach','AMG GT','Sprinter','EQS','ML','GL','CLS'],'Land Rover':['Range Rover','Range Rover Sport','Range Rover Velar','Range Rover Evoque','Defender','Discovery','Discovery Sport','LR4'],'BMW':['X5','X3','X7','X6','X1','X4','3 Series','5 Series','7 Series','4 Series','i7','iX','Z4','M4','M5','X2','8 Series','M3','XM'],'Mazda':['CX-5','CX-3','CX-30','CX-8','CX-9','BT-50','Mazda2','Mazda3','Mazda6','MX-5','CX-60','CX-90'],'Nissan':['Navara','X-Trail','Patrol','Kicks','Almera','Terra','Murano','Pathfinder','Juke','Teana','Sylphy','Urvan','Frontier','GT-R','Leaf','Rogue','Armada','Qashqai','Note'],'Mitsubishi':['Pajero','Pajero Sport','Triton','Outlander','Xpander','ASX','Eclipse Cross','Mirage','Attrage','L300','Montero','Xforce'],'Isuzu':['D-Max','MU-X','NPR','NQR','FRR','FVR','Elf','Trooper'],'BYD':['Atto 3','Seal','Dolphin','Sealion 6','Sealion 7','Han','Tang','Song Plus','Yuan Plus','M6','Shark','Atto 2'],'Porsche':['Cayenne','Macan','Panamera','911','Taycan','Boxster','Cayman','718'],'Audi':['Q5','Q7','Q8','A4','A6','A8','Q3','e-tron','A5','RS Q8','A3','Q2'],'Rolls-Royce':['Cullinan','Ghost','Phantom','Wraith','Dawn','Spectre','Silver Shadow','Silver Spur']},
+  /* Cars (owner, 2026-12-04): only 2 rows of brands (19 best sellers + More), no type row; tapping a brand shows the brand tile
+     first, then that brand's body types (Sedan, Hatchback, SUV…) – each with its own vehicle icon, filled like the reference */
+  BODY:true,
+  MODELS:{Toyota:['SUV','Sedan','Pickup','Hatchback','MPV','Van','Crossover','Hybrid','Coupe'],
+   Lexus:['SUV','Sedan','Crossover','MPV','Coupe','Hybrid','Electric','Convertible','Hatchback'],
+   Ford:['Pickup','SUV','Sedan','Hatchback','Van','Coupe','Crossover','Convertible','Truck'],
+   Hyundai:['SUV','Sedan','Van','MPV','Hatchback','Crossover','Pickup','Electric','Truck'],
+   Honda:['SUV','Sedan','Hatchback','MPV','Crossover','Pickup','Hybrid','Coupe','Wagon'],
+   Kia:['SUV','Sedan','MPV','Hatchback','Crossover','Van','Truck','Electric','Coupe'],
+   'Mercedes-Benz':['SUV','Sedan','Coupe','Van','Convertible','Hatchback','Wagon','Electric','Truck'],
+   'Land Rover':['SUV','Crossover','Wagon','Coupe','Convertible','Pickup','Van','Hybrid','Electric'],
+   BMW:['SUV','Sedan','Coupe','Convertible','Crossover','Hatchback','Wagon','Electric','Hybrid'],
+   Mazda:['SUV','Sedan','Hatchback','Pickup','Crossover','Convertible','MPV','Wagon','Hybrid'],
+   Nissan:['Pickup','SUV','Sedan','Hatchback','Crossover','Van','MPV','Coupe','Electric'],
+   Mitsubishi:['Pickup','SUV','MPV','Sedan','Hatchback','Crossover','Van','Truck','Hybrid'],
+   Isuzu:['Pickup','Truck','SUV','Van','Crossover','MPV','Sedan','Wagon','Hatchback'],
+   BYD:['Electric','SUV','Sedan','Hatchback','Crossover','MPV','Pickup','Hybrid','Van'],
+   Porsche:['SUV','Coupe','Sedan','Convertible','Electric','Crossover','Wagon','Hybrid','Hatchback'],
+   Audi:['SUV','Sedan','Hatchback','Coupe','Convertible','Wagon','Crossover','Electric','Hybrid'],
+   Tesla:['Electric','Sedan','SUV','Crossover','Pickup','Coupe','Convertible','Hatchback','Truck'],
+   'Rolls-Royce':['Sedan','SUV','Coupe','Convertible','Electric','Wagon','Crossover','Hatchback','Hybrid'],
+   Suzuki:['Hatchback','SUV','MPV','Sedan','Crossover','Pickup','Van','Wagon','Truck']},
+  /* which listings belong to a body type (one listing can be in more, e.g. SUV + Hybrid) */
+  MRX:{SUV:/\bsuv\b|land ?cruiser|prado|highlander|rav ?4|fortuner|4runner|sequoia|\brush\b|\brx ?\d|\blx ?\d|\bgx ?\d|\bnx ?\d|\btx ?\d|everest|explorer|expedition|bronco|santa ?fe|tucson|palisade|creta|sorento|sportage|seltos|telluride|mohave|\bgl[besc]\b|g-?class|range ?rover|defender|discovery|\bx[1-7]\b|\bxm\b|cx-?[589]0?\b|patrol|x-?trail|terra|murano|pathfinder|pajero|outlander|montero|mu-?x|cayenne|macan|\bq[578]\b|cullinan|model x|model y|cr-?v|pilot|passport|jimny|vitara|tang\b|sealion|song plus/,
+   Sedan:/sedan|camry|corolla(?! cross)|avalon|vios|crown|\bes ?\d|\bis ?\d|\bls ?\d|\bgs ?\d|elantra|sonata|accent|azera|civic|accord|\bcity\b|\bk5\b|optima|cerato|stinger|[ces]-class|\bcls\b|[3578] series|mazda ?[36]|almera|sylphy|teana|attrage|\ba[468]\b|panamera|model [3s]\b|ghost|phantom|silver s|\bseal\b|\bhan\b|ciaz/,
+   Pickup:/pick ?-?up|hilux|tacoma|tundra|ranger|raptor|f-?150|f-?250|maverick|navara|frontier|triton|d-?max|bt-?50|ridgeline|\bshark\b|cybertruck/,
+   Hatchback:/hatch|prius|yaris|\bfit\b|jazz|brio|morning|picanto|\brio\b|mazda ?2|grand i10|mirage|swift|dolphin|\ba3\b|\bcooper\b|\bnote\b|\bct ?\d|fiesta|focus/,
+   MPV:/\bmpv\b|alphard|vellfire|sienna|innova|veloz|avanza|previa|odyssey|stepwgn|carnival|carens|stargazer|xpander|\blm ?\d|v-class|br-?v|staria|ertiga|\bm6\b|\bray\b/,
+   Van:/\bvan\b|hiace|starex|transit|tourneo|sprinter|urvan|l300|h100|k2700|apv/,
+   Crossover:/crossover|c-?hr|corolla cross|kona|venue|sonet|\bux ?\d|juke|kicks|qashqai|asx|eclipse cross|xforce|atto|yuan|cx-?30|cx-?3\b|\bgla\b|\bq2\b|\bq3\b|hr-?v|wr-?v|zr-?v|raize|evoque|velar|\blbx\b/,
+   Coupe:/coupe|mustang|gt-?r|\brc ?\d|\blc ?\d|\b911\b|cayman|amg gt|\bm4\b|\b4 series|\b8 series|wraith|\bz4\b|\b86\b|supra|\ba5\b|\brc\b/,
+   Convertible:/convertible|cabrio|roadster|spyder|spider|boxster|mx-?5|\bdawn\b|\bsc ?4/,
+   Wagon:/wagon|estate|touring|avant|outback|\bhs ?\d/,
+   Truck:/truck|lorry|\bnpr\b|\bnqr\b|\bfrr\b|\bfvr\b|\belf\b|canter|dump|tipper|\bsemi\b/,
+   Hybrid:/hybrid|\bhev\b|phev|prius/,
+   Electric:/electric|\bev\b|\bevs?\b|bz4x|ioniq|\bev[69]\b|model [3sxy]|tesla|atto|\bseal|dolphin|byd|taycan|e-?tron|\beq[abces]|\bix\b|\bi[47]\b|spectre|\brz ?\d|leaf|zeekr|vinfast/},
+  /* filled vehicle icons (owner, 2026-12-04: "each type with its matching icon", like the reference strip) – viewBox 0 -1 48 24 */
+  MI:(function(){var W='<circle cx="11" cy="18" r="3.7"/><circle cx="36.5" cy="18" r="3.7"/>';return{
+   Sedan:'<path d="M2 17v-3.5c0-1 .7-1.7 1.7-1.9L10 10.5 16 6h14l7 4.8 6.5 1.2c1.5.3 2.5 1.4 2.5 2.8V17z"/>'+W,
+   Hatchback:'<path d="M3 17v-4.5c0-1 .7-1.8 1.7-2L10 9.5 15.5 5h17l3 6 7 1.2c1.3.3 2 1.3 2 2.6V17z"/>'+W,
+   SUV:'<path d="M2 17V9.5c0-.8.5-1.5 1.2-1.8L7 6l3-3.5h19l6 5.5 8.5 1.6c1.3.2 2.5 1.3 2.5 2.5V17z"/>'+W,
+   Crossover:'<path d="M2 17v-5c0-1 .6-1.7 1.5-2L9 8.5 14 4h16l6 5.5 7 1.3c1.3.3 2.5 1.3 2.5 2.5V17z"/>'+W,
+   Pickup:'<path d="M2 17v-5.5h20V4.5h11l5 6.5 6 1c1.2.2 2 1.2 2 2.4V17z"/>'+W,
+   MPV:'<path d="M2 17V8.5L8 3h22l9 6.5 5 1c1.2.3 2 1.3 2 2.5V17z"/>'+W,
+   Van:'<path d="M2 17V3.5C2 2.7 2.7 2 3.5 2H31l7 7.5 6 1.2c1.2.3 2 1.3 2 2.5V17z"/>'+W,
+   Coupe:'<path d="M2 17v-3c0-1 .7-1.7 1.6-1.9L12 10l7-4.5h10l8 5 7 1.4c1.2.3 2 1.3 2 2.5V17z"/>'+W,
+   Convertible:'<path d="M2 17v-4.5h17.5l3.5-5 1.6.8-2.6 4.2H43c1.7 0 3 1.3 3 3V17z"/>'+W,
+   Wagon:'<path d="M2 17v-5c0-1 .7-1.7 1.6-1.9L8 9l5-5h23l4.5 6.5 4 .8c1.2.3 2 1.3 2 2.5V17z"/>'+W,
+   Truck:'<path d="M2 16.5V2.5h27v14zM30.5 16.5V7h8l6.5 6.5v3z"/><circle cx="10" cy="18" r="3.7"/><circle cx="37.5" cy="18" r="3.7"/>',
+   Hybrid:'<path d="M13 21.5c0-10.5 8.5-18 21-18.5-.5 11.5-8.5 18-21 18.5zM13 21.5l9-9" />',
+   Electric:'<path d="M28 0L15 13h8.5L19 23l14-14h-8.5L29 0z"/>'};})(),
+
   SRX:{}},
  /* Motorbikes (owner, 2026-12-03): same rule as Cars/Phones – tapping Motorbikes swaps the category row for brand logo tiles
     (2 full rows on PC: All + 18 brands + Other, no More tile, no red category tile), types underneath like Khmer24's Motorcycles. */
@@ -925,7 +976,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!==cat)return;var t=txt(c);
     for(var i=0;i<C.TRX.length;i++)if(C.TRX[i][1].test(t)){c.dataset.ptype=C.TRX[i][0];break;}
     var b='Other';for(var k in C.BRX)if(C.BRX[k].test(t)){b=k;break;}c.dataset.brand=b;c.dataset.t=t;
-    var md='';if(C.MODELS&&C.MODELS[b])C.MODELS[b].forEach(function(m){if(m.length>md.length&&mrx(m).test(t))md=m;});c.dataset.model=md;});
+    var md='';if(C.MODELS&&C.MODELS[b]&&!C.MRX)C.MODELS[b].forEach(function(m){if(m.length>md.length&&mrx(m).test(t))md=m;});c.dataset.model=md;});
   if(C.EXTRA)propData();
   var box=document.createElement('div');box.className='ph-sub'+(C.logos?' ps-logos':'');box.dataset.cat=cat;box.setAttribute('aria-label',C.label);
   var TYPESH=C.TYPES.map(function(x){return '<button type="button" class="ps-t" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('');
@@ -954,6 +1005,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
       (x[2]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+x[2]+'</svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>')+
       '<span>'+x[1]+'</span></button>';}).join('');
     var t=ttype(st.t),bl=t&&t[3]||[];bb.hidden=!bl.length;
+    if(C.BODY){brow.hidden=true;brow.innerHTML='';}   /* Cars (owner, 2026-12-04): no type row, only the 2 brand rows */
     var MORE='<button type="button" class="ps-l ps-more" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/></svg><span>More</span></button>';
     function ovf(h,on){return on?h.replace('class="ps-l','class="ps-l ps-ovf'):h;}
     /* how many of n tiles fit when `fixed` tiles come first: full rows of 10 only (owner rule: no half rows); more than fits → the last place is More */
@@ -961,14 +1013,15 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     var ML=C.MODELS&&st.b&&C.MODELS[st.b];
     if(ML&&bl.length){   /* brand page (owner, 2026-12-04): the chosen brand with × (back to the brands), All <brand>, its models, More */
       var bt=bl.filter(function(x){return x[0]===st.b;})[0]||((ttype('all')||[])[3]||[]).filter(function(x){return x[0]===st.b;})[0]||[st.b,''];
-      var k=fitN(ML.length,2);
+      var k=fitN(ML.length,C.BODY?1:2);
       bb.innerHTML='<button type="button" class="ps-l ps-bk on" data-bk="1" aria-label="Back to all brands"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
         (bt[1]?'<img src="/img/brands/'+bt[1]+'.webp?v=2" alt="" width="56" height="36" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg>')+'<span>'+st.b+'</span></button>'+
-        '<button type="button" class="ps-l" data-m=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>All '+st.b+'</span></button>'+
-        ML.map(function(m,i){return ovf('<button type="button" class="ps-l ps-ml" data-m="'+m+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+m+'</span></button>',i>=k);}).join('')+(k<ML.length?MORE:'');}
+        (C.BODY?'':'<button type="button" class="ps-l" data-m=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>All '+st.b+'</span></button>')+
+        ML.map(function(m,i){return ovf('<button type="button" class="ps-l ps-ml" data-m="'+m+'">'+(C.MI&&C.MI[m]?'<svg class="ps-bi" viewBox="0 -1 48 24" aria-hidden="true">'+C.MI[m]+'</svg>':'<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg>')+'<span>'+m+'</span></button>',i>=k);}).join('')+(k<ML.length?MORE:'');}
     else if(bl.length){   /* All brands + brands (+ Other) */
       if(bl.length+1<=19)bb.innerHTML='<button type="button" class="ps-l" data-b=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>'+(t[4]||'All brands')+'</span></button>'+
         bl.map(function(x){return tile(x[0],x[1],x[2]);}).join('')+tile('Other','');
+      else if(C.BODY)bb.innerHTML=bl.concat([['Other','']]).map(function(x,i){return ovf(tile(x[0],x[1],x[2]),i>=19);}).join('')+MORE;   /* Cars: 19 best sellers + More */
       else{   /* owner, 2026-12-04: 2 full rows – All brands + the 18 best sellers + More; More holds the rest and Other */
         bb.innerHTML='<button type="button" class="ps-l" data-b=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>'+(t[4]||'All brands')+'</span></button>'+
           bl.concat([['Other','']]).map(function(x,i){return ovf(tile(x[0],x[1],x[2]),i>=18);}).join('')+MORE;}}
@@ -1033,7 +1086,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
       if(on){if(st.t!=='all'&&c.dataset.ptype!==st.t)hide=true;
         if(C.EXTRA)hide=hide||!extOk(c,st.x);
         if(st.b&&C.ACC&&C.ACC.indexOf(st.b)>=0)hide=hide||c.dataset.ptype!=='accessories'||!C.SRX[st.b].test(c.dataset.t||'');
-        else if(st.b){if(C.SECOND[st.t])hide=hide||(st.b==='Other'?C.SECOND[st.t].some(function(k){return C.SRX[k]&&C.SRX[k].test(c.dataset.t||'');}):!(C.SRX[st.b]&&C.SRX[st.b].test(c.dataset.t||'')));else hide=hide||c.dataset.brand!==st.b||!!st.m&&c.dataset.model!==st.m;}}
+        else if(st.b){if(C.SECOND[st.t])hide=hide||(st.b==='Other'?C.SECOND[st.t].some(function(k){return C.SRX[k]&&C.SRX[k].test(c.dataset.t||'');}):!(C.SRX[st.b]&&C.SRX[st.b].test(c.dataset.t||'')));else hide=hide||c.dataset.brand!==st.b||!!st.m&&(C.MRX?!(C.MRX[st.m]&&C.MRX[st.m].test(c.dataset.t||'')):c.dataset.model!==st.m);}}
       c.classList.toggle('ph-shide',hide);});
     if(!on)return;
     document.querySelectorAll('.ph-cards').forEach(function(row){var n=0;
