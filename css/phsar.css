@@ -588,3 +588,25 @@ main#app .ph-hero.ph-catsel .ph-cclose:active{transform:scale(.96)}
 .ph-sub[data-cat] .ps-l>svg.ps-bi{width:52px;height:26px;fill:var(--red);stroke:#fff;stroke-width:1.3;stroke-linejoin:round;margin:2px 0}
 .ph-sub[data-cat] .ps-l>svg.ps-bi path[d^="M13 21.5"]{stroke:#fff}
 @media (max-width:560px){.ph-sub[data-cat] .ps-l>svg.ps-bi{width:42px;height:21px}}
+/* More brands card with many brands (Cars, owner 2026-12-04): wide card, small logo tiles, 12 per row on PC */
+.ps-mb.mc-many .pk-box{width:min(1180px,96vw);max-height:92vh}
+.ps-mb.mc-many .mc-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.ps-mb.mc-many .mc-t{padding:7px 3px 6px;border-radius:12px;gap:1px}
+.ps-mb.mc-many .mc-t img{width:54px;height:32px;margin-bottom:2px}
+.ps-mb.mc-many .mc-t b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (max-width:1100px){.ps-mb.mc-many .mc-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:700px){.ps-mb.mc-many .mc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Cars filter card under the brand tiles (owner, 2026-12-04): the same search card as on Jobs, as wide as the tile rows */
+.ph-sub .ps-cf{display:none}
+.ph-hero.ph-cars .ph-sub[data-cat="cars"] .ps-cf{display:block;margin:6px 20px 14px}
+@media (min-width:821px){.ph-hero.ph-cars .ph-sub[data-cat="cars"] .ps-cf{margin:0 0 0}}
+.ph-sub .ps-cf .hs-in{flex:1 1 0;min-width:0}
+.ph-sub .ps-cf button{white-space:nowrap}
+@media (max-width:720px){.ph-sub .ps-cf .hs-f,.ph-sub .ps-cf .hs-go{flex:1 1 0}}
+.ph-hero.ph-cars .ph-sub[data-cat="cars"] .ps-cf{width:auto;box-sizing:border-box}
+@media (min-width:721px){
+  .ph-sub .ps-cf{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}
+  .ph-sub .ps-cf .hs-top,.ph-sub .ps-cf .hs-bot{display:contents!important}
+  .ph-sub .ps-cf .hs-f{order:1;flex:none}.ph-sub .ps-cf .hs-in{order:2;flex:1 1 0}.ph-sub .ps-cf .hs-go{order:3;flex:none}
+  .ph-sub .ps-cf .hs-chips{order:4;flex:0 0 100%}
+}
