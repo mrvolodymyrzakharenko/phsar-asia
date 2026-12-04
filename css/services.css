@@ -14,6 +14,14 @@
 .sv-sub:hover{background:var(--blue-l,#eaf0ff)}
 .sv-sub.on{background:var(--red);color:#fff}.sv-sub.on small{color:#fff}
 
+/* two services in one row (owner, 2026-12-04: "két list egy sorban") on PC and tablet; an odd last one spans the whole
+   row, so the list never ends in a half row. Phones keep one per row. */
+.sv-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.sv-rows>.jb-card:last-child:nth-child(odd){grid-column:1/-1}
+.sv-rows .jb-card{align-items:stretch}
+.sv-rows .jb-logo{align-self:start}
+.sv-rows .jb-top{flex-direction:column;align-items:flex-start;gap:2px}
+
 /* provider logo = the category's icon in its colour */
 .sv-logo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .jw-head .sv-logo svg{width:34px;height:34px}
@@ -34,6 +42,7 @@
 .sv-req .jb-lock svg{fill:currentColor;stroke:none}
 
 @media (max-width:720px){
+  .sv-rows{grid-template-columns:1fr}
   .sv-logo svg{width:23px;height:23px}
   .jw-head .sv-logo svg{width:28px;height:28px}
   .sv-rate{font-size:11.5px}
