@@ -41,7 +41,7 @@ var CATS=[   /* 37 job categories (the 36 of Khmer24 + ours). Most popular first
  ['project','Project Management','#2563eb','<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/>'],
  ['quality','Quality Control','#15803d','<circle cx="12" cy="10" r="6"/><path d="M9.5 10l2 2 3.5-3.5M8.5 15l-1.5 6 5-2.5 5 2.5-1.5-6"/>'],
  ['resort','Resort / Casino','#c026d3','<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/>'],
- ['telecom','Telecommunication','#0284c7','<path d="M12 20v-8M8.5 8.5a5 5 0 0 1 7 0M6 6a8.5 8.5 0 0 1 12 0M10.8 10.8a1.7 1.7 0 0 1 2.4 0"/>'],
+ ['telecom','Telecom','#0284c7','<path d="M12 20v-8M8.5 8.5a5 5 0 0 1 7 0M6 6a8.5 8.5 0 0 1 12 0M10.8 10.8a1.7 1.7 0 0 1 2.4 0"/>'],
  ['translation','Translation / Interpreting','#65a30d','<path d="M4 5h8M8 3v2M6 5c0 4 2 7 5 8M10 5c0 3-2 6-6 8M13 21l4-10 4 10M14.5 17.5h5"/>'],
  ['travel','Travel Agent / Tickets','#0d9488','<path d="M21 4 3 11l7 2 2 7z"/><path d="M10 13 21 4"/>'],
  ['other','Other','#8A93A6','<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>']
