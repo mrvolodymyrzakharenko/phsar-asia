@@ -177,3 +177,13 @@ html.pop-on{overflow:hidden}
 @media (max-width:900px){.pop-img{top:14px;bottom:30px;left:14px;right:14px;width:calc(100% - 28px);height:calc(100% - 44px)}}
 @media (max-width:440px){.pop-bar .pop-mapbtn,.pop-bar .pop-tgo{padding:0 11px}.pop-bar .pop-contact{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.pop-img.fade,.pop-blur.fade,.pop-gal.mapon .pop-map{animation:none}}
+/* owner, 2026-12-04: the opened listing gets the Map View window's frame (css/map.css .ph-mapov / .mov-panel) – the inside stays as it is,
+   only the box changes: almost full screen with the same 1.6vh/1.6vw margin, square corners, same backdrop and quick fade,
+   X in the same top-right spot as on the map window (share column right under it). Phones keep their full-screen sheet. */
+@media (min-width:901px){
+ .pop{padding:1.6vh 1.6vw;align-items:stretch;justify-content:stretch}
+ .pop-back{background:rgba(15,23,42,.55);transition:opacity .15s ease}
+ .pop-box{flex:1;width:auto;height:auto;border-radius:0;box-shadow:0 20px 60px rgba(15,23,42,.35);transform:none;transition:opacity .15s ease}
+ .pop-close{top:16px;right:18px}
+ .pop-tools{top:86px;right:18px}
+}
