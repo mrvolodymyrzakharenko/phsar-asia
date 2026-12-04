@@ -121,7 +121,7 @@ function card(j,small){
    '<span class="jb-meta"><span>'+IC.pin+(j.area&&j.area!==j.city&&!small?'<span class="ar">'+esc(j.area)+', </span>':'')+esc(j.city)+'</span><span>'+IC.clock+esc(j.type)+'</span>'+(small?'':'<span class="jb-date">'+IC.cal+day(j.date).replace(/ (\d{4})$/,'<span class="yr"> $1</span>')+'</span>')+'</span>'+
    (small?'':'<span class="jb-tags"><i class="ex">Example only</i><i class="c">'+esc(CN[j.cat])+'</i>'+j.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+(j.permit==='help'?'<i>Work permit help</i>':'')+'</span>')+
   '</span>'+
-  (small?'':'<span class="jb-end"><button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button><span class="jb-go">View details</span></span>')+
+  (small?'':'<span class="jb-end"><span class="jb-pay jb-pay2"><b>'+esc(sal)+'</b><small>/ month</small></span><button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button><span class="jb-go">View details</span></span>')+
  '</a>';
 }
 /* saved jobs, per browser */
