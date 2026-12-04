@@ -148,7 +148,19 @@ function render(){
  pages.innerHTML=h;pages.hidden=np<2;
  tiles();
  chips(r.length);
+ fitTags();
 }
+/* phones (owner, 2026-12-04): the tags stay on ONE line – only the tags that fit whole are shown (all of them are in the job window) */
+function fitTags(){
+ [].forEach.call(rows.querySelectorAll('.jb-tags'),function(t){
+  var i=t.children,k;for(k=0;k<i.length;k++)i[k].hidden=false;
+  if(!matchMedia('(max-width:720px)').matches)return;
+  var r=t.getBoundingClientRect().right;
+  for(k=1;k<i.length;k++)if(i[k].getBoundingClientRect().right>r+0.5){for(;k<i.length;k++)i[k].hidden=true;}
+ });
+}
+var fitT=0;addEventListener('resize',function(){clearTimeout(fitT);fitT=setTimeout(fitTags,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTags);
 /* active filters = red chips under the search row (× removes one), count on the Filters button, live count in the box */
 var ACT=[];
 function chips(n){
