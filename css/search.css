@@ -11,7 +11,7 @@ html.sp-open{overflow:hidden}
   box-shadow:0 30px 80px rgba(15,23,42,.22),0 4px 14px rgba(15,23,42,.08);
   opacity:0;transform:translateY(-10px) scale(.98);transform-origin:50% 0;transition:opacity .25s ease,transform .3s cubic-bezier(.22,.61,.36,1)}
 .sp.open .sp-back{opacity:1}.sp.open .sp-box{opacity:1;transform:none}
-html.sp-open .bnav .bs{background:var(--red)}
+html.sp-open .bnav .bs{background:var(--red);color:#fff}
 
 /* close bar on top, like the menu's "Close menu" (owner, 17:46) */
 .sp-close{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 20px);margin:10px 10px 0;padding:10px 12px;border:0;border-radius:12px;
