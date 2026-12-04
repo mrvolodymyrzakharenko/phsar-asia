@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/css/reveal.css?v=10">
 <script>/* no flash before the fade-in starts (js/reveal.js removes this) */document.documentElement.classList.add('rv-wait');setTimeout(function(){document.documentElement.classList.remove('rv-wait')},1500)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/jobs.css?v=6">
+<link rel="stylesheet" href="/css/jobs.css?v=7">
 </head>
 <body>
 <header class="hdr">
@@ -86,6 +86,8 @@
       <li><button type="button" class="jb-cat" data-c="beauty" aria-pressed="false" style="--c:#d63384"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg><b>Beauty &amp; Spa</b><small>(0)</small></button></li>
       <li><button type="button" class="jb-cat" data-c="security" aria-pressed="false" style="--c:#334155"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Security</b><small>(0)</small></button></li>
       <li><button type="button" class="jb-cat" data-c="cleaning" aria-pressed="false" style="--c:#0891b2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l-4 9M7 12h8l2 9H5z"/></svg><b>Cleaning &amp; Household</b><small>(0)</small></button></li>
+      <li><button type="button" class="jb-cat" data-c="health" aria-pressed="false" style="--c:#dc2626"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><b>Healthcare</b><small>(0)</small></button></li>
+      <li><button type="button" class="jb-cat" data-c="finance" aria-pressed="false" style="--c:#0f766e"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h0"/></svg><b>Finance &amp; Accounting</b><small>(0)</small></button></li>
       <li><button type="button" class="jb-cat" data-c="other" aria-pressed="false" style="--c:#8A93A6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><b>Other</b><small>(0)</small></button></li>
     </ul>
     <form class="hs jb-search" id="jbForm" role="search" data-rv>
@@ -104,7 +106,7 @@
     <div class="more-panel fm-body">
       <div class="mp-grid">
         <label>City<select id="jbCity" aria-label="City"><option value="">All Cambodia</option><option>Phnom Penh</option><option>Siem Reap</option><option>Sihanoukville</option><option>Battambang</option><option>Kampot</option></select></label>
-        <label>Job category<select id="jbCat" aria-label="Job category"><option value="">Any category</option><option value="hospitality">Hospitality</option><option value="sales">Sales &amp; Retail</option><option value="delivery">Delivery &amp; Driving</option><option value="office">Office &amp; Admin</option><option value="it">IT &amp; Tech</option><option value="construction">Construction</option><option value="factory">Factory &amp; Warehouse</option><option value="teaching">Teaching</option><option value="beauty">Beauty &amp; Spa</option><option value="security">Security</option><option value="cleaning">Cleaning &amp; Household</option><option value="other">Other</option></select></label>
+        <label>Job category<select id="jbCat" aria-label="Job category"><option value="">Any category</option><option value="hospitality">Hospitality</option><option value="sales">Sales &amp; Retail</option><option value="delivery">Delivery &amp; Driving</option><option value="office">Office &amp; Admin</option><option value="it">IT &amp; Tech</option><option value="construction">Construction</option><option value="factory">Factory &amp; Warehouse</option><option value="teaching">Teaching</option><option value="beauty">Beauty &amp; Spa</option><option value="security">Security</option><option value="cleaning">Cleaning &amp; Household</option><option value="health">Healthcare</option><option value="finance">Finance &amp; Accounting</option><option value="other">Other</option></select></label>
         <label>Job type<select id="jbType" aria-label="Job type"><option value="">Any type</option><option>Full-time</option><option>Part-time</option><option>Seasonal</option><option>Internship</option></select></label>
         <label>Monthly salary<select id="jbSal" aria-label="Monthly salary"><option value="">Any salary</option><option value="200">$200 or more</option><option value="300">$300 or more</option><option value="500">$500 or more</option><option value="800">$800 or more</option><option value="1200">$1,200 or more</option></select></label>
         <label>Language<select id="jbLang" aria-label="Language"><option value="">Any language</option><option>English</option><option>Khmer</option><option>Chinese</option></select></label>
@@ -226,6 +228,6 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 (function(){var h=document.querySelector('.hdr'),r=h&&h.querySelector('.hdr-r');if(!r)return;
 function f(){var x=[].filter.call(r.children,function(e){return e.offsetParent})[0];if(x)h.style.setProperty('--hfade',Math.round(x.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px');}
 f();addEventListener('resize',f);addEventListener('load',f);})();</script>
-<script src="/js/jobs.js?v=5"></script>
+<script src="/js/jobs.js?v=7"></script>
 </body>
 </html>

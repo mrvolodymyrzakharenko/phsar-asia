@@ -18,6 +18,8 @@ var CATS=[
  ['beauty','Beauty & Spa','#d63384','<path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/>'],
  ['security','Security','#334155','<path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],
  ['cleaning','Cleaning & Household','#0891b2','<path d="M14 3l-4 9M7 12h8l2 9H5z"/>'],
+ ['health','Healthcare','#dc2626','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],
+ ['finance','Finance & Accounting','#0f766e','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h0"/>'],
  ['other','Other','#8A93A6','<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>']
 ];
 var CN={};CATS.forEach(function(c){CN[c[0]]=c[1]});
@@ -50,6 +52,10 @@ var JOBS=[
   tags:['Morning shift','No experience'],d:'Clean apartments, change bed linen and keep hallways tidy. Morning shift 7:00–12:00.',req:['Careful and honest'],ben:['Lunch','Annual bonus']},
  {id:'j113',t:'Tour Guide (English / Chinese)',co:'Temple Trails Tours',v:0,city:'Siem Reap',area:'Siem Reap',cat:'hospitality',type:'Seasonal',min:400,max:700,lang:['English','Chinese'],permit:'help',start:'1m',date:'2026-11-23',
   tags:['Tips','High season'],d:'Lead small groups through Angkor Wat and the temples during the high season (Dec–Apr).',req:['Licensed guide or willing to get licensed','Fluent English or Chinese'],ben:['Tips','Transport provided']},
+ {id:'j115',t:'Pharmacy Assistant',co:'Healthy Life Pharmacy',v:1,city:'Phnom Penh',area:'Chamkar Mon',cat:'health',type:'Full-time',min:280,max:380,lang:['Khmer','English'],permit:'no',start:'1m',date:'2026-11-23',
+  tags:['Training provided','Day shift'],d:'Help customers at the counter, find medicines on the pharmacist\'s instructions, keep shelves and stock in order.',req:['High school diploma','Careful with names and numbers','Basic English'],ben:['Training by the pharmacist','NSSF','Uniform']},
+ {id:'j116',t:'Junior Accountant',co:'Angkor Supply Co.',v:1,city:'Siem Reap',area:'Siem Reap',cat:'finance',type:'Full-time',min:450,max:650,lang:['Khmer','English'],permit:'no',start:'1m',date:'2026-11-22',
+  tags:['Mon–Fri','Excel'],d:'Record sales and purchases, prepare invoices, reconcile bank statements and help with monthly tax filing.',req:['Degree in accounting or finance','Excel','Good English'],ben:['Monday–Friday','13th month salary','NSSF']},
  {id:'j114',t:'Marketing Intern',co:'PHSAR Media Lab',v:0,city:'Phnom Penh',area:'BKK1',cat:'other',type:'Internship',min:150,max:200,lang:['English','Khmer'],permit:'no',start:'1m',date:'2026-11-22',
   tags:['Students welcome','Certificate'],d:'Help create Facebook, TikTok and Telegram posts, take product photos and track results.',req:['Student or recent graduate','Phone camera skills'],ben:['Certificate','Flexible hours for classes']}
 ];
