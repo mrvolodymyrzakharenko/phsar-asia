@@ -54,18 +54,24 @@ main#app .jb-hero .jb-search{max-width:none;width:100%;box-sizing:border-box;mar
 .jb-card{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:14px 16px;background:#fff;border-radius:24px;color:inherit;text-decoration:none;box-shadow:0 10px 30px -6px rgba(15,23,42,.12),0 4px 10px -4px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}
 .jb-card:hover{transform:translateY(-2px);box-shadow:0 16px 38px -6px rgba(15,23,42,.18),0 4px 10px -4px rgba(15,23,42,.08)}
 .jb-logo{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--lb,#e8edfb);color:var(--lc,#1b3a9e);font-size:24px;font-weight:800}
-.jb-mid{display:flex;flex-direction:column;gap:5px;min-width:0}
-.jb-t{margin:0;font-size:17px;font-weight:800;color:#0b1d51;line-height:1.25}
-.jb-co{display:flex;align-items:center;gap:6px;min-width:0;color:#4a5878;font-size:13.5px;font-weight:600}
+.jb-mid{display:flex;flex-direction:column;gap:4px;min-width:0}
+/* line 1: title (left) + salary (right) */
+.jb-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;min-width:0}
+.jb-t{margin:0;min-width:0;font-size:17px;font-weight:800;color:#0b1d51;line-height:1.25}
+.jb-pay{flex:none;display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;color:#0e8a5f}
+.jb-pay b{font-size:17px;font-weight:800}
+.jb-pay small{font-size:12px;font-weight:600;color:#5b8f78}
+/* line 2: company + Verified */
+.jb-co{display:flex;align-items:center;gap:6px;min-width:0;color:#33415c;font-size:14px;font-weight:600}
 .jb-co>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .jb-vb{flex:none;display:inline-flex;align-items:center;gap:3px;color:#1d6fe8;font-size:11px;font-weight:800}
 .jb-vb svg{width:16px;height:16px;flex:none}
 .jb-vb .r,.jw-ver .r{fill:#1d6fe8;stroke:none}.jb-vb .k,.jw-ver .k{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.jb-meta{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;color:#4a5878;font-size:13px}
+/* line 3: place · type · posted */
+.jb-meta{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;color:#6b7690;font-size:13px}
 .jb-meta>span{display:inline-flex;align-items:center;gap:4px}
 .jb-meta svg,.jw-sub svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#8A93A6}
-.jb-meta .jb-pay{color:#0e8a5f;font-weight:800}
-.jb-meta .jb-pay svg{color:#0e8a5f}
+.jb-tags{margin-top:2px}
 .jb-tags{display:flex;gap:5px;flex-wrap:wrap}
 .jb-tags i{font-style:normal;padding:3px 9px;border-radius:99px;background:#F1F3F8;color:#33415c;font-size:11.5px;font-weight:600}
 .jb-tags i.ex{background:#FDE4E7;color:var(--red)}
@@ -146,6 +152,8 @@ html.jw-lock{overflow:hidden}
 .jw-more .jb-end,.jw-more .jb-tags{display:none}
 .jw-more .jb-logo{width:46px;height:46px;font-size:19px;border-radius:13px}
 .jw-more .jb-t{font-size:15px}
+.jw-more .jb-top{flex-direction:column;align-items:flex-start;gap:2px}
+.jw-more .jb-pay b{font-size:15px}
 .jw-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .jw-cats button{height:42px;border:0;border-radius:12px;background:#fff;color:#0b1d51;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.06);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
 .jw-cats button:hover{background:var(--blue-l);color:var(--blue)}
@@ -165,11 +173,12 @@ html.jw-lock{overflow:hidden}
   .hero.jb-hero .jb-lead{font-size:13.5px}
   .jb-card{grid-template-columns:auto 1fr;gap:10px;padding:12px;border-radius:20px}
   .jb-logo{width:46px;height:46px;font-size:19px;border-radius:13px;align-self:start}
-  .jb-t{font-size:15px;padding-right:40px}
+  .jb-top{flex-direction:column;align-items:flex-start;gap:2px;padding-right:40px}
+  .jb-t{font-size:15px}
+  .jb-pay b{font-size:15.5px}.jb-pay small{font-size:11px}
   .jb-co{font-size:12.5px}
   .jb-vb span{display:none}
   .jb-meta{font-size:12px;gap:3px 10px}
-  .jb-meta .jb-date{display:none}
   .jb-tags i{font-size:10.5px;padding:2px 7px}
   .jb-end{grid-column:1/-1;flex-direction:row;align-items:center;align-self:auto}
   .jb-heart{position:absolute;top:10px;right:10px;width:36px;height:36px}

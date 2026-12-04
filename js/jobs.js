@@ -111,10 +111,14 @@ var SORT={
  low:function(a,b){return a.min-b.min||a.max-b.max}
 };
 function card(j,small){
- return '<a class="jb-card" href="/jobs?j='+esc(j.id)+'" data-job="'+esc(j.id)+'" data-rv>'+logo(j)+
-  '<span class="jb-mid"><h3 class="jb-t">'+esc(j.t)+'</h3>'+
+ /* text layout (owner, 2026-12-04): title with the salary beside it (right, green, big), company + Verified under the title,
+    then place · job type · posted, then the tags; Save and View details on the right */
+ var sal=money(j.min)+(j.max&&j.max!==j.min?'–'+money(j.max):'');
+ return '<a class="jb-card'+(small?' sm':'')+'" href="/jobs?j='+esc(j.id)+'" data-job="'+esc(j.id)+'" data-rv>'+logo(j)+
+  '<span class="jb-mid">'+
+   '<span class="jb-top"><h3 class="jb-t">'+esc(j.t)+'</h3><span class="jb-pay"><b>'+esc(sal)+'</b><small>/ month</small></span></span>'+
    '<span class="jb-co"><span>'+esc(j.co)+'</span>'+(j.v?'<span class="jb-vb" title="Verified employer – company and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</span>'+
-   '<span class="jb-meta"><span>'+IC.pin+esc(j.city)+'</span><span>'+IC.clock+esc(j.type)+'</span><span class="jb-pay">'+IC.cash+esc(pay(j))+'</span>'+(small?'':'<span class="jb-date">'+IC.cal+'Posted '+day(j.date)+'</span>')+'</span>'+
+   '<span class="jb-meta"><span>'+IC.pin+esc(j.area&&j.area!==j.city&&!small?j.area+', '+j.city:j.city)+'</span><span>'+IC.clock+esc(j.type)+'</span>'+(small?'':'<span class="jb-date">'+IC.cal+day(j.date)+'</span>')+'</span>'+
    (small?'':'<span class="jb-tags"><i class="ex">Example only</i><i class="c">'+esc(CN[j.cat])+'</i>'+j.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+(j.permit==='help'?'<i>Work permit help</i>':'')+'</span>')+
   '</span>'+
   (small?'':'<span class="jb-end"><button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button><span class="jb-go">View details</span></span>')+
