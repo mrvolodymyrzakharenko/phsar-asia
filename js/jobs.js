@@ -118,7 +118,7 @@ function card(j,small){
   '<span class="jb-mid">'+
    '<span class="jb-top"><h3 class="jb-t">'+esc(j.t)+'</h3><span class="jb-pay"><b>'+esc(sal)+'</b><small>/ month</small></span></span>'+
    '<span class="jb-co"><span>'+esc(j.co)+'</span>'+(j.v?'<span class="jb-vb" title="Verified employer – company and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</span>'+
-   '<span class="jb-meta"><span>'+IC.pin+esc(j.area&&j.area!==j.city&&!small?j.area+', '+j.city:j.city)+'</span><span>'+IC.clock+esc(j.type)+'</span>'+(small?'':'<span class="jb-date">'+IC.cal+day(j.date)+'</span>')+'</span>'+
+   '<span class="jb-meta"><span>'+IC.pin+(j.area&&j.area!==j.city&&!small?'<span class="ar">'+esc(j.area)+', </span>':'')+esc(j.city)+'</span><span>'+IC.clock+esc(j.type)+'</span>'+(small?'':'<span class="jb-date">'+IC.cal+day(j.date).replace(/ (\d{4})$/,'<span class="yr"> $1</span>')+'</span>')+'</span>'+
    (small?'':'<span class="jb-tags"><i class="ex">Example only</i><i class="c">'+esc(CN[j.cat])+'</i>'+j.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+(j.permit==='help'?'<i>Work permit help</i>':'')+'</span>')+
   '</span>'+
   (small?'':'<span class="jb-end"><button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button><span class="jb-go">View details</span></span>')+

@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/css/reveal.css?v=10">
 <script>/* no flash before the fade-in starts (js/reveal.js removes this) */document.documentElement.classList.add('rv-wait');setTimeout(function(){document.documentElement.classList.remove('rv-wait')},1500)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/jobs.css?v=12">
+<link rel="stylesheet" href="/css/jobs.css?v=13">
 </head>
 <body>
 <header class="hdr">
@@ -230,6 +230,6 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 (function(){var h=document.querySelector('.hdr'),r=h&&h.querySelector('.hdr-r');if(!r)return;
 function f(){var x=[].filter.call(r.children,function(e){return e.offsetParent})[0];if(x)h.style.setProperty('--hfade',Math.round(x.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px');}
 f();addEventListener('resize',f);addEventListener('load',f);})();</script>
-<script src="/js/jobs.js?v=10"></script>
+<script src="/js/jobs.js?v=13"></script>
 </body>
 </html>

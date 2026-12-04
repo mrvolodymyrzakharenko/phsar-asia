@@ -184,7 +184,10 @@ html.jw-lock{overflow:hidden}
   .jb-pay b{font-size:15.5px}.jb-pay small{font-size:11px}
   .jb-co{font-size:12.5px}
   .jb-vb span{display:none}
-  .jb-meta{font-size:12px;gap:3px 10px}
+  /* place · type · date on ONE line on phones (owner, 2026-12-04): city only, date without the year */
+  .jb-meta{font-size:12px;gap:10px;flex-wrap:nowrap;white-space:nowrap;min-width:0}
+  .jb-meta .ar,.jb-meta .yr{display:none}
+  .jb-meta>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
   .jb-tags i{font-size:10.5px;padding:2px 7px}
   .jb-end{grid-column:1/-1;flex-direction:row;align-items:center;align-self:auto}
   .jb-heart{position:absolute;top:10px;right:10px;width:36px;height:36px}
