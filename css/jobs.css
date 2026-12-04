@@ -41,7 +41,9 @@ main#app .jb-hero .jb-search{max-width:none;width:100%;box-sizing:border-box;mar
 .jb-list{margin-top:var(--g)}
 .jb-list .bh{margin:0 0 var(--g)!important}
 .jb-list .bh h2 span{color:var(--muted);font-weight:700}
-.jb-list .bh{flex-wrap:nowrap}
+.jb-list .bh{flex-wrap:nowrap;justify-content:flex-start;gap:0}
+/* Sort right beside the count (owner, 2026-12-04): Available jobs (18) · Sort by: Most recent */
+.jb-list .bh .jb-sort::before{content:"·";margin:0 8px;color:var(--muted)}
 /* Sort on the same line as "Available jobs", in the same letters (owner, 2026-12-04): no box, "Sort by" muted like the count */
 .jb-sort{display:inline-flex;align-items:center;gap:4px;margin:0;padding:0;background:none;box-shadow:none;white-space:nowrap;cursor:pointer;
   font-size:13px;font-weight:600;letter-spacing:-.025em;color:var(--muted)}
