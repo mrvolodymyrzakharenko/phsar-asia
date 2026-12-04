@@ -40,14 +40,8 @@ var CATS=[
    ['English lessons','Khmer lessons','Chinese lessons','Tutoring','Music lessons','Computer courses','Swimming','Driving school']],
  ['visa','Visa & Translation','#7b3fe4','<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 17h7"/>',
    ['Visa extension','Work permit','Translation','Interpreters','Notary & documents','Company registration','Driving licence','Passport photos']],
- ['legal','Legal','#0f172a','<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
-   ['Lawyers','Contracts','Property law','Family law','Business law','Disputes','Labour law','Immigration law']],
  ['accounting','Accounting & Tax','#0f766e','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h0"/>',
    ['Bookkeeping','Tax filing','Payroll','Audit','Company accounts','Patent tax','Consulting','Business plans']],
- ['finance','Insurance & Finance','#15803d','<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/>',
-   ['Car insurance','Health insurance','Home insurance','Life insurance','Loans','Money transfer','Currency exchange','Financial advice']],
- ['property','Property Services','#b45309','<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
-   ['Property agents','Property management','Valuation','Land titles','Condo services','Rental help','Inspections','Home staging']],
  ['travel','Travel & Tours','#0284c7','<path d="M2.5 19h19M3.5 15.5l5-1 9.5-7.5a2 2 0 0 0-2.5-3L6 11.5l-3-.5 1.5 2.5z"/>',
    ['Tours','Tour guides','Flights & tickets','Hotel booking','Bus & taxi','Boat trips','Visa runs','Hospitality staff']],
  ['events','Events & Catering','#ea580c','<path d="M5 21l4-12 6 6zM14 3l1 2M19 5l-2 1M20 10l-2-.3M9 9l2-2M13 11l3-3"/>',
@@ -58,6 +52,12 @@ var CATS=[
    ['Photographers','Videographers','Drone filming','Product photos','Video editing','Photo studio','Live streaming','Printing photos']],
  ['marketing','Marketing & Printing','#e11d48','<path d="M3 10v4h3l7 5V5L6 10zM16 9a3 3 0 0 1 0 6M18.5 6.5a7 7 0 0 1 0 11"/>',
    ['Printing','Signs & banners','Advertising','Graphic design','Logos & branding','Publishing','T-shirt printing','Facebook & TikTok ads']],
+ ['legal','Legal','#0f172a','<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+   ['Lawyers','Contracts','Property law','Family law','Business law','Disputes','Labour law','Immigration law']],
+ ['finance','Insurance & Finance','#15803d','<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/>',
+   ['Car insurance','Health insurance','Home insurance','Life insurance','Loans','Money transfer','Currency exchange','Financial advice']],
+ ['property','Property Services','#b45309','<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
+   ['Property agents','Property management','Valuation','Land titles','Condo services','Rental help','Inspections','Home staging']],
  ['pets','Pet Services','#a16207','<circle cx="5.5" cy="10" r="1.8"/><circle cx="9.5" cy="5.5" r="1.8"/><circle cx="14.5" cy="5.5" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/><path d="M12 11c3 0 5.5 3.5 5.5 6a2.5 2.5 0 0 1-3.5 2.2 5 5 0 0 0-4 0A2.5 2.5 0 0 1 6.5 17c0-2.5 2.5-6 5.5-6z"/>',
    ['Vets','Pet grooming','Pet hotel','Dog training','Pet sitting','Pet taxi','Aquariums','Pet food delivery']],
  ['other','Other Services','#8A93A6','<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
@@ -196,13 +196,36 @@ function subRow(){
  subs.hidden=false;
 }
 function tiles(){
- [].forEach.call(document.querySelectorAll('.sv-cats .jb-cat'),function(b){
+ [].forEach.call(document.querySelectorAll('.jb-cat[data-c]'),function(b){
   var k=b.dataset.c,n=SVC.filter(function(s){return s.cat===k&&match(s,true)}).length;
   b.querySelector('small').textContent='('+n+')';
   b.classList.toggle('on',st.cat===k);b.setAttribute('aria-pressed',st.cat===k);
  });
+ moreTile();
  subRow();
 }
+/* 2 rows of 10 on PC (owner, 2026-12-04: "legyen 2*10 kategória, more-ra nyiljon a többi"): 19 tiles + More;
+   More opens the other categories as the centred card. While one of those is open, the More tile shows it in red. */
+var moreBtn=document.querySelector('.sv-more'),mf=$('svMore'),MORE_KEYS=[].map.call(mf.querySelectorAll('.jb-cat[data-c]'),function(b){return b.dataset.c});
+function moreTile(){
+ var on=MORE_KEYS.indexOf(st.cat)>=0,n=SVC.filter(function(s){return MORE_KEYS.indexOf(s.cat)>=0&&match(s,true)}).length;
+ moreBtn.classList.toggle('on',on);moreBtn.setAttribute('aria-pressed',on);
+ moreBtn.querySelector('b').textContent=on?CN[st.cat]:'More';
+ moreBtn.querySelector('small').textContent=on?'('+SVC.filter(function(s){return s.cat===st.cat&&match(s,true)}).length+')':'('+n+')';
+ moreBtn.querySelector('svg').innerHTML=on?icon(st.cat):'<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>';
+ moreBtn.style.setProperty('--c',on?CC[st.cat]:'#1b3a9e');
+}
+function mfOpen(on){
+ if(on){mf.hidden=false;document.documentElement.classList.add('fm-open');requestAnimationFrame(function(){mf.classList.add('open')});moreBtn.setAttribute('aria-expanded','true');}
+ else{if(mf.hidden)return;mf.classList.remove('open');document.documentElement.classList.remove('fm-open');moreBtn.setAttribute('aria-expanded','false');
+  setTimeout(function(){if(!mf.classList.contains('open'))mf.hidden=true},260);}
+}
+mf.addEventListener('click',function(e){
+ if(e.target.closest('[data-mf-close]')){mfOpen(false);return;}
+ var b=e.target.closest('.jb-cat[data-c]');if(!b)return;
+ st.cat=st.cat===b.dataset.c?'':b.dataset.c;st.sub='';syncSel('cat',st.cat);mfOpen(false);update();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mf.hidden)mfOpen(false);});
 function render(){
  var r=SVC.filter(function(s){return match(s)}).sort(SORT[st.sort]||SORT['']);
  var np=Math.max(1,Math.ceil(r.length/PER));if(st.page>np)st.page=np;
@@ -254,6 +277,7 @@ $('svForm').addEventListener('submit',function(e){e.preventDefault();qIn.blur();
  var l=$('svListH');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});});
 document.querySelector('.sv-cats').addEventListener('click',function(e){
  var b=e.target.closest('.jb-cat');if(!b)return;
+ if(b.classList.contains('sv-more')){if(b.classList.contains('on')){st.cat='';st.sub='';syncSel('cat','');update();}else mfOpen(true);return;}
  st.cat=st.cat===b.dataset.c?'':b.dataset.c;st.sub='';syncSel('cat',st.cat);update();
  /* the services must be seen to change: bring the list into view if it is below the screen (not when the sub-row appears) */
  if(!st.cat)toList();

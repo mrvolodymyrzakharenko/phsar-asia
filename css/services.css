@@ -1,8 +1,16 @@
 /* PHSAR.ASIA – Services page (/services, js/services.js). Owner, 2026-12-04. Built on the Jobs page blocks (css/jobs.css),
    only what is different lives here. Base rule: every gap = the gap between the category tiles (--g). */
 
-/* 24 categories = 3 full rows of 8 on PC and tablet (no half rows); one swipeable row on phones (css/jobs.css) */
-.sv-cats{grid-template-columns:repeat(8,minmax(0,1fr))}
+/* 2 full rows of 10 on PC and tablet (owner, 2026-12-04: 3 rows were too many): 19 categories + More;
+   More opens the other 5 as the centred card. Phones: one swipeable row (css/jobs.css), More last. */
+.sv-cats{grid-template-columns:repeat(10,minmax(0,1fr))}
+.sv-cats .jb-cat b{white-space:normal;text-align:center;line-height:1.2}
+.sv-more.on::after{display:none}
+.sv-mf .fm-box{width:min(760px,100%)}
+.sv-mcats{list-style:none;margin:0;padding:8px 22px 24px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g)}
+.sv-mcats>li{display:flex}
+.sv-mcats .jb-cat{box-shadow:0 4px 14px rgba(15,36,112,.12)}
+@media (max-width:1180px){.sv-cats .jb-cat b{font-size:12px}}
 
 /* the open category's own services: one row of chips under the tiles, rounded like the tiles, no red glow (owner rules).
    On PC/tablet the chips share the width, so every line is complete and as wide as the tile rows */
@@ -42,6 +50,11 @@
 .sv-req .jb-lock svg{fill:currentColor;stroke:none}
 
 @media (max-width:720px){
+  /* the More card on phones: one category per row (icon · name · count), so no half rows */
+  .sv-mcats{grid-template-columns:1fr;padding:4px 14px 18px}
+  .sv-mcats .jb-cat{flex-direction:row;justify-content:flex-start;gap:10px;padding:12px 16px}
+  .sv-mcats .jb-cat svg{margin:0}
+  .sv-mcats .jb-cat b{font-size:14px}
   .sv-rows{grid-template-columns:1fr}
   .sv-logo svg{width:23px;height:23px}
   .jw-head .sv-logo svg{width:28px;height:28px}
