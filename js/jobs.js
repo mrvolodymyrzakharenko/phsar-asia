@@ -111,17 +111,17 @@ var SORT={
  low:function(a,b){return a.min-b.min||a.max-b.max}
 };
 function card(j,small){
- /* job CARD (owner, 2026-12-04: "legyenek kártyák"): logo + Save on top, title, company + Verified, salary, place · type,
-    tags on one line, then date + View details. Grid: 4 per row on PC, 3 on tablet, 2 on phones. small = "More jobs" in the window */
+ /* job CARD (owner, 2026-12-04: cards, 6 per row on PC, no wasted white space): logo + company on the first line (Save in the
+    corner), title, salary, place · type, tags on one line, View details. Grid: 6 PC, 4 tablet, 2 phones. small = "More jobs" */
  var sal=money(j.min)+(j.max&&j.max!==j.min?'–'+money(j.max):'');
  return '<a class="jb-card'+(small?' sm':'')+'" href="/jobs?j='+esc(j.id)+'" data-job="'+esc(j.id)+'" data-rv>'+
-  '<span class="jb-head">'+logo(j)+(small?'':'<button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button>')+'</span>'+
+  (small?'':'<button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button>')+
+  '<span class="jb-head">'+logo(j)+'<span class="jb-co"><span>'+esc(j.co)+'</span>'+(j.v?'<span class="jb-vb" title="Verified employer – company and phone checked by PHSAR.ASIA">'+BADGE+'</span>':'')+'</span></span>'+
   '<h3 class="jb-t">'+esc(j.t)+'</h3>'+
-  '<span class="jb-co"><span>'+esc(j.co)+'</span>'+(j.v?'<span class="jb-vb" title="Verified employer – company and phone checked by PHSAR.ASIA">'+BADGE+'</span>':'')+'</span>'+
   '<span class="jb-pay"><b>'+esc(sal)+'</b><small>/ month</small></span>'+
-  '<span class="jb-meta"><span>'+IC.pin+esc(j.city)+'</span><span>'+IC.clock+esc(j.type)+'</span></span>'+
+  '<span class="jb-meta"><span>'+IC.pin+esc(j.city)+'</span><span class="jb-ty">'+esc(j.type)+'</span></span>'+
   (small?'':'<span class="jb-tags"><i class="ex">Example only</i><i class="c">'+esc(CN[j.cat])+'</i>'+j.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+(j.permit==='help'?'<i>Work permit help</i>':'')+'</span>'+
-   '<span class="jb-foot"><span class="jb-date">'+IC.cal+day(j.date).replace(/ \d{4}$/,'')+'</span><span class="jb-go">View details</span></span>')+
+   '<span class="jb-go">View details</span>')+
  '</a>';
 }
 /* saved jobs, per browser */
