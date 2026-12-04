@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=94">
+<link rel="stylesheet" href="/css/phsar.css?v=96">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -1161,9 +1161,14 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   /* one level back (owner, 2026-12-04): on a brand page the red top button reads 'Back to car brands' and goes back to the brands;
      on the brand tiles it is 'Close – Back to main page' as before */
   function inBrand(){return hero.classList.contains('ph-'+cat)&&C.TT&&C.MODELS&&st.b&&C.MODELS[st.b];}
-  function ccLabel(){var cc=document.querySelector('.ph-cclose');if(!cc||!hero.classList.contains('ph-'+cat))return;var bk=!!inBrand(),sp=cc.querySelector('span'),t=bk?'Back to '+(catB?catB.textContent.toLowerCase().replace(/s$/,''):cat)+' brands':'Close – Back to main page';
-    if(sp.textContent!==t){sp.textContent=t;cc.setAttribute('aria-label',t);cc.classList.toggle('ph-ccb',bk);cc.querySelector('svg').innerHTML=bk?'<path d="M15 5l-7 7 7 7"/>':'<path d="M6 6l12 12M18 6 6 18"/>';}}
-  if(C.MODELS)document.addEventListener('click',function(e){if(!e.target.closest('.ph-cclose')||!inBrand())return;e.preventDefault();e.stopImmediatePropagation();
+  function ccLabel(){var cc=document.querySelector('.ph-cclose');if(!cc||!hero.classList.contains('ph-'+cat))return;
+    /* where you are (owner, 2026-12-04): Home / Cars / Toyota on the red top button, the back arrow on its right, further from the text */
+    var nm=catB?catB.textContent:cat,bk=!!inBrand(),parts=['<a data-cc="home">Home</a>',bk?'<a data-cc="cat">'+nm+'</a>':'<b>'+nm+'</b>'];
+    if(bk)parts.push(st.m&&C.MRX?'<a data-cc="brand">'+st.b+'</a>':'<b>'+st.b+'</b>');if(bk&&st.m&&C.MRX)parts.push('<b>'+st.m+'</b>');
+    var h='<span class="cc-bc">'+parts.join('<i>/</i>')+'</span><svg class="cc-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    if(!cc._orig)cc._orig=cc.innerHTML;if(cc._h!==h){cc.innerHTML=h;cc._h=h;cc.classList.add('ph-ccb');cc.setAttribute('aria-label',bk?'Back to '+nm.toLowerCase().replace(/s$/,'')+' brands':'Close – back to main page');}}
+  if(C.MODELS)document.addEventListener('click',function(e){if(!e.target.closest('.ph-cclose')||!inBrand()||e.target.closest('[data-cc="home"]'))return;e.preventDefault();e.stopImmediatePropagation();
+    if(e.target.closest('[data-cc="brand"]')){st.m='';mark();filter();return;}   /* Home / Cars / Toyota / SUV: Toyota = all Toyota again */
     if(history.state&&history.state.phBr===cat){history.back();return;}st.b='';st.m='';brands();mark();filter();},true);
   /* only this category's cards are touched, so Phones and Cars never undo each other */
   /* every type / brand / More filters change fades the listings out and back in (js/reveal.js PHSwap) */
@@ -1192,7 +1197,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     if(C.swap&&on&&!was){var li=wrap.querySelector('.ph-cats a');if(li&&li.offsetHeight)box.style.setProperty('--cath',li.offsetHeight+'px');}
     if(C.swap&&was&&!on){wrap.classList.remove('ph-cin');void wrap.offsetWidth;wrap.classList.add('ph-cin');}
     first=false;hero.classList.toggle('ph-'+cat,on);if(on||was)filter();if(on)ccLabel();
-    if(was&&!on){var cc0=document.querySelector('.ph-cclose');if(cc0&&cc0.classList.contains('ph-ccb')){cc0.classList.remove('ph-ccb');cc0.querySelector('span').textContent='Close – Back to main page';cc0.setAttribute('aria-label','Close – back to main page');cc0.querySelector('svg').innerHTML='<path d="M6 6l12 12M18 6 6 18"/>';}}
+    if(was&&!on){var cc0=document.querySelector('.ph-cclose');if(cc0&&cc0._orig&&!document.querySelector('.ph-hero.ph-catsel')){cc0.innerHTML=cc0._orig;cc0._h='';cc0.classList.remove('ph-ccb');cc0.setAttribute('aria-label','Close – back to main page');}}
     if(was&&!on){var q2=new URLSearchParams(location.search);q2.delete('type');q2.delete('brand');q2.delete('model');extUrl(q2,X0());var s2=q2.toString();history.replaceState(null,'',location.pathname+(s2?'?'+s2:'')+location.hash);}}
   box.addEventListener('click',function(e){
     if(e.target.closest('.ps-more')){openMB();return;}

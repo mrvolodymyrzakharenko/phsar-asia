@@ -610,3 +610,11 @@ main#app .ph-hero.ph-catsel .ph-cclose:active{transform:scale(.96)}
   .ph-sub .ps-cf .hs-f{order:1;flex:none}.ph-sub .ps-cf .hs-in{order:2;flex:1 1 0}.ph-sub .ps-cf .hs-go{order:3;flex:none}
   .ph-sub .ps-cf .hs-chips{order:4;flex:0 0 100%}
 }
+/* Where you are on the red top button (owner, 2026-12-04): Home / Cars / Toyota, back arrow on the right, further from the text */
+main#app .ph-hero.ph-catsel .ph-cclose.ph-ccb{gap:0;padding:0 14px 0 18px}
+.ph-cclose .cc-bc{display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600}
+.ph-cclose .cc-bc a{color:rgba(255,255,255,.85);text-decoration:none;cursor:pointer}
+.ph-cclose .cc-bc a:hover{color:#fff;text-decoration:underline}
+.ph-cclose .cc-bc b{color:#fff;font-weight:800}
+.ph-cclose .cc-bc i{font-style:normal;color:rgba(255,255,255,.6)}
+main#app .ph-hero.ph-catsel .ph-cclose .cc-ar{margin-left:22px;padding-left:12px;width:18px;height:18px;border-left:1.5px solid rgba(255,255,255,.4);box-sizing:content-box;stroke-width:2.6}
