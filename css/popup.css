@@ -187,3 +187,5 @@ html.pop-on{overflow:hidden}
  .pop-close{top:16px;right:18px}
  .pop-tools{top:86px;right:18px}
 }
+/* owner, 2026-12-04: the white price/contact bar at the bottom is ~10px lower on PC/tablet (padding 18/22 → 13/17); everything else unchanged */
+@media (min-width:901px){.pop-bar{padding-top:13px;padding-bottom:17px}}
