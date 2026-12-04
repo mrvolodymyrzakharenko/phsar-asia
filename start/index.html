@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=87">
+<link rel="stylesheet" href="/css/phsar.css?v=88">
 <link rel="stylesheet" href="/css/popup.css?v=10">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -734,6 +734,63 @@ var CONF={
    Intel:/intel|\bcore i\d/,AMD:/\bamd\b|ryzen|radeon/,NVIDIA:/nvidia|geforce|\brtx\b|\bgtx\b/,Kingston:/kingston/,WD:/western digital|\bwd\b/,
    HyperX:/hyperx/,Anker:/anker/,Mitsubishi:/mitsubishi/,Electrolux:/electrolux/,Bosch:/bosch/,"De'Longhi":/de'?longhi/,Imou:/imou/,Ring:/\bring\b/},
   SRX:{}},
+ /* Fashion (owner, 2026-12-04): built like Electronics, from Khmer24's Fashion & Beauty sub-categories (Women's Fashion, Men's Fashion,
+    Baby & Kids, Travel & Luggage, Fashion Accessories) – tapping Fashion swaps the category row for PRODUCT tiles (All + 19 = 2 full rows
+    on PC, no red category tile); tapping a product shows its own brands as logo tiles in one full row (All brands + 8 + Other).
+    Cosmetics and skin care stay under More → Beauty & Health; Khmer wear and Tailoring have no brand row. */
+ fashion:{label:'Fashion categories',logos:true,swap:true,TT:true,ALL:'All fashion',
+  ICON:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+  TYPES:[['all','All fashion'],
+   ['women','Women','<path d="M9.5 3h5M10 3l.5 4.5L6 21h12L13.5 7.5 14 3M10.5 7.5h3M8.5 14h7"/>',[['Zara','zara'],['H&M','hm'],['Uniqlo','uniqlo'],['Mango','mango'],['Shein','shein'],['Gucci','gucci'],['Chanel','chanel'],['Dior','dior']]],
+   ['men','Men','<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3-4 4.5zM12 7.5V21M8 3l4 4.5M12 11h.01M12 14.5h.01"/>',[['Uniqlo','uniqlo'],['Zara','zara'],['H&M','hm'],["Levi's",'levis'],['Calvin Klein','calvin-klein'],['Tommy Hilfiger','tommy-hilfiger'],['Lacoste','lacoste'],['Hugo Boss','hugo-boss']]],
+   ['kids','Kids','<path d="M9 3.5h6l4.5 3.5-2 3-2.5-1.5V14l2 6.5h-4L12 17l-1 3.5H7l2-6.5V8.5L6.5 10l-2-3z"/>',[['H&M','hm'],['Zara','zara'],['Uniqlo','uniqlo'],["Carter's",'carters'],['Gap','gap'],['Nike','nike'],['Adidas','adidas'],['Puma','puma']]],
+   ['dresses','Dresses','<path d="M9 3c0 2 1.2 3.5 3 3.5S15 5 15 3M9 3L7.5 8.5 9.5 10 5 21h14l-4.5-11 2-1.5L15 3M9.5 10h5"/>',[['Zara','zara'],['H&M','hm'],['Mango','mango'],['Shein','shein'],['Uniqlo','uniqlo'],['Chanel','chanel'],['Dior','dior'],['Gucci','gucci']]],
+   ['khmer','Khmer wear','<path d="M6 4h12l2.5 16h-17zM5.6 8h12.8M12 8l-2.5 12M15 8l1 12"/>',[]],
+   ['sportswear','Sportswear','<path d="M8.5 3v2.5a3.5 3.5 0 0 0 7 0V3M8.5 3C8 6.5 5.5 8 5.5 11v10h13V11c0-3-2.5-4.5-3-8M9.5 13.5h5M12 11.5v5"/>',[['Nike','nike'],['Adidas','adidas'],['Puma','puma'],['Under Armour','under-armour'],['The North Face','the-north-face'],['Reebok','reebok'],['FILA','fila'],['Jordan','jordan']]],
+   ['sneakers','Sneakers','<path d="M2.5 16.5v-5l3.5-1 2-3 3 2.5 4 2 4.5 1a2.5 2.5 0 0 1 2 2.5v1zM2.5 16.5v2.5h19v-2.5M8.5 10.5l1.5 1M10.5 9l1.5 1"/>',[['Nike','nike'],['Jordan','jordan'],['Adidas','adidas'],['New Balance','new-balance'],['Converse','converse'],['Vans','vans'],['Puma','puma'],['ASICS','asics']]],
+   ['shoes','Shoes','<path d="M2.5 17v-4.5l5-1.5 2.5-2.5 5 3.5 4.5 1.5a2.5 2.5 0 0 1 2 2.5V17zM2.5 17v2h19v-2M10.5 11l1 1M12.5 12.5l1 1"/>',[['Pedro','pedro'],['Charles & Keith','charles-keith'],['Clarks','clarks'],['Dr. Martens','dr-martens'],['Timberland','timberland'],['Skechers','skechers'],['Gucci','gucci'],['Hugo Boss','hugo-boss']]],
+   ['sandals','Sandals','<path d="M8 3.5c3 0 4.5 2.5 4.5 6.5v7.5a3.5 3.5 0 0 1-7 0V9c0-3 1-5.5 2.5-5.5zM6 10.5h6.5M9 10.5L12.5 7M9 10.5L5.5 7"/>',[['Birkenstock','birkenstock'],['Crocs','crocs'],['Nike','nike'],['Adidas','adidas'],['Charles & Keith','charles-keith'],['Pedro','pedro'],['Skechers','skechers'],['Hermès','hermes']]],
+   ['handbags','Handbags','<path d="M5 9h14l-1.5 11.5h-11zM9 9V7a3 3 0 0 1 6 0v2M5.5 12.5h13"/>',[['Louis Vuitton','louis-vuitton'],['Gucci','gucci'],['Chanel','chanel'],['Hermès','hermes'],['Prada','prada'],['Coach','coach'],['Michael Kors','michael-kors'],['Charles & Keith','charles-keith']]],
+   ['backpacks','Backpacks','<path d="M6 9.5A4.5 4.5 0 0 1 10.5 5h3A4.5 4.5 0 0 1 18 9.5V21H6zM9.5 5V3.5h5V5M9 13.5h6V18H9z"/>',[['JanSport','jansport'],['The North Face','the-north-face'],['Herschel','herschel'],['Anello','anello'],['Kipling','kipling'],['Samsonite','samsonite'],['Nike','nike'],['Adidas','adidas']]],
+   ['luggage','Luggage','<rect x="6" y="7" width="12" height="12.5" rx="2"/><path d="M9.5 7V3.5h5V7M9.5 10v6.5M14.5 10v6.5M8.5 19.5V21M15.5 19.5V21"/>',[['Samsonite','samsonite'],['American Tourister','american-tourister'],['Rimowa','rimowa'],['Tumi','tumi'],['Delsey','delsey'],['Antler','antler'],['Kipling','kipling'],['Herschel','herschel']]],
+   ['wallets','Wallets','<path d="M3 7.5h16a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7.5L15 4l1 3.5M15.5 12H21v4h-5.5a2 2 0 0 1 0-4z"/>',[['Louis Vuitton','louis-vuitton'],['Gucci','gucci'],['Coach','coach'],['Michael Kors','michael-kors'],['Prada','prada'],['Charles & Keith','charles-keith'],['Calvin Klein','calvin-klein'],['Hugo Boss','hugo-boss']]],
+   ['watches','Watches','<circle cx="12" cy="12" r="5"/><path d="M9 7.5L9.8 3h4.4l.8 4.5M9 16.5l.8 4.5h4.4l.8-4.5M12 9.8V12l1.6 1.2"/>',[['Rolex','rolex'],['Casio','casio'],['G-Shock','g-shock'],['Seiko','seiko'],['Citizen','citizen'],['Omega','omega'],['Longines','longines'],['TAG Heuer','tag-heuer']]],
+   ['jewelry','Jewelry','<path d="M9 2.5h6l2.5 3L12 10 6.5 5.5zM6.5 5.5h11"/><circle cx="12" cy="15.5" r="5.5"/>',[['Pandora','pandora'],['Cartier','cartier'],['Tiffany & Co.','tiffany'],['Swarovski','swarovski'],['Bvlgari','bvlgari'],['Chanel','chanel'],['Dior','dior'],['Hermès','hermes']]],
+   ['sunglasses','Sunglasses','<path d="M2.5 10h19M3 10l.8 4.8A2.5 2.5 0 0 0 6.3 17h1.4a2.5 2.5 0 0 0 2.4-1.8l.9-2.7h2l.9 2.7a2.5 2.5 0 0 0 2.4 1.8h1.4a2.5 2.5 0 0 0 2.5-2.2L21 10"/>',[['Ray-Ban','ray-ban'],['Oakley','oakley'],['Gentle Monster','gentle-monster'],['Gucci','gucci'],['Prada','prada'],['Dior','dior'],['Chanel','chanel'],['Versace','versace']]],
+   ['accessories','Accessories','<rect x="2.5" y="9.5" width="19" height="5" rx="1"/><rect x="8" y="8" width="6" height="8" rx="1.2"/><path d="M11 12h3"/>',[['Hermès','hermes'],['Louis Vuitton','louis-vuitton'],['Gucci','gucci'],['Burberry','burberry'],['New Era','new-era'],['Nike','nike'],['Adidas','adidas'],['Calvin Klein','calvin-klein']]],
+   ['perfume','Perfume','<path d="M10 3h4v3h-4zM9.5 6h5v3M7 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z"/><circle cx="12" cy="15" r="2.5"/>',[['Chanel','chanel'],['Dior','dior'],['Versace','versace'],['YSL','ysl'],['Armani','armani'],['Gucci','gucci'],['Calvin Klein','calvin-klein'],['Hugo Boss','hugo-boss']]],
+   ['tailoring','Tailoring','<circle cx="6" cy="17.5" r="3"/><circle cx="18" cy="17.5" r="3"/><path d="M8 15.3L17 3M16 15.3L7 3"/>',[]]],   /* Khmer wear, Tailoring: no brand row */
+  BRANDS:[],SECOND:{},
+  TRX:[['tailoring',/tailor|alteration|sewing|made to measure|custom made/],
+   ['khmer',/khmer|sampot|traditional|wedding dress|\bkben\b|silk skirt|ao dai/],
+   ['perfume',/perfume|parfum|cologne|fragrance|eau de|\bedp\b|\bedt\b/],
+   ['watches',/watch|rolex|g-?shock|seiko|casio|citizen|omega|longines|tag heuer/],
+   ['sunglasses',/sunglass|eyewear|glasses|ray-?ban|oakley|gentle monster/],
+   ['jewelry',/jewel|necklace|\brings?\b|bracelet|earring|pendant|diamond|pandora|\bgold\b|silver/],
+   ['luggage',/luggage|suitcase|trolley|carry-?on|samsonite|rimowa/],
+   ['backpacks',/backpack|rucksack|school bag|jansport/],
+   ['wallets',/wallet|purse|card holder/],
+   ['handbags',/handbag|\bbags?\b|tote|clutch|crossbody|shoulder bag|sling/],
+   ['sneakers',/sneaker|running shoe|trainers|air jordan|jordan \d|air max|yeezy|converse|\bvans\b|new balance/],
+   ['sandals',/sandal|slipper|flip-?flop|\bslides?\b|crocs|birkenstock/],
+   ['shoes',/\bshoes?\b|heels|\bboots?\b|loafer|oxford|\bflats\b/],
+   ['accessories',/\bbelts?\b|\bcaps?\b|\bhats?\b|scarf|\bties?\b|socks|hair clip|keychain/],
+   ['sportswear',/sportswear|jersey|\bgym\b|yoga|leggings|tracksuit|jogger|football shirt/],
+   ['dresses',/dress|gown|skirt/],
+   ['kids',/\bkids?\b|baby|child|\bboys?\b|\bgirls?\b|toddler/],
+   ['women',/women|ladies|\blady\b|blouse|lingerie|female/],
+   ['men',/\bmen'?s?\b|shirt|polo|jeans|trousers|shorts|\bsuits?\b|hoodie|jacket|blazer/],
+   ['women',/./]],
+  BRX:{Jordan:/jordan/,'G-Shock':/g-?shock/,'The North Face':/north face/,'Under Armour':/under armou?r/,'New Balance':/new balance/,'New Era':/new era/,
+   'Louis Vuitton':/louis vuitton|\blv\b/,'Michael Kors':/michael kors|\bmk\b/,'Calvin Klein':/calvin klein|\bck\b/,'Tommy Hilfiger':/tommy/,'Hugo Boss':/hugo|\bboss\b/,
+   'Charles & Keith':/charles ?(&|and) ?keith/,'Tiffany & Co.':/tiffany/,'Gentle Monster':/gentle monster/,'TAG Heuer':/tag heuer/,'American Tourister':/american tourister/,
+   'Dr. Martens':/martens/,'Ray-Ban':/ray-?ban/,Nike:/nike/,Adidas:/adidas|yeezy/,Puma:/puma/,Zara:/zara/,'H&M':/h ?& ?m\b|h and m\b/,Uniqlo:/uniqlo/,Dior:/dior/,
+   FILA:/\bfila\b/,Reebok:/reebok/,Gucci:/gucci/,Chanel:/chanel/,Prada:/prada/,'Hermès':/herm[eè]s/,Mango:/mango/,Shein:/shein/,"Levi's":/levi/,Lacoste:/lacoste/,
+   "Carter's":/carter/,Gap:/\bgap\b/,Converse:/converse/,Vans:/\bvans\b/,ASICS:/asics/,Pedro:/pedro/,Skechers:/skechers/,Crocs:/crocs/,Birkenstock:/birkenstock/,
+   Clarks:/clarks/,Timberland:/timberland/,Coach:/coach/,JanSport:/jansport/,Herschel:/herschel/,Anello:/anello/,Samsonite:/samsonite/,Rimowa:/rimowa/,Tumi:/\btumi\b/,
+   Delsey:/delsey/,Antler:/antler/,Kipling:/kipling/,Rolex:/rolex/,Casio:/casio/,Seiko:/seiko/,Citizen:/citizen/,Omega:/omega/,Longines:/longines/,Cartier:/cartier/,
+   Swarovski:/swarovski/,Bvlgari:/bvlgari|bulgari/,Pandora:/pandora/,Oakley:/oakley/,Versace:/versace/,Burberry:/burberry/,YSL:/\bysl\b|saint laurent/,Armani:/armani/},
+  SRX:{}},
  /* Property (owner, 2026-12-02): works like Cars and Phones – tapping Property swaps the category row for the property-type
     tiles (same size, first tile = red Property with × to go back). Filters as on yourhome.asia (owner, 2026-12-02):
     All / For rent / For sale, then City · District · Budget pickers and quick chips 1+ / 2+ / 3+ beds, Furnished, Pool, Gym. */
@@ -871,7 +928,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+'</button>':'';
   /* Phones (owner, 2026-12-03): no red Phones tile in the brand row on any screen – the red Close button above is the way
      back – and one more brand takes its place (18 instead of 17 before More) */
-  if(cat==='phones'||cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='property')BACK='';   /* Cars, Motorbikes and Property too (owner, 2026-12-03): same rule as Phones */
+  if(cat==='phones'||cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='fashion'||cat==='property')BACK='';   /* Cars, Motorbikes and Property too (owner, 2026-12-03): same rule as Phones */
   if(C.EXTRA){box.querySelector('.ps-types').insertAdjacentHTML('afterend',EXTH);box.querySelector('.ps-types').insertAdjacentHTML('beforeend',MFB);}
   last.after(box);last=box;
   var st={t:'all',b:'',x:X0()},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
@@ -899,7 +956,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     brow.scrollLeft=0;}
   /* PC & tablet (owner, 2026-12-02): only 2 rows of tiles – red category, All, 17 brands and a "More" tile at the end of
      the 2nd row; More opens the rest in the centred box (same card as More categories). Phones keep swiping all of them. */
-  var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='property'?19:17,mb;
+  var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='fashion'||cat==='property'?19:17,mb;
   function moreMark(){var m=brow.querySelector('.ps-more');if(!m)return;var sel=brow.querySelector('.ps-ovf.on');
     m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?sel.dataset.b:'More';}
   function closeMB(){if(!mb)return;mb.classList.remove('open');document.documentElement.classList.remove('pk-open');
