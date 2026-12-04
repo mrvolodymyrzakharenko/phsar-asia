@@ -578,3 +578,9 @@ main#app .ph-hero.ph-catsel .ph-cclose span{color:#fff}
 main#app .ph-hero.ph-catsel .ph-cclose svg{width:17px;height:17px;stroke-width:2.4}
 main#app .ph-hero.ph-catsel .ph-cclose:hover{filter:none;transform:scale(1.04)}
 main#app .ph-hero.ph-catsel .ph-cclose:active{transform:scale(.96)}
+
+/* Brand page (owner, 2026-12-04): the chosen brand's tile leads the model row – red outline, a small red × to go back to the brands */
+.ph-sub .ps-bk{position:relative}
+.ph-sub .ps-bk i{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center}
+.ph-sub .ps-bk i svg{width:10px;height:10px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;margin:0}
+@media (max-width:560px){.ph-sub .ps-bk i{width:16px;height:16px;top:3px;right:3px}}
