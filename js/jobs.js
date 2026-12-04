@@ -122,18 +122,28 @@ var SORT={
  high:function(a,b){return b.max-a.max||b.min-a.min},
  low:function(a,b){return a.min-b.min||a.max-b.max}
 };
+/* one photo per category (Unsplash), shown whole like on the start-page cards (blurred copy fills the edges) */
+var PH={sales:'1441986300917-64674bd600d8',hospitality:'1566073771259-6a8506099945',restaurant:'1556910103-1c02745aae4d',factory:'1586528116311-ad8dd3c8310d',
+ garment:'1605518216938-7c31b7b14ad0',delivery:'1526367790999-0150786686a2',office:'1497366216548-37526070297c',construction:'1504307651254-35680f356dfd',
+ teaching:'1503676260728-1c00da094a0b',service:'1553877522-43269d4ea984',security:'1558002038-1055907df827',cleaning:'1581578731548-c64695cc6952',
+ beauty:'1544161515-4ab6ce6db874',it:'1461749280684-dccba630e2f6',finance:'1554224155-6726b3ff858f',marketing:'1460925895917-afdab827c52f',
+ health:'1587854692152-cbe660dbde88',engineering:'1581092160562-40aa08e78837',agriculture:'1500937386664-56d1dfef3854',other:'1521791136064-7986c2920216'};
+function photo(j,w){var id=j.img||PH[j.cat]||PH.other;return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=max&w='+w+'&q='+(w<100?40:70)}
 function card(j,small){
- /* job CARD (owner, 2026-12-04: cards, 6 per row on PC, no wasted white space): logo + company on the first line (Save in the
-    corner), title, salary, place · type, tags on one line, View details. Grid: 6 PC, 4 tablet, 2 phones. small = "More jobs" */
+ /* job CARD like the start-page listings (owner, 2026-12-04): photo on top with the salary written on it (white pill),
+    Example tag and Save on the photo; under it the title, company + Verified, place · type. 6 per row PC, 4 tablet, 2 phones */
  var sal=money(j.min)+(j.max&&j.max!==j.min?'–'+money(j.max):'');
  return '<a class="jb-card'+(small?' sm':'')+'" href="/jobs?j='+esc(j.id)+'" data-job="'+esc(j.id)+'" data-rv>'+
-  (small?'':'<button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button>')+
-  '<span class="jb-head">'+logo(j)+'<span class="jb-co"><span>'+esc(j.co)+'</span>'+(j.v?'<span class="jb-vb" title="Verified employer – company and phone checked by PHSAR.ASIA">'+BADGE+'</span>':'')+'</span></span>'+
-  '<h3 class="jb-t">'+esc(j.t)+'</h3>'+
-  '<span class="jb-pay"><b>'+esc(sal)+'</b><small>/ month</small></span>'+
-  '<span class="jb-meta"><span>'+IC.pin+esc(j.city)+'</span><span class="jb-ty">'+esc(j.type)+'</span></span>'+
-  (small?'':'<span class="jb-tags"><i class="ex">Example only</i><i class="c">'+esc(CN[j.cat])+'</i>'+j.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+(j.permit==='help'?'<i>Work permit help</i>':'')+'</span>'+
-   '<span class="jb-go">View details</span>')+
+  '<span class="jb-ph" style="--bg:url(\''+photo(j,60)+'\')"><img src="'+photo(j,600)+'" alt="'+esc(j.t)+'" loading="lazy" decoding="async">'+
+   '<span class="jb-ex">Example</span>'+
+   (small?'':'<button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button>')+
+   '<span class="jb-price">'+esc(sal)+'<small>/ month</small></span>'+
+  '</span>'+
+  '<span class="jb-cb">'+
+   '<h3 class="jb-t">'+esc(j.t)+'</h3>'+
+   '<span class="jb-co"><span>'+esc(j.co)+'</span>'+(j.v?'<span class="jb-vb" title="Verified employer – company and phone checked by PHSAR.ASIA">'+BADGE+'</span>':'')+'</span>'+
+   '<span class="jb-meta"><span>'+esc(j.city)+'</span><span class="jb-ty">'+esc(j.type)+'</span></span>'+
+  '</span>'+
  '</a>';
 }
 /* saved jobs, per browser */
