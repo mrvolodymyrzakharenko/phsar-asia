@@ -6,22 +6,26 @@
    Verified badge belongs to the employer. ?j=<id> opens a job directly (shareable). The jobs below are EXAMPLES ONLY
    (owner: keep them until real jobs come in); later everything comes from Supabase. */
 (function(){
-var CATS=[
- ['hospitality','Hospitality','#e3201b','<path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/>'],
+var CATS=[   /* 20 job categories, most popular first (owner, 2026-12-04): 10 per row = 2 full rows on PC */
  ['sales','Sales & Retail','#f26a1b','<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'],
+ ['hospitality','Hospitality','#e3201b','<path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/>'],
+ ['restaurant','Restaurant & Kitchen','#b45309','<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2.5-3 6h3M17 3v18"/>'],
+ ['factory','Factory & Warehouse','#5b6b8c','<path d="M3 20V10l5 3V10l5 3V10l5 3V5h3v15z"/>'],
+ ['garment','Garment & Textile','#9333ea','<path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/>'],
  ['delivery','Delivery & Driving','#1b3a9e','<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'],
  ['office','Office & Admin','#7b3fe4','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/>'],
- ['it','IT & Tech','#0b7fc1','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 9l-2 1.5L9 12M15 9l2 1.5-2 1.5"/>'],
  ['construction','Construction','#c9861a','<path d="M4 15a8 8 0 0 1 16 0M3 15h18v3H3zM12 7v4M9 8l1 3M15 8l-1 3"/>'],
- ['factory','Factory & Warehouse','#5b6b8c','<path d="M3 20V10l5 3V10l5 3V10l5 3V5h3v15z"/>'],
  ['teaching','Teaching','#0e8a5f','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>'],
- ['beauty','Beauty & Spa','#d63384','<path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/>'],
+ ['service','Customer Service','#2563eb','<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>'],
  ['security','Security','#334155','<path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],
  ['cleaning','Cleaning & Household','#0891b2','<path d="M14 3l-4 9M7 12h8l2 9H5z"/>'],
- ['health','Healthcare','#dc2626','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],
+ ['beauty','Beauty & Spa','#d63384','<path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/>'],
+ ['it','IT & Tech','#0b7fc1','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 9l-2 1.5L9 12M15 9l2 1.5-2 1.5"/>'],
  ['finance','Finance & Accounting','#0f766e','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h0"/>'],
- ['garment','Garment & Textile','#9333ea','<path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/>'],
  ['marketing','Marketing & Media','#ea580c','<path d="M3 10v4h3l7 5V5L6 10zM16 9a3 3 0 0 1 0 6M18.5 6.5a7 7 0 0 1 0 11"/>'],
+ ['health','Healthcare','#dc2626','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],
+ ['engineering','Engineering & Technician','#475569','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>'],
+ ['agriculture','Agriculture','#15803d','<path d="M12 21V11M12 11c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/>'],
  ['other','Other','#8A93A6','<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>']
 ];
 var CN={};CATS.forEach(function(c){CN[c[0]]=c[1]});
@@ -30,7 +34,7 @@ var CC={};CATS.forEach(function(c){CC[c[0]]=c[2]});
 var JOBS=[
  {id:'j101',t:'Food Delivery Rider',co:'FoodPanda Partner Fleet',v:1,city:'Phnom Penh',area:'Toul Kork',cat:'delivery',type:'Part-time',min:250,max:400,lang:['Khmer'],permit:'no',start:'now',date:'2026-12-02',
   tags:['Flexible hours','No experience','Own motorbike'],d:'Deliver food orders around Toul Kork and BKK with your own motorbike. Choose your own shifts in the app; tips are yours.',req:['Own motorbike and driving licence','Smartphone with mobile data','Basic map reading'],ben:['Weekly pay','Fuel bonus on busy days','Rain gear provided']},
- {id:'j102',t:'Barista – Riverside Coffee House',co:'Brown Bean Café',v:1,city:'Phnom Penh',area:'Daun Penh',cat:'hospitality',type:'Full-time',min:300,max:380,lang:['English','Khmer'],permit:'help',start:'now',date:'2026-12-02',
+ {id:'j102',t:'Barista – Riverside Coffee House',co:'Brown Bean Café',v:1,city:'Phnom Penh',area:'Daun Penh',cat:'restaurant',type:'Full-time',min:300,max:380,lang:['English','Khmer'],permit:'help',start:'now',date:'2026-12-02',
   tags:['Training provided','Free meals'],d:'Prepare espresso drinks and serve guests in a busy riverside café. Full barista training in the first two weeks.',req:['Friendly, on time','Basic English with guests'],ben:['Staff meal every shift','Service charge share','1 day off per week + public holidays']},
  {id:'j103',t:'Hotel Front Desk Agent',co:'Angkor Riverside Hotel',v:1,city:'Siem Reap',area:'Siem Reap',cat:'hospitality',type:'Full-time',min:400,max:550,lang:['English'],permit:'help',start:'1m',date:'2026-12-01',
   tags:['English','Accommodation'],d:'Welcome international guests, handle check-in and check-out, book tours and answer questions about Siem Reap.',req:['Good spoken English','1 year in a hotel or tour desk preferred','Shift work incl. weekends'],ben:['Staff room available','Uniform and meals','Work permit support for foreigners']},
@@ -62,6 +66,14 @@ var JOBS=[
   tags:['Overtime paid','Free transport'],d:'Sew T-shirts and sportswear on an industrial sewing machine in a modern export factory. New workers are trained on the line.',req:['Sewing experience or willing to learn','Good eyesight and patience'],ben:['Overtime paid','Free factory bus','Attendance bonus','NSSF']},
  {id:'j118',t:'Tuk-tuk / Car Driver for Guesthouse',co:'Green Palm Guesthouse',v:0,city:'Kampot',area:'Kampot',cat:'other',type:'Part-time',min:200,max:300,lang:['Khmer','English'],permit:'no',start:'1m',date:'2026-11-20',
   tags:['Tips','Flexible hours'],d:'Pick up guests from the bus station, drive them to Kep, Bokor and the pepper farms, and help at the reception when quiet.',req:['Driving licence','Basic English'],ben:['Tips','Meals']},
+ {id:'j119',t:'Kitchen Helper / Cook Assistant',co:'Mekong Kitchen Restaurant',v:1,city:'Siem Reap',area:'Siem Reap',cat:'restaurant',type:'Full-time',min:220,max:300,lang:['Khmer'],permit:'no',start:'now',date:'2026-11-19',
+  tags:['Free meals','No experience'],d:'Prepare vegetables and ingredients, help the cooks during service and keep the kitchen clean.',req:['Clean and quick','Able to stand for long shifts'],ben:['2 meals per shift','Service charge share']},
+ {id:'j120',t:'Call Center Agent (English)',co:'Asia Connect Services',v:1,city:'Phnom Penh',area:'Sen Sok',cat:'service',type:'Full-time',min:400,max:550,lang:['English','Khmer'],permit:'help',start:'1m',date:'2026-11-18',
+  tags:['English','Training provided'],d:'Answer customer calls and chats for an international client, solve simple problems and log every case.',req:['Good spoken English','Basic computer skills'],ben:['Paid training','Night shift allowance','NSSF']},
+ {id:'j121',t:'Electrician / Maintenance Technician',co:'Riverside Condo Management',v:0,city:'Phnom Penh',area:'Chroy Changvar',cat:'engineering',type:'Full-time',min:350,max:500,lang:['Khmer'],permit:'no',start:'now',date:'2026-11-17',
+  tags:['Tools provided','On-call bonus'],d:'Fix electrical, plumbing and air-con problems in a 30-floor condo building and do monthly checks.',req:['Electrical or technical certificate','2 years of experience'],ben:['Tools and uniform','On-call bonus','NSSF']},
+ {id:'j122',t:'Farm Worker – Pepper Plantation',co:'Kampot Pepper Farm',v:1,city:'Kampot',area:'Kampot',cat:'agriculture',type:'Seasonal',min:180,max:240,lang:['Khmer'],permit:'no',start:'1m',date:'2026-11-16',
+  tags:['Accommodation','Harvest season'],d:'Pick, sort and dry Kampot pepper during the harvest season (Feb–May).',req:['Able to work outdoors'],ben:['Free room on the farm','Meals']},
  {id:'j114',t:'Marketing Intern',co:'PHSAR Media Lab',v:0,city:'Phnom Penh',area:'BKK1',cat:'marketing',type:'Internship',min:150,max:200,lang:['English','Khmer'],permit:'no',start:'1m',date:'2026-11-22',
   tags:['Students welcome','Certificate'],d:'Help create Facebook, TikTok and Telegram posts, take product photos and track results.',req:['Student or recent graduate','Phone camera skills'],ben:['Certificate','Flexible hours for classes']}
 ];

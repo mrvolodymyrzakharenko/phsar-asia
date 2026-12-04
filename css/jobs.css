@@ -24,16 +24,16 @@ main#app .jb-hero .jb-search{max-width:none;width:100%;box-sizing:border-box;mar
 /* ---------- category tiles (6 per row PC, 4 tablet, 3 phone – always complete rows) ---------- */
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* portal rule (owner, 2026-12-03): no page title – category tiles first, the search box under them, then the jobs */
-/* 16 categories = 2 full rows of 8 on PC and tablet (owner, 2026-12-04: more tiles per row, 2 rows: one up, one down) */
-.jb-cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--g);list-style:none;margin:0;padding:0}
-.jb-cat{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 10px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(15,36,112,.10);font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+/* 20 categories = 2 full rows of 10 on PC and tablet, most popular first (owner, 2026-12-04); small icons like the start page */
+.jb-cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--g);list-style:none;margin:0;padding:0}
+.jb-cat{width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 3px 7px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(15,36,112,.10);font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
 .jb-cat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,36,112,.16)}
-.jb-cat svg{width:28px;height:28px;fill:none;stroke:var(--c,#0e8a5f);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}
-.jb-cat b{font-size:13px;font-weight:700;color:var(--blue-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.jb-cat svg{width:20px;height:20px;fill:none;stroke:var(--c,#0e8a5f);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}
+.jb-cat b{font-size:12px;font-weight:700;color:var(--blue-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* every tile in a row is the same height, even when a name runs to two lines */
 .jb-cats>li{display:flex}.jb-cat{height:100%;justify-content:center}
-@media (max-width:1180px){.jb-cat b{white-space:normal;text-align:center;line-height:1.2;font-size:12.5px}}
-.jb-cat small{font-size:11.5px;font-weight:600;color:#8A93A6}
+@media (max-width:1600px){.jb-cat b{white-space:normal;text-align:center;line-height:1.2;font-size:11.5px}}
+.jb-cat small{font-size:10.5px;font-weight:600;color:#8A93A6}
 .jb-cat.on{background:var(--red)}
 .jb-cat.on svg{stroke:#fff}.jb-cat.on b,.jb-cat.on small{color:#fff}
 
@@ -164,7 +164,7 @@ html.jw-lock{overflow:hidden}
   .jb-cta{grid-template-columns:1fr auto}
   .jb-perks{grid-column:1/-1;grid-row:2}
 }
-@media (max-width:1100px){.jb-rows{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1100px){.jb-rows{grid-template-columns:repeat(4,minmax(0,1fr))}.jb-cats{grid-template-columns:repeat(5,minmax(0,1fr))}}   /* tablet: 4 full rows of 5 tiles */
 /* ---------- phone ---------- */
 @media (max-width:720px){
   .hero.jb-hero .jb-lead{font-size:13.5px}
@@ -208,7 +208,7 @@ html.jw-lock{overflow:hidden}
 }
 @media (max-width:560px){
   .jb-cat{padding:9px 2px 7px;border-radius:12px}
-  .jb-cat svg{width:23px;height:23px}
+  .jb-cat svg{width:19px;height:19px}
   .jb-cat b{font-size:11.5px;white-space:normal;text-align:center;line-height:1.2}
   .jb-cat small{font-size:10.5px}
 }
