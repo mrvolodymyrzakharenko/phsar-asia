@@ -171,6 +171,7 @@ html.jw-lock{overflow:hidden}
   /* phones: 2 cards per row */
   .jb-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
   .jb-go{height:30px}
+  .jb-meta{gap:4px}.jb-meta svg{display:none}.jb-meta .jb-ty::before{margin-right:4px}
   .jb-cand{grid-template-columns:1fr;padding:16px;border-radius:20px}
   .jb-cand h2{font-size:19px}
   .jb-cand .btn{width:100%;justify-content:center;text-align:center}
