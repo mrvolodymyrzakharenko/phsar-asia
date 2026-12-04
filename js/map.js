@@ -71,7 +71,7 @@ var sec=document.createElement('section');sec.className='ph-mapv';sec.id='mapVie
 sec.innerHTML=
  '<div class="mv-head"><h2>Map View <span class="mv-n" id="mvN"></span></h2>'+
  '<div class="mv-chips" role="group" aria-label="Category">'+
-  '<button type="button" class="mv-chip" data-mvcat="">All</button>'+
+  '<button type="button" class="mv-chip" data-mvcat=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>All</button>'+
   cats.map(function(c){return '<button type="button" class="mv-chip" data-mvcat="'+esc(c.toLowerCase())+'" style="--c:'+COL[c]+'">'+ico(c)+esc(c)+'</button>'}).join('')+
  '</div></div>'+
 
