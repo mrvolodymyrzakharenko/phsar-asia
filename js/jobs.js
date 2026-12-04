@@ -78,7 +78,7 @@ var IC={
  close:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  heart:'<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg>'
 };
-var PHONE='+855963068590',PER=6;
+var PHONE='+855963068590',PER=12;   /* 12 = full rows of 4, 3 and 2 */
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function money(n){return '$'+n.toLocaleString('en-US')}
@@ -111,17 +111,17 @@ var SORT={
  low:function(a,b){return a.min-b.min||a.max-b.max}
 };
 function card(j,small){
- /* text layout (owner, 2026-12-04): title with the salary beside it (right, green, big), company + Verified under the title,
-    then place · job type · posted, then the tags; Save and View details on the right */
+ /* job CARD (owner, 2026-12-04: "legyenek kártyák"): logo + Save on top, title, company + Verified, salary, place · type,
+    tags on one line, then date + View details. Grid: 4 per row on PC, 3 on tablet, 2 on phones. small = "More jobs" in the window */
  var sal=money(j.min)+(j.max&&j.max!==j.min?'–'+money(j.max):'');
- return '<a class="jb-card'+(small?' sm':'')+'" href="/jobs?j='+esc(j.id)+'" data-job="'+esc(j.id)+'" data-rv>'+logo(j)+
-  '<span class="jb-mid">'+
-   '<span class="jb-top"><h3 class="jb-t">'+esc(j.t)+'</h3><span class="jb-pay"><b>'+esc(sal)+'</b><small>/ month</small></span></span>'+
-   '<span class="jb-co"><span>'+esc(j.co)+'</span>'+(j.v?'<span class="jb-vb" title="Verified employer – company and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</span>'+
-   '<span class="jb-meta"><span>'+IC.pin+(j.area&&j.area!==j.city&&!small?'<span class="ar">'+esc(j.area)+', </span>':'')+esc(j.city)+'</span><span>'+IC.clock+esc(j.type)+'</span>'+(small?'':'<span class="jb-date">'+IC.cal+day(j.date).replace(/ (\d{4})$/,'<span class="yr"> $1</span>')+'</span>')+'</span>'+
-   (small?'':'<span class="jb-tags"><i class="ex">Example only</i><i class="c">'+esc(CN[j.cat])+'</i>'+j.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+(j.permit==='help'?'<i>Work permit help</i>':'')+'</span>')+
-  '</span>'+
-  (small?'':'<span class="jb-end"><span class="jb-pay jb-pay2"><b>'+esc(sal)+'</b><small>/ month</small></span><button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button><span class="jb-go">View details</span></span>')+
+ return '<a class="jb-card'+(small?' sm':'')+'" href="/jobs?j='+esc(j.id)+'" data-job="'+esc(j.id)+'" data-rv>'+
+  '<span class="jb-head">'+logo(j)+(small?'':'<button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button>')+'</span>'+
+  '<h3 class="jb-t">'+esc(j.t)+'</h3>'+
+  '<span class="jb-co"><span>'+esc(j.co)+'</span>'+(j.v?'<span class="jb-vb" title="Verified employer – company and phone checked by PHSAR.ASIA">'+BADGE+'</span>':'')+'</span>'+
+  '<span class="jb-pay"><b>'+esc(sal)+'</b><small>/ month</small></span>'+
+  '<span class="jb-meta"><span>'+IC.pin+esc(j.city)+'</span><span>'+IC.clock+esc(j.type)+'</span></span>'+
+  (small?'':'<span class="jb-tags"><i class="ex">Example only</i><i class="c">'+esc(CN[j.cat])+'</i>'+j.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+(j.permit==='help'?'<i>Work permit help</i>':'')+'</span>'+
+   '<span class="jb-foot"><span class="jb-date">'+IC.cal+day(j.date).replace(/ \d{4}$/,'')+'</span><span class="jb-go">View details</span></span>')+
  '</a>';
 }
 /* saved jobs, per browser */
@@ -150,11 +150,10 @@ function render(){
  chips(r.length);
  fitTags();
 }
-/* phones (owner, 2026-12-04): the tags stay on ONE line – only the tags that fit whole are shown (all of them are in the job window) */
+/* the tags stay on ONE line (owner, 2026-12-04) – only the tags that fit whole are shown (all of them are in the job window) */
 function fitTags(){
  [].forEach.call(rows.querySelectorAll('.jb-tags'),function(t){
   var i=t.children,k;for(k=0;k<i.length;k++)i[k].hidden=false;
-  if(!matchMedia('(max-width:720px)').matches)return;
   var r=t.getBoundingClientRect().right;
   for(k=1;k<i.length;k++)if(i[k].getBoundingClientRect().right>r+0.5){for(;k<i.length;k++)i[k].hidden=true;}
  });
