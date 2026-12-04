@@ -178,7 +178,8 @@ html.jw-lock{overflow:hidden}
   .jb-t{font-size:13.5px}
   .jb-co{font-size:11.5px}
   .jb-vb svg{width:14px;height:14px}
-  .jb-pay b{font-size:14.5px}.jb-pay small{font-size:10.5px}
+  .jb-pay{flex-wrap:wrap;column-gap:3px;row-gap:0;white-space:normal}
+  .jb-pay b{font-size:14.5px;white-space:nowrap}.jb-pay small{font-size:10.5px;white-space:nowrap}
   .jb-meta{font-size:11px;gap:8px}
   .jb-meta svg{width:12px;height:12px}
   .jb-meta>span:last-child svg{display:none}
