@@ -300,3 +300,10 @@ html.pop-on{overflow:hidden}
 .pop-side>.pop-tools:not(.pop-tools2) button.zoom svg{animation:ptZoom .38s cubic-bezier(.34,1.56,.64,1)}
 @keyframes ptZoom{0%{transform:scale(.85)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.pop-side>.pop-tools svg{transition:none!important;animation:none!important}}
+/* owner, 2026-12-05: previous / next listing slides in (Next from the right, Previous from the left) */
+.pop-gal.sl-r,.pop-scroll.sl-r{animation:popSlR .42s cubic-bezier(.22,.61,.36,1)}
+.pop-gal.sl-l,.pop-scroll.sl-l{animation:popSlL .42s cubic-bezier(.22,.61,.36,1)}
+@keyframes popSlR{from{transform:translateX(100%);opacity:.3}to{transform:none;opacity:1}}
+@keyframes popSlL{from{transform:translateX(-100%);opacity:.3}to{transform:none;opacity:1}}
+.pop-box{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.pop-gal.sl-r,.pop-scroll.sl-r,.pop-gal.sl-l,.pop-scroll.sl-l{animation:none}}

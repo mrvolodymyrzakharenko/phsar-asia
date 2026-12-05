@@ -61,7 +61,10 @@ var order=[];
 function listOrder(){var seen={},ids=[];document.querySelectorAll('a[href^="/listing/?id="]').forEach(function(a){if(dlg&&dlg.contains(a))return;
  var id=new URLSearchParams(a.getAttribute('href').split('?')[1]).get('id');if(id&&!seen[id]&&find(id)){seen[id]=1;ids.push(id)}});
  return ids.length?ids:L.map(function(x){return x.id})}
-function step(d){if(!cur)return;var i=order.indexOf(cur.id);if(i<0)return;var j=i+d;if(j<0||j>=order.length)return;open(order[j],'swap')}
+function step(d){if(!cur)return;var i=order.indexOf(cur.id);if(i<0)return;var j=i+d;if(j<0||j>=order.length)return;open(order[j],'swap');
+ /* owner, 2026-12-05: the new listing slides in like a slide – Next from the right, Previous from the left */
+ var c=d>0?'sl-r':'sl-l';dlg.querySelectorAll('.pop-gal,.pop-scroll').forEach(function(e){e.classList.remove('sl-r','sl-l');void e.offsetWidth;e.classList.add(c)});
+ clearTimeout(step._t);step._t=setTimeout(function(){dlg.querySelectorAll('.sl-r,.sl-l').forEach(function(e){e.classList.remove('sl-r','sl-l')})},500)}
 function setSaved(a){try{localStorage.setItem('ph_saved',JSON.stringify(a))}catch(e){}}
 
 function build(){
@@ -91,8 +94,8 @@ function build(){
     '<button type="button" class="pt-m" data-pop="alert" aria-pressed="false" aria-label="Price alert" title="Price alert">'+I.bell+'</button>'+
     '<button type="button" class="pt-m" data-pop="report" aria-label="Report listing" title="Report listing">'+I.flag+'</button>'+
     /* PC only (owner, 2026-12-05): previous / next listing at the end of the red strip */
-    '<i class="pt-d pt-sep"></i><button type="button" class="pt-d" data-pop="lprev" aria-label="Previous listing" title="Previous listing">'+I.up+'</button>'+
-    '<button type="button" class="pt-d" data-pop="lnext" aria-label="Next listing" title="Next listing">'+I.down+'</button></div>'+
+    '<i class="pt-d pt-sep"></i><button type="button" class="pt-d" data-pop="lprev" aria-label="Previous listing" title="Previous listing">'+I.prev+'</button>'+
+    '<button type="button" class="pt-d" data-pop="lnext" aria-label="Next listing" title="Next listing">'+I.next+'</button></div>'+
    '<div class="pop-tools pop-tools2" role="group" aria-label="Listing">'+
     '<button type="button" data-pop="alert" aria-pressed="false" aria-label="Price alert" title="Price alert – tell me if it gets cheaper">'+I.bell+'</button>'+
     '<button type="button" data-pop="report" aria-label="Report listing" title="Report listing">'+I.flag+'</button><i class="pop-tsep"></i>'+
