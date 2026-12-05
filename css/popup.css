@@ -245,12 +245,14 @@ html.pop-on{overflow:hidden}
 .pop-repbtn button{height:42px;padding:0 18px;border:1.5px solid #DCE2EE;border-radius:999px;background:#fff;color:#0b1d51;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .pop-repbtn .send{border:0;background:var(--red,#e3201b);color:#fff}
 
-/* owner, 2026-12-05: phones – the share/save icons sit as one row under the photo, at the top of the details sheet
-   (no longer floating over the photo), so the photo arrows are back to both edges */
+/* owner, 2026-12-05: phones – the share/save icons are the top strip of the details sheet: full width, joined to its rounded
+   top edges, light red background (not a box in the box), slightly bigger icons; photo arrows back to both edges.
+   Previous version (kept in git 9abc407): white pill row with 16px margins. */
 @media (max-width:900px){
  .pop-side>.pop-tools:not(.pop-tools2){position:relative;top:auto;right:auto;order:-1;flex:0 0 auto;flex-direction:row;justify-content:space-around;
-   margin:16px 16px 0;padding:3px 6px;border-radius:999px;box-shadow:0 4px 16px rgba(15,23,42,.10);border:1px solid #EEF1F6}
- .pop-side>.pop-tools:not(.pop-tools2) button{width:42px;height:40px}
- .pop-side>.pop-tools:not(.pop-tools2) svg{width:19px;height:19px}
- .pop-scroll{padding-top:14px}
+   margin:0;padding:8px 10px 6px;border-radius:26px 26px 0 0;background:#FDECEC;box-shadow:none;border:0}
+ .pop-side>.pop-tools:not(.pop-tools2) button{width:46px;height:44px}
+ .pop-side>.pop-tools:not(.pop-tools2) button:hover{background:rgba(227,32,27,.08)}
+ .pop-side>.pop-tools:not(.pop-tools2) svg{width:22px;height:22px}
+ .pop-scroll{padding-top:16px}
 }
