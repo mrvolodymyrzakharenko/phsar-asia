@@ -267,3 +267,29 @@ html.pop-on{overflow:hidden}
  .pop-tsep{background:rgba(227,32,27,.22)}
 }
 @media (min-width:601px) and (max-width:900px){.pop-next{right:70px}}
+/* owner, 2026-12-05: PC only (≥901px) – the share column + 2nd pill become one white rounded bar across the top of the details panel
+   with red icons (share, Telegram, Facebook, WhatsApp, copy, save, price alert, report | previous, next listing); the X sits
+   inside the bar on the right, vertically centred; views/saves go to the chip on the photo. Tablets keep the floating column. */
+.pop-tools .pt-d{display:none}
+@media (min-width:901px){
+ .pop-side>.pop-tools:not(.pop-tools2){position:relative;top:auto;right:auto;order:-1;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:0;
+   margin:12px 12px 0;padding:0 78px 0 14px;height:88px;box-sizing:border-box;border-radius:44px;background:#fff;
+   border:1px solid #F6D5D3;box-shadow:0 8px 24px rgba(227,32,27,.10)}
+ .pop-side>.pop-tools:not(.pop-tools2) button{width:42px;height:46px;color:var(--red,#e3201b)}
+ .pop-side>.pop-tools:not(.pop-tools2) button:hover{background:#FDECEC;color:var(--red,#e3201b)}
+ .pop-side>.pop-tools:not(.pop-tools2) button:disabled{color:var(--red,#e3201b)}
+ .pop-side>.pop-tools:not(.pop-tools2) svg{width:22px;height:22px}
+ .pop-side>.pop-tools .pt-m,.pop-side>.pop-tools button.pt-d{display:flex}
+ .pop-side>.pop-tools i.pt-sep{display:block;flex:0 0 1px;width:1px;height:26px;margin:0 5px;background:rgba(227,32,27,.25)}
+ .pop-close{top:29px;right:29px;width:52px;height:52px;box-shadow:0 4px 14px rgba(15,23,42,.12)}
+ .pop-tools2,.pop-stats,.pop-qa,.pop-lnav{display:none!important}
+ .pop-gstat{display:inline-flex}
+ .pop-scroll{padding-right:40px}
+}
+@media (min-width:901px) and (max-width:1200px){
+ .pop-side>.pop-tools:not(.pop-tools2){padding-left:8px;padding-right:72px}
+ .pop-side>.pop-tools:not(.pop-tools2) button{width:36px}
+ .pop-side>.pop-tools i.pt-sep{margin:0 2px}
+ .pop-close{right:27px;width:48px;height:48px;top:32px}
+ .pop-scroll{padding-right:30px}
+}
