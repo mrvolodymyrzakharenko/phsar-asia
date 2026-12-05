@@ -275,9 +275,9 @@ html.pop-on{overflow:hidden}
  .pop-side>.pop-tools:not(.pop-tools2){position:relative;top:auto;right:auto;order:-1;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:0;
    margin:12px 12px 0;padding:0 78px 0 14px;height:88px;box-sizing:border-box;border-radius:44px;background:#fff;
    border:1px solid #F6D5D3;box-shadow:0 8px 24px rgba(227,32,27,.10)}
- .pop-side>.pop-tools:not(.pop-tools2) button{width:42px;height:46px;color:var(--red,#e3201b)}
- .pop-side>.pop-tools:not(.pop-tools2) button:hover{background:#FDECEC;color:var(--red,#e3201b)}
- .pop-side>.pop-tools:not(.pop-tools2) button:disabled{color:var(--red,#e3201b)}
+ .pop-side>.pop-tools:not(.pop-tools2) button{width:42px;height:46px;color:#F06B66}
+ .pop-side>.pop-tools:not(.pop-tools2) button:hover{background:#FDECEC;color:#EC4F4A}
+ .pop-side>.pop-tools:not(.pop-tools2) button:disabled{color:#F06B66}
  .pop-side>.pop-tools:not(.pop-tools2) svg{width:22px;height:22px}
  .pop-side>.pop-tools .pt-m,.pop-side>.pop-tools button.pt-d{display:flex}
  .pop-side>.pop-tools i.pt-sep{display:block;flex:0 0 1px;width:1px;height:26px;margin:0 5px;background:rgba(227,32,27,.25)}
@@ -293,3 +293,10 @@ html.pop-on{overflow:hidden}
  .pop-close{right:27px;width:48px;height:48px;top:32px}
  .pop-scroll{padding-right:30px}
 }
+/* owner, 2026-12-05: icons in the top bar/strip zoom in softly on hover and give a little pop when clicked */
+.pop-side>.pop-tools:not(.pop-tools2) svg{transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.pop-side>.pop-tools:not(.pop-tools2) button:hover:not(:disabled) svg{transform:scale(1.18)}
+.pop-side>.pop-tools:not(.pop-tools2) button:active:not(:disabled) svg{transform:scale(.88);transition-duration:.08s}
+.pop-side>.pop-tools:not(.pop-tools2) button.zoom svg{animation:ptZoom .38s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ptZoom{0%{transform:scale(.85)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pop-side>.pop-tools svg{transition:none!important;animation:none!important}}

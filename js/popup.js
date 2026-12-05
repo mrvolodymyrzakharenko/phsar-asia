@@ -105,6 +105,9 @@ function build(){
   '<div class="pop-repbtn"><button type="button" data-pop="repx">Cancel</button><button type="button" class="send" data-pop="repsend">Send report</button></div></div></div>';
  document.body.appendChild(dlg);
  dlg.addEventListener('click',onClick);
+ /* owner, 2026-12-05: zoom pop on the clicked icon of the top bar/strip */
+ dlg.querySelector('.pop-tools').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;
+  b.classList.remove('zoom');void b.offsetWidth;b.classList.add('zoom');setTimeout(function(){b.classList.remove('zoom')},400)});
  dlg.querySelector('.pop-rep').addEventListener('click',function(e){if(e.target===this)repShut()});
  /* phones: swipe the details sideways for the previous / next listing (the photo keeps its own photo swipe) */
  var sd=dlg.querySelector('.pop-side'),sx=null,sy=0;
