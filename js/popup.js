@@ -136,7 +136,10 @@ function showPhoto(first){
  /* but not when the listing opens (owner, 2026-12-03: it flashed on phones) – the photo is simply there with the window */
  img.classList.remove('fade');bl.classList.remove('fade');if(!first){void img.offsetWidth;img.classList.add('fade');bl.classList.add('fade');}
  bl.style.backgroundImage=sm?'url("'+sm.replace(/"/g,'%22')+'")':'none';
- if(src&&src!==sm){var big=new Image();big.onload=function(){if(showPhoto.t===tok)img.src=src};big.src=src;}
+ /* owner, 2026-12-05 ("mobilon villan"): the sharp photo is swapped in only once it is fully decoded, so phones never show
+    an empty frame between the small and the sharp photo */
+ if(src&&src!==sm){var big=new Image();big.src=src;
+  (big.decode?big.decode():new Promise(function(r,j){big.onload=r;big.onerror=j})).then(function(){if(showPhoto.t===tok)img.src=src}).catch(function(){});}
  [].forEach.call(dlg.querySelectorAll('.pop-nav'),function(b){b.hidden=n<2});
  dlg.querySelector('.pop-dots').innerHTML=n>1?ph.map(function(_,i){return '<button type="button" data-pop="dot" data-i="'+i+'" aria-label="Photo '+(i+1)+'"'+(i===photo?' aria-current="true"':'')+'></button>'}).join(''):'';
  if(n>1){var nx=new Image();nx.src=small(ph[(photo+1)%n]);}

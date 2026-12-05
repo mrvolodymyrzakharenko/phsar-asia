@@ -325,3 +325,6 @@ html.pop-on{overflow:hidden}
  .pop-side>.pop-tools:not(.pop-tools2) button:first-child::after{left:0;transform:translate(0,-4px)}
  .pop-side>.pop-tools:not(.pop-tools2) button:first-child:hover::after{transform:none}
 }
+/* owner, 2026-12-05 ("mobilon villan"): on phones the photo and its blurred background are there at once with the sliding sheet –
+   no separate opacity fade on open (photo changes still use the .fade animation) */
+@media (max-width:900px){.pop-img,.pop-blur{transition:none}}
