@@ -89,10 +89,7 @@ function build(){
     '<button type="button" data-pop="save" aria-pressed="false" aria-label="Save" title="Save">'+I.heart+'</button>'+
     /* phones only (owner, 2026-12-05): price alert + report join the red top strip instead of the row under the title */
     '<button type="button" class="pt-m" data-pop="alert" aria-pressed="false" aria-label="Price alert" title="Price alert">'+I.bell+'</button>'+
-    '<button type="button" class="pt-m" data-pop="report" aria-label="Report listing" title="Report listing">'+I.flag+'</button>'+
-    /* PC only (owner, 2026-12-05): previous / next listing at the end of the red strip */
-    '<i class="pt-d pt-sep"></i><button type="button" class="pt-d" data-pop="lprev" aria-label="Previous listing" title="Previous listing">'+I.up+'</button>'+
-    '<button type="button" class="pt-d" data-pop="lnext" aria-label="Next listing" title="Next listing">'+I.down+'</button></div>'+
+    '<button type="button" class="pt-m" data-pop="report" aria-label="Report listing" title="Report listing">'+I.flag+'</button></div>'+
    '<div class="pop-tools pop-tools2" role="group" aria-label="Listing">'+
     '<button type="button" data-pop="alert" aria-pressed="false" aria-label="Price alert" title="Price alert – tell me if it gets cheaper">'+I.bell+'</button>'+
     '<button type="button" data-pop="report" aria-label="Report listing" title="Report listing">'+I.flag+'</button><i class="pop-tsep"></i>'+
