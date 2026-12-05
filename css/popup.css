@@ -146,7 +146,9 @@ html.pop-on{overflow:hidden}
  .pop-side{flex:1 1 auto;border-radius:26px 26px 0 0;margin-top:-26px;box-shadow:0 -8px 24px rgba(15,23,42,.10)}
  .pop-scroll{padding:22px 18px 16px}
  .pop-nav{width:42px;height:42px;margin-top:-21px}.pop-nav svg{width:20px;height:20px}
- .pop-prev{left:12px}.pop-next{right:64px}
+ .pop-prev{left:12px}.pop-next{right:70px}
+ /* owner, 2026-12-05: phone photo arrows white with a dark arrow (like the share pill), the right one further from the pill */
+ .pop-nav,.pop-nav:hover{background:#fff;color:#0b1d51;box-shadow:0 6px 18px rgba(15,23,42,.22)}
  .pop-date{left:14px;top:14px;padding:6px 13px;font-size:12px}
  .pop-dots{bottom:40px}
  .pop-close{position:fixed;top:14px;right:14px;width:44px;height:44px}
