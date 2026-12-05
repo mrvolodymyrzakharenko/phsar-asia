@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=99">
+<link rel="stylesheet" href="/css/phsar.css?v=100">
 <link rel="stylesheet" href="/css/popup.css?v=25">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -1183,10 +1183,12 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   function brands(){if(C.TT)return brandsTT();var sec=C.swap?null:C.SECOND[st.t],list=sec||C.BRANDS;brow.hidden=!!sec&&!sec.length;   /* swap: the top row always stays (it holds the way back) */
     brow.classList.toggle('ps-subon',!!(C.SUBF&&st.b));
     if(C.SUBF){var sv=!!st.b,mfb=box.querySelector('.ps-mfb'),dds=box.querySelector('.ps-dds'),tps=box.querySelector('.ps-types');box.classList.toggle('ps-subview',sv);
-      if(mfb)(sv?dds:tps).appendChild(mfb);}
+      if(mfb)(sv?dds:tps).appendChild(mfb);
+      /* the type's 4 filters lead the City · District · Budget · More filters row (owner, 2026-12-05): PC/tablet 1 row of 8, phones 2×4 */
+      dds.querySelectorAll('.ps-q,select[id^="pxQ"]').forEach(function(n){n.remove();});if(sv){dds.insertAdjacentHTML('afterbegin',subH(st.b,st.x));extUI(box,st);}}
     if(C.SUBF&&st.b){var tb=list.filter(function(x){return x[0]===st.b;})[0]||[st.b,'',C.ICON];
       brow.innerHTML='<button type="button" class="ps-l ps-bk on" data-bk="1" aria-label="Back to all property types"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
-        '<svg viewBox="0 0 24 24" aria-hidden="true">'+(tb[2]||C.ICON)+'</svg><span>'+st.b+'</span></button>'+DEALS(st.b)+subH(st.b,st.x);extUI(box,st);}
+        '<svg viewBox="0 0 24 24" aria-hidden="true">'+(tb[2]||C.ICON)+'</svg><span>'+st.b+'</span></button>'+DEALS(st.b);}
     else if(C.logos&&!sec){brow.innerHTML=BACK+tile('All brands','')+list.map(function(x,i){return tile(x[0],x[1],x[2]).replace('class="ps-l"',i>=FIT&&list.length>FIT+1?'class="ps-l ps-ovf"':'class="ps-l"');}).join('')+
       (list.length>FIT+1?'<button type="button" class="ps-l ps-more" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/></svg><span>More</span></button>':'');}
     else brow.innerHTML=['<button type="button" class="ps-b" data-b="">'+(sec?'All':'All brands')+'</button>'].concat(list.map(function(x){var b=bname(x);return '<button type="button" class="ps-b" data-b="'+b+'">'+b+'</button>';})).join('');
