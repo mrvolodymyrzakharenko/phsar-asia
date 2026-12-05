@@ -247,8 +247,8 @@ html.pop-on{overflow:hidden}
 
 /* owner, 2026-12-05: phones – the share/save icons are the top strip of the details sheet: full width, joined to its rounded
    top edges, light red background (not a box in the box), slightly bigger icons; photo arrows back to both edges.
-   Previous version (kept in git 9abc407): white pill row with 16px margins. */
-@media (max-width:900px){
+   Previous version (kept in git 9abc407): white pill row with 16px margins. Phones only (≤600px) – tablets keep the floating pill. */
+@media (max-width:600px){
  .pop-side>.pop-tools:not(.pop-tools2){position:relative;top:auto;right:auto;order:-1;flex:0 0 auto;flex-direction:row;justify-content:space-around;
    margin:0;padding:8px 10px 6px;border-radius:26px 26px 0 0;background:#FDECEC;box-shadow:none;border:0}
  .pop-side>.pop-tools:not(.pop-tools2) button{width:42px;height:44px}
@@ -258,4 +258,12 @@ html.pop-on{overflow:hidden}
 }
 /* owner, 2026-12-05: phones – price alert + report are icons in the red top strip (8 icons), the row under the title goes */
 .pop-tools .pt-m{display:none}
-@media (max-width:900px){.pop-side>.pop-tools .pt-m{display:flex}.pop-qa{display:none!important}}
+@media (max-width:600px){.pop-side>.pop-tools .pt-m{display:flex}.pop-qa{display:none!important}}
+/* owner, 2026-12-05: PC and tablet keep the columns where they are, only light red like the phone strip;
+   tablets: the right photo arrow stays clear of the floating pill */
+@media (min-width:601px){
+ .pop-tools,.pop-stats{background:#FDECEC}
+ .pop-tools button:hover{background:rgba(227,32,27,.1)}
+ .pop-tsep{background:rgba(227,32,27,.22)}
+}
+@media (min-width:601px) and (max-width:900px){.pop-next{right:70px}}
