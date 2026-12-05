@@ -251,8 +251,11 @@ html.pop-on{overflow:hidden}
 @media (max-width:900px){
  .pop-side>.pop-tools:not(.pop-tools2){position:relative;top:auto;right:auto;order:-1;flex:0 0 auto;flex-direction:row;justify-content:space-around;
    margin:0;padding:8px 10px 6px;border-radius:26px 26px 0 0;background:#FDECEC;box-shadow:none;border:0}
- .pop-side>.pop-tools:not(.pop-tools2) button{width:46px;height:44px}
+ .pop-side>.pop-tools:not(.pop-tools2) button{width:42px;height:44px}
  .pop-side>.pop-tools:not(.pop-tools2) button:hover{background:rgba(227,32,27,.08)}
  .pop-side>.pop-tools:not(.pop-tools2) svg{width:22px;height:22px}
  .pop-scroll{padding-top:16px}
 }
+/* owner, 2026-12-05: phones – price alert + report are icons in the red top strip (8 icons), the row under the title goes */
+.pop-tools .pt-m{display:none}
+@media (max-width:900px){.pop-side>.pop-tools .pt-m{display:flex}.pop-qa{display:none!important}}

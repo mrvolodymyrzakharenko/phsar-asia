@@ -86,7 +86,10 @@ function build(){
     '<button type="button" data-pop="fb" aria-label="Share on Facebook" title="Facebook">'+I.fb+'</button>'+
     '<button type="button" data-pop="wa" aria-label="Share on WhatsApp" title="WhatsApp">'+I.wa+'</button>'+
     '<button type="button" data-pop="copy" aria-label="Copy link" title="Copy link">'+I.copy+'</button>'+
-    '<button type="button" data-pop="save" aria-pressed="false" aria-label="Save" title="Save">'+I.heart+'</button></div>'+
+    '<button type="button" data-pop="save" aria-pressed="false" aria-label="Save" title="Save">'+I.heart+'</button>'+
+    /* phones only (owner, 2026-12-05): price alert + report join the red top strip instead of the row under the title */
+    '<button type="button" class="pt-m" data-pop="alert" aria-pressed="false" aria-label="Price alert" title="Price alert">'+I.bell+'</button>'+
+    '<button type="button" class="pt-m" data-pop="report" aria-label="Report listing" title="Report listing">'+I.flag+'</button></div>'+
    '<div class="pop-tools pop-tools2" role="group" aria-label="Listing">'+
     '<button type="button" data-pop="alert" aria-pressed="false" aria-label="Price alert" title="Price alert – tell me if it gets cheaper">'+I.bell+'</button>'+
     '<button type="button" data-pop="report" aria-label="Report listing" title="Report listing">'+I.flag+'</button><i class="pop-tsep"></i>'+
