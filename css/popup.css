@@ -146,7 +146,7 @@ html.pop-on{overflow:hidden}
  .pop-side{flex:1 1 auto;border-radius:26px 26px 0 0;margin-top:-26px;box-shadow:0 -8px 24px rgba(15,23,42,.10)}
  .pop-scroll{padding:22px 18px 16px}
  .pop-nav{width:42px;height:42px;margin-top:-21px}.pop-nav svg{width:20px;height:20px}
- .pop-prev{left:12px}.pop-next{right:70px}
+ .pop-prev{left:12px}.pop-next{right:12px}
  /* owner, 2026-12-05: phone photo arrows white with a dark arrow (like the share pill), the right one further from the pill */
  .pop-nav,.pop-nav:hover{background:#fff;color:#0b1d51;box-shadow:0 6px 18px rgba(15,23,42,.22)}
  .pop-date{left:14px;top:14px;padding:6px 13px;font-size:12px}
@@ -244,3 +244,13 @@ html.pop-on{overflow:hidden}
 .pop-repbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 .pop-repbtn button{height:42px;padding:0 18px;border:1.5px solid #DCE2EE;border-radius:999px;background:#fff;color:#0b1d51;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .pop-repbtn .send{border:0;background:var(--red,#e3201b);color:#fff}
+
+/* owner, 2026-12-05: phones – the share/save icons sit as one row under the photo, at the top of the details sheet
+   (no longer floating over the photo), so the photo arrows are back to both edges */
+@media (max-width:900px){
+ .pop-side>.pop-tools:not(.pop-tools2){position:relative;top:auto;right:auto;order:-1;flex:0 0 auto;flex-direction:row;justify-content:space-around;
+   margin:16px 16px 0;padding:3px 6px;border-radius:999px;box-shadow:0 4px 16px rgba(15,23,42,.10);border:1px solid #EEF1F6}
+ .pop-side>.pop-tools:not(.pop-tools2) button{width:42px;height:40px}
+ .pop-side>.pop-tools:not(.pop-tools2) svg{width:19px;height:19px}
+ .pop-scroll{padding-top:14px}
+}
