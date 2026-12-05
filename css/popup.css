@@ -150,8 +150,9 @@ html.pop-on{overflow:hidden}
  .pop-date{left:14px;top:14px;padding:6px 13px;font-size:12px}
  .pop-dots{bottom:40px}
  .pop-close{position:fixed;top:14px;right:14px;width:44px;height:44px}
- .pop-tools{position:fixed;top:68px;right:14px;padding:6px 3px;border-radius:24px}
- .pop-tools button{width:40px;height:40px}
+ .pop-tools{position:fixed;top:64px;right:16px;gap:0;padding:5px 2px;border-radius:22px}
+ .pop-tools button{width:36px;height:34px}
+ .pop-tools svg{width:18px;height:18px}
  .pop-bar{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
  .pop-bar .pr{font-size:21px}
  .pop-contact{height:48px;padding:0 18px}
