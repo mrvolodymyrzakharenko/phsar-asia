@@ -259,3 +259,25 @@ html.pop-on{overflow:hidden}
 /* owner, 2026-12-05: phones – price alert + report are icons in the red top strip (8 icons), the row under the title goes */
 .pop-tools .pt-m{display:none}
 @media (max-width:900px){.pop-side>.pop-tools .pt-m{display:flex}.pop-qa{display:none!important}}
+/* owner, 2026-12-05: PC too – the floating share column + 2nd pill become the same light-red strip across the top of the
+   details panel (share, Telegram, Facebook, WhatsApp, copy, save, price alert, report | previous, next listing); the X stays
+   in its corner on the strip; views/saves go to the chip on the photo */
+.pop-tools .pt-d{display:none}
+@media (min-width:901px){
+ .pop-side>.pop-tools:not(.pop-tools2){position:relative;top:auto;right:auto;order:-1;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:2px;
+   margin:0;padding:13px 86px 13px 22px;border-radius:0;background:#FDECEC;box-shadow:none;border:0}
+ .pop-side>.pop-tools:not(.pop-tools2) button{width:44px;height:44px}
+ .pop-side>.pop-tools:not(.pop-tools2) button:hover{background:rgba(227,32,27,.08)}
+ .pop-side>.pop-tools:not(.pop-tools2) svg{width:21px;height:21px}
+ .pop-side>.pop-tools .pt-m,.pop-side>.pop-tools button.pt-d{display:flex}
+ .pop-side>.pop-tools i.pt-sep{display:block;flex:0 0 1px;width:1px;height:24px;margin:0 6px;background:rgba(227,32,27,.25)}
+ .pop-tools2,.pop-stats,.pop-qa,.pop-lnav{display:none!important}
+ .pop-gstat{display:inline-flex}
+ .pop-scroll{padding-right:40px}
+}
+@media (min-width:901px) and (max-width:1200px){
+ .pop-side>.pop-tools:not(.pop-tools2){padding-left:14px;padding-right:80px;gap:0}
+ .pop-side>.pop-tools:not(.pop-tools2) button{width:38px}
+ .pop-side>.pop-tools i.pt-sep{margin:0 3px}
+ .pop-scroll{padding-right:30px}
+}
