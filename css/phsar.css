@@ -635,3 +635,7 @@ main#app .ph-hero.ph-catsel .ph-cclose .cc-ar{margin-left:22px;padding-left:12px
   .ph-sub .ps-brands.ps-subon .ps-q small{font-size:9px;letter-spacing:.03em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ph-sub .ps-brands.ps-subon .ps-q .lcd{font-size:12.5px}
 }
+/* base rule (owner, 2026-12-05): the chosen type's tile and its 3 filters are exactly the same size, on every screen – 4 equal cells */
+main#app .ph-sub .ps-brands.ps-subon{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)!important;overflow:visible}
+main#app .ph-sub .ps-brands.ps-subon>.ps-bk,main#app .ph-sub .ps-brands.ps-subon>.ps-q{grid-column:auto!important;width:auto!important;min-width:0;flex:none!important;height:var(--cath,70px)}
+@media (min-width:821px){main#app .ph-sub .ps-brands.ps-subon>.ps-bk,main#app .ph-sub .ps-brands.ps-subon>.ps-q{height:80px}}
