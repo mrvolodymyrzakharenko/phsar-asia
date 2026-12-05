@@ -307,3 +307,21 @@ html.pop-on{overflow:hidden}
 @keyframes popSlL{from{transform:translateX(-100%);opacity:.3}to{transform:none;opacity:1}}
 .pop-box{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.pop-gal.sl-r,.pop-scroll.sl-r,.pop-gal.sl-l,.pop-scroll.sl-l{animation:none}}
+/* owner, 2026-12-05: hovering an icon of the top bar / column shows what it does (Share on Facebook, Share on WhatsApp …) */
+@media (hover:hover) and (min-width:601px){
+ .pop-tools button{position:relative}
+ .pop-tools button::after{content:attr(aria-label);position:absolute;z-index:20;pointer-events:none;white-space:nowrap;
+   padding:6px 11px;border-radius:9px;background:#0b1d51;color:#fff;font:600 12.5px/1.2 inherit;font-family:inherit;
+   box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;transition:opacity .15s ease,transform .15s ease}
+ .pop-tools button:hover:not(:disabled)::after{opacity:1}
+ /* floating column (tablet): label to the left of the icon */
+ .pop-tools button::after{right:calc(100% + 10px);top:50%;transform:translate(4px,-50%)}
+ .pop-tools button:hover::after{transform:translate(0,-50%)}
+}
+@media (hover:hover) and (min-width:901px){
+ /* PC top bar: label under the icon */
+ .pop-side>.pop-tools:not(.pop-tools2) button::after{right:auto;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px)}
+ .pop-side>.pop-tools:not(.pop-tools2) button:hover::after{transform:translate(-50%,0)}
+ .pop-side>.pop-tools:not(.pop-tools2) button:first-child::after{left:0;transform:translate(0,-4px)}
+ .pop-side>.pop-tools:not(.pop-tools2) button:first-child:hover::after{transform:none}
+}

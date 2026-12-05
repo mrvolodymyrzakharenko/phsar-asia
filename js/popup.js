@@ -84,23 +84,23 @@ function build(){
     '<button type="button" class="pop-contact" data-pop="contact">Contact seller</button></div></div>'+
    '<button type="button" class="pop-close" data-pop="close" aria-label="Close">'+I.close+'</button>'+
    '<div class="pop-tools" role="group" aria-label="Share">'+
-    '<button type="button" data-pop="share" aria-label="Share" title="Share">'+I.share+'</button>'+
-    '<button type="button" data-pop="tg" aria-label="Share on Telegram" title="Telegram">'+I.tg+'</button>'+
-    '<button type="button" data-pop="fb" aria-label="Share on Facebook" title="Facebook">'+I.fb+'</button>'+
-    '<button type="button" data-pop="wa" aria-label="Share on WhatsApp" title="WhatsApp">'+I.wa+'</button>'+
-    '<button type="button" data-pop="copy" aria-label="Copy link" title="Copy link">'+I.copy+'</button>'+
-    '<button type="button" data-pop="save" aria-pressed="false" aria-label="Save" title="Save">'+I.heart+'</button>'+
+    '<button type="button" data-pop="share" aria-label="Share">'+I.share+'</button>'+
+    '<button type="button" data-pop="tg" aria-label="Share on Telegram">'+I.tg+'</button>'+
+    '<button type="button" data-pop="fb" aria-label="Share on Facebook">'+I.fb+'</button>'+
+    '<button type="button" data-pop="wa" aria-label="Share on WhatsApp">'+I.wa+'</button>'+
+    '<button type="button" data-pop="copy" aria-label="Copy link">'+I.copy+'</button>'+
+    '<button type="button" data-pop="save" aria-pressed="false" aria-label="Save listing">'+I.heart+'</button>'+
     /* phones only (owner, 2026-12-05): price alert + report join the red top strip instead of the row under the title */
-    '<button type="button" class="pt-m" data-pop="alert" aria-pressed="false" aria-label="Price alert" title="Price alert">'+I.bell+'</button>'+
-    '<button type="button" class="pt-m" data-pop="report" aria-label="Report listing" title="Report listing">'+I.flag+'</button>'+
+    '<button type="button" class="pt-m" data-pop="alert" aria-pressed="false" aria-label="Price alert – tell me if it gets cheaper">'+I.bell+'</button>'+
+    '<button type="button" class="pt-m" data-pop="report" aria-label="Report listing">'+I.flag+'</button>'+
     /* PC only (owner, 2026-12-05): previous / next listing at the end of the red strip */
-    '<i class="pt-d pt-sep"></i><button type="button" class="pt-d" data-pop="lprev" aria-label="Previous listing" title="Previous listing">'+I.prev+'</button>'+
-    '<button type="button" class="pt-d" data-pop="lnext" aria-label="Next listing" title="Next listing">'+I.next+'</button></div>'+
+    '<i class="pt-d pt-sep"></i><button type="button" class="pt-d" data-pop="lprev" aria-label="Previous listing">'+I.prev+'</button>'+
+    '<button type="button" class="pt-d" data-pop="lnext" aria-label="Next listing">'+I.next+'</button></div>'+
    '<div class="pop-tools pop-tools2" role="group" aria-label="Listing">'+
-    '<button type="button" data-pop="alert" aria-pressed="false" aria-label="Price alert" title="Price alert – tell me if it gets cheaper">'+I.bell+'</button>'+
-    '<button type="button" data-pop="report" aria-label="Report listing" title="Report listing">'+I.flag+'</button><i class="pop-tsep"></i>'+
-    '<button type="button" data-pop="lprev" aria-label="Previous listing" title="Previous listing">'+I.up+'</button>'+
-    '<button type="button" data-pop="lnext" aria-label="Next listing" title="Next listing">'+I.down+'</button></div>'+
+    '<button type="button" data-pop="alert" aria-pressed="false" aria-label="Price alert">'+I.bell+'</button>'+
+    '<button type="button" data-pop="report" aria-label="Report listing">'+I.flag+'</button><i class="pop-tsep"></i>'+
+    '<button type="button" data-pop="lprev" aria-label="Previous listing">'+I.up+'</button>'+
+    '<button type="button" data-pop="lnext" aria-label="Next listing">'+I.down+'</button></div>'+
    '<div class="pop-stats" aria-label="Listing stats"><span title="Views">'+I.eye+'<b class="pv"></b></span><span title="Saved">'+I.heart+'<b class="ps"></b></span></div>'+
    '<p class="pop-toast" role="status" aria-live="polite"></p></div></div>'+
  '<div class="pop-rep" hidden><div class="pop-repbox" role="dialog" aria-modal="true" aria-labelledby="popRepT"><h3 id="popRepT">Report this listing</h3>'+
