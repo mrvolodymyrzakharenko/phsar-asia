@@ -328,3 +328,8 @@ html.pop-on{overflow:hidden}
 /* owner, 2026-12-05 ("mobilon villan"): on phones the photo and its blurred background are there at once with the sliding sheet –
    no separate opacity fade on open (photo changes still use the .fade animation) */
 @media (max-width:900px){.pop-img,.pop-blur{transition:none}}
+/* owner, 2026-12-05 ("villogások mobilon, néha 2"): the sharp photo is a second layer that appears over the small one (no swap blink);
+   on phones the sheet, photo and blurred backdrop keep their own GPU layer so nothing is redrawn when the slide ends */
+.pop-sharp{opacity:0;filter:none;pointer-events:none;transition:none}
+.pop-sharp.on{opacity:1;transition:opacity .25s ease}
+@media (max-width:900px){.pop-box,.pop-blur,.pop-img{will-change:transform;backface-visibility:hidden}}

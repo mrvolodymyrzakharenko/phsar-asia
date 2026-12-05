@@ -71,7 +71,7 @@ function build(){
  dlg=document.createElement('div');dlg.className='pop';dlg.hidden=true;
  dlg.innerHTML='<div class="pop-back" data-pop="close"></div>'+
  '<div class="pop-box" role="dialog" aria-modal="true" aria-labelledby="popTitle">'+
-  '<div class="pop-gal"><div class="pop-blur"></div><img class="pop-img" alt=""><span class="pop-date"></span><span class="pop-gstat"><span>'+I.eye+'<b class="pv"></b></span><span>'+I.heart+'<b class="ps"></b></span></span>'+
+  '<div class="pop-gal"><div class="pop-blur"></div><img class="pop-img" alt=""><img class="pop-img pop-sharp" alt="" aria-hidden="true"><span class="pop-date"></span><span class="pop-gstat"><span>'+I.eye+'<b class="pv"></b></span><span>'+I.heart+'<b class="ps"></b></span></span>'+
    '<button type="button" class="pop-nav pop-prev" data-pop="prev" aria-label="Previous photo">'+I.prev+'</button>'+
    '<button type="button" class="pop-nav pop-next" data-pop="next" aria-label="Next photo">'+I.next+'</button><div class="pop-dots"></div>'+
    /* map in place of the photo (owner, 2026-11-30: "váltson át a kép térképre és kell majd vissza gomb") */
@@ -138,8 +138,11 @@ function showPhoto(first){
  bl.style.backgroundImage=sm?'url("'+sm.replace(/"/g,'%22')+'")':'none';
  /* owner, 2026-12-05 ("mobilon villan"): the sharp photo is swapped in only once it is fully decoded, so phones never show
     an empty frame between the small and the sharp photo */
- if(src&&src!==sm){var big=new Image();big.src=src;
-  (big.decode?big.decode():new Promise(function(r,j){big.onload=r;big.onerror=j})).then(function(){if(showPhoto.t===tok)img.src=src}).catch(function(){});}
+  /* owner, 2026-12-05 ("villogások mobilon, néha 2"): the sharp photo no longer replaces the small one in the same <img> – that
+    swap blinked on phones. It is a second layer on top that softly appears once decoded; the small photo stays underneath. */
+ var sh=dlg.querySelector('.pop-sharp');sh.classList.remove('on');sh.removeAttribute('src');
+ if(src&&src!==sm){sh.src=src;
+  (sh.decode?sh.decode():new Promise(function(r,j){sh.onload=r;sh.onerror=j})).then(function(){if(showPhoto.t===tok)sh.classList.add('on')}).catch(function(){});}
  [].forEach.call(dlg.querySelectorAll('.pop-nav'),function(b){b.hidden=n<2});
  dlg.querySelector('.pop-dots').innerHTML=n>1?ph.map(function(_,i){return '<button type="button" data-pop="dot" data-i="'+i+'" aria-label="Photo '+(i+1)+'"'+(i===photo?' aria-current="true"':'')+'></button>'}).join(''):'';
  if(n>1){var nx=new Image();nx.src=small(ph[(photo+1)%n]);}
@@ -217,10 +220,19 @@ function open(id,push){
  else if(push){history.pushState({phPop:1},'',url(l));pushed=true;}else pushed=false;
  if(push!=='swap'&&dlg.hidden)dlg._title=document.title;
  document.title=l.title+' – '+l.price+(l.unit||'')+' | PHSAR.ASIA';
- dlg.hidden=false;document.documentElement.classList.add('pop-on');
- /* every listing starts at the top – set after showing it, a hidden box ignores scrollTop (owner, 2026-11-30) */
- dlg.querySelector('.pop-scroll').scrollTop=0;
- requestAnimationFrame(function(){dlg.classList.add('open');dlg.querySelector('.pop-close').focus({preventScroll:true})});
+ /* owner, 2026-12-05 ("villogások mobilon"): a newly opened window waits (max 150 ms) until its photo is decoded, so the
+    sheet never slides up with an empty dark frame that fills a moment later */
+ var im=dlg.querySelector('.pop-img'),shown=false;
+ function show(){if(shown||cur!==l)return;shown=true;
+  var was=dlg.hidden;dlg.hidden=false;document.documentElement.classList.add('pop-on');
+  /* every listing starts at the top – set after showing it, a hidden box ignores scrollTop (owner, 2026-11-30) */
+  var sc=dlg.querySelector('.pop-scroll');sc.scrollTop=0;
+  /* phones: what is on the first screen arrives with the sheet itself – no second fade-in on top of the slide (blinked);
+     everything further down still fades in when scrolled to */
+  if(matchMedia('(max-width:900px)').matches){var lim=sc.clientHeight;[].forEach.call(sc.children,function(c){if(c.offsetTop<lim){c.setAttribute('data-rv','off');c.classList.remove('rv','rv-in');c.classList.add('rv-done');c.style.transitionDelay=''}});}
+  if(was)void dlg.offsetHeight;   /* start position committed before the slide starts */
+  requestAnimationFrame(function(){dlg.classList.add('open');dlg.querySelector('.pop-close').focus({preventScroll:true})});}
+ if(dlg.hidden&&im.getAttribute('src')&&im.decode){setTimeout(show,150);im.decode().then(show,show);}else show();
  return true;
 }
 function shut(){
