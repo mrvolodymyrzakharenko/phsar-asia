@@ -217,7 +217,13 @@ html.pop-on{overflow:hidden}
 .pop-lnav button:disabled{opacity:.35;cursor:default}
 .pop-lpos{font-size:12.5px;font-weight:700;color:#7a8394}
 @media (min-width:901px) and (max-height:859px){.pop-stats{display:none}.pop-gstat{display:inline-flex}}
-@media (max-width:900px),(max-height:745px){
+/* owner, 2026-12-05: on lower laptop screens (746–859px high) the 2nd pill stays in the column too – the buttons of both pills
+   are a bit smaller (40px instead of 46px) so the share pill + 2nd pill fit above the price bar; views/saves stay on the photo */
+@media (min-width:901px) and (max-height:859px){
+ .pop-tools button{width:40px;height:40px}
+ .pop-tools2{top:368px}
+}
+@media (max-width:900px),(max-height:681px){
  .pop-tools2,.pop-stats{display:none}
  .pop-gstat{display:inline-flex}
  .pop-qa,.pop-lnav{display:flex}
