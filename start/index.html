@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/yh-styles.css?v=3">
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
-<link rel="stylesheet" href="/css/phsar.css?v=98">
+<link rel="stylesheet" href="/css/phsar.css?v=99">
 <link rel="stylesheet" href="/css/popup.css?v=23">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -1009,15 +1009,15 @@ var GBY={};MGRP.forEach(function(g){GBY[g[0]]=g;});
 var F16=FEAT.slice(0,16).map(function(f){return f[0];});
 var FAMS={
  all:{g:['beds','bath','size','title','by'],f:F16,sz:[50,100,200,500]},
- house:{t:['Houses','Villas','Townhouses','Boreys'],q:['beds','bath','size'],g:['beds','bath','size','stor','title','by'],f:F16,sz:[100,200,500,1000]},
- apt:{t:['Apartments','Condos','Penthouses','Serviced apts'],q:['beds','bath','floor'],g:['beds','bath','size','floor','furnl','title','by'],f:F16,sz:[50,100,150,200]},
- studio:{t:['Studios','Rooms'],q:['furnl','size','bills'],g:['furnl','size','pbath','bills','by'],f:['ac','wifi','kit','wash','balc','sec','lift','pets','park','gym','pool','roof'],sz:[20,30,40,60]},
- comm:{t:['Shops','Offices'],q:['size','ground','fit'],g:['size','ground','fit','title','by'],f:['park','ac','sec','lift','wifi','kit','roof','view'],sz:[30,50,100,300]},
- shoph:{t:['Shophouses'],q:['stor','size','title'],g:['stor','size','beds','bath','title','by'],f:['park','ac','sec','balc','roof','kit','wifi','gard'],sz:[60,100,200,400]},
- hosp:{t:['Hotels','Hostels','Guesthouses'],q:['rooms','busi','title'],g:['rooms','busi','size','title','by'],f:['pool','gym','park','ac','wifi','kit','roof','gard','lift','sec','river','view'],sz:[200,500,1000,3000]},
- ware:{t:['Warehouses'],q:['size','power','truck'],g:['size','power','truck','title','by'],f:['park','sec','office','ac'],sz:[200,500,1000,5000]},
- land:{t:['Land'],q:['size','title','road'],g:['size','title','road','zone','by'],f:['corner','fence','util','river'],sz:[100,500,1000,10000]},
- proj:{t:['Projects'],q:['status','unit','pay'],g:['status','unit','pay','by'],f:['pool','gym','sec','park','lift','roof','gard','view']}};
+ house:{t:['Houses','Villas','Townhouses','Boreys'],q:['beds','bath','size','stor'],g:['beds','bath','size','stor','title','by'],f:F16,sz:[100,200,500,1000]},
+ apt:{t:['Apartments','Condos','Penthouses','Serviced apts'],q:['beds','bath','floor','size'],g:['beds','bath','size','floor','furnl','title','by'],f:F16,sz:[50,100,150,200]},
+ studio:{t:['Studios','Rooms'],q:['furnl','size','bills','pbath'],g:['furnl','size','pbath','bills','by'],f:['ac','wifi','kit','wash','balc','sec','lift','pets','park','gym','pool','roof'],sz:[20,30,40,60]},
+ comm:{t:['Shops','Offices'],q:['size','ground','fit','title'],g:['size','ground','fit','title','by'],f:['park','ac','sec','lift','wifi','kit','roof','view'],sz:[30,50,100,300]},
+ shoph:{t:['Shophouses'],q:['stor','size','title','beds'],g:['stor','size','beds','bath','title','by'],f:['park','ac','sec','balc','roof','kit','wifi','gard'],sz:[60,100,200,400]},
+ hosp:{t:['Hotels','Hostels','Guesthouses'],q:['rooms','busi','title','size'],g:['rooms','busi','size','title','by'],f:['pool','gym','park','ac','wifi','kit','roof','gard','lift','sec','river','view'],sz:[200,500,1000,3000]},
+ ware:{t:['Warehouses'],q:['size','power','truck','title'],g:['size','power','truck','title','by'],f:['park','sec','office','ac'],sz:[200,500,1000,5000]},
+ land:{t:['Land'],q:['size','title','road','zone'],g:['size','title','road','zone','by'],f:['corner','fence','util','river'],sz:[100,500,1000,10000]},
+ proj:{t:['Projects'],q:['status','unit','pay','by'],g:['status','unit','pay','by'],f:['pool','gym','sec','park','lift','roof','gard','view']}};
 function famOf(b){for(var k in FAMS)if(FAMS[k].t&&FAMS[k].t.indexOf(b)>=0)return FAMS[k];return FAMS.all;}
 function szLbl(v){return v>=10000?(v/10000)+' ha+':v.toLocaleString('en-US')+'+ m²';}
 /* the options of a group for a family; beds get their own (1+…5+) */
@@ -1048,6 +1048,11 @@ function MFH(F){F=F||FAMS.all;var fl=FEAT.filter(function(f){return F.f.indexOf(
     return '<button type="button" class="ps-c" data-x="'+(k==='beds'?'b'+o[0]:k+':'+o[0])+'">'+o[1]+'</button>';}).join('')+'</div></div>';}).join('')+
   '<div class="mf-sec mf-wide"><p class="mf-h">Features</p><div class="mf-row">'+fl.map(function(x){return '<button type="button" class="ps-c" data-x="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div></div></div>'+
   '<div class="mf-foot"><button type="button" class="ps-c ps-reset" data-x="reset">Reset</button><button type="button" class="mf-go">Show listings</button></div>';}
+/* Houses · Rent · Sell · Buy (owner, 2026-12-05): no All property – Rent and Buy filter (tap again = both), Sell posts a listing */
+function DEALS(b){var I=function(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';};
+  return '<button type="button" class="ps-l ps-deal" data-t="rent">'+I('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>')+'<span>Rent</span></button>'+
+   '<a class="ps-l ps-deal ps-sell" href="/post?cat=property&amp;type='+encodeURIComponent(b)+'">'+I('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>')+'<span>Sell</span></a>'+
+   '<button type="button" class="ps-l ps-deal" data-t="sale">'+I('<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/><path d="M12 10.5v7M14 12h-3a1.25 1.25 0 0 0 0 2.5h2a1.25 1.25 0 0 1 0 2.5h-3"/>')+'<span>Buy</span></button>';}
 /* the chosen type's quick pickers (owner, 2026-12-05): they sit in the tile row, next to the chosen type's tile */
 function subH(b,x){var F=famOf(b);return (F.q||[]).map(function(k,i){var v=k==='beds'?(x.beds||''):x[k];
   return '<button type="button" class="ps-dd ps-q" data-picker="pxQ'+i+'" aria-label="'+gHead(k,F)+'"><small>'+gShort(k,F)+'</small><span class="lcd">Any</span>'+CARET+'</button>'+
@@ -1177,9 +1182,11 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     brow.scrollLeft=sl;bb.scrollLeft=0;}   /* the product row keeps its place on phones, so the chosen tile stays in view */
   function brands(){if(C.TT)return brandsTT();var sec=C.swap?null:C.SECOND[st.t],list=sec||C.BRANDS;brow.hidden=!!sec&&!sec.length;   /* swap: the top row always stays (it holds the way back) */
     brow.classList.toggle('ps-subon',!!(C.SUBF&&st.b));
+    if(C.SUBF){var sv=!!st.b,mfb=box.querySelector('.ps-mfb'),dds=box.querySelector('.ps-dds'),tps=box.querySelector('.ps-types');box.classList.toggle('ps-subview',sv);
+      if(mfb)(sv?dds:tps).appendChild(mfb);}
     if(C.SUBF&&st.b){var tb=list.filter(function(x){return x[0]===st.b;})[0]||[st.b,'',C.ICON];
       brow.innerHTML='<button type="button" class="ps-l ps-bk on" data-bk="1" aria-label="Back to all property types"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
-        '<svg viewBox="0 0 24 24" aria-hidden="true">'+(tb[2]||C.ICON)+'</svg><span>'+st.b+'</span></button>'+subH(st.b,st.x);extUI(box,st);}
+        '<svg viewBox="0 0 24 24" aria-hidden="true">'+(tb[2]||C.ICON)+'</svg><span>'+st.b+'</span></button>'+DEALS(st.b)+subH(st.b,st.x);extUI(box,st);}
     else if(C.logos&&!sec){brow.innerHTML=BACK+tile('All brands','')+list.map(function(x,i){return tile(x[0],x[1],x[2]).replace('class="ps-l"',i>=FIT&&list.length>FIT+1?'class="ps-l ps-ovf"':'class="ps-l"');}).join('')+
       (list.length>FIT+1?'<button type="button" class="ps-l ps-more" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/></svg><span>More</span></button>':'');}
     else brow.innerHTML=['<button type="button" class="ps-b" data-b="">'+(sec?'All':'All brands')+'</button>'].concat(list.map(function(x){var b=bname(x);return '<button type="button" class="ps-b" data-b="'+b+'">'+b+'</button>';})).join('');
@@ -1230,7 +1237,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     m.querySelector('.pk-title').textContent=st.b?st.b+' filters':'More filters';
     extUI(box,st);mfCount();m.hidden=false;document.documentElement.classList.add('pk-open');
     requestAnimationFrame(function(){m.classList.add('open');var f=m.querySelector('.ps-c');if(f)f.focus({preventScroll:true});});}
-  function mark(){box.querySelectorAll('.ps-t,.ps-tl').forEach(function(b){var on=b.dataset.t===st.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  function mark(){box.querySelectorAll('.ps-t,.ps-tl,.ps-deal[data-t]').forEach(function(b){var on=b.dataset.t===st.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
     if(C.TT){var o=brow.querySelector('.ps-tl.on');if(o&&brow.scrollWidth>brow.clientWidth+4){var L=o.offsetLeft-brow.offsetLeft,R=L+o.offsetWidth;if(L<brow.scrollLeft||R>brow.scrollLeft+brow.clientWidth)brow.scrollLeft=Math.max(0,L-20);}}
     box.querySelectorAll('[data-b]').forEach(function(b){var on=b.dataset.b===st.b;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
     box.querySelectorAll('[data-m]').forEach(function(b){var on=b.dataset.m===(st.m||'');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});moreMark();ccLabel();}
@@ -1280,6 +1287,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     if(e.target.closest('.ps-mfb')){openMF();return;}
     if(e.target.closest('.ps-x,.ps-back')){var a=document.querySelector('.ph-cats a[href="/'+cat+'"]');if(a)a.click();return;}
     if(e.target.closest('[data-bk]')){if(history.state&&history.state.phBr===cat){history.back();return;}st.b='';st.m='';if(C.SUBF){subReset(st.x);extUI(box,st);}brands();mark();filter();return;}
+    var dl=e.target.closest('.ps-deal[data-t]');if(dl){st.t=st.t===dl.dataset.t?'all':dl.dataset.t;st.x.bud='';extUI(box,st);mark();filter();return;}
     var mt=e.target.closest('[data-m]');if(mt){st.m=st.m===mt.dataset.m?'':mt.dataset.m;mark();filter();return;}
     var t=e.target.closest('.ps-t,.ps-tl');if(t){st.t=t.dataset.t;st.b='';st.m='';if(C.EXTRA){st.x.bud='';extUI(box,st);}brands();mark();filter();return;}
     var xc=e.target.closest('.ps-c');if(xc){var k=xc.dataset.x;
