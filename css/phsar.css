@@ -733,3 +733,9 @@ main#app .ph-cats a.on::after{top:9px;right:9px}
   main#app .ph-cats a>img,main#app .ph-cats a>.ph-col{height:73px!important}
   main#app .ph-cats b{font-size:12.5px!important}
 }
+
+/* Listing card heart (owner 2026-12-09: "túl nagy… szív középen, szép szív"): round button just a touch taller than the
+   Verified badge (26px vs 24.5px), vertically centred on the badge row, a clean rounded heart centred in the circle. No border. */
+.ph-cards .card .heart{width:26px!important;height:26px!important;top:11.25px!important;padding:0!important;border:0!important;display:grid!important;place-items:center!important;line-height:0}
+.ph-cards .card .heart svg{display:block;width:14px!important;height:14px!important;margin:0;stroke-width:2.1;stroke-linejoin:round}
+@media (max-width:720px){.ph-cards .card .heart{top:6.25px!important}}
