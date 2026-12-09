@@ -718,3 +718,18 @@ main#app .ph-cats .ph-col img:first-child{grid-row:1/3}
 @media (max-width:520px){.ph-mc .mc-grid{padding:4px 10px 8px;gap:7px}.ph-mc .mc-t{padding:4px 4px 6px;border-radius:13px}.ph-mc .mc-t>img,.ph-mc .mc-t>.ph-col{border-radius:10px}.ph-mc .mc-t b{font-size:11px;line-height:1.2}}
 .ph-mc .pk-box{max-height:94vh}
 @media (min-width:700px){.ph-mc .pk-box{width:min(680px,calc(100% - 40px))}}
+
+/* ---- Category tile BOX like yourhome.asia's strip (owner, 2026-12-09 11:42: "a kategória képe megmarad, ami eddig volt, csak a box
+   változik, a box mérete"): same photos, box 114px tall (phones/tablet 108px), 4px white frame, photo 79px (73px) tall with 10px corners,
+   card corners 14px, the name centred in the white strip under the photo. ---- */
+main#app .ph-cats a{height:114px;box-sizing:border-box;padding:4px 4px 0!important;gap:0!important;border-radius:14px;justify-content:flex-start;
+  box-shadow:0 8px 20px -12px rgba(16,32,72,.30),0 2px 6px rgba(16,32,72,.05)}
+main#app .ph-cats a>img,main#app .ph-cats a>.ph-col{width:100%;height:79px!important;aspect-ratio:auto!important;object-fit:cover;border-radius:10px;flex:none}
+main#app .ph-cats b{flex:1 1 auto;display:flex!important;align-items:center;justify-content:center;width:100%;min-height:0;font-size:12.5px!important;font-weight:600;color:#2A3550;letter-spacing:-.02em;line-height:1.2}
+main#app .ph-cats a.on b{color:#fff}
+main#app .ph-cats a.on::after{top:9px;right:9px}
+@media (max-width:820px){
+  main#app .ph-cats a{height:108px}
+  main#app .ph-cats a>img,main#app .ph-cats a>.ph-col{height:73px!important}
+  main#app .ph-cats b{font-size:12.5px!important}
+}
