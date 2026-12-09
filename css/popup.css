@@ -333,3 +333,5 @@ html.pop-on{overflow:hidden}
 .pop-sharp{opacity:0;filter:none;pointer-events:none;transition:none}
 .pop-sharp.on{opacity:1;transition:opacity .25s ease}
 @media (max-width:900px){.pop-box,.pop-blur,.pop-img{will-change:transform;backface-visibility:hidden}}
+/* owner, 2026-12-09: the opened listing has no rounded edges – the white details sheet on phones gets square top corners too */
+@media (max-width:900px){.pop-side{border-radius:0}}
