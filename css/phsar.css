@@ -94,6 +94,8 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 /* photo count sits on the same line as the price pill, same height (owner 2026-12-09) */
 .card .pcnt{bottom:12px;padding:4px 7px}
 .ph-row6 .pcnt{bottom:8px}
+.card .pcnt{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 8px rgba(255,255,255,.55)}   /* soft white glow (owner 2026-12-09) */
+.card .pov{background:rgba(255,255,255,.95);color:#111}.card .pov small{color:#111}   /* price pill 5% transparent, black text (owner 2026-12-09) */
 .ph-cards .card .ph .heart,.ph-cards .card .ph .tags,.ph-cards .card .ph .date,.ph-cards .card .ph .pov{z-index:4}
 .ph-cards .card .heart.on svg path{fill:#e3201b;stroke:#e3201b}
 
