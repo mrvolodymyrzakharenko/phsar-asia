@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="/css/phsar.css?v=107">
+<link rel="stylesheet" href="/css/phsar.css?v=106">
 <link rel="stylesheet" href="/css/popup.css?v=25">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -959,28 +959,27 @@ var CONF={
   ICON:'<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
   TYPES:[['all','All property'],['rent','For rent'],['sale','For sale']],
   /* [name, '', icon] – icon tiles in the brand tiles' place; types as on yourhome.asia */
-  /* order and photos as on yourhome.asia (owner, 2026-12-09: "csináld meg ilyenre a kategóriákat"): Apartments · Houses · Villas · Studios ·
-     Condos · Rooms · Hotels · Hostels · Offices · Shops · Projects · More on PC (one row of photo cards), the rest behind More */
-  BRANDS:[['Apartments','','<path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 7h1M11 7h1M8 10.5h1M11 10.5h1M8 14h1M11 14h1M8 17.5h1M11 17.5h1"/>'],
-   ['Houses','','<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>'],
+  BRANDS:[['Houses','','<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>'],
+   ['Apartments','','<path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 7h1M11 7h1M8 10.5h1M11 10.5h1M8 14h1M11 14h1M8 17.5h1M11 17.5h1"/>'],
+   ['Condos','','<path d="M8 21V3h8v18M5 21h14M10.5 6h3M10.5 9h3M10.5 12h3M10.5 15h3"/>'],
    ['Villas','','<path d="M3 10l6-5 6 5M4.5 9v6h9V9M8 15v-3h2v3M3 19c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0M18 15V8M18 8c-1.5-1.5-3.5-1-4 0M18 8c1.5-1.5 3.5-1 4 0"/>'],
    ['Studios','','<path d="M3 6v13M3 14h18M21 19v-6.5a2 2 0 0 0-2-2h-8v3.5M7 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>'],
-   ['Condos','','<path d="M8 21V3h8v18M5 21h14M10.5 6h3M10.5 9h3M10.5 12h3M10.5 15h3"/>'],
    ['Rooms','','<path d="M6 21V3.5h12V21M3.5 21h17M14.5 12.5v.01"/>'],
+   ['Shops','','<path d="M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5 12v8h14v-8M10 20v-5h4v5"/>'],
+   ['Offices','','<path d="M3.5 8h17v11h-17zM9 8V5.5h6V8M3.5 13h17M11 12v2.5h2V12"/>'],
    ['Hotels','','<path d="M5 21V4h14v17M3 21h18M10 21v-4h4v4M9.5 7.5v5M14.5 7.5v5M9.5 10h5"/>'],
    ['Hostels','','<path d="M4.5 3v18M19.5 3v18M4.5 10h15M4.5 17h15M8.5 7.5h7.5M8.5 14.5h7.5"/>'],
-   ['Offices','','<path d="M3.5 8h17v11h-17zM9 8V5.5h6V8M3.5 13h17M11 12v2.5h2V12"/>'],
-   ['Shops','','<path d="M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5 12v8h14v-8M10 20v-5h4v5"/>'],
-   ['Projects','','<path d="M7 21V4M3 4h17M7 4l4.5 4.5M17 4v5.5M15.5 9.5h3V12h-3zM3.5 21h7M7 12h3"/>'],
+   /* Guesthouses (owner, 2026-12-03, base rule): the red Property tile left the row, so one more type keeps the 2 rows full (20 tiles) */
    ['Guesthouses','','<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M7.5 20v-4.5h9V20M7.5 15.5v-2.5h3.5v2.5"/>'],
+   ['Projects','','<path d="M7 21V4M3 4h17M7 4l4.5 4.5M17 4v5.5M15.5 9.5h3V12h-3zM3.5 21h7M7 12h3"/>'],
    ['Warehouses','','<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 16.5h10"/>'],
    ['Land','','<path d="M3 19l5-9 4 6 3-4 6 7zM15 4v5M15 4l4 1.5-4 1.5"/>'],
+   /* + 5 Cambodian types so the tiles fill 2 whole rows on PC (owner, 2026-12-02: no half rows) */
    ['Townhouses','','<path d="M2.5 11l5-4.5 5 4.5 5-4.5 5 4.5M4 9.5V20h16V9.5M12.5 11v9M6.5 20v-4h2v4M15.5 20v-4h2v4"/>'],
    ['Shophouses','','<path d="M5 21V4h14v17M3 21h18M5 13h14M7.5 13v-2.5h9V13M10 21v-4h4v4M8 7h2M14 7h2"/>'],
    ['Boreys','','<path d="M3 21V9M21 21V9M3 9h18M2 21h20M6 21v-5l2.5-2 2.5 2v5M13 21v-5l2.5-2 2.5 2v5"/>'],
    ['Penthouses','','<path d="M7 21V9h10v12M5 21h14M7 9l1.5-4 2 2L12 4l1.5 3 2-2L17 9M10 12h1M13 12h1M10 15h1M13 15h1M10 18h1M13 18h1"/>'],
    ['Serviced apts','','<path d="M5 21V5h11v16M3 21h18M8 8h1M12 8h1M8 11.5h1M12 11.5h1M9.5 21v-4h2v4M16 12h4v9M18 7.5v2M17 8.5h2"/>']],
-  PH:{'Apartments':'https://images.unsplash.com/photo-1602082550187-3f954840a0f7?auto=format&fit=crop&q=70&w=260','Houses':'https://images.unsplash.com/photo-1629078691977-dc51747c0263?auto=format&fit=crop&q=70&w=260','Villas':'https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&q=70&w=260','Studios':'https://images.unsplash.com/photo-1630699375019-c334927264df?auto=format&fit=crop&q=70&w=260','Condos':'https://images.unsplash.com/photo-1652882860902-7c6b0f88ef23?auto=format&fit=crop&q=70&w=260','Rooms':'https://images.unsplash.com/photo-1741156386380-0236c72eb6f9?auto=format&fit=crop&q=70&w=260','Hotels':'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&q=70&w=260','Hostels':'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&q=70&w=260','Offices':'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=70&w=260','Shops':'https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&q=70&w=260','Projects':'https://images.unsplash.com/photo-1703224204050-695c5dffc734?auto=format&fit=crop&q=70&w=260','Guesthouses':'https://images.pexels.com/photos/534124/pexels-photo-534124.jpeg?auto=compress&cs=tinysrgb&w=260','Warehouses':'https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=260','Land':'https://images.pexels.com/photos/4718358/pexels-photo-4718358.jpeg?auto=compress&cs=tinysrgb&w=260','Townhouses':'https://images.pexels.com/photos/9602644/pexels-photo-9602644.jpeg?auto=compress&cs=tinysrgb&w=260','Shophouses':'https://images.pexels.com/photos/2448764/pexels-photo-2448764.jpeg?auto=compress&cs=tinysrgb&w=260','Boreys':'https://images.pexels.com/photos/10625963/pexels-photo-10625963.jpeg?auto=compress&cs=tinysrgb&w=260','Penthouses':'https://images.pexels.com/photos/2962019/pexels-photo-2962019.jpeg?auto=compress&cs=tinysrgb&w=260','Serviced apts':'https://images.pexels.com/photos/6908500/pexels-photo-6908500.jpeg?auto=compress&cs=tinysrgb&w=260'},NOALL:true,
   SECOND:{},
   TRX:[['rent',/\brent|for lease|per month|\/ ?mo/],['sale',/./]],
   BRX:{Projects:/project|development|pre-?sale|off-?plan/,Hostels:/hostel|dormitor/,Guesthouses:/guest ?house/,Hotels:/hotel|resort/,Villas:/villa/,Penthouses:/penthouse/,
@@ -1171,7 +1170,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   last.after(box);last=box;
   var st={t:'all',b:'',m:'',x:X0()},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
   function tile(n,f,ic){return '<button type="button" class="ps-l" data-b="'+(n==='All brands'?'':n)+'">'+
-    (C.PH&&C.PH[n]?'<img class="ps-ph" src="'+C.PH[n]+'" alt="" width="130" height="74" loading="lazy" decoding="async">':ic?'<svg viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>':f?'<img src="/img/brands/'+f+'.webp?v=2" alt="" width="56" height="36" loading="lazy" decoding="async">':
+    (ic?'<svg viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>':f?'<img src="/img/brands/'+f+'.webp?v=2" alt="" width="56" height="36" loading="lazy" decoding="async">':
      n==='All brands'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>':
      '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg>')+
     '<span>'+(n==='All brands'&&C.ALL||n)+'</span></button>';}
@@ -1213,7 +1212,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     if(C.SUBF&&st.b){var tb=list.filter(function(x){return x[0]===st.b;})[0]||[st.b,'',C.ICON];
       brow.innerHTML='<button type="button" class="ps-l ps-bk on" data-bk="1" aria-label="Back to all property types"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
         '<svg viewBox="0 0 24 24" aria-hidden="true">'+(tb[2]||C.ICON)+'</svg><span>'+st.b+'</span></button>'+DEALS(st.b);}
-    else if(C.logos&&!sec){brow.innerHTML=BACK+(C.NOALL?'':tile('All brands',''))+list.map(function(x,i){return tile(x[0],x[1],x[2]).replace('class="ps-l"',i>=FIT&&list.length>FIT+1?'class="ps-l ps-ovf"':'class="ps-l"');}).join('')+
+    else if(C.logos&&!sec){brow.innerHTML=BACK+tile('All brands','')+list.map(function(x,i){return tile(x[0],x[1],x[2]).replace('class="ps-l"',i>=FIT&&list.length>FIT+1?'class="ps-l ps-ovf"':'class="ps-l"');}).join('')+
       (list.length>FIT+1?'<button type="button" class="ps-l ps-more" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/></svg><span>More</span></button>':'');}
     else brow.innerHTML=['<button type="button" class="ps-b" data-b="">'+(sec?'All':'All brands')+'</button>'].concat(list.map(function(x){var b=bname(x);return '<button type="button" class="ps-b" data-b="'+b+'">'+b+'</button>';})).join('');
     if(srow){var s2=C.SECOND[st.t];srow.hidden=!(s2&&s2.length);
@@ -1221,7 +1220,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     brow.scrollLeft=0;}
   /* PC & tablet (owner, 2026-12-02): only 2 rows of tiles – red category, All, 17 brands and a "More" tile at the end of
      the 2nd row; More opens the rest in the centred box (same card as More categories). Phones keep swiping all of them. */
-  var FIT=cat==='property'?11:cat==='phones'?18:cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='fashion'?19:17,mb;
+  var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='fashion'||cat==='property'?19:17,mb;
   function mrow(){return C.TT?bb:brow;}
   function moreMark(){var m=mrow().querySelector('.ps-more');if(!m)return;var sel=mrow().querySelector('.ps-ovf.on');
     m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?(sel.dataset.m||sel.dataset.b):'More';}

@@ -718,22 +718,3 @@ main#app .ph-cats .ph-col img:first-child{grid-row:1/3}
 @media (max-width:520px){.ph-mc .mc-grid{padding:4px 10px 8px;gap:7px}.ph-mc .mc-t{padding:4px 4px 6px;border-radius:13px}.ph-mc .mc-t>img,.ph-mc .mc-t>.ph-col{border-radius:10px}.ph-mc .mc-t b{font-size:11px;line-height:1.2}}
 .ph-mc .pk-box{max-height:94vh}
 @media (min-width:700px){.ph-mc .pk-box{width:min(680px,calc(100% - 40px))}}
-
-/* ---- Property types as photo cards, like yourhome.asia (owner, 2026-12-09: "csináld meg ilyenre a kategóriákat"):
-   white card, rounded photo on top, name under it; More = pale-blue box with the grid-plus icon.
-   PC/tablet: one row of 12 (11 types + More); phones: one swipeable row. The chosen type's own view (ps-subon) is unchanged. ---- */
-main#app .ph-sub[data-cat="property"] .ps-brands:not(.ps-subon) .ps-l{height:auto;padding:5px 5px 7px;gap:5px;justify-content:flex-start;border-radius:14px;background:#fff;
-  box-shadow:0 8px 20px -12px rgba(16,32,72,.30),0 2px 6px rgba(16,32,72,.05)}
-main#app .ph-sub[data-cat="property"] .ps-brands:not(.ps-subon) .ps-l>img.ps-ph{display:block;width:100%;height:auto;max-height:none;aspect-ratio:115/62;object-fit:cover;border-radius:10px;background:#EEF1F6;flex:none}
-main#app .ph-sub[data-cat="property"] .ps-brands:not(.ps-subon) .ps-more>svg{display:block;width:100%;height:auto;aspect-ratio:115/62;box-sizing:border-box;padding:14% 0;margin:0;border-radius:10px;background:#EEF3FF;stroke:#032EA1;flex:none}
-main#app .ph-sub[data-cat="property"] .ps-brands:not(.ps-subon) .ps-l span{font-size:12.5px;font-weight:600;color:#2A3550;letter-spacing:-.02em;line-height:1.2}
-main#app .ph-sub[data-cat="property"] .ps-brands:not(.ps-subon) .ps-l.on{box-shadow:0 0 0 2px var(--red),0 8px 20px -12px rgba(16,32,72,.30)}
-main#app .ph-sub[data-cat="property"] .ps-brands:not(.ps-subon) .ps-l.on span{color:var(--red)}
-@media (min-width:821px){
-  main#app .ph-sub[data-cat="property"] .ps-brands:not(.ps-subon){grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
-}
-@media (max-width:820px){
-  main#app .ph-sub[data-cat="property"] .ps-brands:not(.ps-subon) .ps-l{flex:0 0 104px;height:auto}
-  main#app .ph-sub[data-cat="property"] .ps-brands:not(.ps-subon) .ps-l span{font-size:12px}
-}
-@media (min-width:821px) and (max-width:1100px){main#app .ph-sub[data-cat="property"] .ps-brands:not(.ps-subon) .ps-l span{font-size:10.5px;letter-spacing:-.3px}}
