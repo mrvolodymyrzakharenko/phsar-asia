@@ -700,3 +700,16 @@ main#app .ph-cats a.on::after{top:11px;right:11px}
 main#app .ph-cats .ph-col{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:3px;width:100%;aspect-ratio:7/4;border-radius:13px;overflow:hidden;flex:none;background:#e6ecf8}
 main#app .ph-cats .ph-col img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;min-height:0}
 main#app .ph-cats .ph-col img:first-child{grid-row:1/3}
+/* More box (owner, 2026-12-09): photo tiles instead of icons – photo on top, name under it; 3 per row (4 on PC) so the box never scrolls */
+.ph-mc .mc-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
+@media (min-width:700px){.ph-mc .mc-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.ph-mc .mc-t{padding:5px 5px 8px;gap:6px;border-radius:16px;justify-content:flex-start}
+.ph-mc .mc-t>img,.ph-mc .mc-t>.ph-col{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:12px;background:#e6ecf8;flex:none}
+.ph-mc .mc-t .ph-col{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:2px;overflow:hidden}
+.ph-mc .mc-t .ph-col img{width:100%;height:100%;object-fit:cover;min-height:0}
+.ph-mc .mc-t .ph-col img:first-child{grid-row:1/3}
+.ph-mc .mc-t b{font-size:12.5px;font-weight:600;color:#4b5876}
+.ph-mc .mc-t[aria-pressed="true"] b{color:#E00025}
+@media (max-width:520px){.ph-mc .mc-grid{padding:4px 10px 8px;gap:7px}.ph-mc .mc-t{padding:4px 4px 6px;border-radius:13px}.ph-mc .mc-t>img,.ph-mc .mc-t>.ph-col{border-radius:10px}.ph-mc .mc-t b{font-size:11px;line-height:1.2}}
+.ph-mc .pk-box{max-height:94vh}
+@media (min-width:700px){.ph-mc .pk-box{width:min(680px,calc(100% - 40px))}}
