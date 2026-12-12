@@ -215,8 +215,8 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .bnav a.bnav-tg svg{fill:#229ED9;stroke:none}
 .bnav a.bnav-tg[aria-expanded="true"]{color:#229ED9}
 /* PC and tablet (owner, 2026-12-12): the whole bottom menu, Search tab included, 10% smaller; still sits on the bottom edge. Phones unchanged */
-/* + 15% wider (owner, 2026-12-12): 460px before the 10% scale = 414px on screen */
-@media (min-width:721px){.bnav{width:min(460px,calc(100% - 16px));transform:translateX(-50%) scale(.9);transform-origin:50% 100%}}
+/* + 15% wider, then + 25% more (owner, 2026-12-12): 575px before the 10% scale = ~517px on screen */
+@media (min-width:721px){.bnav{width:min(575px,calc(100% - 16px));transform:translateX(-50%) scale(.9);transform-origin:50% 100%}}
 /* Telegram channel card (bottom menu Telegram button + footer icon) */
 .tgch{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:2600;width:min(300px,calc(100% - 32px));background:#fff;border-radius:16px;padding:16px 16px 14px;box-shadow:0 0 18px rgba(15,23,42,.10),0 14px 35px rgba(15,23,42,.14);display:flex;flex-direction:column;gap:8px;opacity:0;transition:opacity .25s,transform .25s}
 .tgch.on{opacity:1;transform:translate(-50%,0)}
