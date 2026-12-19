@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All listings | PHSAR.ASIA</title>
+<meta name="description" content="All listings on PHSAR.ASIA – cars, property, phones, electronics, motorbikes, jobs, services and more all over Cambodia. Search, filter and sort.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b3a9e">
+<link rel="icon" href="/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Montserrat:ital,wght@1,900&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/yh-styles.css?v=5">
+<link rel="stylesheet" href="/css/yh-header.css?v=2">
+<link rel="stylesheet" href="/css/yh-fonts.css?v=1">
+<link rel="stylesheet" href="/css/phsar.css?v=123">
+<link rel="stylesheet" href="/css/popup.css?v=25">
+<link rel="stylesheet" href="/css/picker.css?v=3">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
+<link rel="stylesheet" href="/css/map.css?v=13">
+<link rel="stylesheet" href="/css/reveal.css?v=10">
+<script>/* no flash before the fade-in starts (js/reveal.js removes this) */document.documentElement.classList.add('rv-wait');setTimeout(function(){document.documentElement.classList.remove('rv-wait')},1500)</script>
+<link rel="stylesheet" href="/css/search.css?v=12">
+<link rel="stylesheet" href="/css/shops.css?v=4">
+<link rel="stylesheet" href="/css/listings-page.css?v=1">
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="/" class="ph-logo ph-hslogan" aria-label="PHSAR.ASIA – home">Buy and sell everything in Cambodia</a>
+    <div class="hdr-r">
+      <select id="lang" hidden aria-hidden="true" tabindex="-1">
+        <option value="en">EN</option><option value="km">KM</option><option value="zh">ZH</option><option value="fr">FR</option><option value="ja">JA</option><option value="ru">RU</option><option value="vi">VI</option><option value="ko">KO</option>
+      </select>
+      <button type="button" id="langBtn" class="lang lang-btn" data-picker="lang" aria-haspopup="dialog" aria-label="Language"><span class="lcd">EN</span></button>
+      <button type="button" id="curBtn" class="lang lang-btn cur-btn" data-picker="cur" aria-haspopup="dialog" aria-label="Currency"><span class="lcd">USD</span></button>
+      <select id="cur" class="lang cur-sel" aria-label="Currency"><option>USD</option><option>KHR</option><option>THB</option><option>CNY</option><option>JPY</option><option>EUR</option></select>
+      <a href="https://t.me/phsarasia" class="rb rb-tg" data-tgch aria-label="Telegram" target="_blank" rel="noopener"><span class="tg-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg></span></a>
+      <a href="/support" class="rb" aria-label="Contact"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+      <a href="/account" class="rb" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+      <a href="/post" class="btn red hdr-post">+ <span class="mf-l">Post for free</span><span class="mf-s hp-short">Post</span><span class="hp-pf">Post free</span></a>
+      <a href="/shops" class="btn ghost hdr-partner hdr-prj">Shops</a>
+      <a href="/start/?view=map" class="btn ghost hdr-partner hdr-view" id="viewBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map View</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+    </div>
+  </div>
+  <nav class="drawer" id="drawer" hidden>
+    <button type="button" class="dr-close" id="drClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close menu</span></button>
+    <a href="/search" aria-current="page">Listings</a>
+    <a href="/start/?view=map">Map</a>
+    <a href="/cars">Cars</a>
+    <a href="/property">Property</a>
+    <a href="/phones">Phones</a>
+    <a href="/electronics">Electronics</a>
+    <a href="/motorbikes">Motorbikes</a>
+    <a href="/jobs">Jobs</a>
+    <a href="/services">Services</a>
+    <a href="/fashion">Fashion</a>
+    <a href="/furniture">Furniture</a>
+    <a href="/shops">Shops &amp; sellers</a>
+    <a href="/support" class="dr-support">Support</a>
+    <a href="/partners" class="dr-partner">Partnership</a>
+    <div class="dr-cur"><span>Currency</span><div class="dr-curs">
+      <button type="button" data-cur="USD"><b>USD</b>US Dollar</button><button type="button" data-cur="THB"><b>THB</b>Thai Baht</button>
+      <button type="button" data-cur="KHR"><b>KHR</b>Cambodian Riel</button><button type="button" data-cur="CNY"><b>CNY</b>Chinese Yuan</button>
+      <button type="button" data-cur="JPY"><b>JPY</b>Japanese Yen</button><button type="button" data-cur="EUR"><b>EUR</b>Euro</button>
+    </div></div>
+  </nav>
+</header>
+
+
+<main id="app"><div class="wrap">
+  <!-- All listings (owner, 2026-12-19): every listing in one grid – same search, Filters box and cards as the main page;
+       a card opens the usual listing popup. Category bar + js below; search/filters: js/search.js. -->
+  <section class="hero ph-hero sh-hero lp-hero ph-catsel">
+    <a class="ph-cclose" href="/start/" aria-label="Close – back to main page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close – Back to main page</span></a>
+    <h1 class="vh">All listings</h1>
+    <p class="sh-lead" data-rv>Every listing on PHSAR.ASIA in one place – search, filter and sort cars, property, phones and everything else all over Cambodia.</p>
+    <form class="hs sh-search" id="sbox" action="/search" role="search" data-rv>
+      <div class="hs-top">
+        <label class="hs-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" name="q" id="hsQ" placeholder="What are you looking for?" autocomplete="off" enterkeyhint="search" aria-label="Search"><button type="button" class="hs-clr" hidden aria-label="Clear text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
+      </div>
+      <div class="hs-bot">
+        <button type="button" class="hs-f" id="moreBtn" aria-expanded="false" aria-controls="moreModal" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filters</span><b class="hs-n" hidden></b></button>
+        <div class="hs-chips" aria-label="Active filters"></div>
+        <button type="submit" class="hs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><span>Search</span></button>
+      </div>
+    </form>
+    <div class="fm" id="moreModal" hidden><div class="fm-back" data-fm-close></div>
+    <div class="fm-box" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+    <div class="fm-head"><p class="fm-title" id="fmTitle">Filters</p><button type="button" class="pk-x" data-fm-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="more-panel fm-body" id="morePanel">
+      <div class="chips ph-pchips">
+        <button type="button" class="chip">New</button><button type="button" class="chip">Used</button><button type="button" class="chip">With photos</button><button type="button" class="chip">Negotiable</button><button type="button" class="chip">From owner</button><button type="button" class="chip ph-vchip" data-vonly><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>Verified sellers</button><button type="button" class="chip">Delivery</button>
+      </div>
+      <div class="mp-grid">
+        <label>I want to<select name="want" aria-label="I want to"><option value="buy" selected>Buy</option><option value="sell">Sell</option></select></label>
+        <label>City<select name="city" id="fCity" aria-label="City"><option value="">Any</option><option value="all">All Cambodia</option><option>Phnom Penh</option><option>Siem Reap</option><option>Sihanoukville</option><option>Battambang</option><option>Kampot</option><option>Kep</option><option>Kampong Cham</option><option>Poipet</option><option>Bavet</option><option>Koh Kong</option><option>Takeo</option></select></label>
+        <label>Category<select name="cat" id="fCat" aria-label="Category"><option value="">Any</option><option value="cars">Cars</option><option value="property">Property</option><option value="phones">Phones</option><option value="electronics">Electronics</option><option value="motorbikes">Motorbikes</option><option value="jobs">Jobs</option><option value="services">Services</option><option value="fashion">Fashion</option><option value="furniture">Furniture</option><option value="more">More</option></select></label>
+        <label>Budget<select name="max" aria-label="Budget"><option value="">Any</option><option value="50">≤ $50</option><option value="200">≤ $200</option><option value="500">≤ $500</option><option value="1000">≤ $1,000</option><option value="5000">≤ $5,000</option><option value="20000">≤ $20,000</option></select></label>
+        <label>Sort by<select name="sort"><option value="">Newest</option><option value="cheap">Cheapest first</option><option value="exp">Most expensive first</option></select></label>
+        <label>Min. price<select name="min"><option value="">Any</option><option value="10">≥ $10</option><option value="100">≥ $100</option><option value="500">≥ $500</option><option value="1000">≥ $1,000</option></select></label>
+        <label>Seller<select name="by"><option value="">Any</option><option value="owner">Owner</option><option value="shop">Shop</option><option value="agent">Agent</option></select></label>
+        <label>Listed within<select name="days"><option value="">Any time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label>
+      </div>
+    </div>
+    <div class="fm-foot"><button type="button" class="fm-btn fm-reset" id="resetBtn">Reset</button><button type="button" class="fm-btn fm-done" data-fm-close>Show results</button></div>
+    </div></div>
+    <div class="lp-cats" role="group" aria-label="Category" data-rv>
+        <button type="button" class="sh-t lp-c on" data-c="" aria-pressed="true">All</button>
+        <button type="button" class="sh-t lp-c" data-c="cars" aria-pressed="false">Cars</button>
+        <button type="button" class="sh-t lp-c" data-c="property" aria-pressed="false">Property</button>
+        <button type="button" class="sh-t lp-c" data-c="phones" aria-pressed="false">Phones</button>
+        <button type="button" class="sh-t lp-c" data-c="electronics" aria-pressed="false">Electronics</button>
+        <button type="button" class="sh-t lp-c" data-c="motorbikes" aria-pressed="false">Motorbikes</button>
+        <button type="button" class="sh-t lp-c" data-c="jobs" aria-pressed="false">Jobs</button>
+        <button type="button" class="sh-t lp-c" data-c="services" aria-pressed="false">Services</button>
+        <button type="button" class="sh-t lp-c" data-c="fashion" aria-pressed="false">Fashion</button>
+        <button type="button" class="sh-t lp-c" data-c="furniture" aria-pressed="false">Furniture</button>
+        <button type="button" class="sh-t lp-c" data-c="more" aria-pressed="false">More</button>
+    </div>
+  </section>
+
+  <section class="block ph-first lp-list" aria-labelledby="lpH">
+    <div class="bh"><h2 id="lpH">All listings</h2><span class="sh-count" id="lpCount"></span></div>
+    <div class="row4 ph-cards ph-row6 lp-grid" id="lpGrid">
+      <a class="card" href="/listing/?id=ph-1007" data-seller="a-sreap">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1596178067639-5c6e68aea6dc?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1596178067639-5c6e68aea6dc?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1594479125841-ff7800c6afcc?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1594479125841-ff7800c6afcc?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 5" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1544984243-ec57ea16fe25?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1544984243-ec57ea16fe25?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 6" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1615722440048-da4ccf6de048?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1615722440048-da4ccf6de048?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 7" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1721989518229-3e84837fc398?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1721989518229-3e84837fc398?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 8" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1757524503555-b62633f47670?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1757524503555-b62633f47670?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 9" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 10" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1773578978637-c9771e7a9913?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1773578978637-c9771e7a9913?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 11" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 12" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1617228069096-4638a7ffc906?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1617228069096-4638a7ffc906?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 13" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1765862835193-3c37388a409e?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1765862835193-3c37388a409e?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 14" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1613553474179-e1eda3ea5734?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1613553474179-e1eda3ea5734?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 15" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1765862835319-18fb6f8caff6?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1765862835319-18fb6f8caff6?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 16" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1750420556288-d0e32a6f517b?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1750420556288-d0e32a6f517b?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 17" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1771681278369-e2a5480b8c29?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1771681278369-e2a5480b8c29?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 18" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 19" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1607567618395-62fc2d132c3e?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1607567618395-62fc2d132c3e?auto=format&fit=max&w=800&q=70" alt="Pool villa with 4 bedrooms for rent – photo 20" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>20</span>
+        <span class="date">Today</span>
+        <span class="tags"><span class="tag top">TOP</span></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$1,800<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Pool villa with 4 bedrooms for rent</h3>
+        <div class="loc"><b>●</b> Property · Siem Reap</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1008" data-seller="u-rithy">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=max&w=800&q=70" alt="Ducati SuperSport 2020, 8,000 km" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1568772585432-0bcd9add44f5?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1568772585432-0bcd9add44f5?auto=format&fit=max&w=800&q=70" alt="Ducati SuperSport 2020, 8,000 km – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1615812309036-e3aeba454bba?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1615812309036-e3aeba454bba?auto=format&fit=max&w=800&q=70" alt="Ducati SuperSport 2020, 8,000 km – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1615812595024-43ac7a9c0586?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1615812595024-43ac7a9c0586?auto=format&fit=max&w=800&q=70" alt="Ducati SuperSport 2020, 8,000 km – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1766820758907-3ce28e4e9625?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1766820758907-3ce28e4e9625?auto=format&fit=max&w=800&q=70" alt="Ducati SuperSport 2020, 8,000 km – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">Today</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$9,900<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Ducati SuperSport 2020, 8,000 km</h3>
+        <div class="loc"><b>●</b> Motorbikes · BKK1</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1009" data-seller="s-camera">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=max&w=800&q=70" alt="Sony mirrorless camera with 2 lenses" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1552233706-c3ff6a3da279?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1552233706-c3ff6a3da279?auto=format&fit=max&w=800&q=70" alt="Sony mirrorless camera with 2 lenses – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1547043904-a62fe1c81e8a?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1547043904-a62fe1c81e8a?auto=format&fit=max&w=800&q=70" alt="Sony mirrorless camera with 2 lenses – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1581591546349-f29007542ed4?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1581591546349-f29007542ed4?auto=format&fit=max&w=800&q=70" alt="Sony mirrorless camera with 2 lenses – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1761062176618-b7659da625fc?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1761062176618-b7659da625fc?auto=format&fit=max&w=800&q=70" alt="Sony mirrorless camera with 2 lenses – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">Today</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$540<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Sony mirrorless camera with 2 lenses</h3>
+        <div class="loc"><b>●</b> Electronics · Toul Tom Poung</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1010" data-seller="u-vannak">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=max&w=800&q=70" alt="PlayStation 5 with 2 controllers" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=max&w=800&q=70" alt="PlayStation 5 with 2 controllers – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1731405858377-6de0070d8d65?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1731405858377-6de0070d8d65?auto=format&fit=max&w=800&q=70" alt="PlayStation 5 with 2 controllers – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1709587797077-7a2c94411514?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1709587797077-7a2c94411514?auto=format&fit=max&w=800&q=70" alt="PlayStation 5 with 2 controllers – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1774105416309-088a6205c974?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1774105416309-088a6205c974?auto=format&fit=max&w=800&q=70" alt="PlayStation 5 with 2 controllers – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">Yesterday</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$420<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">PlayStation 5 with 2 controllers</h3>
+        <div class="loc"><b>●</b> Electronics · Chroy Changvar</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1011" data-seller="s-kicks">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=max&w=800&q=70" alt="Nike running shoes, size 42, new" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=max&w=800&q=70" alt="Nike running shoes, size 42, new – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=max&w=800&q=70" alt="Nike running shoes, size 42, new – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1557461761-c7c2b7a5fa97?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1557461761-c7c2b7a5fa97?auto=format&fit=max&w=800&q=70" alt="Nike running shoes, size 42, new – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=max&w=800&q=70" alt="Nike running shoes, size 42, new – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">Yesterday</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$45<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Nike running shoes, size 42, new</h3>
+        <div class="loc"><b>●</b> Fashion · Daun Penh</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1012" data-seller="u-bopha">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1484920274317-87885fcbc504?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1484920274317-87885fcbc504?auto=format&fit=max&w=800&q=70" alt="City bicycle, light aluminium frame" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1592614558340-8095660384f6?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1592614558340-8095660384f6?auto=format&fit=max&w=800&q=70" alt="City bicycle, light aluminium frame – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1606310241970-4858d5d08f6b?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1606310241970-4858d5d08f6b?auto=format&fit=max&w=800&q=70" alt="City bicycle, light aluminium frame – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=max&w=800&q=70" alt="City bicycle, light aluminium frame – photo 4" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>4</span>
+        <span class="date">Yesterday</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$180<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">City bicycle, light aluminium frame</h3>
+        <div class="loc"><b>●</b> More · Kampot</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1013" data-seller="s-techzone">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=max&w=800&q=70" alt="55&quot; 4K smart TV, 1 year old" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?auto=format&fit=max&w=800&q=70" alt="55&quot; 4K smart TV, 1 year old – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1601944177325-f8867652837f?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1601944177325-f8867652837f?auto=format&fit=max&w=800&q=70" alt="55&quot; 4K smart TV, 1 year old – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1593784991188-c899ca07263b?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1593784991188-c899ca07263b?auto=format&fit=max&w=800&q=70" alt="55&quot; 4K smart TV, 1 year old – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1717295248230-93ea71f48f92?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1717295248230-93ea71f48f92?auto=format&fit=max&w=800&q=70" alt="55&quot; 4K smart TV, 1 year old – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">2 days ago</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$350<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">55&quot; 4K smart TV, 1 year old</h3>
+        <div class="loc"><b>●</b> Electronics · Sen Sok</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1014" data-seller="u-piseth">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=max&w=800&q=70" alt="Wireless headphones, noise cancelling" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=max&w=800&q=70" alt="Wireless headphones, noise cancelling – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=max&w=800&q=70" alt="Wireless headphones, noise cancelling – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1520170350707-b2da59970118?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1520170350707-b2da59970118?auto=format&fit=max&w=800&q=70" alt="Wireless headphones, noise cancelling – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=max&w=800&q=70" alt="Wireless headphones, noise cancelling – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">2 days ago</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$65<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Wireless headphones, noise cancelling</h3>
+        <div class="loc"><b>●</b> Electronics · Battambang</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1015" data-seller="s-kicks">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=max&w=800&q=70" alt="Smart watch, white strap, with charger" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1617043983671-adaadcaa2460?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1617043983671-adaadcaa2460?auto=format&fit=max&w=800&q=70" alt="Smart watch, white strap, with charger – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1675535350277-6fdb9948bfcb?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1675535350277-6fdb9948bfcb?auto=format&fit=max&w=800&q=70" alt="Smart watch, white strap, with charger – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1575125069494-6a0c5819d340?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1575125069494-6a0c5819d340?auto=format&fit=max&w=800&q=70" alt="Smart watch, white strap, with charger – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1594619272803-932ee1b5a0d9?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1594619272803-932ee1b5a0d9?auto=format&fit=max&w=800&q=70" alt="Smart watch, white strap, with charger – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">3 days ago</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$90<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Smart watch, white strap, with charger</h3>
+        <div class="loc"><b>●</b> Fashion · Phnom Penh</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1016" data-seller="u-rithy">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1503434396599-58ba8a18d932?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1503434396599-58ba8a18d932?auto=format&fit=max&w=800&q=70" alt="Classic scooter, fresh paint, papers ready" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1666275898279-29e7b777bafb?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1666275898279-29e7b777bafb?auto=format&fit=max&w=800&q=70" alt="Classic scooter, fresh paint, papers ready – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1596382133340-079917128e77?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1596382133340-079917128e77?auto=format&fit=max&w=800&q=70" alt="Classic scooter, fresh paint, papers ready – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1666275898271-451725695d92?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1666275898271-451725695d92?auto=format&fit=max&w=800&q=70" alt="Classic scooter, fresh paint, papers ready – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=max&w=800&q=70" alt="Classic scooter, fresh paint, papers ready – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">3 days ago</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$1,350<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Classic scooter, fresh paint, papers ready</h3>
+        <div class="loc"><b>●</b> Motorbikes · Kep</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1001" data-seller="s-autopp">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1616612357450-95b84d42f21a?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1616612357450-95b84d42f21a?auto=format&fit=max&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1610205296858-54032f054586?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1610205296858-54032f054586?auto=format&fit=max&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=max&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=max&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1625231334168-35067f8853ed?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1625231334168-35067f8853ed?auto=format&fit=max&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">Today</span>
+        <span class="tags"><span class="tag top">TOP</span></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$32,500<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Ford Mustang 2019, low mileage, full option</h3>
+        <div class="loc"><b>●</b> Cars · Toul Kork</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1002" data-seller="u-dara">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=max&w=800&q=70" alt="Modern 1-bedroom condo for rent in BKK1" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=max&w=800&q=70" alt="Modern 1-bedroom condo for rent in BKK1 – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=max&w=800&q=70" alt="Modern 1-bedroom condo for rent in BKK1 – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=max&w=800&q=70" alt="Modern 1-bedroom condo for rent in BKK1 – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=max&w=800&q=70" alt="Modern 1-bedroom condo for rent in BKK1 – photo 5" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1612320648993-61c1cd604b71?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1612320648993-61c1cd604b71?auto=format&fit=max&w=800&q=70" alt="Modern 1-bedroom condo for rent in BKK1 – photo 6" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&fit=max&w=800&q=70" alt="Modern 1-bedroom condo for rent in BKK1 – photo 7" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=max&w=800&q=70" alt="Modern 1-bedroom condo for rent in BKK1 – photo 8" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>8</span>
+        <span class="date">Today</span>
+        <span class="tags"><span class="tag top">TOP</span></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$450<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Modern 1-bedroom condo for rent in BKK1</h3>
+        <div class="loc"><b>●</b> Property · BKK1</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1003" data-seller="s-mobile">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1710023038502-ba80a70a9f53?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1710023038502-ba80a70a9f53?auto=format&fit=max&w=800&q=70" alt="iPhone 15 Pro 256GB, like new, with box" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1709528922440-4fc4f05ef110?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1709528922440-4fc4f05ef110?auto=format&fit=max&w=800&q=70" alt="iPhone 15 Pro 256GB, like new, with box – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1702289613007-8b830e2520b0?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1702289613007-8b830e2520b0?auto=format&fit=max&w=800&q=70" alt="iPhone 15 Pro 256GB, like new, with box – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1697284959152-32ef13855932?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1697284959152-32ef13855932?auto=format&fit=max&w=800&q=70" alt="iPhone 15 Pro 256GB, like new, with box – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1760708551271-05d0bc471590?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1760708551271-05d0bc471590?auto=format&fit=max&w=800&q=70" alt="iPhone 15 Pro 256GB, like new, with box – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">Yesterday</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$690<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">iPhone 15 Pro 256GB, like new, with box</h3>
+        <div class="loc"><b>●</b> Phones · Daun Penh</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1004" data-seller="u-vannak">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1653064098555-ae5a6e81ec05?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1653064098555-ae5a6e81ec05?auto=format&fit=max&w=800&q=70" alt="Honda motorbike 2021, papers ready, good condition" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1729789689197-959856f88ff9?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1729789689197-959856f88ff9?auto=format&fit=max&w=800&q=70" alt="Honda motorbike 2021, papers ready, good condition – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1627919522200-217fa02fe759?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1627919522200-217fa02fe759?auto=format&fit=max&w=800&q=70" alt="Honda motorbike 2021, papers ready, good condition – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1611769828049-4e3481716dfd?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1611769828049-4e3481716dfd?auto=format&fit=max&w=800&q=70" alt="Honda motorbike 2021, papers ready, good condition – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=max&w=800&q=70" alt="Honda motorbike 2021, papers ready, good condition – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">Yesterday</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$2,150<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Honda motorbike 2021, papers ready, good condition</h3>
+        <div class="loc"><b>●</b> Motorbikes · Siem Reap</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1005" data-seller="s-techzone">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=max&w=800&q=70" alt="MacBook Air M2 13&quot; 8/256GB, battery 96%" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1651241680016-cc9e407e7dc3?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1651241680016-cc9e407e7dc3?auto=format&fit=max&w=800&q=70" alt="MacBook Air M2 13&quot; 8/256GB, battery 96% – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1717865499857-ec35ce6e65fa?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1717865499857-ec35ce6e65fa?auto=format&fit=max&w=800&q=70" alt="MacBook Air M2 13&quot; 8/256GB, battery 96% – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=max&w=800&q=70" alt="MacBook Air M2 13&quot; 8/256GB, battery 96% – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=max&w=800&q=70" alt="MacBook Air M2 13&quot; 8/256GB, battery 96% – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">2 days ago</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$820<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">MacBook Air M2 13&quot; 8/256GB, battery 96%</h3>
+        <div class="loc"><b>●</b> Electronics · Sen Sok</div>
+      </div></a>
+      <a class="card" href="/listing/?id=ph-1006" data-seller="u-sreymom">
+      <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1698936061086-2bf99c7b9fc5?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1698936061086-2bf99c7b9fc5?auto=format&fit=max&w=800&q=70" alt="Grey 3-seat fabric sofa, almost new" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=max&w=800&q=70" alt="Grey 3-seat fabric sofa, almost new – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1491926626787-62db157af940?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1491926626787-62db157af940?auto=format&fit=max&w=800&q=70" alt="Grey 3-seat fabric sofa, almost new – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1624351231514-aa7a3189d9cf?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1624351231514-aa7a3189d9cf?auto=format&fit=max&w=800&q=70" alt="Grey 3-seat fabric sofa, almost new – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1588082255003-1a93643ecf59?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1588082255003-1a93643ecf59?auto=format&fit=max&w=800&q=70" alt="Grey 3-seat fabric sofa, almost new – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
+        <span class="date">3 days ago</span>
+        <span class="tags"></span>
+        <button type="button" class="heart" aria-label="Save"><svg viewBox="0 0.3 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17 3 13.3 3 8.9 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.3C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.9c0 4.4-4.4 8.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg></button>
+        <div class="pov">$260<small></small></div>
+      </div>
+      <div class="cb">
+        <h3 class="ct">Grey 3-seat fabric sofa, almost new</h3>
+        <div class="loc"><b>●</b> Furniture · Sihanoukville</div>
+      </div></a>
+    </div>
+  </section>
+  <p class="ph-empty" id="phEmpty" hidden>No listings match this search.</p>
+</div></main>
+
+<footer class="yft" id="contact">
+  <div class="wrap yft-g">
+    <div class="yft-a">
+      <a href="/" class="ph-logo yft-logo" aria-label="PHSAR.ASIA – home"><img class="ph-lc" src="/logo-cart.webp" width="60" height="46" alt=""><b><i>PHSAR</i><em>.ASIA</em></b></a>
+      <p>Cambodia's online marketplace – cars, property, phones, electronics, motorbikes, jobs, services and more. Posting is free.</p>
+      <ul class="yft-c"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 3.8 2 2 0 0 1 3.6 1.6h2.9a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.4a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><a href="tel:+855963068590">+855 96 306 8590</a></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:info@phsar.asia">info@phsar.asia</a></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Phnom Penh, Cambodia</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>We reply every day, usually within an hour</span></li></ul>
+    </div>
+    <div><h4>Categories</h4><ul><li><a href="/cars">Cars</a></li><li><a href="/property">Property</a></li><li><a href="/phones">Phones</a></li><li><a href="/electronics">Electronics</a></li><li><a href="/motorbikes">Motorbikes</a></li><li><a href="/search">All listings</a></li></ul></div>
+    <div><h4>More categories</h4><ul><li><a href="/jobs">Jobs</a></li><li><a href="/services">Services</a></li><li><a href="/fashion">Fashion</a></li><li><a href="/furniture">Furniture</a></li><li><a href="/more">Other</a></li><li><a href="/search?sort=new">Newest listings</a></li></ul></div>
+    <div><h4>For advertisers</h4><ul><li><a href="/post">Post a listing – free</a></li><li><a href="/post?via=telegram" >Post from Telegram</a></li><li><a href="/partners">Become a partner</a></li><li><a href="/shops">Shops &amp; sellers</a></li><li><a href="/account?tab=settings&amp;v=1">Get verified</a></li><li><a href="/account">My dashboard</a></li><li><a href="/account?tab=alerts">Telegram alerts</a></li><li><a href="/support">Help & support</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/safety">Safety tips</a></li><li><a href="/faq">FAQ</a></li><li><a href="/blog">Blog</a></li><li><a href="/support">Contact us</a></li><li><a href="/terms">Terms and Conditions</a></li><li><a href="/privacy">Privacy Policy</a></li></ul></div>
+    <div class="yft-chat">
+      <h4>Chat with us</h4>
+      <p>Write or call +855 96 306 8590 on any of these apps.</p>
+      <div class="yft-chs"><a class="yft-ch yft-tg" href="https://t.me/websupportasia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5zM8.9 13.6l8.6-5.4c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.1-1.4-4.6z"/></svg><span>Telegram</span></a><a class="yft-ch yft-wa" href="https://wa.me/855963068590" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.2A9.7 9.7 0 0 0 3.7 16.9L2.3 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg><span>WhatsApp</span></a><a class="yft-ch yft-fb" href="https://www.facebook.com/phsarasia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.8 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.6v3.2h2.8V21h3.4Z"/></svg><span>Facebook</span></a></div>    </div>
+  </div>
+  <div class="wrap"><div class="yft-folrow"><div class="yft-folt"><b>Never miss a good deal</b><span>New listings every day all over Cambodia – follow us and see them first.</span></div>
+    <div class="yft-soc yft-fol"><a class="yft-fl yft-fl-fb" href="https://www.facebook.com/phsarasia" target="_blank" rel="noopener"><span class="yft-fl-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.8 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.6v3.2h2.8V21h3.4Z"/></svg></span><span class="yft-fl-t"><b>Follow us</b><em>on Facebook</em></span></a><a class="yft-fl yft-fl-tg" href="https://t.me/phsarasia" data-tgch><span class="yft-fl-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5zM8.9 13.6l8.6-5.4c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.1-1.4-4.6z"/></svg></span><span class="yft-fl-t"><b>Join us</b><em>on Telegram</em></span></a></div>
+  </div></div>
+      <div class="wrap yft-b">
+    <span class="yft-l"><span>© 2026 PHSAR.ASIA</span><a href="/about">About us</a><a href="/terms">Terms and Conditions</a><a href="/privacy">Privacy Policy</a><a href="/support">Support</a></span>
+    <span>Listings are posted by their advertisers. Never pay before you have seen the item.</span>
+  </div>
+</footer>
+
+<nav class="bnav" aria-label="Main">
+  <a href="/search" data-nav="search" class="bnav-search" aria-label="Search"><span class="bs"><span>Search</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></span></a>
+  <a href="https://t.me/phsarasia" target="_blank" rel="noopener" class="bnav-tg" data-tgch aria-label="Join our Telegram channel"><svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.4 0 1.7l4.7 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 5 3.7c.7.5 1.6.1 1.8-.7l3.1-14.9c.2-1-.8-1.8-1.8-1.4z"/></svg><span>Telegram</span></a>
+  <a href="/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+  <a href="/saved" data-nav="saved"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg><span>Saved</span></a>
+  <a href="/post" data-nav="post" class="bnav-post"><span class="bp"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Post</span></a>
+  <a href="/start/?view=map" data-nav="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
+  <a href="/account" data-nav="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Account</span></a>
+</nav>
+<script src="/js/reveal.js?v=3"></script>
+<script src="/js/tgmenu.js?v=1"></script>
+<script>
+(function(){var b=document.getElementById('menuBtn'),d=document.getElementById('drawer');
+/* phones/tablets: the menu is 10% wider than its content needs (owner, 2026-11-27 08:49) */
+function fit(){d.style.removeProperty('width');d.classList.remove('dr-wrap');
+/* 2026-11-30: no extra 10% – the menu is exactly as wide as its longest text needs (CSS width:max-content) */
+if([].some.call(d.querySelectorAll('a'),function(a){return a.scrollWidth>a.clientWidth+1}))d.classList.add('dr-wrap');}
+/* phones/tablets: the open menu reaches down to 7px above the floating Search button (5px, then 2px higher – owner 08:49); if it is shorter, its tiles grow to fill
+   that height (owner, 2026-11-27 11:36: "lehet nagyobb azért, legyen 5px-re a nagyítótól") */
+function fitH(){d.style.removeProperty('max-height');d.style.removeProperty('height');d.style.removeProperty('--dpy');return;   /* 2026-11-30: buttons keep their normal height, no stretching (owner) */
+if(d.hidden||innerWidth>900)return;
+var s=document.querySelector('.bnav .bs');if(!s)return;var av=Math.floor(s.getBoundingClientRect().top-d.getBoundingClientRect().top-7);if(av<200)return;
+var ex=av-d.scrollHeight;if(ex<=0)return;   /* no max-height: the menu never scrolls (owner, 2026-11-30) */d.style.setProperty('height',av+'px');
+var tops={};[].forEach.call(d.querySelectorAll(':scope>a'),function(a){tops[a.offsetTop]=1});var n=Object.keys(tops).length;
+if(!n)return;var v=Math.min(14,Math.floor(ex/n/2*10)/10);d.style.setProperty('--dpy',v+'px');
+while(v>0&&d.scrollHeight>d.clientHeight+1){v=Math.max(0,Math.round((v-.1)*10)/10);d.style.setProperty('--dpy',v+'px');}}
+window.addEventListener('resize',fitH);
+b.addEventListener('click',function(e){e.stopPropagation();d.hidden=!d.hidden;if(!d.hidden){fit();fitH();}});
+document.addEventListener('click',function(e){if(!d.hidden&&!d.contains(e.target))d.hidden=true;});
+window.addEventListener('hashchange',function(){d.hidden=true;});
+document.getElementById('drClose').addEventListener('click',function(e){e.stopPropagation();d.hidden=true;});})();
+/* Header "Map View" button, menu "Map" and bottom-bar "Map": open the map as a window over the listings (js/map.js PHMap),
+   closed with the X in the top right corner, Esc or Back (owner, 2026-12-03). The listings, the filters and the scroll position
+   stay as they were underneath, so there is no page change – nothing flashes or jumps. */
+document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,a[href^="/start/?view=map"]');
+  if(!a||!window.PHMap||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();var d=document.getElementById('drawer');if(d)d.hidden=true;window.PHMap.open(true);});
+</script>
+<script>
+/* card photo slider: arrows + swipe, dots follow; whole-row scroller for "Newest listings" */
+(function(){
+function idx(g){return Math.round(g.scrollLeft/Math.max(1,g.clientWidth))}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('.pa');
+  if(a){e.preventDefault();e.stopPropagation();var g=a.closest('.ph').querySelector('.pg'),n=g.children.length,i=(idx(g)+Number(a.dataset.pa)+n)%n;
+    g.style.scrollSnapType='none';g.scrollTo({left:g.clientWidth*i,behavior:'smooth'});clearTimeout(g._t);g._t=setTimeout(function(){g.style.scrollSnapType='';},600);return;}
+  var mb=e.target.closest('#moreBtn');if(mb){window.phMore(true);return;}
+  if(e.target.closest('[data-fm-close]')){window.phMore(false);return;}
+  var ch=e.target.closest('.ph-pchips .chip');if(ch){ch.classList.toggle('on');return;}
+  if(e.target.closest('#resetBtn')){document.querySelectorAll('.ph-pchips .chip.on').forEach(function(c){c.classList.remove('on')});document.querySelectorAll('#morePanel select').forEach(function(s){s.selectedIndex=0});return;}
+  var h=e.target.closest('.heart');if(h){e.preventDefault();e.stopPropagation();h.classList.toggle('on');return;}
+  var s=e.target.closest('[data-sarr]');
+  if(s){var r=document.getElementById('newRow'),c=r.querySelector('.card');if(!c)return;
+    var st=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(r).columnGap)||0),per=innerWidth>1100?3:(innerWidth>720?2:3),
+    cur=Math.round(r.scrollLeft/st),i=cur+Number(s.dataset.sarr)*per,max=Math.round((r.scrollWidth-r.clientWidth)/st);
+    i=Math.max(0,Math.min(i,max));
+    /* the cards that come into view pop up from below with a fade-in, one after the other (all views) */
+    var cs=r.querySelectorAll(':scope > .card, :scope > .ph-seeall'),vis=Math.ceil(r.clientWidth/st-0.05),k=0;
+    for(var j=i;j<Math.min(i+vis,cs.length);j++){if(j>=cur&&j<cur+vis)continue;
+      (function(el,d){el.classList.remove('ph-up');void el.offsetWidth;el.style.animationDelay=d+'ms';el.classList.add('ph-up');
+        el.addEventListener('animationend',function f(){el.classList.remove('ph-up');el.style.animationDelay='';el.removeEventListener('animationend',f);});})(cs[j],k++*90);}
+    r.scrollTo({left:i>=max?r.scrollWidth:i*st,behavior:'smooth'});}
+},true);
+document.addEventListener('scroll',function(e){var g=e.target;if(!g.classList)return;
+  if(g.classList.contains('pg')){var i=idx(g),n=g.children.length,ds=g.parentElement.querySelectorAll('.pdots i'),j=n>1?Math.round(i*(ds.length-1)/(n-1)):0;ds.forEach(function(d,k){d.classList.toggle('on',k===j)});}   /* max 5 dots, even for 20 photos */
+  if(g.id==='newRow')edges();
+},true);
+function edges(){var r=document.getElementById('newRow');if(!r)return;var w=r.parentElement;
+  w.classList.toggle('at-start',r.scrollLeft<4);w.classList.toggle('at-end',r.scrollLeft+r.clientWidth>=r.scrollWidth-4);}
+addEventListener('load',edges);addEventListener('resize',edges);edges();
+})();
+</script>
+<script>
+/* Advertisers. "verified" belongs to the ADVERTISER (account), never to a single listing:
+   once an advertiser is verified, every listing of theirs shows the badge automatically,
+   and it disappears from all of them if verification is removed.
+   Later this list comes from Supabase (advertisers.verified_at); cards only carry data-seller. */
+var SELLERS={
+  's-autopp':  {name:'Phnom Penh Auto',   type:'Shop',  verified:true},
+  'u-dara':    {name:'Dara S.',           type:'Owner', verified:true},
+  's-mobile':  {name:'Mobile City PP',    type:'Shop',  verified:true},
+  'u-vannak':  {name:'Vannak',            type:'Owner', verified:false},
+  's-techzone':{name:'TechZone',          type:'Shop',  verified:true},
+  'u-sreymom': {name:'Srey Mom',          type:'Owner', verified:false},
+  'a-sreap':   {name:'Angkor Homes',      type:'Agent', verified:true},
+  'u-rithy':   {name:'Rithy K.',          type:'Owner', verified:false},
+  's-camera':  {name:'Camera House',      type:'Shop',  verified:true},
+  's-kicks':   {name:'Kicks Corner',      type:'Shop',  verified:false},
+  'u-bopha':   {name:'Bopha',             type:'Owner', verified:true},
+  'u-piseth':  {name:'Piseth',            type:'Owner', verified:false}
+};
+(function(){
+var BADGE='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="r" d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path class="k" d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>';
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.querySelectorAll('.card[data-seller]').forEach(function(c){
+  var s=SELLERS[c.dataset.seller];if(!s)return;var cb=c.querySelector('.cb');if(!cb)return;
+  c.classList.toggle('is-verified',!!s.verified);
+  var row=document.createElement('div');row.className='ph-seller'+(s.verified?' v':'');
+  row.innerHTML='<span class="av">'+esc(s.name.charAt(0))+'</span><span class="nm">'+esc(s.name)+'</span>'+
+    (s.verified?'<span class="vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'<span class="ty">'+esc(s.type)+'</span>');
+  cb.appendChild(row);
+  /* also on the photo, next to TOP, so it is visible at a glance */
+  if(s.verified){var t=c.querySelector('.tags');if(t)t.insertAdjacentHTML('beforeend','<span class="tag ph-vtag" title="Verified advertiser">'+BADGE+'<span>Verified</span></span>');}
+});
+/* "Verified sellers" chip in More filters: preview of the filter */
+function applyV(){var on=!!document.querySelector('[data-vonly].on');
+  document.querySelectorAll('.card[data-seller]').forEach(function(c){c.classList.toggle('ph-hide',on&&!c.classList.contains('is-verified'))});}
+document.addEventListener('click',function(e){if(e.target.closest('.ph-pchips .chip,#resetBtn'))setTimeout(function(){if(window.PHSwap)PHSwap(applyV);else applyV();},0);});
+})();
+</script>
+<script src="/js/listings.js?v=5"></script>
+<script src="/js/popup.js?v=18"></script>
+<script src="/js/search.js?v=9"></script>
+<script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
+<script src="/js/picker.js?v=3"></script>
+<script>/* currency: header button (phones), drawer buttons and #cur stay in sync; remembered per browser */
+(function(){var sel=document.getElementById('cur'),btn=document.getElementById('curBtn');if(!sel)return;
+function show(v){if(btn)btn.querySelector('.lcd').textContent=v;[].forEach.call(document.querySelectorAll('[data-cur]'),function(b){b.classList.toggle('on',b.dataset.cur===v)});try{localStorage.setItem('phCur',v)}catch(e){}}
+function set(v){if(sel.value!==v){sel.value=v;sel.dispatchEvent(new Event('change',{bubbles:true}))}show(v)}
+var saved=null;try{saved=localStorage.getItem('phCur')}catch(e){}
+if(saved&&[].some.call(sel.options,function(o){return o.value===saved}))sel.value=saved;
+show(sel.value);sel.addEventListener('change',function(){show(sel.value)});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cur]');if(b)set(b.dataset.cur)});})();</script>
+<script>/* header baskets fade out before the buttons (owner, 2026-11-30) */
+(function(){var h=document.querySelector('.hdr'),r=h&&h.querySelector('.hdr-r');if(!r)return;
+function f(){var x=[].filter.call(r.children,function(e){return e.offsetParent})[0];if(x)h.style.setProperty('--hfade',Math.round(x.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px');}
+f();addEventListener('resize',f);addEventListener('load',f);})();</script>
+<script src="/js/crumbs.js?v=1"></script>
+<script src="/js/listings-page.js?v=1"></script>
+
+</body>
+</html>

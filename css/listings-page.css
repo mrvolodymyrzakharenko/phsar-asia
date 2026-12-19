@@ -1,0 +1,16 @@
+/* PHSAR.ASIA – All listings page (/search, js/listings-page.js). Owner, 2026-12-19.
+   Base rule: every gap = the gap between the category tiles (--g: 14px PC, 8px tablet/phone). */
+.lp-cats{display:flex;gap:6px;max-width:980px;margin:var(--g) auto 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lp-cats::-webkit-scrollbar{display:none}
+.lp-cats .sh-t{flex:1 0 auto;justify-content:center;white-space:nowrap}
+.lp-list{margin-top:var(--g)!important}
+.lp-list .bh{margin-bottom:var(--g)}
+.lp-hero + .lp-list{margin-top:var(--g)!important}
+#phEmpty{margin-top:var(--g)}
+/* the list never hides its heading – the note says when nothing matches */
+.lp-list[hidden]{display:block!important}
+/* phones/tablet: one swipeable row, compact buttons, never a half row */
+@media (max-width:720px){
+  .lp-cats{margin-left:-14px;margin-right:-14px;padding:0 14px}
+  .lp-cats .sh-t{flex:0 0 auto;padding:0 14px}
+}
