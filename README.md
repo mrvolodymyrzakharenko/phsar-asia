@@ -1,6 +1,6 @@
 # PHSAR.ASIA
 
-Coming Soon page for phsar.asia. Static site deployed on Vercel.
+Homepage: pre-registration page for phsar.asia (first 500 get 4 free 24-hour TOP boosts; data in the ELEON Supabase, table ph_preregistrations). The portal preview lives at /start. Static site deployed on Vercel.
 
 **Rule – dropdowns:** every dropdown opens as the centred picker card (`css/picker.css` + `js/picker.js`, yourhome.asia style), never as a native list that pushes the page down. Include both files on every page; plain `<select>` elements are converted automatically.
 
