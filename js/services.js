@@ -226,7 +226,13 @@ mf.addEventListener('click',function(e){
  st.cat=st.cat===b.dataset.c?'':b.dataset.c;st.sub='';syncSel('cat',st.cat);mfOpen(false);update();
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mf.hidden)mfOpen(false);});
+/* the red top button is the path – Home / Services / Repairs / Phone repair – like every category (owner base rule, 2026-12-19; js/crumbs.js) */
+function crumb(){var el=document.querySelector('.ph-cclose');if(!el||!window.PHCrumb)return;
+ var it=[{l:'Home',go:function(){location.href='/start/';}},{l:'Services',go:function(){st.cat='';st.sub='';syncSel('cat','');mfOpen(false);update();}}];
+ if(st.cat)it.push({l:CN[st.cat]||st.cat,go:function(){st.sub='';update();}});
+ if(st.cat&&st.sub)it.push({l:st.sub,go:function(){}});PHCrumb(el,it);}
 function render(){
+ crumb();
  var r=SVC.filter(function(s){return match(s)}).sort(SORT[st.sort]||SORT['']);
  var np=Math.max(1,Math.ceil(r.length/PER));if(st.page>np)st.page=np;
  rows.innerHTML=r.slice((st.page-1)*PER,st.page*PER).map(function(s){return card(s)}).join('');

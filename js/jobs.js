@@ -183,7 +183,12 @@ function tiles(){
   b.classList.toggle('on',st.cat===k);b.setAttribute('aria-pressed',st.cat===k);
  });
 }
+/* the red top button is the path – Home / Jobs / IT – like every category (owner base rule, 2026-12-19; js/crumbs.js) */
+function crumb(){var el=document.querySelector('.ph-cclose');if(!el||!window.PHCrumb)return;
+ var it=[{l:'Home',go:function(){location.href='/start/';}},{l:'Jobs',go:function(){st.cat='';syncSel('cat','');mfOpen(false);update();}}];
+ if(st.cat)it.push({l:CN[st.cat]||st.cat,go:function(){}});PHCrumb(el,it);}
 function render(){
+ crumb();
  var r=JOBS.filter(function(j){return match(j)}).sort(SORT[st.sort]||SORT['']);
  var np=Math.max(1,Math.ceil(r.length/PER));if(st.page>np)st.page=np;
  rows.innerHTML=r.slice((st.page-1)*PER,st.page*PER).map(function(j){return card(j)}).join('');

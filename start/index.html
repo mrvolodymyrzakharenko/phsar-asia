@@ -457,6 +457,7 @@ function applyV(){var on=!!document.querySelector('[data-vonly].on');
 document.addEventListener('click',function(e){if(e.target.closest('.ph-pchips .chip,#resetBtn'))setTimeout(function(){if(window.PHSwap)PHSwap(applyV);else applyV();},0);});
 })();
 </script>
+<script src="/js/crumbs.js?v=1"></script>
 <script>
 /* Category filter (owner, 2026-11-30): clicking a category tile shows only that category's listings
    in every listing row; the active tile turns red. Click it again to show everything.
@@ -515,7 +516,17 @@ function apply(cat){
   var q=new URLSearchParams(location.search);if(cat)q.set('cat',cat);else q.delete('cat');if(sk)q.set('sub',sk);else q.delete('sub');
   var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
   dispatchEvent(new Event('ph-cat'));
+  /* base rule (owner, 2026-12-19): every category's red top button is the path (Home / Furniture, Home / More / Pets).
+     Categories with their own tiles (Cars, Phones, …) set it themselves below; the others get it here */
+  var ccb=document.querySelector('.ph-cclose');
+  if(ccb&&window.PHCrumb){if(!cat)PHCrumb.clear(ccb);
+    else if(!(hh&&hh.classList.contains('ph-'+cat))){var ca=cats.querySelector('a[href="/'+cat+'"]'),cb=ca&&ca.querySelector('b'),cn=cat==='more'?'More':cb?cb.textContent:cat;
+      var it=[{l:'Home',go:home},{l:cn,go:function(){if(cat==='more')sub='';cur=cat;go(cur);}}];
+      if(sk){var so2=subOf(sk);it.push({l:so2?so2[1]:sk,go:null});}
+      PHCrumb(ccb,it);}}
 }
+function home(){cur='';sub='';go(cur);}
+window.PHhome=home;
 /* entering / leaving a category: fade out → change → fade in (js/reveal.js PHSwap) */
 function go(cat){if(window.PHSwap)PHSwap(function(){apply(cat)});else apply(cat);}
 var cur=new URLSearchParams(location.search).get('cat')||'';
@@ -1277,16 +1288,20 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     box.querySelectorAll('[data-m]').forEach(function(b){var on=b.dataset.m===(st.m||'');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});moreMark();ccLabel();}
   /* one level back (owner, 2026-12-04): on a brand page the red top button reads 'Back to car brands' and goes back to the brands;
      on the brand tiles it is 'Close – Back to main page' as before */
-  function inBrand(){return hero.classList.contains('ph-'+cat)&&(C.TT&&C.MODELS&&st.b&&C.MODELS[st.b]||C.SUBF&&!!st.b);}
-  function ccLabel(){var cc=document.querySelector('.ph-cclose');if(!cc||!hero.classList.contains('ph-'+cat))return;
-    /* where you are (owner, 2026-12-04): Home / Cars / Toyota on the red top button, the back arrow on its right, further from the text */
-    var nm=catB?catB.textContent:cat,bk=!!inBrand(),parts=['<a data-cc="home">Home</a>',bk?'<a data-cc="cat">'+nm+'</a>':'<b>'+nm+'</b>'];
-    if(bk)parts.push(st.m&&C.MRX?'<a data-cc="brand">'+st.b+'</a>':'<b>'+st.b+'</b>');if(bk&&st.m&&C.MRX)parts.push('<b>'+st.m+'</b>');
-    var h='<span class="cc-bc">'+parts.join('<i>/</i>')+'</span><svg class="cc-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-    if(!cc._orig)cc._orig=cc.innerHTML;if(cc._h!==h){cc.innerHTML=h;cc._h=h;cc.classList.add('ph-ccb');cc.setAttribute('aria-label',bk?'Back to '+nm.toLowerCase().replace(/s$/,'')+(C.SUBF?' types':' brands'):'Close – back to main page');}}
-  if(C.MODELS||C.SUBF)document.addEventListener('click',function(e){if(!e.target.closest('.ph-cclose')||!inBrand()||e.target.closest('[data-cc="home"]'))return;e.preventDefault();e.stopImmediatePropagation();
-    if(e.target.closest('[data-cc="brand"]')){st.m='';mark();filter();return;}   /* Home / Cars / Toyota / SUV: Toyota = all Toyota again */
-    if(history.state&&history.state.phBr===cat){history.back();return;}st.b='';st.m='';if(C.SUBF)subReset(st.x);brands();mark();filter();},true);
+  /* base rule (owner, 2026-12-19): the red top button is the path – Home / Cars / Toyota / SUV – the same on every category.
+     A name goes exactly to that level (Cars always opens the Cars page), the arrow goes back exactly one level (js/crumbs.js) */
+  var pend=null;
+  function toLvl(k){   /* k: 'cat' | 'type' | 'brand' */
+    if(k!=='brand'&&st.b&&history.state&&history.state.phBr===cat){pend=k;history.back();return;}   /* the brand page has its own history step */
+    if(k==='cat'){st.t='all';if(C.EXTRA){st.x.bud='';}}
+    if(k!=='brand'){st.b='';if(C.SUBF)subReset(st.x);}
+    st.m='';if(C.EXTRA)extUI(box,st);brands();mark();filter();}
+  function lv(){var nm=catB?catB.textContent:cat,L=[{l:'Home',go:function(){if(window.PHhome)PHhome();}},{l:nm,go:function(){toLvl('cat');}}];
+    if(C.TT&&!C.BODY&&st.t&&st.t!=='all'){var t=ttype(st.t);L.push({l:t?t[1]:st.t,go:function(){toLvl('type');}});}
+    if(st.b)L.push({l:st.b==='Other'&&C.ALL?'Other':st.b,go:function(){toLvl('brand');}});
+    if(st.m)L.push({l:st.m,go:function(){}});
+    return L;}
+  function ccLabel(){var cc=document.querySelector('.ph-cclose');if(!cc||!hero.classList.contains('ph-'+cat)||!window.PHCrumb)return;PHCrumb(cc,lv());}
   /* only this category's cards are touched, so Phones and Cars never undo each other */
   /* every type / brand / More filters change fades the listings out and back in (js/reveal.js PHSwap) */
   function filter(){if(window.PHSwap)PHSwap(function(){filterNow();mfCount();});else filterNow();}
@@ -1314,7 +1329,6 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     /* base rule (owner, 2026-12-19): every tile is as tall as the homepage category tiles – the height comes from --cath in css/phsar.css */
     if(C.swap&&was&&!on){wrap.classList.remove('ph-cin');void wrap.offsetWidth;wrap.classList.add('ph-cin');}
     first=false;hero.classList.toggle('ph-'+cat,on);if(on||was)filter();if(on)ccLabel();
-    if(was&&!on){var cc0=document.querySelector('.ph-cclose');if(cc0&&cc0._orig&&!document.querySelector('.ph-hero.ph-catsel')){cc0.innerHTML=cc0._orig;cc0._h='';cc0.classList.remove('ph-ccb');cc0.setAttribute('aria-label','Close – back to main page');}}
     if(was&&!on){var q2=new URLSearchParams(location.search);q2.delete('type');q2.delete('brand');q2.delete('model');extUrl(q2,X0());var s2=q2.toString();history.replaceState(null,'',location.pathname+(s2?'?'+s2:'')+location.hash);}}
   box.addEventListener('click',function(e){
     if(e.target.closest('.ps-more')){openMB();return;}
@@ -1338,7 +1352,8 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
       var r=bb.getBoundingClientRect();if(r.top<70)scrollBy({top:r.top-90,behavior:'smooth'});}
     mark();filter();}
   if(C.MODELS||C.SUBF)addEventListener('popstate',function(){if(!hero.classList.contains('ph-'+cat))return;var q=new URLSearchParams(location.search),b=q.get('brand')||'',m=q.get('model')||'';
-    if(b===st.b&&m===(st.m||''))return;st.b=b;st.m=m;if(C.SUBF){subReset(st.x);extUI(box,st);}brands();mark();filter();});
+    if(!(b===st.b&&m===(st.m||''))){st.b=b;st.m=m;if(C.SUBF){subReset(st.x);extUI(box,st);}brands();mark();filter();}
+    if(pend){var k=pend;pend=null;toLvl(k);}});
   if(C.EXTRA)box.addEventListener('change',function(e){var sl=e.target;if(!sl.dataset||!sl.dataset.x)return;
     st.x[sl.dataset.x]=sl.dataset.x==='beds'?(+sl.value||0):sl.value;if(sl.dataset.x==='city')st.x.dist='';if(sl.dataset.x==='dist'&&sl.value)st.x.city=CITY_OF[sl.value]||st.x.city;
     extUI(box,st);filter();});
