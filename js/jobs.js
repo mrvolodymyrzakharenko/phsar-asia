@@ -47,6 +47,12 @@ var CATS=[   /* 37 job categories (the 36 of Khmer24 + ours). Most popular first
  ['other','Other','#8A93A6','<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>']
 ];
 var MORE_KEYS=['assistant','audit','banking','cashier','consultancy','design','hr','legal','management','purchasing','operations','project','quality','resort','telecom','translation','travel','other'];
+/* BASE RULE (owner, 2026-12-19): the first tile is "All jobs", the last tile of the 2nd row is "More jobs".
+   The All tile goes in front; to keep the 2 rows full, the tile before More moves into the More card. */
+(function(){var ul=document.querySelector('.jb-cats'),mo=ul&&ul.querySelector('.jb-more'),li=mo&&mo.closest('li'),last=li&&li.previousElementSibling,
+  box=document.querySelector('#jbMore .jb-mcats');if(!ul||!li||ul.querySelector('.jb-cat[data-c=""]'))return;
+  if(last&&box){var lb=last.querySelector('.jb-cat[data-c]');if(lb){box.insertBefore(last,box.firstElementChild);MORE_KEYS.unshift(lb.dataset.c);}}
+  ul.insertAdjacentHTML('afterbegin','<li><button type="button" class="jb-cat" data-c="" aria-pressed="false" style="--c:#1b3a9e"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><b>All jobs</b><small>(0)</small></button></li>');})();
 var CN={};CATS.forEach(function(c){CN[c[0]]=c[1]});
 var CC={};CATS.forEach(function(c){CC[c[0]]=c[2]});
 /* example jobs – salary in USD per month; date = posted (YYYY-MM-DD) */
@@ -178,7 +184,7 @@ function toggleSave(id){var l=savedList(),i=l.indexOf(id);if(i<0)l.push(id);else
 
 function tiles(){
  [].forEach.call(document.querySelectorAll('.jb-cat[data-c]'),function(b){
-  var k=b.dataset.c,n=JOBS.filter(function(j){return j.cat===k&&match(j,true)}).length;
+  var k=b.dataset.c,n=JOBS.filter(function(j){return (!k||j.cat===k)&&match(j,true)}).length;
   b.querySelector('small').textContent='('+n+')';
   b.classList.toggle('on',st.cat===k);b.setAttribute('aria-pressed',st.cat===k);
  });
@@ -208,7 +214,7 @@ function icon(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][
 function moreTile(){
  var on=MORE_KEYS.indexOf(st.cat)>=0,n=JOBS.filter(function(j){return MORE_KEYS.indexOf(j.cat)>=0&&match(j,true)}).length;
  moreBtn.classList.toggle('on',on);moreBtn.setAttribute('aria-pressed',on);
- moreBtn.querySelector('b').textContent=on?CN[st.cat]:'More';
+ moreBtn.querySelector('b').textContent=on?CN[st.cat]:'More jobs';
  moreBtn.querySelector('small').textContent='('+(on?JOBS.filter(function(j){return j.cat===st.cat&&match(j,true)}).length:n)+')';
  moreBtn.querySelector('svg').innerHTML=on?icon(st.cat):'<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>';
  moreBtn.style.setProperty('--c',on?CC[st.cat]:'#1b3a9e');

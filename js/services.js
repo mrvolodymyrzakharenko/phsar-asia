@@ -197,7 +197,7 @@ function subRow(){
 }
 function tiles(){
  [].forEach.call(document.querySelectorAll('.jb-cat[data-c]'),function(b){
-  var k=b.dataset.c,n=SVC.filter(function(s){return s.cat===k&&match(s,true)}).length;
+  var k=b.dataset.c,n=SVC.filter(function(s){return (!k||s.cat===k)&&match(s,true)}).length;
   b.querySelector('small').textContent='('+n+')';
   b.classList.toggle('on',st.cat===k);b.setAttribute('aria-pressed',st.cat===k);
  });
@@ -206,11 +206,17 @@ function tiles(){
 }
 /* 2 rows of 10 on PC (owner, 2026-12-04: "legyen 2*10 kategória, more-ra nyiljon a többi"): 19 tiles + More;
    More opens the other categories as the centred card. While one of those is open, the More tile shows it in red. */
+/* BASE RULE (owner, 2026-12-19): the first tile is "All services", the last tile of the 2nd row is "More services".
+   The All tile goes in front; to keep the 2 rows full, the tile before More moves into the More card. */
+(function(){var ul=document.querySelector('.jb-cats'),mo=ul&&ul.querySelector('.sv-more'),li=mo&&mo.closest('li'),last=li&&li.previousElementSibling,
+  box=document.querySelector('#svMore .sv-mcats');if(!ul||!li||ul.querySelector('.jb-cat[data-c=""]'))return;
+  if(last&&box){var lb=last.querySelector('.jb-cat[data-c]');if(lb){box.insertBefore(last,box.firstElementChild);}}
+  ul.insertAdjacentHTML('afterbegin','<li><button type="button" class="jb-cat" data-c="" aria-pressed="false" style="--c:#1b3a9e"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><b>All services</b><small>(0)</small></button></li>');})();
 var moreBtn=document.querySelector('.sv-more'),mf=$('svMore'),MORE_KEYS=[].map.call(mf.querySelectorAll('.jb-cat[data-c]'),function(b){return b.dataset.c});
 function moreTile(){
  var on=MORE_KEYS.indexOf(st.cat)>=0,n=SVC.filter(function(s){return MORE_KEYS.indexOf(s.cat)>=0&&match(s,true)}).length;
  moreBtn.classList.toggle('on',on);moreBtn.setAttribute('aria-pressed',on);
- moreBtn.querySelector('b').textContent=on?CN[st.cat]:'More';
+ moreBtn.querySelector('b').textContent=on?CN[st.cat]:'More services';
  moreBtn.querySelector('small').textContent=on?'('+SVC.filter(function(s){return s.cat===st.cat&&match(s,true)}).length+')':'('+n+')';
  moreBtn.querySelector('svg').innerHTML=on?icon(st.cat):'<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>';
  moreBtn.style.setProperty('--c',on?CC[st.cat]:'#1b3a9e');

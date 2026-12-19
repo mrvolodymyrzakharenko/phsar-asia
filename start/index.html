@@ -1237,7 +1237,33 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
       if(tl.length>cap){var si=tl.map(function(x){return x.dataset.t;}).indexOf(st.t),keep=cap-1;
         tl.forEach(function(x,i){var hide=si>=keep?(i>=keep-1&&i!==si):i>=keep;if(hide)x.className+=' ps-ovf';});
         brow.insertAdjacentHTML('beforeend',MORE);}}
+    allMoreTT();
     brow.scrollLeft=sl;bb.scrollLeft=0;}   /* the product row keeps its place on phones, so the chosen tile stays in view */
+  /* BASE RULE (owner, 2026-12-19): in every category, on every level, the FIRST tile is "All <name>" and the LAST tile of the
+     2nd row is "More <name>" (e.g. All cars … More cars, All Toyota … More Toyota). Where a level has neither, they are added
+     here; the tile count stays the same (a tile moves into More), so the rows stay full. */
+  var MOREB='<button type="button" class="ps-l ps-more" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/></svg><span>More</span></button>';
+  function regs(R){return [].filter.call(R.children,function(x){return x.classList.contains('ps-l')&&!x.classList.contains('ps-more')&&!x.classList.contains('ps-bk')&&!x.classList.contains('ps-ovf')&&!x.hasAttribute('data-all');});}
+  function toMore(R){var r=regs(R);if(r.length<2)return false;r[r.length-1].classList.add('ps-ovf');return true;}
+  function vis(R){return [].filter.call(R.children,function(x){return x.classList.contains('ps-l')&&!x.classList.contains('ps-ovf');}).length;}
+  function allMore(R,ctx,k,v){if(!R||R.hidden||!R.querySelector('.ps-l'))return;var n0=vis(R);
+    var a=R.querySelector(':scope>.ps-l['+k+'="'+v+'"]');
+    if(!a){var h='<button type="button" class="ps-l'+(k==='data-t'?' ps-tl':'')+'" '+k+'="'+v+'">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>'+'<span></span></button>',bk=R.querySelector(':scope>.ps-bk');
+      if(bk)bk.insertAdjacentHTML('afterend',h);else R.insertAdjacentHTML('afterbegin',h);a=R.querySelector(':scope>.ps-l['+k+'="'+v+'"]');
+      if(R.querySelector(':scope>.ps-more'))toMore(R);}
+    a.setAttribute('data-all','1');var sp=a.querySelector('span');if(sp)sp.textContent='All '+ctx;
+    if(R.firstElementChild!==a&&!(R.firstElementChild.classList.contains('ps-bk')&&R.firstElementChild.nextElementSibling===a)){var bk2=R.querySelector(':scope>.ps-bk');if(bk2)bk2.after(a);else R.prepend(a);}
+    var mo=R.querySelector(':scope>.ps-more');
+    if(!mo&&toMore(R)){R.insertAdjacentHTML('beforeend',MOREB);mo=R.querySelector(':scope>.ps-more');}
+    while(mo&&vis(R)>n0&&toMore(R));   /* same number of tiles as before – the rows stay full */
+    if(mo){R.appendChild(mo);R.dataset.more='More '+ctx;var ms=mo.querySelector('span');if(ms&&/^More\b/.test(ms.textContent))ms.textContent='More '+ctx;}}
+  function nmL(){return (catB?catB.textContent:cat).toLowerCase();}
+  function allMoreTT(){
+    if(!C.BODY&&!brow.hidden)allMore(brow,nmL(),'data-t','all');
+    if(!bb.hidden&&bb.innerHTML){var ML2=C.MODELS&&st.b&&C.MODELS[st.b];
+      if(ML2)allMore(bb,st.b,'data-m','');
+      else{var t2=ttype(st.t);allMore(bb,C.BODY||!t2||st.t==='all'?nmL():t2[1].toLowerCase(),'data-b','');}}
+    if(window.PHtp)PHtp();}
   function brands(){if(C.TT)return brandsTT();var sec=C.swap?null:C.SECOND[st.t],list=sec||C.BRANDS;brow.hidden=!!sec&&!sec.length;   /* swap: the top row always stays (it holds the way back) */
     brow.classList.toggle('ps-subon',!!(C.SUBF&&st.b));
     if(C.SUBF){var sv=!!st.b,mfb=box.querySelector('.ps-mfb'),dds=box.querySelector('.ps-dds'),tps=box.querySelector('.ps-types');box.classList.toggle('ps-subview',sv);
@@ -1252,13 +1278,14 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     else brow.innerHTML=['<button type="button" class="ps-b" data-b="">'+(sec?'All':'All brands')+'</button>'].concat(list.map(function(x){var b=bname(x);return '<button type="button" class="ps-b" data-b="'+b+'">'+b+'</button>';})).join('');
     if(srow){var s2=C.SECOND[st.t];srow.hidden=!(s2&&s2.length);
       srow.innerHTML=s2&&s2.length?['<button type="button" class="ps-b" data-b="">All</button>'].concat(s2.map(function(x){return '<button type="button" class="ps-b" data-b="'+x+'">'+x+'</button>';})).join(''):'';srow.scrollLeft=0;}
+    if(C.logos&&!sec&&!(C.SUBF&&st.b))allMore(brow,nmL(),'data-b','');
     brow.scrollLeft=0;}
   /* PC & tablet (owner, 2026-12-02): only 2 rows of tiles – red category, All, 17 brands and a "More" tile at the end of
      the 2nd row; More opens the rest in the centred box (same card as More categories). Phones keep swiping all of them. */
   var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='fashion'||cat==='furniture'||cat==='property'?19:17,mb;
   var mR=null;function mrow(){return mR||(C.TT?bb:brow);}
   function moreMark(){[brow,bb].forEach(function(R){if(!R)return;var m=R.querySelector('.ps-more');if(!m)return;var sel=R.querySelector('.ps-ovf.on');
-    m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?(sel.dataset.m||sel.dataset.b||(sel.querySelector('span')||sel).textContent):'More';});}
+    m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?(sel.dataset.m||sel.dataset.b||(sel.querySelector('span')||sel).textContent):(R.dataset.more||'More');});}
   function closeMB(){if(!mb)return;mb.classList.remove('open');document.documentElement.classList.remove('pk-open');
     setTimeout(function(){if(!mb.classList.contains('open'))mb.hidden=true;},260);var m=mrow().querySelector('.ps-more');if(m)m.focus({preventScroll:true});}
   function openMB(){
