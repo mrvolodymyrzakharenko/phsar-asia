@@ -200,7 +200,7 @@ var NM={overview:'Overview',listings:'My listings',saved:'Saved',shop:'Shop prof
 function crumb(){var el=document.querySelector('.ph-cclose');if(!el||!window.PHCrumb)return;
   var it=[{l:'Home',go:function(){location.href='/start/';}},{l:'Account',go:function(){go('overview');}}],t=tabNow();
   if(A.user()&&t!=='overview')it.push({l:NM[t],go:function(){}});PHCrumb(el,it);}
-function reveal(){crumb();if(window.PHReveal)window.PHReveal.scan();}
+function reveal(){crumb();if(window.PHReveal)window.PHReveal.scan(root);}
 window.addEventListener('popstate',render);
 A.init().then(function(){render();});
 })();
