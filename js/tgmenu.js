@@ -23,7 +23,6 @@
       ['msg','Message us on Telegram','@'+TG_USER,'https://t.me/'+TG_USER,1],
       ['wa','Chat on WhatsApp',PHONE_TXT,WA,1,'wa']]},
     ph:{title:'Contact PHSAR.ASIA',ic:'ph',items:[
-      ['ph','Call us',PHONE_TXT,'tel:'+PHONE,0,'ph'],
       ['wa','WhatsApp',PHONE_TXT,WA,1,'wa'],
       ['tg','Telegram','@'+TG_USER,'https://t.me/'+TG_USER,1],
       ['mail','Email','info@phsar.asia','mailto:info@phsar.asia',0,'ph']]}
