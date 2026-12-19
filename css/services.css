@@ -64,3 +64,4 @@
   .sv-subs::-webkit-scrollbar{display:none}
   .sv-sub{flex:0 0 auto;height:36px;padding:0 12px;border-radius:12px;font-size:12.5px;scroll-snap-align:start}
 }
+@media (min-width:721px) and (max-width:1100px){.sv-cats{grid-template-columns:repeat(5,minmax(0,1fr))}}   /* tablet (owner rule 2026-12-19): wider tiles so no label is cut */
