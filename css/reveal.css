@@ -12,3 +12,23 @@
 .cx-in{opacity:1;translate:none;transition:opacity .45s cubic-bezier(.2,.7,.2,1),translate .45s cubic-bezier(.2,.7,.2,1)!important}
 /* until js/reveal.js has marked the content, keep it hidden so nothing flashes before the fade-in */
 .rv-wait main,.rv-wait footer{opacity:0}
+/* Page changes without flashing (owner, 2026-12-19 "VILLANÁS … fade in összes oldal betöltésekor"):
+   moving between phsar.asia pages, the old page stays on screen and cross-fades into the new one instead of
+   blinking white/empty; the header and the bottom bar stay put (named, so they are not faded with the page).
+   Any other load (first visit, reload, browsers without cross-page transitions) fades the whole page in.
+   The head script on every page adds .ph-pagein when no transition runs. */
+@view-transition{navigation:auto}
+.hdr{view-transition-name:ph-hdr}
+.bnav{view-transition-name:ph-bnav}
+::view-transition-group(root){animation-duration:.3s}
+::view-transition-old(root){animation:ph-vt-out .18s ease-in both}
+::view-transition-new(root){animation:ph-vt-in .3s cubic-bezier(.2,.7,.2,1) both}
+::view-transition-group(ph-hdr),::view-transition-group(ph-bnav){animation-duration:.2s}
+@keyframes ph-vt-out{to{opacity:0}}
+@keyframes ph-vt-in{from{opacity:0}}
+html.ph-pagein body{animation:ph-pagein .4s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes ph-pagein{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  html.ph-pagein body{animation-duration:.2s}
+}
