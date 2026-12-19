@@ -1,0 +1,75 @@
+/* PHSAR.ASIA – Support page (/support, js/support.js). Owner, 2026-12-19.
+   Uses the Partnership page's building blocks (css/partners.css: hero, sections, blue band, form, FAQ) plus the parts below.
+   Spacing follows the base rule: every gap = the gap between the category tiles (--g: 14px PC, 8px tablet/phone).
+   Grids never leave half rows: 4 contact cards = 4 per row on PC, 2 on tablet/phone; 8 help topics = 4 per row everywhere
+   except phone (2 per row). */
+
+/* ---------- help search in the hero ---------- */
+.su-search{position:relative;max-width:620px;margin:var(--g) auto 0}
+.su-search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:#8A93A6;stroke-width:2;stroke-linecap:round}
+.su-search input{width:100%;box-sizing:border-box;height:52px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 16px 0 46px;font:inherit;font-size:15px;font-weight:500;color:#0b1d51;outline:0;box-shadow:0 6px 18px rgba(15,23,42,.06);transition:border-color .15s}
+.su-search input:focus{border-color:var(--blue)}
+
+/* ---------- contact channels ---------- */
+.su-chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.su-ch{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.06);text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.su-ch:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.1)}
+.su-ci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:4px}
+.su-ci svg{width:24px;height:24px}
+.su-tg .su-ci{background:#229ED9}.su-wa .su-ci{background:#25D366}
+.su-call .su-ci,.su-mail .su-ci{background:#F1F4FC}
+.su-call .su-ci svg,.su-mail .su-ci svg{fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.su-ch b{font-size:16px;color:var(--blue-d)}
+.su-ch span{font-size:13.5px;font-weight:600;color:#0b1d51;word-break:break-word}
+.su-ch em{font-style:normal;font-size:12.5px;color:#4a5878;line-height:1.4}
+.su-ch .su-go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--red)}
+
+/* ---------- help topics ---------- */
+.su-topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.su-topic{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.su-topic:hover{border-color:var(--blue)}
+.su-topic.on{border-color:var(--red);background:#fff5f6}
+.su-topic i{flex:none;width:40px;height:40px;border-radius:12px;background:#F1F4FC;display:grid;place-items:center}
+.su-topic i svg{width:21px;height:21px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.su-topic.on i{background:var(--red)}.su-topic.on i svg{stroke:#fff}
+.su-topic b{display:block;font-size:14.5px;color:var(--blue-d)}
+.su-topic small{display:block;font-size:12px;color:#4a5878;line-height:1.35}
+
+/* ---------- FAQ filter bar ---------- */
+.su-fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:var(--g)}
+.su-fbar[hidden]{display:none}
+.su-fbar span{font-size:13.5px;font-weight:600;color:#4a5878}
+.su-clear{border:0;border-radius:10px;background:#F1F3F8;color:var(--blue-d);font:inherit;font-size:13px;font-weight:700;padding:7px 12px;cursor:pointer}
+.su-clear:hover{background:var(--red);color:#fff}
+.su-none{padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:center;color:#4a5878;font-size:14px}
+.su-none a{color:var(--red);font-weight:700}
+.pt-qs details[hidden]{display:none}
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+  .su-chs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .su-topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ---------- phone ---------- */
+@media (max-width:720px){
+  .su-search input{height:46px;font-size:14px;border-radius:14px}
+  .su-ch{padding:12px;border-radius:16px;gap:3px}
+  .su-ci{width:38px;height:38px;border-radius:12px}.su-ci svg{width:20px;height:20px}
+  .su-ch b{font-size:14.5px}.su-ch span{font-size:12px}.su-ch em{font-size:11.5px}
+  .su-ch .su-go{font-size:12px;padding-top:6px}
+  .su-topic{flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border-radius:16px}
+  .su-topic i{width:36px;height:36px;border-radius:11px}.su-topic i svg{width:19px;height:19px}
+  .su-topic b{font-size:13.5px}.su-topic small{font-size:11.5px}
+}
+
+/* ---------- form & page end (the form is the last section here, not the FAQ) ---------- */
+.pt-wide2{grid-column:span 2}
+.pt-faq.su-faq{margin-bottom:0}
+.su-apply{margin-bottom:calc(var(--g)*2)}
+@media (max-width:720px){
+  .pt-wide2{grid-column:auto}
+  .pt-faq.su-faq{margin-bottom:0}
+  .su-apply{margin-bottom:calc(var(--g)*2 + 70px)}
+}
