@@ -852,3 +852,9 @@ main#app .ph-cats b,main#app .ph-sub .ps-l:not(.on)>span,main#app .jb-cats .jb-c
   main#app .jb-cats>li{flex:0 0 var(--tw)!important}
   main#app .ph-cats b,main#app .ph-sub .ps-l>span,main#app .jb-cats .jb-cat>b{font-size:12.5px!important}
 }
+/* brand logo tiles (owner, 2026-12-19): the logo fills the same photo-sized box as the photo tiles – a light rounded box
+   of exactly the photo's size, the logo as big as fits inside it, never cropped */
+main#app .ph-sub .ps-l:not(.ps-ph):not(.tp-m):not(.tp)>img{width:100%!important;height:var(--tph)!important;padding:8px 10px!important;box-sizing:border-box;object-fit:contain!important;background:#F3F6FB;border-radius:10px!important;margin:0!important}
+.ps-mb .mc-grid .mc-t>img:not([src*="wikimedia"]):not([src*="unsplash"]){width:100%!important;max-width:none!important;height:var(--tph)!important;padding:8px 10px!important;box-sizing:border-box;background:#F3F6FB!important;border-radius:10px!important;margin:0!important;object-fit:contain!important}
+.ps-mb .mc-grid .mc-t:has(>img:not([src*="wikimedia"]):not([src*="unsplash"])){padding:4px 4px 0!important;gap:0!important;justify-content:flex-start!important}
+.ps-mb .mc-grid .mc-t:has(>img:not([src*="wikimedia"]):not([src*="unsplash"]))>b{flex:1 1 auto;display:flex;align-items:center;justify-content:center;width:100%}
