@@ -1,7 +1,10 @@
 /* PHSAR.ASIA – Account page (/account). Look taken from yourhome.asia's account: sign-in card + advertiser dashboard
    (top bar, section cards, "What needs you now", number tiles, white panels). Rows are always complete (8 cards: 4+4 / 2×4, 6 tiles: 6 / 3+3 / 2×3). */
 .ac-page{padding-bottom:30px}
-.ac-page .ph-hero{padding-bottom:0}
+.hero.ac-hero{padding:22px 0 0;text-align:center}
+.ac-hero .ph-cclose{width:max-content;text-decoration:none}
+.ac-hero .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:720px){.hero.ac-hero{padding-top:8px}}
 
 /* ---------- sign-in card ---------- */
 .ac-auth{max-width:470px;margin:18px auto 40px;gap:12px}
@@ -24,7 +27,7 @@
 @keyframes acspin{to{transform:rotate(360deg)}}
 
 /* ---------- dashboard (yourhome.asia admin look) ---------- */
-.adm{--ab:#032EA1;--abl:#ECF1FF;--aline:#edf0f5;padding-top:4px}
+.adm{--ab:#032EA1;--abl:#ECF1FF;--aline:#edf0f5;padding-top:14px}
 .adm h3{font-size:14px;font-weight:700;letter-spacing:-.02em;margin:0}
 .adm b{font-weight:600;letter-spacing:-.025em}
 .adm small{font-size:12px;color:var(--muted)}

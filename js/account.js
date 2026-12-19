@@ -195,7 +195,12 @@ function bind(tab){
     .then(function(r){if(!r.ok)throw {message:'Please enter a phone number or username.'};return 'Request sent – we will contact you soon';});});
   form('acSet',function(f){return A.update({full_name:f.name.value.trim()}).then(function(){return 'Saved'});});
 }
-function reveal(){if(window.PHReveal)window.PHReveal.scan();}
+var NM={overview:'Overview',listings:'My listings',saved:'Saved',shop:'Shop profile',alerts:'Telegram alerts',verify:'Get verified',settings:'Settings'};
+/* top red button = path (js/crumbs.js): Home / Account / <section> – one level back each tap */
+function crumb(){var el=document.querySelector('.ph-cclose');if(!el||!window.PHCrumb)return;
+  var it=[{l:'Home',go:function(){location.href='/start/';}},{l:'Account',go:function(){go('overview');}}],t=tabNow();
+  if(A.user()&&t!=='overview')it.push({l:NM[t],go:function(){}});PHCrumb(el,it);}
+function reveal(){crumb();if(window.PHReveal)window.PHReveal.scan();}
 window.addEventListener('popstate',render);
 A.init().then(function(){render();});
 })();
