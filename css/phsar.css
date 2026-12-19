@@ -795,6 +795,7 @@ main#app .ph-sub .ps-l span{white-space:normal;overflow:visible;text-overflow:cl
 @media (max-width:1100px){.ps-mb.mc-many .mc-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media (max-width:560px){.ps-mb.mc-many .mc-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media (min-width:1100px){.ps-mb.mc-many .pk-box{width:min(1200px,calc(100% - 40px))!important}}
+<<<<<<< Updated upstream
 /* ===== BASE RULE, every level (owner, 2026-12-19: "al al al al kategória – nem érdekes mennyi al – legyen egyforma mindenhol"):
    every tile – brand, type, model, sub-sub-category, More box – is the SAME tile as the homepage category tile:
    same height (114px; phones/tablet 108px), same width (phones/tablet: the homepage's clamp(112px,30vw,168px)),
@@ -819,4 +820,37 @@ main#app .ph-sub[data-cat] .ps-l.on>span{color:var(--red)}
 @media (min-width:721px) and (max-width:820px){
   .jb-cats{display:flex!important;gap:8px;margin:-10px -20px -12px;padding:10px 20px 12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none}
   .jb-cats>li{flex:0 0 clamp(112px,30vw,168px)!important;scroll-snap-align:start;display:flex}
+=======
+/* ===== BASE RULE (owner, 2026-12-19): ONE tile size everywhere – homepage categories, every category's type / brand / model /
+   sub-category tiles, Jobs, Services and every More box. Same height, same photo height, same white name strip (the homepage look:
+   photo on top in a 4px white frame, the name centred in a roomy white strip underneath). Change the size only here. ===== */
+:root{--th:124px;--tph:82px;--tw:clamp(100px,27vw,132px)}
+@media (max-width:820px){:root{--th:116px;--tph:74px}}
+/* height */
+main#app .ph-cats a,main#app .ph-sub .ps-l,main#app .jb-cats .jb-cat,.mc-grid .mc-t,.jb-mcats .jb-cat{height:var(--th)!important;min-height:0!important;box-sizing:border-box!important}
+main#app .ph-sub,.ph-sub{--cath:var(--th)}
+/* the photo (or logo / icon) area: same height on every tile */
+main#app .ph-cats a>img,main#app .ph-cats a>.ph-col,
+main#app .ph-sub .ps-l.ps-ph img.ps-pi,main#app .ph-sub .ps-l.tp-m .tp-col,main#app .ph-sub .ps-l.tp>img,
+main#app .jb-cats .jb-cat.tp>img.tp-i,.jb-mcats .jb-cat.tp>img.tp-i,
+.mc-grid .mc-t>img[src*="unsplash"],.mc-grid .mc-t>img[src*="wikimedia"],.mc-grid .mc-t.tp-mc>img,.ph-mc:not(.ps-mb) .mc-grid .mc-t>img,.ph-mc:not(.ps-mb) .mc-grid .mc-t>.ph-col{
+  width:100%!important;height:var(--tph)!important;max-height:none!important;min-height:0!important;flex:none!important;aspect-ratio:auto!important;object-fit:cover;border-radius:10px!important;margin:0!important}
+main#app .ph-sub .ps-l.tp-m .tp-col img{height:100%!important}
+/* brand logos stay whole (contain) and icons stay icons, but they sit in the same photo-sized area */
+main#app .ph-sub .ps-l:not(.ps-ph):not(.tp-m):not(.tp)>img{width:78%!important;height:var(--tph)!important;max-height:none!important;flex:none!important;object-fit:contain!important;padding:8px 0;box-sizing:border-box;margin:0 auto!important}
+main#app .ph-sub .ps-l:not(.ps-ph):not(.tp-m):not(.tp)>svg,main#app .jb-cats .jb-cat:not(.tp)>svg{width:38px!important;height:var(--tph)!important;flex:none!important;margin:0 auto!important}
+/* frame + the white name strip */
+main#app .ph-cats a,main#app .ph-sub .ps-l,main#app .jb-cats .jb-cat,.jb-mcats .jb-cat,.mc-grid .mc-t:has(>img),.mc-grid .mc-t:has(>.ph-col),.mc-grid .mc-t.tp-mc{
+  padding:4px 4px 0!important;gap:0!important;justify-content:flex-start!important;align-items:center;overflow:hidden}
+main#app .ph-cats b,main#app .ph-sub .ps-l>span,main#app .jb-cats .jb-cat>b,.jb-mcats .jb-cat>b,.mc-grid .mc-t:has(>img)>b,.mc-grid .mc-t:has(>.ph-col)>b,.mc-grid .mc-t.tp-mc>b{
+  flex:1 1 auto!important;display:flex!important;align-items:center;justify-content:center;width:100%;min-height:0;padding:0 3px;box-sizing:border-box;
+  font-size:12.5px!important;font-weight:600!important;letter-spacing:-.02em;line-height:1.15!important;text-align:center;white-space:normal!important;overflow:hidden!important}
+main#app .ph-cats b,main#app .ph-sub .ps-l:not(.on)>span,main#app .jb-cats .jb-cat:not(.on)>b,.jb-mcats .jb-cat:not(.on)>b{color:#2A3550}
+/* phones/tablet: every swipe row uses the homepage tile width */
+@media (max-width:820px){
+  main#app .ph-hero .ph-cats{--cw:var(--tw)}
+  main#app .ph-sub .ps-l{flex:0 0 var(--tw)!important;width:var(--tw)!important}
+  main#app .jb-cats>li{flex:0 0 var(--tw)!important}
+  main#app .ph-cats b,main#app .ph-sub .ps-l>span,main#app .jb-cats .jb-cat>b{font-size:12.5px!important}
+>>>>>>> Stashed changes
 }
