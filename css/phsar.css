@@ -795,7 +795,6 @@ main#app .ph-sub .ps-l span{white-space:normal;overflow:visible;text-overflow:cl
 @media (max-width:1100px){.ps-mb.mc-many .mc-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media (max-width:560px){.ps-mb.mc-many .mc-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media (min-width:1100px){.ps-mb.mc-many .pk-box{width:min(1200px,calc(100% - 40px))!important}}
-<<<<<<< Updated upstream
 /* ===== BASE RULE, every level (owner, 2026-12-19: "al al al al kategória – nem érdekes mennyi al – legyen egyforma mindenhol"):
    every tile – brand, type, model, sub-sub-category, More box – is the SAME tile as the homepage category tile:
    same height (114px; phones/tablet 108px), same width (phones/tablet: the homepage's clamp(112px,30vw,168px)),
@@ -820,11 +819,11 @@ main#app .ph-sub[data-cat] .ps-l.on>span{color:var(--red)}
 @media (min-width:721px) and (max-width:820px){
   .jb-cats{display:flex!important;gap:8px;margin:-10px -20px -12px;padding:10px 20px 12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none}
   .jb-cats>li{flex:0 0 clamp(112px,30vw,168px)!important;scroll-snap-align:start;display:flex}
-=======
+}
 /* ===== BASE RULE (owner, 2026-12-19): ONE tile size everywhere – homepage categories, every category's type / brand / model /
    sub-category tiles, Jobs, Services and every More box. Same height, same photo height, same white name strip (the homepage look:
    photo on top in a 4px white frame, the name centred in a roomy white strip underneath). Change the size only here. ===== */
-:root{--th:124px;--tph:82px;--tw:clamp(100px,27vw,132px)}
+:root{--th:124px;--tph:82px;--tw:clamp(112px,30vw,168px)}
 @media (max-width:820px){:root{--th:116px;--tph:74px}}
 /* height */
 main#app .ph-cats a,main#app .ph-sub .ps-l,main#app .jb-cats .jb-cat,.mc-grid .mc-t,.jb-mcats .jb-cat{height:var(--th)!important;min-height:0!important;box-sizing:border-box!important}
@@ -852,5 +851,4 @@ main#app .ph-cats b,main#app .ph-sub .ps-l:not(.on)>span,main#app .jb-cats .jb-c
   main#app .ph-sub .ps-l{flex:0 0 var(--tw)!important;width:var(--tw)!important}
   main#app .jb-cats>li{flex:0 0 var(--tw)!important}
   main#app .ph-cats b,main#app .ph-sub .ps-l>span,main#app .jb-cats .jb-cat>b{font-size:12.5px!important}
->>>>>>> Stashed changes
 }
