@@ -1,0 +1,201 @@
+/* PHSAR.ASIA – Account page (/account), modelled on yourhome.asia's account: a sign-in card when signed out,
+   and an advertiser dashboard (top bar, big section cards, "What needs you now", number tiles, panels) when signed in.
+   Data: Supabase (js/supabase.js PH_DB + js/auth.js PH_AUTH) – public.phsar_my_account, phsar_my_listings, phsar_my_favorites,
+   phsar_set_listing_status, phsar_toggle_favorite, phsar_save_my_seller, phsar_request_verify, phsar_save_alerts.
+   Tabs: /account?tab=overview|listings|saved|shop|alerts|verify|settings (old links ?tab=settings&v=1 open "Get verified"). */
+(function(){
+var root=document.getElementById('acc');if(!root)return;
+var A=window.PH_AUTH,DB=window.PH_DB;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var SV=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+var I={overview:SV('<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>'),
+  listings:SV('<path d="M4 7h16M4 12h16M4 17h10"/>'),saved:SV('<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>'),
+  post:SV('<path d="M12 5v14M5 12h14"/>'),shop:SV('<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M10 20v-5h4v5"/>'),
+  alerts:SV('<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>'),verify:SV('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>'),
+  settings:SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/>'),back:SV('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+  out:SV('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>'),check:SV('<path d="m5 12 5 5 9-10"/>'),open:SV('<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'),
+  mail:SV('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),eye:SV('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')};
+var G='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+var TG='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path fill="#fff" d="M5.4 11.8 16.9 7.4c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1L8.2 13.7l-3-.9c-.6-.2-.6-.6.2-1z"/></svg>';
+var AP='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.5.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4.1zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>';
+
+function toast(msg,bad){var t=document.createElement('div');t.className='ac-toast'+(bad?' bad':'');t.textContent=msg;document.body.appendChild(t);
+  requestAnimationFrame(function(){t.classList.add('on')});setTimeout(function(){t.classList.remove('on');setTimeout(function(){t.remove()},300)},4200);}
+function qs(){return new URLSearchParams(location.search)}
+function tabNow(){var q=qs(),t=q.get('tab')||'overview';if(t==='settings'&&q.get('v')==='1')t='verify';return SECS.indexOf(t)<0?'overview':t;}
+function go(tab){var u=location.pathname+(tab&&tab!=='overview'?'?tab='+tab:'');history.pushState(null,'',u);render();scrollTo({top:0,behavior:'smooth'});}
+function money(l){if(l.price==null)return 'Price on request';var n=Number(l.price);return (l.currency==='KHR'?'៛'+n.toLocaleString('en-US'):'$'+n.toLocaleString('en-US',{maximumFractionDigits:2}))+(l.unit?' '+esc(l.unit):'');}
+function photo(l){var p=l.photos&&l.photos[0];if(!p)return '';return /^https?:|^\//.test(p)?p:DB.photoUrl(p);}
+function thumb(l){var p=photo(l);return p?'<img src="'+esc(p)+'" alt="" loading="lazy">':'<span class="ac-noimg">'+I.listings+'</span>';}
+function date(d){try{return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
+function name(u){var m=u.user_metadata||{};return m.full_name||m.name||(u.email||'').split('@')[0]||'there';}
+function ST(s){return {active:'Active',sold:'Sold',hidden:'Hidden'}[s]||s;}
+
+/* ===================== signed out: the sign-in card ===================== */
+function viewLogin(){
+  var err=A.error();
+  root.innerHTML='<div class="auth panel form ac-auth" data-rv><h2>Sign in</h2><p class="ac-sub">Sign in to post and manage your listings. Posting is free.</p>'+
+    (err?'<p class="ac-err">'+esc(err)+' – please request a new link.</p>':'')+
+    '<button type="button" class="btn ghost wide ac-prov" data-p="google">'+G+' Continue with Google<em class="ac-soon" hidden>Soon</em></button>'+
+    '<button type="button" class="btn ghost wide ac-prov" data-p="telegram">'+TG+' Continue with Telegram<em class="ac-soon" hidden>Soon</em></button>'+
+    '<button type="button" class="btn ghost wide ac-prov" data-p="apple">'+AP+' Continue with Apple<em class="ac-soon" hidden>Soon</em></button>'+
+    '<div class="sep">or</div><form id="acMail" class="form"><input type="email" name="email" placeholder="Email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>'+
+    '<p class="ac-fine">No password needed – we email you a link that signs you in. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p></div>';
+  A.providers().then(function(ex){[].forEach.call(root.querySelectorAll('.ac-prov'),function(b){var p=b.dataset.p,on=p!=='telegram'&&!!ex[p];
+    b.classList.toggle('off',!on);b.querySelector('.ac-soon').hidden=on;b.onclick=function(){if(on)A.oauth(p);else toast((p==='telegram'?'Telegram':p==='google'?'Google':'Apple')+' sign-in is coming soon – use your email for now.');};});});
+  var f=document.getElementById('acMail');
+  f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
+    A.emailLink(em).then(function(){f.outerHTML='<div class="ac-sent">'+I.mail+'<b>Check your email</b><small>We sent a sign-in link to '+esc(em)+'. Open it on this device to continue.</small></div>';})
+    .catch(function(x){b.disabled=false;b.textContent='Send sign-in link';toast((x&&(x.msg||x.message||x.error_description))||'Could not send the link – try again.',true);});};
+  reveal();
+}
+
+/* ===================== signed in: dashboard ===================== */
+var SECS=['overview','listings','saved','post','shop','alerts','verify','settings'];
+var cache={};
+function load(force){
+  if(cache.acc&&!force)return Promise.resolve(cache);
+  return Promise.all([DB.rpc('phsar_my_account'),DB.rpc('phsar_my_listings').catch(function(){return []}),DB.rpc('phsar_my_favorites').catch(function(){return []})])
+    .then(function(r){cache={acc:r[0]||{},mine:r[1]||[],saved:r[2]||[]};return cache;});
+}
+function render(){
+  var u=A.user();if(!u)return viewLogin();
+  if(!cache.acc)root.innerHTML='<div class="ac-load" data-rv="off"><span></span>Loading your dashboard…</div>';
+  load().then(function(c){dash(u,c)}).catch(function(){root.innerHTML='<div class="apanel ac-empty">Could not load your account. <a href="">Try again</a></div>';});
+}
+function dash(u,c){
+  var tab=tabNow(),a=c.acc||{},s=a.stats||{},sel=a.seller,v=a.verify,al=a.alerts;
+  var vState=sel&&sel.verified?'done':v?v.status==='verified'?'done':v.status:'';
+  var kind=sel?sel.type:'Private seller';
+  var sub={overview:(s.views||0)+' views',listings:(s.live||0)+' live',saved:(s.saved||0)+' saved',post:'Free',shop:sel?esc(sel.name):'Create',
+    alerts:al?'On':'Off',verify:vState==='done'?'✓ Verified':vState==='pending'?'Pending':'Not yet',settings:'Name & sign out'};
+  var nm={overview:'Overview',listings:'My listings',saved:'Saved',post:'Post a listing',shop:'Shop profile',alerts:'Telegram alerts',verify:'Get verified',settings:'Settings'};
+  var body=({overview:secOverview,listings:secListings,saved:secSaved,shop:secShop,alerts:secAlerts,verify:secVerify,settings:secSettings}[tab]||secOverview)(u,c,vState);
+  root.innerHTML='<div class="adm">'+
+    '<div class="atop" data-rv><div class="atl"><span class="alogo">'+esc(name(u).charAt(0).toUpperCase())+'</span><div><b>Hello, '+esc(name(u))+'</b><small>Dashboard · '+esc(kind)+(vState==='done'?' · <span class="ac-vb">✓ Verified</span>':'')+'</small></div></div>'+
+    '<div class="atr"><a class="dxb" href="/start/">'+I.back+'<span>Back to site</span></a><button type="button" class="dxb dxb-out" id="acOut">'+I.out+'<span>Sign out</span></button></div></div>'+
+    '<nav class="acards" aria-label="Dashboard" data-rv>'+SECS.map(function(k){return '<a href="'+(k==='post'?'/post':'/account'+(k==='overview'?'':'?tab='+k))+'" data-tab="'+k+'" class="acard'+(tab===k?' on':'')+(k==='post'?' ac-post':'')+'"'+(tab===k?' aria-current="page"':'')+'><span class="aci">'+I[k]+'</span><b>'+nm[k]+'</b><small>'+sub[k]+'</small></a>';}).join('')+'</nav>'+
+    '<div class="asec">'+body+'</div></div>';
+  bind(tab);reveal();
+}
+function panel(t,inner,extra){return '<section class="apanel" data-rv><div class="aph"><h3>'+t+'</h3>'+(extra||'')+'</div>'+inner+'</section>';}
+function empty(x){return '<div class="aempty">'+x+'</div>';}
+function kpi(n,l,sm,col,tab){return '<a class="akpi k-'+col+'" href="/account?tab='+tab+'" data-tab="'+tab+'"><b>'+n+'</b><span>'+l+'</span>'+(sm?'<small>'+sm+'</small>':'')+'</a>';}
+function row(l,act){return '<div class="arow"><a class="ath" href="/listing/?id='+esc(l.id)+'" data-pop="'+esc(l.id)+'">'+thumb(l)+'</a><div><b>'+esc(l.title)+'</b><small>'+money(l)+' · '+esc(l.area||l.city||'')+(l.created_at?' · '+date(l.created_at):'')+'</small>'+
+  (act?'<small>'+(l.views||0)+' views · <span class="ac-st st-'+esc(l.status)+'">'+ST(l.status)+'</span></small>':'')+'</div>'+(act||'<em>'+I.open+'</em>')+'</div>';}
+
+function secOverview(u,c,vState){
+  var a=c.acc,s=a.stats||{},sel=a.seller,need=[];
+  if(!c.mine.length)need.push(['Post your first listing','It is free and takes a minute','/post','red',I.post]);
+  if(!sel)need.push(['Create your shop profile','Your name, contacts and one link for all your listings','shop','red',I.shop]);
+  if(vState!=='done'&&vState!=='pending')need.push(['Get the Verified badge','Buyers trust verified sellers more – it shows on every listing','verify','blue',I.verify]);
+  if(!a.alerts)need.push(['Turn on Telegram alerts','Messages, price drops and saved searches straight to Telegram','alerts','blue',I.alerts]);
+  if(s.hidden)need.push([s.hidden+' hidden listing'+(s.hidden>1?'s':''),'Buyers can’t see them – show them again','listings','blue',I.listings]);
+  var top=c.mine.slice().sort(function(x,y){return (y.views||0)-(x.views||0)}).slice(0,5);
+  return panel('What needs you now',need.length?'<div class="aneed">'+need.map(function(n){var ext=n[2].charAt(0)==='/';
+      return '<a class="aneedi n-'+n[3]+'" href="'+(ext?n[2]:'/account?tab='+n[2])+'"'+(ext?'':' data-tab="'+n[2]+'"')+'><span>'+n[4]+'</span><div><b>'+n[0]+'</b><small>'+n[1]+'</small></div><em>›</em></a>';}).join('')+'</div>'
+      :'<div class="aok">'+I.check+'<b>All good – nothing needs you right now.</b></div>')+
+    '<div class="akpis k6" data-rv>'+
+      kpi(s.views||0,'Views','all your listings','blue','listings')+
+      kpi(s.saves||0,'Saves','buyers saved your listings','red','listings')+
+      kpi(s.live||0,'Live listings',(s.listings||0)+' in total','blue','listings')+
+      kpi(s.sold||0,'Sold','marked as sold','red','listings')+
+      kpi(s.saved||0,'Saved by you','listings you liked','blue','saved')+
+      kpi(vState==='done'?'✓':vState==='pending'?'⏳':'–','Verified',vState==='done'?'badge on every listing':vState==='pending'?'we will contact you':'not yet','red','verify')+
+    '</div>'+
+    '<div class="agrid2">'+
+      panel('Most viewed',top.length?'<div class="alist">'+top.map(function(l){return '<div class="arow"><a class="ath" href="/listing/?id='+esc(l.id)+'" data-pop="'+esc(l.id)+'">'+thumb(l)+'</a><div><b>'+esc(l.title)+'</b><small>'+money(l)+'</small></div><em>'+I.eye+' '+(l.views||0)+'</em></div>';}).join('')+'</div>'
+        :empty('No listings yet.')+'<div class="ac-c"><a class="btn red" href="/post">+ Post for free</a></div>','<a class="alink" href="/account?tab=listings" data-tab="listings">My listings ›</a>')+
+      panel('Recently saved',c.saved.length?'<div class="alist">'+c.saved.slice(0,5).map(function(l){return row(l)}).join('')+'</div>':empty('Tap ♡ on any listing to keep it here.'),'<a class="alink" href="/account?tab=saved" data-tab="saved">All saved ›</a>')+
+    '</div>';
+}
+function secListings(u,c){
+  if(!c.mine.length)return panel('My listings',empty('You have no listings yet.')+'<div class="ac-c"><a class="btn red" href="/post">+ Post for free</a></div>');
+  return panel('My listings · '+c.mine.length,'<div class="alist">'+c.mine.map(function(l){
+    return row(l,'<div class="ac-lact"><select data-status="'+esc(l.id)+'" aria-label="Status">'+['active','hidden','sold'].map(function(x){return '<option value="'+x+'"'+(l.status===x?' selected':'')+'>'+ST(x)+'</option>'}).join('')+'</select><a class="btn ghost sm" href="/post?edit='+encodeURIComponent(l.id)+'">Edit</a></div>');}).join('')+'</div>',
+    '<a class="alink" href="/post">+ Post a listing</a>');
+}
+function secSaved(u,c){
+  return panel('Saved listings · '+c.saved.length,c.saved.length?'<div class="alist">'+c.saved.map(function(l){
+    return row(l,'<div class="ac-lact"><button type="button" class="btn ghost sm" data-unsave="'+esc(l.id)+'">Remove</button></div>');}).join('')+'</div>'
+    :empty('Nothing saved yet. Tap ♡ on any listing to keep it here.')+'<div class="ac-c"><a class="btn ghost" href="/search">Browse listings</a></div>');
+}
+function opt(list,v){return list.map(function(x){return '<option'+(x===v?' selected':'')+'>'+x+'</option>'}).join('');}
+var CITIES=['Phnom Penh','Siem Reap','Sihanoukville','Battambang','Kampot','Kep','Kampong Cham','Kandal','Takeo','Other'];
+function secShop(u,c){
+  var s=c.acc.seller||{},m=u.user_metadata||{};
+  return '<div class="ac-2">'+
+    '<form class="apanel form" id="acShop" data-rv><div class="aph"><h3>Shop profile</h3>'+(s.id?'<a class="alink" href="/shops?s='+esc(s.id)+'">View my page ›</a>':'')+'</div>'+
+    '<p class="ac-sub">This is what buyers see on your listings and on your shop page.</p>'+
+    '<label>Name<input name="name" required minlength="2" maxlength="80" value="'+esc(s.name||m.full_name||'')+'"></label>'+
+    '<div class="row"><label>I am<select name="type">'+[['Owner','Private seller'],['Shop','Shop'],['Agent','Agent'],['Employer','Employer']].map(function(o){return '<option value="'+o[0]+'"'+(s.type===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
+    '<label>City<select name="city"><option value="">Choose city</option>'+opt(CITIES,s.city)+'</select></label></div>'+
+    '<div class="row"><label>Area<input name="area" maxlength="60" value="'+esc(s.area||'')+'" placeholder="e.g. BKK1"></label>'+
+    '<label>Opening hours<input name="hours" maxlength="80" value="'+esc(s.hours||'')+'" placeholder="e.g. Mon–Sat 8:00–18:00"></label></div>'+
+    '<div class="row"><label>Phone<input name="phone" inputmode="tel" maxlength="16" value="'+esc(s.phone||'')+'" placeholder="+85512345678"></label>'+
+    '<label>Telegram<input name="tg" maxlength="40" value="'+esc(s.tg||'')+'" placeholder="@username"></label></div>'+
+    '<label>About<textarea name="about" rows="4" maxlength="2000" placeholder="What you sell, delivery, warranty…">'+esc(s.about||'')+'</textarea></label>'+
+    '<button class="btn blue">Save profile</button></form>'+
+    '<div class="apanel ac-why" data-rv><h3>Why a shop profile?</h3><ul>'+
+    '<li>'+I.shop+'<div><b>Your own shop page</b><small>one link for all your listings</small></div></li>'+
+    '<li>'+I.verify+'<div><b>Verified badge</b><small>on your profile and every listing</small></div></li>'+
+    '<li>'+I.alerts+'<div><b>Post from Telegram</b><small>manage listings without opening the website</small></div></li></ul></div></div>';
+}
+function secAlerts(u,c){
+  var al=c.acc.alerts,k=(al&&al.kinds)||['messages','price','saved'];
+  function ck(v,l,sm){return '<label class="chk ac-chk"><input type="checkbox" name="k" value="'+v+'"'+(k.indexOf(v)>=0?' checked':'')+'><span><b>'+l+'</b><small>'+sm+'</small></span></label>';}
+  return '<form class="apanel form ac-narrow" id="acAlerts" data-rv><div class="aph"><h3>Telegram alerts</h3>'+(al?'<span class="ac-on">'+I.check+' On</span>':'')+'</div>'+
+    '<p class="ac-sub">Get messages from buyers, price drops on listings you saved and new listings for your searches – straight to Telegram.</p>'+
+    '<label>Your Telegram username<input name="tg" required maxlength="40" placeholder="@username" value="'+esc(al?'@'+al.telegram:'')+'"></label>'+
+    ck('messages','Messages from buyers','when someone writes about your listing')+ck('price','Price drops','on listings you saved')+ck('saved','New listings','matching your saved searches')+
+    '<div class="ac-btns"><button class="btn blue">'+(al?'Save alerts':'Turn on alerts')+'</button>'+(al?'<button type="button" class="btn ghost" id="acAlOff">Turn off</button>':'')+
+    '<a class="btn ghost" href="https://t.me/phsarasia" target="_blank" rel="noopener">Join our channel</a></div></form>';
+}
+function secVerify(u,c,vState){
+  var s=c.acc.seller||{},box;
+  if(vState==='done')box='<div class="aok">'+I.check+'<b>You are verified – the badge shows on your profile and every listing.</b></div>';
+  else if(vState==='pending')box='<div class="ac-pend">⏳ <b>Request received.</b> We will contact you soon to confirm who you are.</div>';
+  else box=(vState==='rejected'?'<p class="ac-err">Your last request could not be confirmed – you can send a new one.</p>':'')+
+    '<label>How should we check?<select name="method"><option value="phone">Phone call</option><option value="video">Video call</option><option value="telegram">Telegram</option><option value="whatsapp">WhatsApp</option></select></label>'+
+    '<label>Phone or username<input name="contact" required minlength="3" maxlength="80" value="'+esc(s.phone||s.tg||'')+'"></label>'+
+    '<label>Best time to reach you<input name="time" maxlength="120" placeholder="e.g. weekdays after 5 pm"></label>'+
+    '<label>Note<textarea name="note" rows="3" maxlength="1000" placeholder="Shop address, licence, anything that helps"></textarea></label>'+
+    '<button class="btn red">Send verification request</button>';
+  return '<div class="ac-2"><form class="apanel form" id="acVerify" data-rv><h3>Get verified</h3><p class="ac-sub">A short call or chat with our team – free. Verified belongs to you as the advertiser and shows on all your listings.</p>'+box+'</form>'+
+    '<div class="apanel ac-why" data-rv><h3>What buyers see</h3><div class="ac-vdemo"><span class="ac-vbig">'+I.verify+'</span><div><b>'+esc(s.name||name(u))+' <span class="ac-vb">✓ Verified</span></b><small>Identity checked by PHSAR.ASIA</small></div></div>'+
+    '<ul><li>'+I.check+'<div><b>More trust, more calls</b><small>buyers prefer verified sellers</small></div></li><li>'+I.check+'<div><b>Higher in results</b><small>verified listings rank first</small></div></li></ul></div></div>';
+}
+function secSettings(u){
+  var m=u.user_metadata||{};
+  return '<form class="apanel form ac-narrow" id="acSet" data-rv><h3>Account</h3>'+
+    '<label>Your name<input name="name" maxlength="80" value="'+esc(m.full_name||'')+'"></label>'+
+    '<label>Email<input value="'+esc(u.email||'')+'" disabled></label>'+
+    '<p class="ac-sub">Member since '+date(u.created_at)+'.</p>'+
+    '<div class="ac-btns"><button class="btn blue">Save</button><button type="button" class="btn ghost" id="acOut2">Sign out</button></div></form>';
+}
+
+function bind(tab){
+  root.querySelectorAll('[data-tab]').forEach(function(a){a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();go(a.dataset.tab);};});
+  root.querySelectorAll('[data-pop]').forEach(function(a){a.onclick=function(e){if(!window.PHPopup||e.ctrlKey||e.metaKey)return;try{if(window.PHPopup.open(a.dataset.pop)!==false)e.preventDefault();}catch(x){}};});
+  function out(){A.signOut().then(function(){cache={};history.replaceState(null,'','/account');render();});}
+  var o=document.getElementById('acOut');if(o)o.onclick=out;var o2=document.getElementById('acOut2');if(o2)o2.onclick=out;
+  root.querySelectorAll('select[data-status]').forEach(function(s){s.onchange=function(){DB.rpc('phsar_set_listing_status',{p_code:s.dataset.status,p_status:s.value})
+    .then(function(r){if(!r.ok)throw r;toast('Status saved: '+ST(s.value));load(true).then(function(){render()});}).catch(function(){toast('Could not save the status.',true)});};});
+  root.querySelectorAll('[data-unsave]').forEach(function(b){b.onclick=function(){b.disabled=true;DB.rpc('phsar_toggle_favorite',{p_code:b.dataset.unsave})
+    .then(function(){toast('Removed from saved');return load(true)}).then(render).catch(function(){b.disabled=false;toast('Could not remove it.',true)});};});
+  function form(id,fn){var f=document.getElementById(id);if(!f)return;f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;
+    Promise.resolve(fn(f)).then(function(msg){if(msg)toast(msg);return load(true)}).then(render).catch(function(x){if(b)b.disabled=false;toast((x&&x.message)||'Please check the fields and try again.',true)});};}
+  form('acShop',function(f){var ph=f.phone.value.replace(/[\s()-]/g,'');
+    return DB.rpc('phsar_save_my_seller',{p:{name:f.name.value.trim(),type:f.type.value,city:f.city.value||null,area:f.area.value.trim()||null,hours:f.hours.value.trim()||null,
+      phone:ph||null,tg:f.tg.value.trim().replace(/^@/,'')||null,about:f.about.value.trim()||null}}).then(function(r){if(!r.ok)throw {message:r.error==='login'?'Please sign in again.':'Please check the name and phone (+855…).'};return 'Profile saved';});});
+  form('acAlerts',function(f){var k=[].map.call(f.querySelectorAll('input[name=k]:checked'),function(i){return i.value});
+    return DB.rpc('phsar_save_alerts',{p_telegram:f.tg.value,p_kinds:k.length?k:null}).then(function(r){if(!r.ok)throw {message:'Please enter your Telegram username.'};return 'Telegram alerts are on';});});
+  var off=document.getElementById('acAlOff');if(off)off.onclick=function(){DB.rpc('phsar_save_alerts',{p_telegram:''}).then(function(){toast('Telegram alerts are off');return load(true)}).then(render);};
+  form('acVerify',function(f){return DB.rpc('phsar_request_verify',{p:{method:f.method.value,contact:f.contact.value,time:f.time.value,note:f.note.value}})
+    .then(function(r){if(!r.ok)throw {message:'Please enter a phone number or username.'};return 'Request sent – we will contact you soon';});});
+  form('acSet',function(f){return A.update({full_name:f.name.value.trim()}).then(function(){return 'Saved'});});
+}
+function reveal(){if(window.PHReveal)window.PHReveal.scan();}
+window.addEventListener('popstate',render);
+A.init().then(function(){render();});
+})();

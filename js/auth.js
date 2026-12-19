@@ -1,0 +1,41 @@
+/* PHSAR.ASIA – sign-in (Supabase Auth over plain fetch, no library). Load after js/supabase.js.
+   The session is kept in localStorage "phAuth" and handed to PH_DB, so PH_DB.rpc() calls run as the signed-in user.
+   Email: one-tap sign-in link. Google / Apple: enabled automatically once the provider is switched on in Supabase Auth.
+   Telegram: shown as "Soon" until the Telegram login bot is connected. */
+(function(){
+var DB=window.PH_DB,URL=DB.url,KEY=DB.key,LS='phAuth',sess=null,listeners=[];
+function H(tok){var h={'apikey':KEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;return h;}
+function save(s){sess=s;try{s?localStorage.setItem(LS,JSON.stringify(s)):localStorage.removeItem(LS)}catch(e){}DB.setSession(s&&s.access_token);listeners.forEach(function(f){try{f(s)}catch(e){}});}
+function load(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
+function api(path,opt){return fetch(URL+'/auth/v1/'+path,opt).then(function(r){return r.text().then(function(t){var d=t?JSON.parse(t):{};if(!r.ok)throw d;return d;});});}
+function fromTokens(d){return {access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at?+d.expires_at:Math.floor(Date.now()/1000)+(+d.expires_in||3600),user:d.user||null};}
+function refresh(s){return api('token?grant_type=refresh_token',{method:'POST',headers:H(),body:JSON.stringify({refresh_token:s.refresh_token})})
+  .then(function(d){var n=fromTokens(d);save(n);return n;}).catch(function(){save(null);return null;});}
+function getUser(s){return api('user',{headers:H(s.access_token)}).then(function(u){s.user=u;save(s);return s;});}
+/* returning from the email link / Google: #access_token=…&refresh_token=…  or  #error_description=… */
+var hashErr=null;
+function readHash(){var h=location.hash.replace(/^#/,'');if(!/access_token=|error/.test(h))return null;
+  var p=new URLSearchParams(h);history.replaceState(null,'',location.pathname+location.search);
+  if(p.get('error')){hashErr=(p.get('error_description')||p.get('error')).replace(/\+/g,' ');return null;}
+  return fromTokens({access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_in:p.get('expires_in'),expires_at:p.get('expires_at')});}
+function init(){var s=readHash()||load();if(!s||!s.refresh_token){save(null);return Promise.resolve(null);}
+  sess=s;DB.setSession(s.access_token);
+  var p=(s.expires_at||0)-60<Date.now()/1000?refresh(s):Promise.resolve(s);
+  return p.then(function(x){return x?getUser(x).catch(function(){return refresh(x).then(function(y){return y&&getUser(y)})}):null;}).catch(function(){save(null);return null;});}
+/* keep the token fresh while the page is open */
+setInterval(function(){if(sess&&(sess.expires_at||0)-120<Date.now()/1000)refresh(sess);},60000);
+function back(){return location.origin+location.pathname+location.search;}
+window.PH_AUTH={
+  init:init,
+  error:function(){return hashErr},
+  session:function(){return sess},
+  user:function(){return sess&&sess.user},
+  onChange:function(f){listeners.push(f)},
+  providers:function(){return api('settings',{headers:H()}).then(function(d){return d.external||{}}).catch(function(){return {email:true}});},
+  emailLink:function(email){return api('otp?redirect_to='+encodeURIComponent(back()),{method:'POST',headers:H(),
+    body:JSON.stringify({email:email,create_user:true,data:{signup_site:'phsar'}})});},
+  oauth:function(provider){location.href=URL+'/auth/v1/authorize?provider='+encodeURIComponent(provider)+'&redirect_to='+encodeURIComponent(back());},
+  update:function(data){return api('user',{method:'PUT',headers:H(sess.access_token),body:JSON.stringify({data:data})}).then(function(u){sess.user=u;save(sess);return u;});},
+  signOut:function(){var t=sess&&sess.access_token;save(null);return t?api('logout',{method:'POST',headers:H(t)}).catch(function(){}):Promise.resolve();}
+};
+})();
