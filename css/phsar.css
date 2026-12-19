@@ -815,3 +815,8 @@ main#app .ph-sub[data-cat] .ps-l.on>span{color:var(--red)}
   main#app .ph-sub .ps-brands.ps-subon{display:flex!important;gap:8px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   main#app .ph-sub .ps-brands.ps-subon>.ps-bk,main#app .ph-sub .ps-brands.ps-subon>.ps-deal{flex:0 0 clamp(112px,30vw,168px)!important;width:clamp(112px,30vw,168px)!important;scroll-snap-align:start}
 }
+/* Jobs / Services tablet (721–820px): the same swipe row of homepage-size tiles as on the homepage */
+@media (min-width:721px) and (max-width:820px){
+  .jb-cats{display:flex!important;gap:8px;margin:-10px -20px -12px;padding:10px 20px 12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none}
+  .jb-cats>li{flex:0 0 clamp(112px,30vw,168px)!important;scroll-snap-align:start;display:flex}
+}
