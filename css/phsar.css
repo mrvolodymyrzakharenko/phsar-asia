@@ -603,12 +603,12 @@ main#app .ph-hero.ph-catsel .ph-cclose:active{transform:scale(.96)}
 @media (max-width:700px){.ps-mb.mc-many .mc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Cars filter card under the brand tiles (owner, 2026-12-04): the same search card as on Jobs, as wide as the tile rows */
 .ph-sub .ps-cf{display:none}
-.ph-hero.ph-cars .ph-sub[data-cat="cars"] .ps-cf{display:block;margin:6px 20px 14px}
-@media (min-width:821px){.ph-hero.ph-cars .ph-sub[data-cat="cars"] .ps-cf{margin:0 0 0}}
+.ph-hero.ph-cars .ph-sub[data-cat="cars"] .ps-cf,.ph-hero.ph-motorbikes .ph-sub[data-cat="motorbikes"] .ps-cf{display:block;margin:6px 20px 14px}
+@media (min-width:821px){.ph-hero.ph-cars .ph-sub[data-cat="cars"] .ps-cf,.ph-hero.ph-motorbikes .ph-sub[data-cat="motorbikes"] .ps-cf{margin:0 0 0}}
 .ph-sub .ps-cf .hs-in{flex:1 1 0;min-width:0}
 .ph-sub .ps-cf button{white-space:nowrap}
 @media (max-width:720px){.ph-sub .ps-cf .hs-f,.ph-sub .ps-cf .hs-go{flex:1 1 0}}
-.ph-hero.ph-cars .ph-sub[data-cat="cars"] .ps-cf{width:auto;box-sizing:border-box}
+.ph-hero.ph-cars .ph-sub[data-cat="cars"] .ps-cf,.ph-hero.ph-motorbikes .ph-sub[data-cat="motorbikes"] .ps-cf{width:auto;box-sizing:border-box}
 @media (min-width:721px){
   .ph-sub .ps-cf{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}
   .ph-sub .ps-cf .hs-top,.ph-sub .ps-cf .hs-bot{display:contents!important}
@@ -739,3 +739,11 @@ main#app .ph-cats a.on::after{top:9px;right:9px}
 .ph-cards .card .heart{width:26px!important;height:26px!important;top:11.25px!important;padding:0!important;border:0!important;display:grid!important;place-items:center!important;line-height:0}
 .ph-cards .card .heart svg{display:block;width:14px!important;height:14px!important;margin:0;stroke-width:2.1;stroke-linejoin:round}
 @media (max-width:720px){.ph-cards .card .heart{top:6.25px!important}}
+
+/* Motorbikes (owner, 2026-12-19): model tiles show a real photo instead of an icon – photo on top, name underneath */
+.ph-sub[data-cat] .ps-l.ps-ph{padding:4px 4px 5px;gap:3px;justify-content:flex-start;overflow:hidden}
+.ph-sub[data-cat] .ps-l.ps-ph img.ps-pi{width:100%;height:auto;max-height:none;flex:1 1 0;min-height:0;object-fit:cover;border-radius:9px;background:#eef2f8;display:block}
+.ph-sub[data-cat] .ps-l.ps-ph span{flex:none;line-height:1.15}
+.ps-mb .mc-t img[src*="wikimedia"]{width:100%;height:56px;object-fit:cover;border-radius:9px}
+/* Motorbike filters (owner, 2026-12-19): 18 boxes = 6 full rows of 3 on PC/tablet, so the card opens without scrolling */
+@media (min-width:821px){.fm.ps-mfm .fm-box{width:min(880px,94vw);max-width:none;max-height:min(780px,94vh)}.fm.ps-mfm .more-panel .mp-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
