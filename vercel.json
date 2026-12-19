@@ -1,0 +1,54 @@
+{
+  "redirects": [
+    {
+      "source": "/cars",
+      "destination": "/start/?cat=cars",
+      "permanent": false
+    },
+    {
+      "source": "/property",
+      "destination": "/start/?cat=property",
+      "permanent": false
+    },
+    {
+      "source": "/phones",
+      "destination": "/start/?cat=phones",
+      "permanent": false
+    },
+    {
+      "source": "/electronics",
+      "destination": "/start/?cat=electronics",
+      "permanent": false
+    },
+    {
+      "source": "/motorbikes",
+      "destination": "/start/?cat=motorbikes",
+      "permanent": false
+    },
+    {
+      "source": "/fashion",
+      "destination": "/start/?cat=fashion",
+      "permanent": false
+    },
+    {
+      "source": "/furniture",
+      "destination": "/start/?cat=furniture",
+      "permanent": false
+    },
+    {
+      "source": "/more",
+      "destination": "/start/?cat=more",
+      "permanent": false
+    },
+    {
+      "source": "/saved",
+      "destination": "/account?tab=saved",
+      "permanent": false
+    },
+    {
+      "source": "/post",
+      "destination": "/account?tab=listings",
+      "permanent": false
+    }
+  ]
+}
