@@ -31,7 +31,20 @@
   var st=document.createElement('style');
   st.textContent='.tgch-oi.oi-wa{background:#E7F8EE;color:#25D366}.tgch-oi.oi-ph{background:#FDECEF;color:var(--red,#E00025)}'+
     '.tgch-oi.oi-tg svg{fill:#229ED9}.tgch-ic.ic-ph{background:var(--red,#E00025)}.tgch-ic.ic-ph svg{fill:none;stroke:#fff}'+
-    '.tgch-o:hover .oi-wa{background:#d6f4e2}';
+    '.tgch-o:hover .oi-wa{background:#d6f4e2}'+
+    /* 2026-12-19 14:05 (owner: "ez arra hasonlít amit beillesztettem – nem!"): sized exactly like the YourHome Telegram card –
+       378px wide, choices almost full width (15px side gap), 56px tall rows, bigger text */
+    'body .tgch.tgch-opts{width:min(378px,calc(100% - 24px));min-width:0;max-width:none;padding:0 0 14px;gap:8px;border-radius:16px}'+
+    'body .tgch.tgch-opts .tgch-close{padding:11px 14px!important;font-size:16px;gap:8px}'+
+    'body .tgch.tgch-opts .tgch-close svg{width:16px;height:16px}'+
+    'body .tgch.tgch-opts .tgch-h{justify-content:center;padding:6px 16px 4px;gap:12px}'+
+    'body .tgch.tgch-opts .tgch-h b{font-size:17px;font-weight:700;letter-spacing:-.01em}'+
+    'body .tgch.tgch-opts .tgch-ic{width:34px;height:34px}body .tgch.tgch-opts .tgch-ic svg{width:18px;height:18px}'+
+    'body .tgch.tgch-opts .tgch-o{margin:0 15px;padding:8px 12px 8px 10px;gap:10px;min-height:56px;box-sizing:border-box;border-radius:12px;border-color:#F6E3E7}'+
+    'body .tgch.tgch-opts .tgch-oi{width:32px;height:32px}body .tgch.tgch-opts .tgch-oi svg{width:16px;height:16px}'+
+    'body .tgch.tgch-opts .tgch-o>span:last-child{flex:1;text-align:center;padding-right:32px}'+
+    'body .tgch.tgch-opts .tgch-o b{font-size:16px;font-weight:600;letter-spacing:-.01em}'+
+    'body .tgch.tgch-opts .tgch-o small{font-size:14px;letter-spacing:0}';
   document.head.appendChild(st);
 
   var card=null,trig=null;
