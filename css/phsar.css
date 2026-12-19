@@ -858,3 +858,6 @@ main#app .ph-sub .ps-l:not(.ps-ph):not(.tp-m):not(.tp)>img{width:100%!important;
 .ps-mb .mc-grid .mc-t>img:not([src*="wikimedia"]):not([src*="unsplash"]){width:100%!important;max-width:none!important;height:var(--tph)!important;padding:8px 10px!important;box-sizing:border-box;background:#F3F6FB!important;border-radius:10px!important;margin:0!important;object-fit:contain!important}
 .ps-mb .mc-grid .mc-t:has(>img:not([src*="wikimedia"]):not([src*="unsplash"])){padding:4px 4px 0!important;gap:0!important;justify-content:flex-start!important}
 .ps-mb .mc-grid .mc-t:has(>img:not([src*="wikimedia"]):not([src*="unsplash"]))>b{flex:1 1 auto;display:flex;align-items:center;justify-content:center;width:100%}
+/* homepage tiles on phones/tablet (owner, 2026-12-19): no bigger middle / smaller side tiles any more – every homepage tile is
+   exactly the size of every other tile on the site */
+@media (max-width:820px){main#app .ph-cats a,main#app .ph-cats a:hover{transform:none!important}}
