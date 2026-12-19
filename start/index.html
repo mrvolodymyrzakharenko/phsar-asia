@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="/css/phsar.css?v=120">
+<link rel="stylesheet" href="/css/phsar.css?v=121">
 <link rel="stylesheet" href="/css/popup.css?v=25">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -357,7 +357,7 @@
   <a href="/account" data-nav="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Account</span></a>
 </nav>
 <script src="/js/reveal.js?v=3"></script>
-<script src="/js/tilephotos.js?v=1"></script>
+<script src="/js/tilephotos.js?v=2"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),d=document.getElementById('drawer');
 /* phones/tablets: the menu is 10% wider than its content needs (owner, 2026-11-27 08:49) */
@@ -967,6 +967,19 @@ var CONF={
    Delsey:/delsey/,Antler:/antler/,Kipling:/kipling/,Rolex:/rolex/,Casio:/casio/,Seiko:/seiko/,Citizen:/citizen/,Omega:/omega/,Longines:/longines/,Cartier:/cartier/,
    Swarovski:/swarovski/,Bvlgari:/bvlgari|bulgari/,Pandora:/pandora/,Oakley:/oakley/,Versace:/versace/,Burberry:/burberry/,YSL:/\bysl\b|saint laurent/,Armani:/armani/},
   SRX:{}},
+ /* Furniture (owner, 2026-12-19): like Cars – Khmer24's Furniture & Decor (Tables & Desks, Chairs & Sofas, Wardrobes & Cabinets,
+    Shelves & Drawers, Beds & Mattresses, Curtain & Carpet, Kitchenware, Household Items, Handicrafts-Paintings, Other) split into 21
+    product groups: 2 rows of tiles (19 + More with Bathroom, Shop & café, Other); tapping a group opens its own page – the group tile
+    with × first, then its 9 sub-categories (1 full row of 10). Home / Furniture / Sofas / L-shaped sofas on the top button.
+    Every tile shows a real photo (js/tilephotos.js). Later group / sub-category come from Supabase; for now read from the card title. */
+ furniture:{label:'Furniture categories',logos:true,swap:true,TT:true,BODY:true,ALL:'All furniture',KIND:' categories',
+  ICON:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2"/>',
+  TYPES:[['all','All furniture','',[["Sofas",''],["Beds",''],["Mattresses",''],["Tables",''],["Chairs",''],["Wardrobes",''],["Cabinets",''],["Shelves",''],["Office",''],["Outdoor",''],["Kids & baby",''],["Khmer wood",''],["Kitchenware",''],["Curtains",''],["Carpets & rugs",''],["Lighting",''],["Home decor",''],["Art & crafts",''],["Household",''],["Bathroom",''],["Shop & café",'']]]],
+  BRANDS:[],SECOND:{},TRX:[],
+  BRX:{"Kids & baby":/\bkids?\b|baby|child|crib|toddler|nursery|high ?chair/,"Office":/office (desk|table|sofa|lounge|furniture|cabinet)|workstation|meeting table|conference|reception desk|cubicle|locker|standing desk|executive desk/,"Bathroom":/bathroom|vanity unit|vanity cabinet|wash ?basin|shower|toilet|bathtub|towel rack|towel rail|bath mat/,"Khmer wood":/rosewood|kranhung|neang nuon|beng wood|\bteak\b|carved|wood slab|live edge|bamboo furniture|khmer (wood|style)/,"Outdoor":/outdoor|garden|patio|balcony|hammock|lounger|parasol|umbrella|gazebo|swing|planter|bbq|grill/,"Curtains":/curtain|blind/,"Carpets & rugs":/carpet|\brugs?\b|\bmats?\b|runner/,"Lighting":/\blamps?\b|\blights?\b|lighting|chandelier|\bled\b|bulb/,"Mattresses":/mattress|topper|pillow|bed ?sheet|duvet|comforter|blanket|mosquito net|bedding/,"Kitchenware":/kitchenware|utensil|cookware|\bpots?\b|\bpans?\b|wok|knife|knives|plates?\b|bowls?\b|glasses|cutlery|container|cutting board|baking/,"Shop & café":/\bshops?\b|\bstores?\b|caf[eé]|restaurant|salon|barber|hotel furniture|display rack|booth|bar counter|shop counter/,"Sofas":/sofa|couch|settee|sectional|recliner|loveseat|bean ?bag|ottoman|pouf/,"Wardrobes":/wardrobe|closet|clothes rack|garment rack/,"Tables":/\btables?\b|desk|tv stand|tv cabinet|console/,"Cabinets":/cabinet|sideboard|drawers|dresser|nightstand|bedside|buffet|altar/,"Shelves":/shel(f|ves)|bookcase|rack\b|racks\b|plant stand/,"Household":/storage box|cleaning|mop|broom|laundry|hanger|drying rack|clothesline|ironing|ladder|trash|rubbish|bin\b|household/,"Art & crafts":/painting|canvas|carving|statue|sculpture|pottery|ceramic|silk|krama|rattan basket|woven basket|silver|antique|handmade|handicraft|craft/,"Home decor":/decor|mirror|clock|vase|artificial|bonsai|cushion|candle|photo frame|wall art/,"Chairs":/chairs?\b|stool|bench|armchair/,"Beds":/\bbeds?\b|bed ?frame|headboard|bunk|crib|cot\b/},
+  MODELS:{"Sofas":["Sofa sets","L-shaped sofas","Sofa beds","Recliners","Leather sofas","Fabric sofas","Loveseats","Bean bags","Ottomans"],"Beds":["King beds","Queen beds","Single beds","Bunk beds","Storage beds","Bed frames","Day beds","Canopy beds","Headboards"],"Mattresses":["Spring mattresses","Foam mattresses","Latex mattresses","Toppers","Pillows","Bed sheets","Duvets","Blankets","Mosquito nets"],"Tables":["Dining tables","Coffee tables","Desks","Side tables","Dressing tables","TV stands","Console tables","Bar tables","Folding tables"],"Chairs":["Dining chairs","Office chairs","Gaming chairs","Armchairs","Bar stools","Stools","Plastic chairs","Rocking chairs","Benches"],"Wardrobes":["Sliding wardrobes","Built-in wardrobes","Mirror wardrobes","Wooden wardrobes","2-door wardrobes","Walk-in closets","Clothes racks","Hanging rails","Closet organisers"],"Cabinets":["Kitchen cabinets","Shoe cabinets","Sideboards","Display cabinets","Chests of drawers","Nightstands","Storage cabinets","Filing cabinets","Altar cabinets"],"Shelves":["Bookshelves","Wall shelves","Floating shelves","Ladder shelves","Corner shelves","Cube shelves","Storage racks","Shoe racks","Plant stands"],"Office":["Office desks","Workstations","Executive desks","Standing desks","Meeting tables","Reception desks","Cubicles","Lockers","Office lounge"],"Outdoor":["Garden sets","Rattan furniture","Hammocks","Sun loungers","Parasols","Swings","Gazebos","Planters","BBQ grills"],"Kids & baby":["Cribs","Kids beds","Kids desks","Kids tables","High chairs","Toy storage","Kids shelves","Nursing chairs","Baby mobiles"],"Khmer wood":["Rosewood sets","Carved tables","Carved chests","Wooden chairs","Wooden beds","Slab tables","Teak furniture","Bamboo furniture","Wooden doors"],"Kitchenware":["Pots & pans","Knives","Plates & bowls","Glassware","Cutlery","Food containers","Kitchen racks","Cutting boards","Baking tools"],"Curtains":["Fabric curtains","Blackout curtains","Sheer curtains","Linen curtains","Patterned curtains","Roller blinds","Venetian blinds","Wooden blinds","Curtain rods"],"Carpets & rugs":["Area rugs","Persian rugs","Shaggy rugs","Round rugs","Floral rugs","Vintage rugs","Runners","Woven mats","Door mats"],"Lighting":["Ceiling lights","Chandeliers","Pendant lights","Floor lamps","Table lamps","Wall lights","LED strips","String lights","Outdoor lights"],"Home decor":["Mirrors","Wall clocks","Vases","Artificial plants","Bonsai","Cushions","Candles","Photo frames","Wall decor"],"Art & crafts":["Paintings","Wood carvings","Statues","Pottery","Silk & krama","Rattan baskets","Silver crafts","Antiques","Handmade crafts"],"Household":["Storage boxes","Cleaning tools","Laundry baskets","Hangers","Drying racks","Clotheslines","Ironing boards","Step ladders","Trash bins"],"Bathroom":["Vanity units","Sinks","Bathroom mirrors","Bathroom cabinets","Shower sets","Toilets","Bathtubs","Towel racks","Bath mats"],"Shop & café":["Shop counters","Display racks","Boutique fittings","Restaurant sets","Café sets","Booth seating","Bar counters","Salon chairs","Hotel furniture"]},
+  MRX:{"Sofa sets":/sofa set|living room set|\d\+\d(\+\d)?|set of (sofa|couch)/,"L-shaped sofas":/l-? ?shape|sectional|corner sofa/,"Sofa beds":/sofa ?bed|sleeper|futon/,"Recliners":/reclin/,"Leather sofas":/leather/,"Fabric sofas":/fabric|linen|velvet|cotton/,"Loveseats":/loveseat|2-? ?seat|two-? ?seat/,"Bean bags":/bean ?bag/,"Ottomans":/ottoman|pouf|footstool/,"King beds":/\bking\b/,"Queen beds":/queen/,"Single beds":/single|twin bed/,"Bunk beds":/bunk|double-? ?deck/,"Storage beds":/storage bed|drawers? under|with drawers|hydraulic/,"Bed frames":/bed ?frame|frame only/,"Day beds":/day ?bed/,"Canopy beds":/canopy|four-? ?poster/,"Headboards":/headboard/,"Spring mattresses":/spring/,"Foam mattresses":/foam/,"Latex mattresses":/latex/,"Toppers":/topper/,"Pillows":/pillow|bolster/,"Bed sheets":/sheet|bedding set|bed set/,"Duvets":/duvet|comforter|quilt/,"Blankets":/blanket|throw/,"Mosquito nets":/mosquito|\bnet\b/,"Dining tables":/dining|dinner table/,"Coffee tables":/coffee table|centre table|center table/,"Desks":/\bdesk|study table|computer table|work table/,"Side tables":/side table|end table/,"Dressing tables":/dressing|vanity table|makeup table/,"TV stands":/tv (stand|cabinet|table|unit)|tv console/,"Console tables":/console/,"Bar tables":/bar table|high table/,"Folding tables":/folding|foldable/,"Dining chairs":/dining chair/,"Office chairs":/office chair|ergonomic|swivel/,"Gaming chairs":/gaming/,"Armchairs":/armchair|accent chair|lounge chair/,"Bar stools":/bar stool|counter stool/,"Stools":/stool/,"Plastic chairs":/plastic/,"Rocking chairs":/rocking/,"Benches":/bench/,"Sliding wardrobes":/sliding/,"Built-in wardrobes":/built-? ?in|fitted/,"Mirror wardrobes":/mirror/,"Wooden wardrobes":/wood|teak|oak/,"2-door wardrobes":/2-? ?door|two-? ?door|3-? ?door|4-? ?door/,"Walk-in closets":/walk-? ?in/,"Clothes racks":/clothes rack|garment rack|clothing rack/,"Hanging rails":/rail/,"Closet organisers":/organi[sz]er/,"Kitchen cabinets":/kitchen/,"Shoe cabinets":/shoe/,"Sideboards":/sideboard|buffet/,"Display cabinets":/display|glass cabinet|showcase|vitrine/,"Chests of drawers":/chest|drawers|dresser/,"Nightstands":/nightstand|bedside|night table/,"Storage cabinets":/storage/,"Filing cabinets":/filing|file cabinet/,"Altar cabinets":/altar|shrine|buddha/,"Bookshelves":/book ?shel|bookcase/,"Wall shelves":/wall shel|wall-mounted/,"Floating shelves":/floating/,"Ladder shelves":/ladder/,"Corner shelves":/corner/,"Cube shelves":/cube/,"Storage racks":/storage rack|metal rack|steel rack|boltless/,"Shoe racks":/shoe rack/,"Plant stands":/plant stand|flower stand/,"Office desks":/office desk|office table/,"Workstations":/workstation/,"Executive desks":/executive|director|boss desk|manager desk/,"Standing desks":/standing|sit-? ?stand|height adjustable/,"Meeting tables":/meeting|conference/,"Reception desks":/reception|front desk/,"Cubicles":/cubicle|partition/,"Lockers":/locker/,"Office lounge":/office (sofa|lounge)|waiting/,"Garden sets":/garden set|patio set|outdoor set|garden table|outdoor table/,"Rattan furniture":/rattan|wicker/,"Hammocks":/hammock/,"Sun loungers":/lounger|sunbed|pool chair/,"Parasols":/parasol|umbrella/,"Swings":/swing/,"Gazebos":/gazebo|pergola|sala/,"Planters":/planter|flower pot|plant pot/,"BBQ grills":/bbq|barbecue|grill/,"Cribs":/crib|\bcot\b|baby bed/,"Kids beds":/kids? bed|children'?s bed|toddler bed/,"Kids desks":/kids? desk|study desk|children'?s desk/,"Kids tables":/kids? table|play table/,"High chairs":/high ?chair|feeding chair/,"Toy storage":/toy/,"Kids shelves":/kids? shel|kids? bookcase/,"Nursing chairs":/nursing|glider/,"Baby mobiles":/mobile/,"Rosewood sets":/rosewood|kranhung|neang nuon/,"Carved tables":/carved table|carved.*table/,"Carved chests":/chest/,"Wooden chairs":/chair/,"Wooden beds":/bed/,"Slab tables":/slab|live edge/,"Teak furniture":/teak|beng/,"Bamboo furniture":/bamboo/,"Wooden doors":/door/,"Pots & pans":/\bpots?\b|\bpans?\b|wok|cookware/,"Knives":/knife|knives/,"Plates & bowls":/plate|bowl|dinnerware|dish set/,"Glassware":/glass|cups?\b|mugs?\b/,"Cutlery":/cutlery|spoon|fork|chopstick/,"Food containers":/container|lunch box|tupperware/,"Kitchen racks":/rack|organi[sz]er/,"Cutting boards":/cutting board|chopping/,"Baking tools":/baking|oven tray|mixer bowl|mould|mold/,"Fabric curtains":/fabric|cotton|velvet/,"Blackout curtains":/blackout/,"Sheer curtains":/sheer|voile|lace/,"Linen curtains":/linen/,"Patterned curtains":/pattern|print|floral|striped/,"Roller blinds":/roller|zebra/,"Venetian blinds":/venetian|aluminium blind|aluminum blind/,"Wooden blinds":/wood(en)? blind|bamboo blind/,"Curtain rods":/\brods?\b|track|rail/,"Area rugs":/area rug|living room rug/,"Persian rugs":/persian|oriental|turkish/,"Shaggy rugs":/shag|fluffy/,"Round rugs":/round/,"Floral rugs":/floral/,"Vintage rugs":/vintage|antique/,"Runners":/runner|hallway/,"Woven mats":/woven|reed|kantel|straw|mat\b/,"Door mats":/door ?mat|welcome/,"Ceiling lights":/ceiling/,"Chandeliers":/chandelier/,"Pendant lights":/pendant|hanging lamp/,"Floor lamps":/floor lamp|standing lamp/,"Table lamps":/table lamp|desk lamp|bedside lamp/,"Wall lights":/wall (light|lamp)|sconce/,"LED strips":/led strip|strip light/,"String lights":/string|fairy/,"Outdoor lights":/outdoor|garden light|solar/,"Mirrors":/mirror/,"Wall clocks":/clock/,"Vases":/vase/,"Artificial plants":/artificial|fake plant|faux/,"Bonsai":/bonsai/,"Cushions":/cushion|throw pillow/,"Candles":/candle|diffuser/,"Photo frames":/frame/,"Wall decor":/wall (decor|art|hanging)|sticker|wallpaper/,"Paintings":/painting|canvas|artwork/,"Wood carvings":/carving|carved/,"Statues":/statue|sculpture|buddha|apsara/,"Pottery":/pottery|ceramic|clay/,"Silk & krama":/silk|krama|scarf|textile/,"Rattan baskets":/basket|rattan|wicker/,"Silver crafts":/silver/,"Antiques":/antique|vintage/,"Handmade crafts":/handmade|handicraft|craft/,"Storage boxes":/storage box|plastic box|container box/,"Cleaning tools":/clean|mop|broom|vacuum/,"Laundry baskets":/laundry/,"Hangers":/hanger/,"Drying racks":/drying rack|clothes dryer rack/,"Clotheslines":/clothesline|washing line/,"Ironing boards":/ironing/,"Step ladders":/ladder/,"Trash bins":/trash|rubbish|garbage|\bbins?\b/,"Vanity units":/vanity/,"Sinks":/sink|basin/,"Bathroom mirrors":/mirror/,"Bathroom cabinets":/cabinet/,"Shower sets":/shower/,"Toilets":/toilet|wc\b/,"Bathtubs":/bathtub|\btub\b|jacuzzi/,"Towel racks":/towel/,"Bath mats":/bath mat/,"Shop counters":/counter|cashier/,"Display racks":/display|rack|gondola/,"Boutique fittings":/boutique|mannequin|clothing store/,"Restaurant sets":/restaurant/,"Café sets":/caf[eé]|coffee shop/,"Booth seating":/booth/,"Bar counters":/\bbar\b/,"Salon chairs":/salon|barber|spa|massage/,"Hotel furniture":/hotel|guesthouse|resort/},
+  SRX:{}},
  /* Property (owner, 2026-12-02): works like Cars and Phones – tapping Property swaps the category row for the property-type
     tiles (same size, first tile = red Property with × to go back). Filters as on yourhome.asia (owner, 2026-12-02):
     All / For rent / For sale, then City · District · Budget pickers and quick chips 1+ / 2+ / 3+ beds, Furnished, Pool, Gym. */
@@ -1181,7 +1194,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+C.ICON+'</svg><span>'+(catB?catB.textContent:cat)+'</span>'+'</button>':'';
   /* Phones (owner, 2026-12-03): no red Phones tile in the brand row on any screen – the red Close button above is the way
      back – and one more brand takes its place (18 instead of 17 before More) */
-  if(cat==='phones'||cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='fashion'||cat==='property')BACK='';   /* Cars, Motorbikes and Property too (owner, 2026-12-03): same rule as Phones */
+  if(cat==='phones'||cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='fashion'||cat==='furniture'||cat==='property')BACK='';   /* Cars, Motorbikes and Property too (owner, 2026-12-03): same rule as Phones */
   if(C.EXTRA){box.querySelector('.ps-types').insertAdjacentHTML('afterend',EXTH);box.querySelector('.ps-types').insertAdjacentHTML('beforeend',MFB);}
   last.after(box);last=box;
   var st={t:'all',b:'',m:'',x:X0()},brow=box.querySelector('.ps-brands'),srow=box.querySelector('.ps-sec');
@@ -1242,7 +1255,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     brow.scrollLeft=0;}
   /* PC & tablet (owner, 2026-12-02): only 2 rows of tiles – red category, All, 17 brands and a "More" tile at the end of
      the 2nd row; More opens the rest in the centred box (same card as More categories). Phones keep swiping all of them. */
-  var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='fashion'||cat==='property'?19:17,mb;
+  var FIT=cat==='phones'?18:cat==='cars'||cat==='motorbikes'||cat==='electronics'||cat==='fashion'||cat==='furniture'||cat==='property'?19:17,mb;
   var mR=null;function mrow(){return mR||(C.TT?bb:brow);}
   function moreMark(){[brow,bb].forEach(function(R){if(!R)return;var m=R.querySelector('.ps-more');if(!m)return;var sel=R.querySelector('.ps-ovf.on');
     m.classList.toggle('on',!!sel);m.querySelector('span').textContent=sel?(sel.dataset.m||sel.dataset.b||(sel.querySelector('span')||sel).textContent):'More';});}
@@ -1582,6 +1595,127 @@ form.addEventListener('submit',function(e){e.preventDefault();st.q=qIn.value.tri
   var h=document.querySelector('.ph-cards .card[data-cat="motorbikes"]:not(.ph-shide)');h=h&&h.closest('.block');if(h)setTimeout(function(){h.scrollIntoView({behavior:'smooth',block:'start'});},260);});
 /* leaving Motorbikes clears the motorbike filters */
 addEventListener('ph-cat',function(){if(new URLSearchParams(location.search).get('cat')!=='motorbikes'&&(st.q||ACT.length)){qIn.value='';qClr.hidden=true;F.forEach(function(f){st[f[0]]='';});st.q='';sort();ui();}});
+ui();
+})();
+</script>
+<script>
+/* Furniture filter card under the tiles (owner, 2026-12-19): Khmer24's Furniture & Decor filters (location, price) plus extras for every
+   group and sub-category – listing type (sale, rent, made to order, free), room, condition, material (rosewood, teak, MDF, rattan…), colour,
+   style (incl. Khmer traditional), size, delivery, assembly, warranty, set or single item, instalments, seller, verified, posted, sort.
+   18 boxes = 6 full rows of 3. Same card as Cars / Motorbikes; works with the group / sub-category tiles. Later from Supabase. */
+(function(){
+var box=document.querySelector('.ph-sub[data-cat="furniture"]');if(!box||!box._filter)return;
+var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id]=l;});
+function num(v){return parseFloat(String(v||'').replace(/[^\d.]/g,''))||0;}
+function pick(t,M){for(var k in M)if(M[k].test(t))return k;return '';}
+var ROOM={bedroom:/bed|mattress|wardrobe|nightstand|bedside|dresser|pillow|duvet|blanket|mosquito/,dining:/dining|buffet|sideboard/,kitchen:/kitchen|pots?\b|pans?\b|knife|plates?|bowls?|cutlery|glassware/,
+ office:/office|desk|workstation|filing|locker|meeting/,kids:/\bkids?\b|baby|child|crib|toddler|nursery|bunk/,bathroom:/bathroom|vanity|shower|toilet|bathtub|towel|sink/,
+ outdoor:/outdoor|garden|patio|balcony|hammock|lounger|parasol|gazebo|swing|bbq|grill/,shop:/\bshop\b|store|caf[eé]|restaurant|salon|hotel|counter|display/,living:/sofa|couch|coffee table|tv (stand|cabinet)|armchair|recliner|rug|carpet|curtain|lamp|decor|cushion/};
+var MAT={rosewood:/rosewood|kranhung|neang nuon/,teak:/\bteak|beng\b/,wood:/solid wood|hardwood|\bwood(en)?\b|oak|walnut|pine/,mdf:/mdf|particle ?board|plywood|engineered wood|laminate/,
+ metal:/metal|steel|iron|aluminium|aluminum|chrome/,glass:/\bglass\b|tempered/,rattan:/rattan|wicker|cane/,bamboo:/bamboo/,plastic:/plastic|pvc|acrylic/,leather:/leather|pu leather/,
+ fabric:/fabric|linen|velvet|cotton|microfiber/,stone:/marble|granite|stone|ceramic/};
+var STY={khmer:/khmer|carved|traditional|rosewood|kranhung/,luxury:/luxury|premium|italian|designer/,classic:/classic|antique|vintage|retro|colonial/,scandi:/scandi|nordic|japandi/,
+ industrial:/industrial|loft/,minimal:/minimal/,modern:/modern|contemporary/};
+document.querySelectorAll('.ph-cards .card[data-cat="furniture"]').forEach(function(c){
+  var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&L[m[1]];if(!l)return;
+  var sp={};(l.specs||[]).forEach(function(r){sp[String(r[0]).toLowerCase()]=String(r[1]);});
+  var all=(l.title+' '+Object.keys(sp).map(function(k){return sp[k];}).join(' ')+' '+(l.desc||'')).toLowerCase(),ttl=(l.title+' '+(sp.type||'')).toLowerCase(),d=c.dataset;
+  d.fq=all;d.fprice=num(l.price);
+  d.fdeal=/\bfree\b|giveaway|give away/.test(ttl)?'free':/\brent|for hire|per month|\/ ?month|per day/.test(all+' '+(l.unit||''))?'rent':/made to order|custom|on order|pre-?order|we make|factory price/.test(all)?'custom':'sale';
+  d.froom=pick(ttl,ROOM)||pick(all,ROOM);
+  var cn=((sp.condition||'')+' '+all).toLowerCase();d.fcond=/brand new|\bnew\b(?! ?balance)|never used|unused|in box/.test(cn)&&!/like new|almost new|as new/.test(cn)?'new':/like new|almost new|as new|excellent/.test(cn)?'likenew':/repair|broken|damaged|needs fix/.test(cn)?'repair':'used';
+  d.fmat=' '+Object.keys(MAT).filter(function(k){return MAT[k].test(((sp.material||'')+' '+all).toLowerCase());}).join(' ')+' ';
+  var col=(sp.colour||sp.color||'').toLowerCase()||((all.match(/\b(white|black|grey|gray|brown|beige|cream|natural|wood|blue|green|red|yellow|pink|gold|silver|orange)\b/)||[])[1]||'');
+  d.fcolor=col.replace('gray','grey').replace('cream','beige').replace('wood','natural').split(/[\s,\/]/)[0];
+  d.fstyle=pick(all,STY);
+  var sz=((sp.size||sp.dimensions||'')+' '+all).toLowerCase();d.fsize=/\bking\b|xl\b|extra large|7-? ?seat|8-? ?seat|large/.test(sz)?'large':/\bqueen\b|medium|4-? ?seat|3-? ?seat|double/.test(sz)?'medium':/single|small|compact|mini|1-? ?seat|2-? ?seat/.test(sz)?'small':'';
+  d.fdeliv=/free delivery|delivery free|free shipping/.test(all)?'free':/deliver/.test(all)?'yes':/pick-?up only|self pick|collect only/.test(all)?'pickup':'';
+  d.fasm=/flat-?pack|diy|self assembly|easy to assemble/.test(all)?'diy':/assembly included|we assemble|free (installation|assembly)|install(ation)? included/.test(all)?'incl':/assembled|ready to use/.test(all)?'done':'';
+  d.fwarr=/warranty|guarantee/.test(all)?'yes':'';
+  d.fqty=/wholesale|bulk|\b\d{2,} ?(pcs|pieces|units|sets)\b|many units/.test(all)?'bulk':/\bset\b|\d ?\+ ?\d|set of|pieces? set|with \d+ chairs/.test(all)?'set':'single';
+  d.fpay=/instal?lment|pay monthly|0% interest|aba pay later/.test(all)?'yes':'';
+  var sl=(window.PH_SELLERS||{})[l.seller];d.fby=sl?(sl.type==='Owner'?'owner':'shop'):'';if(/factory|workshop|we make|maker/.test(all))d.fby='maker';d.fver=sl&&sl.verified?'yes':'';
+  var dt=String(l.date||'').toLowerCase(),n=(dt.match(/(\d+)\s*(day|week|month)/)||[]);
+  d.fage=/today|hour|minute|just now/.test(dt)?0:/yesterday/.test(dt)?1:n[1]?+n[1]*(n[2]==='week'?7:n[2]==='month'?30:1):/week/.test(dt)?7:/month/.test(dt)?30:'';
+  d.fcity=l.area||'';});
+var F=[['deal','Listing',[['','Everything'],['sale','For sale'],['rent','For rent'],['custom','Made to order'],['free','Free / giveaway']]],
+ ['room','Room',[['','Any room'],['living','Living room'],['bedroom','Bedroom'],['dining','Dining room'],['kitchen','Kitchen'],['office','Office / study'],['kids','Kids room'],['bathroom','Bathroom'],['outdoor','Outdoor / balcony'],['shop','Shop / café / hotel']]],
+ ['city','Location',[['','All Cambodia'],['Phnom Penh','Phnom Penh'],['Siem Reap','Siem Reap'],['Sihanoukville','Sihanoukville'],['Battambang','Battambang'],['Kampot','Kampot'],['Kep','Kep'],['Kampong Cham','Kampong Cham'],['Takeo','Takeo']]],
+ ['price','Price',[['','Any price'],['0-25','Under $25'],['25-50','$25 – 50'],['50-100','$50 – 100'],['100-250','$100 – 250'],['250-500','$250 – 500'],['500-1000','$500 – 1,000'],['1000-2500','$1,000 – 2,500'],['2500-','Over $2,500']]],
+ ['cond','Condition',[['','Any condition'],['new','New'],['likenew','Like new'],['used','Used – good'],['repair','Needs repair']]],
+ ['mat','Material',[['','Any material'],['rosewood','Rosewood (Kranhung)'],['teak','Teak'],['wood','Solid wood'],['mdf','MDF / engineered wood'],['metal','Metal / steel'],['glass','Glass'],['rattan','Rattan / wicker'],['bamboo','Bamboo'],['plastic','Plastic'],['leather','Leather'],['fabric','Fabric'],['stone','Marble / stone']]],
+ ['color','Colour',[['','Any colour'],['white','White'],['black','Black'],['grey','Grey'],['brown','Brown'],['natural','Natural wood'],['beige','Beige / cream'],['blue','Blue'],['green','Green'],['red','Red'],['yellow','Yellow'],['pink','Pink'],['gold','Gold']]],
+ ['style','Style',[['','Any style'],['modern','Modern'],['minimal','Minimalist'],['scandi','Scandinavian'],['industrial','Industrial'],['classic','Classic / vintage'],['khmer','Khmer traditional'],['luxury','Luxury']]],
+ ['size','Size',[['','Any size'],['small','Small / 1–2 seats / single'],['medium','Medium / 3–4 seats / queen'],['large','Large / 5+ seats / king']]],
+ ['qty','Quantity',[['','Any'],['single','Single item'],['set','Set'],['bulk','Bulk / wholesale']]],
+ ['deliv','Delivery',[['','Any'],['yes','Delivery available'],['free','Free delivery'],['pickup','Pick-up only']]],
+ ['asm','Assembly',[['','Any'],['done','Ready assembled'],['incl','Assembly included'],['diy','Flat-pack / DIY']]],
+ ['warr','Warranty',[['','Any'],['yes','With warranty']]],
+ ['pay','Payment',[['','Any'],['yes','Instalments available']]],
+ ['by','Seller',[['','Anyone'],['owner','Owner'],['shop','Shop'],['maker','Maker / factory']]],
+ ['ver','Verified',[['','All sellers'],['yes','Verified sellers only']]],
+ ['when','Posted',[['','Any time'],['today','Today'],['3','Last 3 days'],['7','This week'],['30','This month']]],
+ ['sort','Sort by',[['','Most recent'],['low','Lowest price'],['high','Highest price']]]];
+var st={q:''};F.forEach(function(f){st[f[0]]='';});
+var SV='<svg viewBox="0 0 24 24" aria-hidden="true">';
+var form=document.createElement('form');form.className='hs ps-cf';form.setAttribute('role','search');
+form.innerHTML='<div class="hs-top"><label class="hs-in">'+SV+'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Item, material or keyword – e.g. teak dining table" autocomplete="off" enterkeyhint="search" aria-label="Search furniture"><button type="button" class="hs-clr" hidden aria-label="Clear text">'+SV+'<path d="M6 6l12 12M18 6 6 18"/></svg></button></label></div>'+
+ '<div class="hs-bot"><button type="button" class="hs-f" aria-haspopup="dialog" aria-expanded="false">'+SV+'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filters</span><b class="hs-n" hidden></b></button>'+
+ '<div class="hs-chips" aria-label="Active filters" hidden></div><button type="submit" class="hs-go">'+SV+'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><span>Search</span></button></div>';
+box.appendChild(form);
+var fm=document.createElement('div');fm.className='fm ps-cfm ps-ffm';fm.hidden=true;
+fm.innerHTML='<div class="fm-back" data-fm-close></div><div class="fm-box" role="dialog" aria-modal="true" aria-label="Furniture filters"><div class="fm-head"><p class="fm-title">Furniture filters</p><button type="button" class="pk-x" data-fm-close aria-label="Close">'+SV+'<path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+ '<div class="more-panel fm-body"><div class="mp-grid">'+F.map(function(f){return '<label data-f="'+f[0]+'">'+f[1]+'<select data-k="'+f[0]+'" aria-label="'+f[1]+'">'+f[2].map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></label>';}).join('')+'</div></div>'+
+ '<div class="fm-foot"><button type="button" class="fm-btn fm-reset">Reset</button><button type="button" class="fm-btn fm-done" data-fm-close><span>Show furniture</span></button></div></div>';
+document.body.appendChild(fm);
+if(window.PHPicker&&PHPicker.scan)PHPicker.scan(fm);
+var qIn=form.querySelector('input'),qClr=form.querySelector('.hs-clr'),fb=form.querySelector('.hs-f'),fn=form.querySelector('.hs-n'),chipsBox=form.querySelector('.hs-chips'),done=fm.querySelector('.fm-done span');
+function rng(v){var a=v.split('-');return [num(a[0]),a[1]===''?Infinity:a.length>1?num(a[1]):Infinity];}
+box._xf=function(c){
+  if(st.q){var w=st.q.toLowerCase().split(/\s+/),t=c.dataset.fq||c.dataset.t||'';for(var i=0;i<w.length;i++)if(w[i]&&t.indexOf(w[i])<0)return true;}
+  var d=c.dataset;
+  if(st.deal&&d.fdeal!==st.deal)return true;
+  if(st.room&&d.froom!==st.room)return true;
+  if(st.city&&(d.fcity||'').indexOf(st.city)<0&&!(st.city==='Phnom Penh'&&d.fcity&&!/siem|sihanouk|battambang|kampot|kep|kampong|takeo/i.test(d.fcity)))return true;
+  if(st.price){var r=rng(st.price),p=+d.fprice||0;if(p<r[0]||p>r[1])return true;}
+  if(st.cond&&d.fcond!==st.cond)return true;
+  if(st.mat&&(d.fmat||'').indexOf(' '+st.mat+' ')<0)return true;
+  if(st.color&&d.fcolor!==st.color)return true;
+  if(st.style&&d.fstyle!==st.style)return true;
+  if(st.size&&d.fsize!==st.size)return true;
+  if(st.qty&&d.fqty!==st.qty)return true;
+  if(st.deliv&&!(d.fdeliv===st.deliv||st.deliv==='yes'&&d.fdeliv==='free'))return true;
+  if(st.asm&&d.fasm!==st.asm)return true;
+  if(st.warr&&d.fwarr!=='yes')return true;
+  if(st.pay&&d.fpay!=='yes')return true;
+  if(st.by&&d.fby!==st.by)return true;
+  if(st.ver&&d.fver!=='yes')return true;
+  if(st.when){var a=d.fage===''?NaN:+d.fage;if(isNaN(a)||a>(st.when==='today'?0:+st.when))return true;}
+  return false;};
+function sort(){document.querySelectorAll('.ph-cards .card[data-cat="furniture"]').forEach(function(c){var o='',d=c.dataset;
+  if(st.sort==='low')o=Math.round(+d.fprice||9e8);else if(st.sort==='high')o=-Math.round(+d.fprice||0);c.style.order=o;});}
+function shown(){var u={};document.querySelectorAll('.ph-cards .card[data-cat="furniture"]').forEach(function(c){if(!c.classList.contains('ph-shide')&&!c.classList.contains('ph-chide')&&!c.classList.contains('ph-hide'))u[c.getAttribute('href')]=1;});return Object.keys(u).length;}
+var ACT=[];
+function ui(){
+  ACT=[];F.forEach(function(f){if(st[f[0]]){var o=f[2].filter(function(x){return x[0]===st[f[0]];})[0];ACT.push({k:f[0],t:o?o[1]:st[f[0]]});}});
+  chipsBox.innerHTML=ACT.map(function(a,i){return '<button type="button" class="hs-chip" data-i="'+i+'"><span>'+a.t+'</span>'+SV+'<path d="M6 6l12 12M18 6 6 18"/></svg></button>';}).join('');
+  chipsBox.hidden=!ACT.length;fn.hidden=!ACT.length;fn.textContent=ACT.length;fb.classList.toggle('on',!!ACT.length);
+  fm.querySelectorAll('select').forEach(function(s){if(s.value!==st[s.dataset.k]){s.value=st[s.dataset.k];s.dispatchEvent(new Event('ph-sync'));}});
+  setTimeout(function(){var n=shown();done.textContent=n?'Show '+n+(n===1?' item':' items'):'Nothing yet – change the filters';},420);}
+function go(){sort();box._filter();ui();}
+function open(on){if(on){fm.hidden=false;document.documentElement.classList.add('fm-open');requestAnimationFrame(function(){fm.classList.add('open');});fb.setAttribute('aria-expanded','true');}
+  else{if(fm.hidden)return;fm.classList.remove('open');document.documentElement.classList.remove('fm-open');fb.setAttribute('aria-expanded','false');setTimeout(function(){if(!fm.classList.contains('open'))fm.hidden=true;},260);}}
+fb.addEventListener('click',function(){open(true);});
+fm.addEventListener('click',function(e){if(e.target.closest('.fm-reset')){F.forEach(function(f){st[f[0]]='';});go();return;}if(e.target.closest('[data-fm-close]'))open(false);});
+fm.addEventListener('change',function(e){var s=e.target.closest('select');if(!s)return;st[s.dataset.k]=s.value;go();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fm.hidden&&!document.querySelector('.pk:not([hidden])'))open(false);});
+chipsBox.addEventListener('click',function(e){var b=e.target.closest('.hs-chip');if(!b||!ACT[+b.dataset.i])return;st[ACT[+b.dataset.i].k]='';go();});
+var qt=0;qIn.addEventListener('input',function(){qClr.hidden=!qIn.value;clearTimeout(qt);qt=setTimeout(function(){st.q=qIn.value.trim();go();},250);});
+qClr.addEventListener('click',function(){qIn.value='';qClr.hidden=true;st.q='';go();qIn.focus();});
+form.addEventListener('submit',function(e){e.preventDefault();st.q=qIn.value.trim();go();qIn.blur();
+  var h=document.querySelector('.ph-cards .card[data-cat="furniture"]:not(.ph-shide)');h=h&&h.closest('.block');if(h)setTimeout(function(){h.scrollIntoView({behavior:'smooth',block:'start'});},260);});
+/* leaving Furniture clears the furniture filters */
+addEventListener('ph-cat',function(){if(new URLSearchParams(location.search).get('cat')!=='furniture'&&(st.q||ACT.length)){qIn.value='';qClr.hidden=true;F.forEach(function(f){st[f[0]]='';});st.q='';sort();ui();}});
 ui();
 })();
 </script>
