@@ -1,14 +1,19 @@
-/* PHSAR.ASIA – Admin dashboard (/admin). Same look as /account (css/account.css + css/admin.css).
-   Access: signed in (js/auth.js PH_AUTH) with an e-mail listed in phsar.admins (checked in the database by every phsar_admin_* function).
-   Data: public.phsar_admin_check, phsar_admin_overview, phsar_admin_list(p_kind,p_q,p_status,p_limit,p_offset), phsar_admin_set(p_kind,p_id,p_field,p_value)
-   (supabase/migrations/20261220100000_phsar_admin.sql).
-   Tabs: /admin?tab=overview|listings|reports|sellers|verify|support|partners|jobs */
+/* PHSAR.ASIA – Admin dashboard (/admin), own panel like yourhome.asia's admin (owner, 2026-12-20: no sign-in, "sőt még jobb, visitor mérő kell").
+   Access: no sign-in – the admin link /admin?k=<key> puts the key on this device (localStorage phAdminKey) and removes it from the address bar;
+   every phsar_admin_* function checks the key in the database (only its SHA-256 is stored). This device is never counted (phNoCount).
+   Data: public.phsar_admin_check, phsar_admin_overview, phsar_admin_list, phsar_admin_set, phsar_admin_visitors, phsar_admin_live
+   (supabase/migrations/20261220100000_phsar_admin.sql); visitors come from js/track.js → api/track.js.
+   Tabs: /admin?tab=live|overview|visitors|listings|reports|sellers|verify|support|partners|jobs */
 (function(){
 var root=document.getElementById('adm');if(!root)return;
-var A=window.PH_AUTH,DB=window.PH_DB;
+var DB=window.PH_DB,KEY=null;
+try{var u0=new URLSearchParams(location.search),k0=u0.get('k');if(k0){localStorage.setItem('phAdminKey',k0);u0.delete('k');history.replaceState(null,'',location.pathname+(u0.toString()?'?'+u0:''));}
+  KEY=localStorage.getItem('phAdminKey');localStorage.setItem('phNoCount','1');}catch(e){}
+function rpc(n,a){a=a||{};a.p_key=KEY;return DB.rpc(n,a);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var SV=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
-var I={overview:SV('<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>'),
+var I={live:SV('<circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>'),
+  visitors:SV('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),refresh:SV('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'),overview:SV('<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>'),
   listings:SV('<path d="M4 7h16M4 12h16M4 17h10"/>'),reports:SV('<path d="M5 21V4h11l-1.5 4L16 12H5"/>'),
   sellers:SV('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.5 3.5 5.2"/>'),
   verify:SV('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>'),
@@ -17,8 +22,8 @@ var I={overview:SV('<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" 
   back:SV('<path d="M19 12H5M11 6l-6 6 6 6"/>'),out:SV('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>'),
   open:SV('<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'),mail:SV('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
   check:SV('<path d="m5 12 5 5 9-10"/>'),lock:SV('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')};
-var SECS=['overview','listings','reports','sellers','verify','support','partners','jobs'];
-var NM={overview:'Overview',listings:'Listings',reports:'Reports',sellers:'Sellers',verify:'Verification',support:'Support',partners:'Partners',jobs:'Jobs & services'};
+var SECS=['live','overview','visitors','listings','reports','sellers','verify','support','partners','jobs'];
+var NM={live:'Live now',visitors:'Visitors',overview:'Overview',listings:'Listings',reports:'Reports',sellers:'Sellers',verify:'Verification',support:'Support',partners:'Partners',jobs:'Jobs & services'};
 var STAT={listings:['','active','hidden','sold','top','reported'],sellers:['','verified','unverified','Owner','Shop','Agent','Employer'],
   verify:['','pending','verified','rejected'],support:['','new','open','answered','closed'],partners:['','new','contacted','active','declined'],
   jobs:['','active','closed','hidden'],services:['','active','hidden']};
@@ -26,7 +31,7 @@ var SETS={listings:['active','hidden','sold'],verify:['pending','verified','reje
   partners:['new','contacted','active','declined'],jobs:['active','closed','hidden'],services:['active','hidden']};
 var LBL={'':'All',active:'Active',hidden:'Hidden',sold:'Sold',top:'Top',reported:'Reported',verified:'Verified',unverified:'Not verified',pending:'Pending',rejected:'Rejected',
   new:'New',open:'Open',answered:'Answered',closed:'Closed',contacted:'Contacted',declined:'Declined',Owner:'Owners',Shop:'Shops',Agent:'Agents',Employer:'Employers'};
-var st={q:'',status:'',sub:'jobs',off:0,ov:null,rows:[]},LIM=50;
+var st={q:'',status:'',sub:'jobs',off:0,ov:null,rows:[],days:30,mins:30,vis:null,live:null,timer:null},LIM=50;
 
 function toast(msg,bad){var t=document.createElement('div');t.className='ac-toast'+(bad?' bad':'');t.textContent=msg;document.body.appendChild(t);
   requestAnimationFrame(function(){t.classList.add('on')});setTimeout(function(){t.classList.remove('on');setTimeout(function(){t.remove()},300)},3800);}
@@ -43,34 +48,24 @@ function reveal(){if(window.PHReveal)window.PHReveal.scan(root);}
 function box(html){root.innerHTML='<div class="auth panel form ac-auth" data-rv>'+html+'</div>';reveal();}
 
 /* ---------- access ---------- */
-function viewLogin(){
-  var err=A.error();
-  box('<h2>Admin sign-in</h2><p class="ac-sub">Only for PHSAR.ASIA admins. We email you a sign-in link.</p>'+(err?'<p class="ac-err">'+esc(err)+'</p>':'')+
-    '<form id="adMail" class="form"><input type="email" name="email" placeholder="Admin email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>');
-  var f=document.getElementById('adMail');
-  f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
-    A.emailLink(em).then(function(){f.outerHTML='<div class="ac-sent">'+I.mail+'<b>Check your email</b><small>We sent a sign-in link to '+esc(em)+'. Open it on this device.</small></div>';})
-    .catch(function(x){b.disabled=false;b.textContent='Send sign-in link';toast(errMsg(x),true);});};
-}
-function viewDenied(u){
-  box('<div class="ad-lock">'+I.lock+'</div><h2>No admin access</h2><p class="ac-sub">You are signed in as <b>'+esc(u.email||'')+'</b>, but this email is not on the admin list.</p>'+
-    '<div class="ac-btns"><a class="btn ghost" href="/start/">Back to site</a><button type="button" class="btn red" id="adOut">Sign out</button></div>');
-  document.getElementById('adOut').onclick=function(){A.signOut().then(render)};
+function viewNoKey(bad){
+  box('<div class="ad-lock">'+I.lock+'</div><h2>Admin</h2><p class="ac-sub">'+(bad?'This admin link is not valid.':'Open your admin link once on this device – after that /admin opens straight away.')+'</p>'+
+    '<div class="ac-btns ad-c"><a class="btn ghost" href="/start/">Back to site</a></div>');
 }
 
 /* ---------- layout ---------- */
-function shell(u,tab,body){
+function shell(tab,body){
   var o=st.ov||{};
-  var sub={overview:(o.listings||0)+' listings',listings:(o.active||0)+' active',reports:(o.reports||0)+' total',sellers:(o.sellers||0)+' sellers',
+  var vv=st.vis||{};var sub={live:(vv.online||0)+' online',visitors:(vv.today||0)+' today',overview:(o.listings||0)+' listings',listings:(o.active||0)+' active',reports:(o.reports||0)+' total',sellers:(o.sellers||0)+' sellers',
     verify:(o.verify||0)+' pending',support:(o.support||0)+' open',partners:(o.partners||0)+' new',jobs:(o.jobs||0)+' jobs · '+(o.services||0)+' services'};
-  var red={reports:o.reports,verify:o.verify,support:o.support,partners:o.partners};
+  var red={live:vv.online,reports:o.reports,verify:o.verify,support:o.support,partners:o.partners};
   root.innerHTML='<div class="adm">'+
-    '<div class="atop" data-rv><div class="atl"><span class="alogo">A</span><div><b>Admin dashboard</b><small>PHSAR.ASIA · '+esc(u.email||'')+'</small></div></div>'+
-    '<div class="atr"><a class="dxb" href="/start/">'+I.back+'<span>Back to site</span></a><button type="button" class="dxb dxb-out" id="adOut">'+I.out+'<span>Sign out</span></button></div></div>'+
-    '<nav class="acards" aria-label="Admin" data-rv>'+SECS.map(function(k){return '<a href="/admin'+(k==='overview'?'':'?tab='+k)+'" data-tab="'+k+'" class="acard'+(tab===k?' on':'')+'"'+(tab===k?' aria-current="page"':'')+'><span class="aci">'+I[k]+'</span><b>'+NM[k]+(red[k]?' <i class="ad-badge">'+red[k]+'</i>':'')+'</b><small>'+sub[k]+'</small></a>';}).join('')+'</nav>'+
+    '<div class="atop" data-rv><div class="atl"><span class="alogo">A</span><div><b>Admin dashboard</b><small>PHSAR.ASIA · '+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small></div></div>'+
+    '<div class="atr"><a class="dxb" href="/start/">'+I.back+'<span>Back to site</span></a><button type="button" class="dxb" id="adRef">'+I.refresh+'<span>Refresh</span></button></div></div>'+
+    '<nav class="acards" aria-label="Admin" data-rv>'+SECS.map(function(k){return '<a href="/admin'+(k==='overview'?'':'?tab='+k)+'" data-tab="'+k+'" class="acard'+(tab===k?' on':'')+(k==='live'?' ad-live':'')+'"'+(tab===k?' aria-current="page"':'')+'><span class="aci">'+I[k]+'</span><b>'+NM[k]+(red[k]?' <i class="ad-badge">'+red[k]+'</i>':'')+'</b><small>'+sub[k]+'</small></a>';}).join('')+'</nav>'+
     '<div class="asec">'+body+'</div></div>';
   root.querySelectorAll('[data-tab]').forEach(function(a){a.onclick=function(e){if(e.ctrlKey||e.metaKey)return;e.preventDefault();go(a.dataset.tab)}});
-  document.getElementById('adOut').onclick=function(){A.signOut().then(render)};
+  document.getElementById('adRef').onclick=function(){render();};
   reveal();
 }
 
@@ -87,24 +82,25 @@ function secOverview(){
   return panel('What needs you now',need.length?'<div class="aneed an'+need.length+'">'+need.map(function(n){return '<a class="aneedi n-'+n[3]+'" href="/admin?tab='+n[2]+'" data-tab="'+n[2]+'"><span>'+n[4]+'</span><div><b>'+n[0]+'</b><small>'+n[1]+'</small></div><em>›</em></a>'}).join('')+'</div>'
       :'<div class="aok">'+I.check+'<b>All good – nothing needs you right now.</b></div>')+
     '<div class="akpis" data-rv>'+
+      kpi((st.vis||{}).online,'Online now','on the site in the last 5 min','red','live')+
+      kpi((st.vis||{}).today,'Visitors today',((st.vis||{}).today_pv||0)+' page views','blue','visitors')+
+      kpi((st.vis||{}).visitors,'Visitors · 30 days',((st.vis||{}).new||0)+' new','red','visitors')+
+      kpi((st.vis||{}).views,'Page views · 30 days','all pages','blue','visitors')+
+      kpi(o.new7,'New listings','in the last 7 days','red','listings')+
+      kpi(o.users,'Accounts','signed up on phsar.asia','blue','sellers')+
+    '</div><div class="akpis" data-rv>'+
       kpi(o.listings,'Listings',(o.active||0)+' active · '+(o.hidden||0)+' hidden','blue','listings')+
-      kpi(o.new7,'New this week','listings in 7 days','red','listings')+
-      kpi(o.views,'Views','all listings','blue','listings')+
-      kpi(o.users,'Accounts','signed up on phsar.asia','red','sellers')+
+      kpi(o.reports,'Reports',(o.reports7||0)+' this week','red','reports')+
+      kpi(o.views,'Listing views','all listings','blue','listings')+
+      kpi(o.verify,'Waiting for verification','requests','red','verify')+
       kpi(o.sellers,'Sellers',(o.verified||0)+' verified','blue','sellers')+
       kpi(o.favorites,'Saves',(o.alerts||0)+' price alerts','red','listings')+
     '</div>'+
     '<div class="agrid2">'+
       panel('New listings · last 14 days','<div class="ad-bars">'+days.map(function(d){return '<div title="'+esc(date(d.d))+': '+d.n+'"><i style="height:'+Math.round(d.n/mx*100)+'%"></i><em>'+d.n+'</em><small>'+new Date(d.d).getDate()+'</small></div>'}).join('')+'</div>')+
       panel('Listings by category',cats.length?'<div class="ad-cats">'+cats.map(function(c){return '<div><span>'+esc(c.cat)+'</span><i><b style="width:'+Math.max(3,Math.round(c.n/cm*100))+'%"></b></i><em>'+c.n+'</em></div>'}).join('')+'</div>':empty('No listings yet.'))+
-    '</div>'+
-    panel('Admins','<div class="alist" id="adAdmins">'+empty('Loading…')+'</div><form class="ad-add" id="adAdd"><input type="email" name="email" placeholder="Add admin email" required><button class="btn red sm">Add admin</button></form>');
+    '</div>';
 }
-function loadAdmins(){var box=document.getElementById('adAdmins');if(!box)return;
-  DB.rpc('phsar_admin_list',{p_kind:'admins'}).then(function(r){box.innerHTML=r.map(function(a){return '<div class="arow"><div><b>'+esc(a.email)+'</b><small>since '+date(a.created_at)+'</small></div>'+(r.length>1?'<button type="button" class="btn ghost sm" data-rmadm="'+esc(a.email)+'">Remove</button>':'')+'</div>'}).join('');
-    box.querySelectorAll('[data-rmadm]').forEach(function(b){b.onclick=function(){if(!confirm('Remove '+b.dataset.rmadm+' from the admins?'))return;set('admins',b.dataset.rmadm,'remove','').then(loadAdmins)}});});
-  var f=document.getElementById('adAdd');f.onsubmit=function(e){e.preventDefault();set('admins',f.email.value,'add','').then(function(){f.reset();toast('Admin added');loadAdmins()})};}
-
 /* ---------- lists ---------- */
 function stl(s){return '<span class="ac-st st-'+esc(s)+'">'+esc(LBL[s]||s)+'</span>';}
 function sel(kind,id,cur){return '<select data-set="'+kind+'" data-id="'+esc(id)+'" aria-label="Status">'+SETS[kind].map(function(x){return '<option value="'+x+'"'+(x===cur?' selected':'')+'>'+LBL[x]+'</option>'}).join('')+'</select>';}
@@ -138,14 +134,14 @@ function secList(tab){
 }
 function loadRows(tab){
   var kind=kindOf(tab),box=document.getElementById('adRows');
-  DB.rpc('phsar_admin_list',{p_kind:kind,p_q:st.q||null,p_status:st.status||null,p_limit:LIM,p_offset:st.off}).then(function(r){
+  rpc('phsar_admin_list',{p_kind:kind,p_q:st.q||null,p_status:st.status||null,p_limit:LIM,p_offset:st.off}).then(function(r){
     st.rows=r;box.innerHTML=r.length?r.map(ROW[kind]).join(''):empty('Nothing here.');
     document.getElementById('adPg').innerHTML=(st.off?'<button type="button" class="btn ghost sm" data-pg="-1">‹ Previous</button>':'')+(r.length===LIM?'<button type="button" class="btn ghost sm" data-pg="1">Next ›</button>':'');
     bindRows(tab);reveal();
   }).catch(function(x){box.innerHTML=empty('Could not load: '+esc(errMsg(x)));});
 }
-function set(kind,id,field,value){return DB.rpc('phsar_admin_set',{p_kind:kind,p_id:String(id),p_field:field,p_value:String(value)}).then(function(r){refreshOv();return r;}).catch(function(x){toast(errMsg(x),true);throw x;});}
-function refreshOv(){DB.rpc('phsar_admin_overview').then(function(o){st.ov=o;}).catch(function(){});}
+function set(kind,id,field,value){return rpc('phsar_admin_set',{p_kind:kind,p_id:String(id),p_field:field,p_value:String(value)}).then(function(r){refreshOv();return r;}).catch(function(x){toast(errMsg(x),true);throw x;});}
+function refreshOv(){rpc('phsar_admin_overview').then(function(o){st.ov=o;}).catch(function(){});}
 function bindRows(tab){
   var R=function(){loadRows(tab)};
   root.querySelectorAll('select[data-set]').forEach(function(s){s.onchange=function(){set(s.dataset.set,s.dataset.id,'status',s.value).then(function(){toast('Saved: '+LBL[s.value]);R()})}});
@@ -161,22 +157,81 @@ function bindTools(tab){
   var f=document.getElementById('adQ');if(!f)return;
   f.onsubmit=function(e){e.preventDefault();st.q=f.q.value.trim();st.off=0;loadRows(tab)};
   root.querySelectorAll('[data-fst]').forEach(function(b){b.onclick=function(){st.status=b.dataset.fst;st.off=0;root.querySelectorAll('[data-fst]').forEach(function(x){x.classList.toggle('on',x===b)});loadRows(tab)}});
-  root.querySelectorAll('[data-sub]').forEach(function(b){b.onclick=function(){st.sub=b.dataset.sub;st.status='';st.off=0;draw(A.user())}});
+  root.querySelectorAll('[data-sub]').forEach(function(b){b.onclick=function(){st.sub=b.dataset.sub;st.status='';st.off=0;draw()}});
 }
 
+/* ---------- live now + visitors (like yourhome.asia's) ---------- */
+var flag=function(cc){return cc&&/^[A-Z]{2}$/.test(cc)?String.fromCodePoint.apply(null,cc.split('').map(function(c){return 127397+c.charCodeAt(0)})):'🌐'};
+var CN=(function(){try{var dn=new Intl.DisplayNames(['en'],{type:'region'});return function(c){try{return dn.of(c)}catch(e){return c}}}catch(e){return function(c){return c}}})();
+function ago(d){var s=(Date.now()-new Date(d))/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';return date(d);}
+function fmt(n){return Number(n||0).toLocaleString('en-US');}
+function bars(list,lab,tot){var mx=Math.max.apply(null,[1].concat(list.map(function(x){return x.n})));tot=tot||list.reduce(function(a,x){return a+x.n},0)||1;
+  return list.length?'<div class="ad-cats">'+list.map(function(x){return '<div><span title="'+esc(lab(x))+'">'+lab(x)+'</span><i><b style="width:'+Math.max(3,Math.round(x.n/mx*100))+'%"></b></i><em>'+fmt(x.n)+'<small> '+Math.round(x.n*100/tot)+'%</small></em></div>'}).join('')+'</div>':empty('No data yet.');}
+function seg(name,cur,opts){return '<div class="ad-seg">'+opts.map(function(o){return '<button type="button" data-'+name+'="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>';}
+function src(r){return esc(r||'direct');}
+function secVisitors(){
+  var v=st.vis;if(!v)return panel('Visitors',empty('Loading…'));
+  var days=v.by_day||[],mx=Math.max.apply(null,[1].concat(days.map(function(d){return d.p}))),hrs=v.by_hour||[],hm=Math.max.apply(null,[1].concat(hrs.map(function(h){return h.n})));
+  var tv=v.visitors||1;
+  return '<div class="ad-tools" data-rv>'+seg('days',st.days,[[1,'Today'],[7,'7 days'],[30,'30 days'],[90,'90 days']])+'<small class="ad-note">Bots and your own devices are never counted · times in Cambodia time</small></div>'+
+    '<div class="akpis" data-rv>'+
+      kpi(v.online,'Online now','last 5 minutes','red','live')+kpi(v.today,'Visitors today',fmt(v.today_pv)+' page views','blue','visitors')+
+      kpi(v.visitors,'Visitors',st.days===1?'today':'in '+st.days+' days','red','visitors')+kpi(v.views,'Page views',(v.visitors?(v.views/v.visitors).toFixed(1):0)+' per visitor','blue','visitors')+
+      kpi(v.new,'New visitors',(v.visitors?Math.round(v.new*100/v.visitors):0)+'% of all','red','visitors')+kpi(v.bots,'Bots left out','not counted','blue','visitors')+
+    '</div>'+
+    panel('Visitors per day','<div class="ad-bars ad-bars2" style="grid-template-columns:repeat('+days.length+',1fr)">'+days.map(function(d,i){return '<div title="'+esc(date(d.d))+': '+d.v+' visitors, '+d.p+' page views"><em>'+(days.length<=31?d.v:'')+'</em><i style="height:'+Math.round(d.p/mx*100)+'%"><b style="height:'+(d.p?Math.round(d.v/d.p*100):0)+'%"></b></i><small>'+(days.length<=31||i%7===0?new Date(d.d).getDate():'')+'</small></div>'}).join('')+'</div><div class="ad-leg"><span><i class="l1"></i>Visitors</span><span><i class="l2"></i>Page views</span></div>')+
+    '<div class="agrid2">'+
+      panel('Where they come from',bars(v.sources||[],function(x){return src(x.k)},tv))+
+      panel('Countries',bars(v.countries||[],function(x){return flag(x.k)+' '+esc(x.k==='??'?'Unknown':CN(x.k))},tv))+
+      panel('Cities',bars(v.cities||[],function(x){return flag(x.c)+' '+esc(x.k)},tv))+
+      panel('Time of day',  '<div class="ad-bars ad-hrs">'+hrs.map(function(h){return '<div title="'+h.h+':00 – '+h.n+' page views"><i style="height:'+Math.round(h.n/hm*100)+'%"></i><small>'+(h.h%3===0?h.h:'')+'</small></div>'}).join('')+'</div>')+
+      panel('Devices',bars(v.devices||[],function(x){return esc(x.k)},tv))+
+      panel('Browsers & apps',bars(v.browsers||[],function(x){return esc(x.k)},tv))+
+      panel('Systems',bars(v.systems||[],function(x){return esc(x.k)},tv))+
+      panel('Languages',bars(v.langs||[],function(x){return esc(({en:'English',km:'Khmer'})[x.k]||x.k)},tv))+
+    '</div>'+
+    panel('Most viewed pages',(v.pages||[]).length?'<div class="alist">'+v.pages.map(function(x){return '<div class="arow"><div><b><a href="'+esc(x.k)+'" target="_blank">'+esc(x.k)+'</a></b><small>'+fmt(x.u)+' visitors</small></div><em>'+I.visitors+' '+fmt(x.n)+'</em></div>'}).join('')+'</div>':empty('No page views yet.'))+
+    ((v.utm||[]).length?panel('Campaigns (utm)',bars(v.utm,function(x){return esc(x.k)},tv)):'');
+}
+function secLive(){
+  var L=st.live;if(!L)return panel('Live now',empty('Loading…'));
+  var on=L.filter(function(x){return x.online}).length,cnt={},pg={},sr={};
+  L.forEach(function(x){var c=x.city?x.city+'|'+(x.country||''):'|'+(x.country||'');cnt[c]=(cnt[c]||0)+1;pg[x.page]=(pg[x.page]||0)+1;sr[x.ref||'direct']=(sr[x.ref||'direct']||0)+1;});
+  function top(o,f){return Object.keys(o).map(function(k){return {k:k,n:o[k]}}).sort(function(a,b){return b.n-a.n}).slice(0,8);}
+  return '<div class="ad-tools" data-rv>'+seg('mins',st.mins,[[5,'5 min'],[30,'30 min'],[60,'1 hour'],[1440,'24 hours']])+'<small class="ad-note"><i class="ad-dot"></i>Refreshes itself every 15 seconds</small></div>'+
+    '<div class="akpis ad-k3" data-rv>'+kpi(on,'Online now','page opened in the last 5 min','red','live')+kpi(L.length,'Visitors','in this window','blue','live')+kpi(L.reduce(function(a,x){return a+x.views},0),'Page views','in this window','red','live')+'</div>'+
+    '<div class="ad-g3">'+
+      panel('Where they are from',bars(top(cnt),function(x){var p=x.k.split('|');return flag(p[1])+' '+esc(p[0]||(p[1]?CN(p[1]):'Unknown'))},L.length))+
+      panel('Pages they are on',bars(top(pg),function(x){return esc(x.k)},L.length))+
+      panel('How they came',bars(top(sr),function(x){return esc(x.k)},L.length))+
+    '</div>'+
+    panel('Visitors · '+L.length,L.length?'<div class="ad-vis">'+L.map(function(x){return '<div class="ad-vc'+(x.online?' on':'')+'"><div class="ad-vh"><span class="ad-fl">'+flag(x.country)+'</span><div><b>'+esc(x.city||(x.country?CN(x.country):'Unknown'))+(x.city&&x.country?', '+esc(CN(x.country)):'')+'</b><small>'+(x.online?'<i class="ad-dot"></i>Online now':'Last seen '+ago(x.last))+' · '+(x.is_new?'New visitor':'Returning')+'</small></div></div>'+
+      '<small class="ad-now">On <a href="'+esc(x.page)+'" target="_blank">'+esc(x.page)+'</a></small>'+
+      '<small>'+[x.device,x.browser,x.os,x.lang&&(({en:'English',km:'Khmer'})[x.lang]||x.lang),'from '+src(x.ref)+(x.utm?' ('+esc(x.utm)+')':'')].filter(Boolean).map(esc).join(' · ').replace(/&amp;/g,'&')+'</small>'+
+      '<div class="ad-path">'+x.pages.map(function(p){return '<span>'+esc(p)+'</span>'}).join('<em>›</em>')+(x.views>x.pages.length?'<em>+'+(x.views-x.pages.length)+'</em>':'')+'</div></div>'}).join('')+'</div>':empty('Nobody in this window yet.'));
+}
+function loadVis(){return rpc('phsar_admin_visitors',{p_days:st.days,p_tz:'Asia/Phnom_Penh'}).then(function(v){st.vis=v;}).catch(function(){st.vis=st.vis||{};});}
+function loadLive(){return rpc('phsar_admin_live',{p_minutes:st.mins}).then(function(v){st.live=v;}).catch(function(){st.live=st.live||[];});}
+
 /* ---------- render ---------- */
-function draw(u){var tab=tabNow();
-  if(tab==='overview'){shell(u,tab,secOverview());loadAdmins();
-    root.querySelectorAll('.akpi').forEach(function(a){a.onclick=function(e){e.preventDefault();go(a.dataset.tab)}});return;}
-  shell(u,tab,secList(tab));bindTools(tab);loadRows(tab);}
+function draw(){var tab=tabNow();clearInterval(st.timer);
+  if(tab==='overview'){shell(tab,secOverview());}
+  else if(tab==='visitors'){shell(tab,secVisitors());}
+  else if(tab==='live'){shell(tab,secLive());st.timer=setInterval(function(){if(tabNow()!=='live'){clearInterval(st.timer);return}loadLive().then(function(){var y=scrollY;shell('live',secLive());bindSeg();scrollTo(0,y);})},15000);}
+  else {shell(tab,secList(tab));bindTools(tab);loadRows(tab);}
+  root.querySelectorAll('.akpi[data-tab]').forEach(function(a){a.onclick=function(e){e.preventDefault();go(a.dataset.tab)}});
+  bindSeg();}
+function bindSeg(){
+  root.querySelectorAll('[data-days]').forEach(function(b){b.onclick=function(){st.days=+b.dataset.days;loadVis().then(draw)}});
+  root.querySelectorAll('[data-mins]').forEach(function(b){b.onclick=function(){st.mins=+b.dataset.mins;loadLive().then(draw)}});}
 function render(){
-  var u=A.user();if(!u){viewLogin();return;}
-  root.innerHTML='<div class="ac-load" data-rv="off"><span></span>Checking admin access…</div>';
-  DB.rpc('phsar_admin_check').then(function(ok){
-    if(!ok){viewDenied(u);return;}
-    return DB.rpc('phsar_admin_overview').then(function(o){st.ov=o;draw(u);});
+  if(!KEY){viewNoKey();return;}
+  root.innerHTML='<div class="ac-load" data-rv="off"><span></span>Loading the dashboard…</div>';
+  rpc('phsar_admin_check').then(function(ok){
+    if(!ok){viewNoKey(true);return;}
+    return Promise.all([rpc('phsar_admin_overview').then(function(o){st.ov=o;}),loadVis(),loadLive()]).then(draw);
   }).catch(function(x){box('<h2>Admin</h2><p class="ac-err">The admin backend is not ready yet ('+esc(errMsg(x))+').</p>');});
 }
-addEventListener('popstate',function(){if(A.user()&&st.ov)draw(A.user());});
-A.init().then(render);
+addEventListener('popstate',function(){if(st.ov)draw();});
+render();
 })();
