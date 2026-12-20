@@ -163,7 +163,8 @@
 }
 
 /* owner 2026-12-20: on PC / tablet the bottom menu covered the form – the Post page has no bottom menu there */
-@media (min-width:721px){html:has(.po-page) .bnav{display:none!important}}
+html:has(.po-page) .bnav{display:none!important}   /* phones too (owner, 2026-12-20: no bottom menu on the Post page) */
+html:has(.po-page) body{padding-bottom:0}
 
 /* Sub-category beside Category: grey until a category is chosen (owner, 2026-12-20) */
 #poSubL{transition:color .2s}#poSubL.po-off{color:#b6bfcc}
