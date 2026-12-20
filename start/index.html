@@ -1266,23 +1266,34 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   function regs(R){return [].filter.call(R.children,function(x){return x.classList.contains('ps-l')&&!x.classList.contains('ps-more')&&!x.classList.contains('ps-bk')&&!x.classList.contains('ps-ovf')&&!x.hasAttribute('data-all');});}
   function toMore(R){var r=regs(R);if(r.length<2)return false;r[r.length-1].classList.add('ps-ovf');return true;}
   function vis(R){return [].filter.call(R.children,function(x){return x.classList.contains('ps-l')&&!x.classList.contains('ps-ovf');}).length;}
-  function allMore(R,ctx,k,v){if(!R||R.hidden||!R.querySelector('.ps-l'))return;var n0=vis(R);
+  /* the 2 rows are ONE block (owner, 2026-12-20: "miért van 2x all gomb!"): with the type row + brand row together, only the
+     1st row starts with All and only the 2nd row ends with More – noAll / noMore switch them off for a row */
+  function allMore(R,ctx,k,v,noAll,noMore){if(!R||R.hidden||!R.querySelector('.ps-l'))return;var n0=vis(R);
+    if(noAll){var a0=R.querySelector(':scope>.ps-l['+k+'="'+v+'"]');if(a0){a0.remove();var o=R.querySelector(':scope>.ps-ovf');if(o&&vis(R)<n0)o.classList.remove('ps-ovf');
+        else if(vis(R)<n0&&!R.querySelector(':scope>.ps-more')&&brow.querySelector(':scope>.ps-ovf'))R.insertAdjacentHTML('beforeend',MOREB);}}   /* the More then holds row 1's extra types – the row stays full */
+    else{
     var a=R.querySelector(':scope>.ps-l['+k+'="'+v+'"]');
     if(!a){var h='<button type="button" class="ps-l'+(k==='data-t'?' ps-tl':'')+'" '+k+'="'+v+'">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>'+'<span></span></button>',bk=R.querySelector(':scope>.ps-bk');
       if(bk)bk.insertAdjacentHTML('afterend',h);else R.insertAdjacentHTML('afterbegin',h);a=R.querySelector(':scope>.ps-l['+k+'="'+v+'"]');
       if(R.querySelector(':scope>.ps-more'))toMore(R);}
     a.setAttribute('data-all','1');var sp=a.querySelector('span');if(sp)sp.textContent='All '+ctx;
-    if(R.firstElementChild!==a&&!(R.firstElementChild.classList.contains('ps-bk')&&R.firstElementChild.nextElementSibling===a)){var bk2=R.querySelector(':scope>.ps-bk');if(bk2)bk2.after(a);else R.prepend(a);}
+    if(R.firstElementChild!==a&&!(R.firstElementChild.classList.contains('ps-bk')&&R.firstElementChild.nextElementSibling===a)){var bk2=R.querySelector(':scope>.ps-bk');if(bk2)bk2.after(a);else R.prepend(a);}}
     var mo=R.querySelector(':scope>.ps-more');
-    if(!mo&&toMore(R)){R.insertAdjacentHTML('beforeend',MOREB);mo=R.querySelector(':scope>.ps-more');}
+    if(!mo&&!noMore&&toMore(R)){R.insertAdjacentHTML('beforeend',MOREB);mo=R.querySelector(':scope>.ps-more');}
     while(mo&&vis(R)>n0&&toMore(R));   /* same number of tiles as before – the rows stay full */
     if(mo){R.appendChild(mo);R.dataset.more='More '+ctx;var ms=mo.querySelector('span');if(ms&&/^More\b/.test(ms.textContent))ms.textContent='More '+ctx;}}
+  var MQ=window.matchMedia('(max-width:820px)');
+  MQ.addEventListener&&MQ.addEventListener('change',function(){if(C.TT&&hero.classList.contains('ph-'+cat)){brands();mark();}});
   function nmL(){return (catB?catB.textContent:cat).toLowerCase();}
   function allMoreTT(){
-    if(!C.BODY&&!brow.hidden)allMore(brow,nmL(),'data-t','all');
-    if(!bb.hidden&&bb.innerHTML){var ML2=C.MODELS&&st.b&&C.MODELS[st.b];
-      if(ML2)allMore(bb,st.b,'data-m','');
-      else{var t2=ttype(st.t);allMore(bb,C.BODY||!t2||st.t==='all'?nmL():t2[1].toLowerCase(),'data-b','');}}
+    var hasB=!bb.hidden&&!!bb.innerHTML&&!!bb.querySelector('.ps-l'),
+        two=!C.BODY&&!brow.hidden&&hasB&&!(MQ.matches&&st.t!=='all');   /* on phones a chosen type stands alone (Property pattern) */
+    if(!C.BODY&&!brow.hidden)allMore(brow,nmL(),'data-t','all',false,two);
+    if(two){var m1=brow.querySelector(':scope>.ps-more');if(m1){m1.remove();var o1=brow.querySelector(':scope>.ps-ovf');if(o1)o1.classList.remove('ps-ovf');}}   /* row 1: no More – the types that don't fit go into the More at the end of row 2 */
+    bb.dataset.two=two?'1':'';
+    if(hasB){var ML2=C.MODELS&&st.b&&C.MODELS[st.b];
+      if(ML2)allMore(bb,st.b,'data-m','',two);
+      else{var t2=ttype(st.t);allMore(bb,C.BODY||!t2||st.t==='all'||two&&brow.querySelector(':scope>.ps-ovf')?nmL():t2[1].toLowerCase(),'data-b','',two);}}
     if(window.PHtp)PHtp();}
   function brands(){if(C.TT)return brandsTT();var sec=C.swap?null:C.SECOND[st.t],list=sec||C.BRANDS;brow.hidden=!!sec&&!sec.length;   /* swap: the top row always stays (it holds the way back) */
     brow.classList.toggle('ps-subon',!!(C.SUBF&&st.b));
@@ -1319,11 +1330,12 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
       mb.querySelector('.mc-grid').addEventListener('click',function(e){var mm=e.target.closest('[data-m]');if(mm){st.m=st.m===mm.dataset.m?'':mm.dataset.m;mark();filter();closeMB();return;}
         var tt=e.target.closest('[data-t]');if(tt){closeMB();var src=brow.querySelector('.ps-tl[data-t="'+tt.dataset.t+'"]');if(src)src.click();return;}
         var b=e.target.closest('[data-b]');if(!b)return;closeMB();pickB(b.dataset.b);});}
-    var ul=mb.querySelector('.mc-grid');ul.innerHTML='';var isM=!!mrow().querySelector('.ps-ovf[data-m]'),isT=!!mrow().querySelector('.ps-ovf[data-t]');
-    mb.querySelector('.pk-title').textContent=isM?'More '+st.b+' models':isT?'More types':'More '+(C.ALL?'types':'brands');
-    mrow().querySelectorAll('.ps-ovf').forEach(function(t){var img=t.querySelector('img'),sv=t.querySelector('svg'),k=isM?'m':isT?'t':'b',v=t.dataset[k],
-        lb=isT?(t.querySelector('span')||t).textContent:v;
-      ul.insertAdjacentHTML('beforeend','<li><button type="button" class="mc-t ps-mt" data-'+k+'="'+v+'" aria-pressed="'+(v===(isM?st.m:isT?st.t:st.b))+'">'+
+    var ul=mb.querySelector('.mc-grid');ul.innerHTML='';var R0=mrow(),isM=!!R0.querySelector('.ps-ovf[data-m]'),isT=!!R0.querySelector('.ps-ovf[data-t]');
+    var OV=[].slice.call(R0.querySelectorAll('.ps-ovf'));if(R0===bb&&bb.dataset.two)OV=[].slice.call(brow.querySelectorAll('.ps-ovf')).concat(OV);   /* one block: row 1's extra types + row 2's extra brands */
+    mb.querySelector('.pk-title').textContent=R0.dataset.more||(isM?'More '+st.b+' models':isT?'More types':'More '+(C.ALL?'types':'brands'));
+    OV.forEach(function(t){var img=t.querySelector('img'),sv=t.querySelector('svg'),k=t.dataset.m!==undefined?'m':t.dataset.t!==undefined?'t':'b',v=t.dataset[k],
+        lb=k==='t'?(t.querySelector('span')||t).textContent:v;
+      ul.insertAdjacentHTML('beforeend','<li><button type="button" class="mc-t ps-mt" data-'+k+'="'+v+'" aria-pressed="'+(v===(k==='m'?st.m:k==='t'?st.t:st.b))+'">'+
         (img?'<img src="'+img.getAttribute('src')+'" alt="">':sv?sv.outerHTML:'')+'<b>'+lb+'</b></button></li>');});
     mb.classList.toggle('mc-many',ul.children.length>30);
     /* long lists (owner, 2026-12-19: Cars' brands): the box may scroll, with a search box on top that narrows the tiles as you type */
