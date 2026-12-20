@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="/css/phsar.css?v=129">
+<link rel="stylesheet" href="/css/phsar.css?v=130">
 <link rel="stylesheet" href="/css/popup.css?v=28">
 <link rel="stylesheet" href="/css/picker.css?v=5">
 <link rel="stylesheet" href="/css/lang.css?v=2">
@@ -576,7 +576,7 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 <script src="/js/map.js?v=22"></script>
 <script src="/js/picker.js?v=4"></script>
 <script src="/js/lang.js?v=2"></script>
-<script src="/js/rowarrows.js?v=2"></script>
+<script src="/js/rowarrows.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
 <script>/* currency: header button (phones), drawer buttons and #cur stay in sync; remembered per browser */
@@ -615,14 +615,14 @@ var mv=false;function me(){if(!mv){mv=true;edges();}}
 function edges(){w.classList.toggle('at-start',!mv||r.scrollLeft<4);w.classList.toggle('at-end',r.scrollLeft+r.clientWidth>=r.scrollWidth-4);}
 w.addEventListener('click',function(e){var b=e.target.closest('[data-carr]');if(!b)return;r.scrollBy({left:b.dataset.carr*r.clientWidth*.7,behavior:'smooth'});});
 r.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);addEventListener('load',edges);edges();
-/* Nudge: if the visitor has not swiped the categories after 3 s, the right arrow wiggles gently every 4 s.
+/* Nudge: if the visitor has not swiped the categories after 1.5 s, the right arrow hops every 3 s.
    Once they swipe or tap an arrow it stops for good (remembered in this browser). */
-var K='ph-cats-swiped',done=false,t0,t1,nx=w.querySelector('.ph-cnext');
-try{done=localStorage.getItem(K)==='1'}catch(e){}
-function stop(){if(done)return;done=true;clearTimeout(t0);clearInterval(t1);try{localStorage.setItem(K,'1')}catch(e){}}
+/* owner, 2026-12-20: hops on every visit until the visitor moves the row on that page (no longer remembered for good) */
+var done=false,t0,t1,nx=w.querySelector('.ph-cnext');
+function stop(){if(done)return;done=true;clearTimeout(t0);clearInterval(t1);}
 function moved(){return Math.abs(r.scrollLeft-(+r.dataset.base||0))>4}
 function nudge(){if(done||!nx||moved()||matchMedia('(prefers-reduced-motion:reduce)').matches)return;nx.classList.remove('ph-nudge');void nx.offsetWidth;nx.classList.add('ph-nudge');}
-if(!done){t0=setTimeout(function(){nudge();t1=setInterval(nudge,4000)},3000);
+if(!done){t0=setTimeout(function(){nudge();t1=setInterval(nudge,3000)},1500);
   r.addEventListener('scroll',function(){if(moved())stop()},{passive:true});
   w.addEventListener('click',function(e){if(e.target.closest('[data-carr]'))stop()});}
 })();

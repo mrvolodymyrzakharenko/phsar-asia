@@ -27,7 +27,7 @@ function upd(){raf=0;document.querySelectorAll(SEL).forEach(add);
 function q(){if(!raf)raf=requestAnimationFrame(upd);}
 function nudge(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   L.forEach(function(o){var b=o.b['1'];if(o.mv||!vis(o)||b.style.opacity==='0')return;b.classList.remove('ph-nudge');void b.offsetWidth;b.classList.add('ph-nudge');});}
-setTimeout(function(){nudge();setInterval(nudge,4000);},2500);
+setTimeout(function(){nudge();setInterval(nudge,3000);},1500);
 addEventListener('resize',q);addEventListener('load',q);
 new MutationObserver(q).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
 q();
