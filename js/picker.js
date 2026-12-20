@@ -7,6 +7,8 @@
 (function(){
 var root=document.documentElement;root.classList.add('pk-js');
 var pk,box,title,list,cur=null,curBtn=null,lastFocus=null;
+/* currency picker (owner, 2026-12-20): 2 per row, code + full name, a wider and lower card */
+var CUR_NAMES={USD:'US Dollar',KHR:'Cambodian Riel',THB:'Thai Baht',CNY:'Chinese Yuan',JPY:'Japanese Yen',EUR:'Euro'};
 
 function eligible(s){return s&&s.tagName==='SELECT'&&!s.multiple&&!(s.size>1)&&!s.disabled&&!s.hidden&&s.offsetParent!==null;}
 function label(s){
@@ -40,6 +42,7 @@ function open(s,btn){
   cur=s;curBtn=btn||null;lastFocus=document.activeElement;
   title.textContent=btn?(btn.getAttribute('aria-label')||label(s)):label(s);
   list.innerHTML='';
+  var isCur=s.id==='cur';pk.classList.toggle('pk-cur',isCur);
   var lastGrp=null,sel=null;
   [].forEach.call(s.options,function(o,i){
     if(o.hidden)return;
@@ -48,6 +51,7 @@ function open(s,btn){
     lastGrp=g;
     var li=document.createElement('li'),b=document.createElement('button');
     b.type='button';b.className='pk-opt';b.dataset.i=i;b.setAttribute('role','option');b.textContent=o.textContent;
+    if(isCur&&CUR_NAMES[o.textContent.trim()]){b.innerHTML='<b>'+o.textContent.trim()+'</b><small>'+CUR_NAMES[o.textContent.trim()]+'</small>';}
     b.disabled=o.disabled||(g&&g.disabled);
     var on=i===s.selectedIndex;b.setAttribute('aria-selected',on);if(on)sel=b;
     li.appendChild(b);list.appendChild(li);
