@@ -42,13 +42,15 @@ function viewLogin(){
   A.providers().then(function(ex){[].forEach.call(root.querySelectorAll('.ac-prov'),function(b){var p=b.dataset.p,on=p!=='telegram'&&!!ex[p];
     b.classList.toggle('off',!on);b.querySelector('.ac-soon').hidden=on;b.onclick=function(){if(on)A.oauth(p);else toast((p==='telegram'?'Telegram':'Google')+' sign-in is coming soon – use your email for now.');};});});
   var f=document.getElementById('acMail');
-  f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
+  f.onsubmit=function(e){e.preventDefault();if(needIn())return;var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
     A.emailLink(em).then(function(){f.outerHTML='<div class="ac-sent">'+I.mail+'<b>Check your email</b><small>We sent a sign-in link to '+esc(em)+'. Open it on this device to continue.</small></div>';})
     .catch(function(x){b.disabled=false;b.textContent='Send sign-in link';toast((x&&(x.msg||x.message||x.error_description))||'Could not send the link – try again.',true);});};
   reveal();
 }
 
 /* ===================== signed in: dashboard ===================== */
+var GUEST={guest:true,email:'',created_at:null,user_metadata:{full_name:'Guest'}};
+function needIn(){if(A.user())return false;toast('Sign-in is coming soon – saving will work then.');return true;}
 var SECS=['overview','listings','saved','post','shop','alerts','verify','settings'];
 var cache={};
 function load(force){
@@ -57,7 +59,9 @@ function load(force){
     .then(function(r){cache={acc:r[0]||{},mine:r[1]||[],saved:r[2]||[]};return cache;});
 }
 function render(){
-  var u=A.user();if(!u)return viewLogin();
+  /* owner 2026-12-20: for now the Account link opens the dashboard straight away – no sign-in page in between.
+     Signed out = guest dashboard (empty numbers); saving asks to sign in later. The sign-in card (viewLogin) is kept for later. */
+  var u=A.user();if(!u){dash(GUEST,{acc:{stats:{}},mine:[],saved:[]});return;}
   if(!cache.acc)root.innerHTML='<div class="ac-load" data-rv="off"><span></span>Loading your dashboard…</div>';
   load().then(function(c){dash(u,c)}).catch(function(){root.innerHTML='<div class="apanel ac-empty">Could not load your account. <a href="">Try again</a></div>';});
 }
@@ -71,7 +75,7 @@ function dash(u,c){
   var body=({overview:secOverview,listings:secListings,saved:secSaved,shop:secShop,alerts:secAlerts,verify:secVerify,settings:secSettings}[tab]||secOverview)(u,c,vState);
   root.innerHTML='<div class="adm">'+
     '<div class="atop" data-rv><div class="atl"><span class="alogo">'+esc(name(u).charAt(0).toUpperCase())+'</span><div><b>Hello, '+esc(name(u))+'</b><small>Dashboard · '+esc(kind)+(vState==='done'?' · <span class="ac-vb">✓ Verified</span>':'')+'</small></div></div>'+
-    '<div class="atr"><a class="dxb" href="/start/">'+I.back+'<span>Back to site</span></a><button type="button" class="dxb dxb-out" id="acOut">'+I.out+'<span>Sign out</span></button></div></div>'+
+    '<div class="atr"><a class="dxb" href="/start/">'+I.back+'<span>Back to site</span></a>'+(u.guest?'':'<button type="button" class="dxb dxb-out" id="acOut">'+I.out+'<span>Sign out</span></button>')+'</div></div>'+
     '<nav class="acards" aria-label="Dashboard" data-rv>'+SECS.map(function(k){return '<a href="'+(k==='post'?'/post':'/account'+(k==='overview'?'':'?tab='+k))+'" data-tab="'+k+'" class="acard'+(tab===k?' on':'')+(k==='post'?' ac-post':'')+'"'+(tab===k?' aria-current="page"':'')+'><span class="aci">'+I[k]+'</span><b>'+nm[k]+'</b><small>'+sub[k]+'</small></a>';}).join('')+'</nav>'+
     '<div class="asec">'+body+'</div></div>';
   bind(tab);reveal();
@@ -168,8 +172,8 @@ function secSettings(u){
   return '<form class="apanel form ac-narrow" id="acSet" data-rv><h3>Account</h3>'+
     '<label>Your name<input name="name" maxlength="80" value="'+esc(m.full_name||'')+'"></label>'+
     '<label>Email<input value="'+esc(u.email||'')+'" disabled></label>'+
-    '<p class="ac-sub">Member since '+date(u.created_at)+'.</p>'+
-    '<div class="ac-btns"><button class="btn blue">Save</button><button type="button" class="btn ghost" id="acOut2">Sign out</button></div></form>';
+    (u.created_at?'<p class="ac-sub">Member since '+date(u.created_at)+'.</p>':'')+
+    '<div class="ac-btns"><button class="btn blue">Save</button>'+(u.guest?'':'<button type="button" class="btn ghost" id="acOut2">Sign out</button>')+'</div></form>';
 }
 
 function bind(tab){
@@ -177,9 +181,9 @@ function bind(tab){
   root.querySelectorAll('[data-pop]').forEach(function(a){a.onclick=function(e){if(!window.PHPopup||e.ctrlKey||e.metaKey)return;try{if(window.PHPopup.open(a.dataset.pop)!==false)e.preventDefault();}catch(x){}};});
   function out(){A.signOut().then(function(){cache={};history.replaceState(null,'','/account');render();});}
   var o=document.getElementById('acOut');if(o)o.onclick=out;var o2=document.getElementById('acOut2');if(o2)o2.onclick=out;
-  root.querySelectorAll('select[data-status]').forEach(function(s){s.onchange=function(){DB.rpc('phsar_set_listing_status',{p_code:s.dataset.status,p_status:s.value})
+  root.querySelectorAll('select[data-status]').forEach(function(s){s.onchange=function(){if(needIn())return;DB.rpc('phsar_set_listing_status',{p_code:s.dataset.status,p_status:s.value})
     .then(function(r){if(!r.ok)throw r;toast('Status saved: '+ST(s.value));load(true).then(function(){render()});}).catch(function(){toast('Could not save the status.',true)});};});
-  root.querySelectorAll('[data-unsave]').forEach(function(b){b.onclick=function(){b.disabled=true;DB.rpc('phsar_toggle_favorite',{p_code:b.dataset.unsave})
+  root.querySelectorAll('[data-unsave]').forEach(function(b){b.onclick=function(){if(needIn())return;b.disabled=true;DB.rpc('phsar_toggle_favorite',{p_code:b.dataset.unsave})
     .then(function(){toast('Removed from saved');return load(true)}).then(render).catch(function(){b.disabled=false;toast('Could not remove it.',true)});};});
   function form(id,fn){var f=document.getElementById(id);if(!f)return;f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;
     Promise.resolve(fn(f)).then(function(msg){if(msg)toast(msg);return load(true)}).then(render).catch(function(x){if(b)b.disabled=false;toast((x&&x.message)||'Please check the fields and try again.',true)});};}
@@ -188,7 +192,7 @@ function bind(tab){
       phone:ph||null,tg:f.tg.value.trim().replace(/^@/,'')||null,about:f.about.value.trim()||null}}).then(function(r){if(!r.ok)throw {message:r.error==='login'?'Please sign in again.':'Please check the name and phone (+855…).'};return 'Profile saved';});});
   form('acAlerts',function(f){var k=[].map.call(f.querySelectorAll('input[name=k]:checked'),function(i){return i.value});
     return DB.rpc('phsar_save_alerts',{p_telegram:f.tg.value,p_kinds:k.length?k:null}).then(function(r){if(!r.ok)throw {message:'Please enter your Telegram username.'};return 'Telegram alerts are on';});});
-  var off=document.getElementById('acAlOff');if(off)off.onclick=function(){DB.rpc('phsar_save_alerts',{p_telegram:''}).then(function(){toast('Telegram alerts are off');return load(true)}).then(render);};
+  var off=document.getElementById('acAlOff');if(off)off.onclick=function(){if(needIn())return;DB.rpc('phsar_save_alerts',{p_telegram:''}).then(function(){toast('Telegram alerts are off');return load(true)}).then(render);};
   form('acVerify',function(f){return DB.rpc('phsar_request_verify',{p:{method:f.method.value,contact:f.contact.value,time:f.time.value,note:f.note.value}})
     .then(function(r){if(!r.ok)throw {message:'Please enter a phone number or username.'};return 'Request sent – we will contact you soon';});});
   form('acSet',function(f){return A.update({full_name:f.name.value.trim()}).then(function(){return 'Saved'});});
