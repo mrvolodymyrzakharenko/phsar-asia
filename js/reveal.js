@@ -37,8 +37,13 @@ function flush(){
   });
   queue=[];
 }
+/* owner, 2026-12-20 ("bevillan az egész oldal"): what is on screen when the page opens is NOT faded piece by piece – it
+   comes in with the page itself in one smooth fade (page change cross-fade / whole-page fade), otherwise it showed twice:
+   the page faded in empty, then its content blinked in. Content further down, and content added later, still fades in. */
+var boot=true;
 function arm(el){
   if(el.classList.contains('rv')||el.closest(SKIP))return;
+  if(boot&&inView(el)){el.classList.add('rv-done');return;}
   el.classList.add('rv');io.observe(el);
 }
 function scan(root){
@@ -46,8 +51,9 @@ function scan(root){
   if(root.matches&&root.matches(SEL))arm(root);
   [].forEach.call(root.querySelectorAll(SEL),arm);
 }
-scan(document.body);
-document.documentElement.classList.remove('rv-wait');
+scan(document.body);boot=false;
+(function(d){if(!d.classList.contains('rv-wait'))return;d.classList.add('rv-show');d.classList.remove('rv-wait');
+  setTimeout(function(){d.classList.remove('rv-show');},800);})(document.documentElement);
 /* content that scripts add later (popup, Map View, listings) */
 new MutationObserver(function(ms){
   ms.forEach(function(m){[].forEach.call(m.addedNodes,scan);});

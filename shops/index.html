@@ -21,7 +21,7 @@
 <script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(localStorage.getItem('phLang')==='km'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=4"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=13">
-<link rel="stylesheet" href="/css/reveal.css?v=11">
+<link rel="stylesheet" href="/css/reveal.css?v=12">
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
 <link rel="stylesheet" href="/css/shops.css?v=4">
@@ -152,7 +152,7 @@
   <a href="/start/?view=map" data-nav="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
   <a href="/account" data-nav="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Account</span></a>
 </nav>
-<script src="/js/reveal.js?v=3"></script>
+<script src="/js/reveal.js?v=4"></script>
 <script src="/js/tgmenu.js?v=5"></script>
 <script>
 (function(){var b=document.getElementById('menuBtn'),d=document.getElementById('drawer');
