@@ -60,13 +60,16 @@ html.fm-open{overflow:hidden}
 @media (max-width:520px){.fm-box{border-radius:24px;max-height:86vh}.fm .more-panel.fm-body{padding:4px 14px 6px!important}.fm-foot{padding:12px 14px 16px}
   .fm .more-panel .chips .chip{font-size:13px!important;padding:7px 8px!important}}
 @media (prefers-reduced-motion:reduce){.fm-back,.fm-box{transition:none}}
-/* currency picker (owner, 2026-12-20: "2 currency egymás mellett… szélesebb kocka… ki is írhatod, hogy US dollar"):
-   two tiles per row, code on top, full name under it */
-.pk.pk-cur .pk-box{width:min(420px,100%)}
-.pk.pk-cur .pk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 14px 16px}
-.pk.pk-cur .pk-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;padding:14px 8px;background:#F6F8FC}
-.pk.pk-cur .pk-opt:hover{background:#EEF1F7}
-.pk.pk-cur .pk-opt[aria-selected="true"]{background:#FDE4E7}
+/* currency picker (owner, 2026-12-20: "2 currency egymás mellett… szélesebb kocka… ki is írhatod, hogy US dollar";
+   then "így valahogy [like the Menu's Currency tiles], de legyen nagyobb szélességek"): two per row, code + full name
+   on one line, very light red tiles, the picked one darker pink in red, a wide card */
+.pk.pk-cur .pk-box{width:min(560px,100%)}
+.pk.pk-cur .pk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 16px 18px}
+.pk.pk-cur .pk-opt{display:flex;align-items:center;gap:7px;height:100%;padding:15px 16px;background:#fff3f5;text-align:left;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk.pk-cur .pk-opt:hover{background:#ffe9ed;color:#0b1d51}
+.pk.pk-cur .pk-opt[aria-selected="true"]{background:#ffdfe5;color:#E00025}
 .pk.pk-cur .pk-opt b{font-size:16px;font-weight:700}
-.pk.pk-cur .pk-opt small{font-size:12px;font-weight:500;color:#8A93A6;letter-spacing:0}
-.pk.pk-cur .pk-opt[aria-selected="true"] small{color:#E00025;opacity:.75}
+.pk.pk-cur .pk-opt small{font-size:15px;font-weight:500;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.pk.pk-cur .pk-list{gap:6px;padding:4px 10px 14px}.pk.pk-cur .pk-opt{padding:13px 10px;gap:5px}
+  .pk.pk-cur .pk-opt b{font-size:14px}.pk.pk-cur .pk-opt small{font-size:13px}}
