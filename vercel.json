@@ -49,11 +49,6 @@
       "source": "/saved",
       "destination": "/account?tab=saved",
       "permanent": false
-    },
-    {
-      "source": "/post",
-      "destination": "/account?tab=listings",
-      "permanent": false
     }
   ]
 }

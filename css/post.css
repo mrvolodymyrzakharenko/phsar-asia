@@ -1,0 +1,75 @@
+/* PHSAR.ASIA – Post page (/post, js/post.js). Owner, 2026-12-20: fast and simple posting – one short form, no steps.
+   Spacing follows the base rule: every gap = the gap between the category tiles (--g: 14px PC, 8px tablet/phone).
+   Photos are shown whole (object-fit:contain), never cropped. Segmented choices always fill their row (no half rows). */
+.po-form{max-width:760px;margin:var(--g) auto 30px;gap:var(--g)}
+.po-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.po-head h2{margin:0;font-size:22px;letter-spacing:-.02em;color:var(--blue-d)}
+.po-free{font-size:13px;font-weight:700;color:#0f8a4b;background:#e8f7ef;border-radius:99px;padding:4px 11px}
+.po-hint{font-weight:500;font-size:12px;color:#8a93a6}
+.po-lab{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.po-form label.po-bad input,.po-form label.po-bad select,.po-form label.po-bad .f{border-color:var(--red)!important;box-shadow:0 0 0 3px #ffe1e6}
+.po-form label.po-bad{color:var(--red)}
+
+/* photos */
+.po-ph{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);border-radius:18px;transition:background .15s}
+.po-ph.drop{background:#f1f4fc;outline:2px dashed var(--blue);outline-offset:4px}
+.po-add{grid-column:1/-1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;border:2px dashed #c7d2fe;border-radius:18px;background:#fbfcff;cursor:pointer;color:var(--blue);text-align:center;transition:border-color .15s,background .15s}
+.po-add:hover{border-color:var(--blue);background:#f4f7ff}
+.po-add input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.po-add svg{width:38px;height:38px}
+.po-add b{font-size:16px;color:var(--blue-d)}
+.po-add small{font-size:12.5px;font-weight:500;color:#64748b}
+.po-add.mini{grid-column:auto;min-height:0;aspect-ratio:1;order:2;padding:6px}
+.po-add.mini svg{width:26px;height:26px}.po-add.mini b{font-size:13px}.po-add.mini small{font-size:11px}
+.po-add.full{display:none!important}
+.po-add.busy{pointer-events:none;opacity:.6}
+.po-add.busy b::after{content:"…"}
+.po-thumbs{display:contents}
+.po-th{position:relative;aspect-ratio:1;border-radius:14px;background:#f1f4f9;border:1px solid var(--line);overflow:hidden;order:1}
+.po-th img{width:100%;height:100%;object-fit:contain;display:block}
+.po-th.cov{border:2px solid var(--red)}
+.po-th em{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:99px;padding:2px 8px}
+.po-rm{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,23,42,.72);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.po-rm svg{width:13px;height:13px;stroke-width:2.6}
+.po-cov{position:absolute;left:6px;bottom:6px;border:0;border-radius:99px;background:rgba(255,255,255,.92);color:var(--blue-d);font:inherit;font-size:11px;font-weight:700;padding:3px 8px;cursor:pointer}
+
+/* segmented choices (currency, condition, for rent / for sale, job type) – always one full row */
+.po-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#f1f4f9;border-radius:14px;padding:4px}
+.po-seg label{display:block;margin:0}
+.po-seg input{position:absolute;opacity:0;pointer-events:none}
+.po-seg span{display:flex;align-items:center;justify-content:center;height:38px;border-radius:11px;font-size:14px;font-weight:600;color:#475569;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
+.po-seg input:checked+span{background:#fff;color:var(--red);box-shadow:0 2px 8px rgba(15,23,42,.1)}
+.po-seg input:focus-visible+span{outline:2px solid #ffc2cb}
+
+.po-price{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);align-items:end}
+#poDyn{display:grid;gap:var(--g)}#poDyn:empty{display:none}
+.po-sec{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:var(--g)}
+.po-sec b{font-size:16px;color:var(--blue-d)}.po-sec small{font-size:12.5px;color:#64748b}
+.po-form .row,.po-form .row3{gap:var(--g)}
+.po-go{display:grid;gap:8px}
+.po-go .btn.red.wide{height:52px;font-size:16px;font-weight:700}
+
+/* done */
+.po-done{max-width:560px;margin:var(--g) auto 40px;text-align:center;display:grid;justify-items:center;gap:8px;padding:30px 22px}
+.po-done svg{width:54px;height:54px;color:#0f8a4b}
+.po-done h2{margin:0;color:var(--blue-d)}.po-done p{margin:0;color:var(--muted)}
+.po-dbtn{display:grid;grid-template-columns:repeat(3,auto);gap:var(--g);margin-top:8px}
+
+/* sign-in card at Publish – centred over the page like every other box */
+.po-modal{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px}
+.po-mback{position:absolute;inset:0;background:rgba(11,29,81,.45);opacity:0;transition:opacity .2s}
+.po-mbox{position:relative;margin:0!important;width:min(440px,100%);background:#fff;border-radius:24px;padding:26px 22px 20px;box-shadow:0 30px 80px rgba(15,23,42,.3);opacity:0;transform:translateY(12px) scale(.98);transition:opacity .2s,transform .2s}
+.po-modal.on .po-mback,.po-modal.on .po-mbox{opacity:1;transform:none}
+.po-mx{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#f1f4f9;display:grid;place-items:center;cursor:pointer;color:#334155;padding:0}
+.po-mx svg{width:15px;height:15px;stroke-width:2.4}
+
+@media (max-width:720px){
+  .po-form{padding:16px;margin-top:var(--g)}
+  .po-head h2{font-size:19px}
+  .po-ph{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .po-add{min-height:128px}
+  .po-dbtn{grid-template-columns:1fr;width:100%}
+  /* compact: short pairs stay side by side on phones too (less scrolling) */
+  .po-form .row,.po-price{grid-template-columns:1fr 1fr}
+  .po-seg span{font-size:13px;height:36px}
+}
