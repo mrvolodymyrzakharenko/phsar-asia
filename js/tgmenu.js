@@ -20,7 +20,7 @@
     tg:{title:'PHSAR.ASIA on Telegram',ic:'tg',items:[
       ['ch','Join our channel','Every new listing','https://t.me/phsarasia',1],
       ['plus','Post from Telegram','Photos + one message','/post?via=telegram',0],
-      ['msg','Message us on Telegram','@'+TG_USER,'https://t.me/'+TG_USER,1],
+      ['msg','Message us','@'+TG_USER,'https://t.me/'+TG_USER,1],
       ['wa','Chat on WhatsApp',PHONE_TXT,WA,1,'wa']]},
     ph:{title:'Contact PHSAR.ASIA',ic:'ph',items:[
       ['wa','WhatsApp',PHONE_TXT,WA,1,'wa'],
@@ -33,13 +33,13 @@
     '.tgch-o:hover .oi-wa{background:#d6f4e2}'+
     /* 2026-12-19 14:05 sized like the YourHome card; 2026-12-20 08:36 (owner: "nagyon csúnya hatalmas! Csináld kisebbre 20%,
        vedd ki a contact szöveget, Telegram gombnál ugyanez"): everything 20% smaller and no title row on either card */
-    'body .tgch.tgch-opts{width:min(302px,calc(100% - 24px));min-width:0;max-width:none;padding:0 0 11px;gap:6px;border-radius:13px}'+
+    'body .tgch.tgch-opts{width:min(212px,calc(100% - 24px));min-width:0;max-width:none;padding:0 0 11px;gap:6px;border-radius:13px}'+
     'body .tgch.tgch-opts .tgch-close{padding:9px 11px!important;font-size:13px;gap:6px;margin-bottom:5px}'+
     'body .tgch.tgch-opts .tgch-close svg{width:13px;height:13px}'+
     'body .tgch.tgch-opts .tgch-h{display:none}'+
-    'body .tgch.tgch-opts .tgch-o{margin:0 12px;padding:6px 10px 6px 8px;gap:8px;min-height:45px;box-sizing:border-box;border-radius:10px;border-color:#F6E3E7}'+
+    'body .tgch.tgch-opts .tgch-o{margin:0 8px;padding:6px 8px 6px 7px;gap:8px;min-height:45px;box-sizing:border-box;border-radius:10px;border-color:#F6E3E7}'+
     'body .tgch.tgch-opts .tgch-oi{width:26px;height:26px}body .tgch.tgch-opts .tgch-oi svg{width:13px;height:13px}'+
-    'body .tgch.tgch-opts .tgch-o>span:last-child{flex:1;text-align:center;padding-right:26px}'+
+    'body .tgch.tgch-opts .tgch-o>span:last-child{flex:1;text-align:center;padding-right:0}'+
     'body .tgch.tgch-opts .tgch-o b{font-size:13px;font-weight:600;letter-spacing:-.01em}'+
     'body .tgch.tgch-opts .tgch-o small{font-size:11.5px;letter-spacing:0}';
   document.head.appendChild(st);
