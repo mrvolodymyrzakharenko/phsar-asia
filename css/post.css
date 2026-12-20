@@ -119,7 +119,10 @@
   .po-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;max-width:1140px;margin:0 auto;align-items:start}
   .po-wrap .po-form{max-width:none;margin:var(--g) 0 30px}
   .po-side{display:block;position:sticky;top:84px;margin-top:var(--g)}
-  .po-sidein{display:grid;gap:var(--g)}
+  .po-sidein{position:relative;display:grid;gap:var(--g);padding-bottom:24px}
+  /* owner 2026-12-20: the preview card starts at the same height as the form – "Live preview" sits on the card, not above it,
+     so the checklist and the two buttons move up and keep a gap above the bottom of the screen */
+  .po-live{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:700;color:var(--blue);background:rgba(255,255,255,.92);border-radius:99px;padding:4px 11px;box-shadow:0 2px 8px rgba(15,23,42,.08);pointer-events:none}
   .po-form .po-go{display:none}
 }
 
@@ -160,3 +163,8 @@
 
 /* owner 2026-12-20: on PC / tablet the bottom menu covered the form – the Post page has no bottom menu there */
 @media (min-width:721px){html:has(.po-page) .bnav{display:none!important}}
+
+/* Sub-category beside Category: grey until a category is chosen (owner, 2026-12-20) */
+#poSubL{transition:color .2s}#poSubL.po-off{color:#b6bfcc}
+#poSubL select{transition:background-color .2s,color .2s,border-color .2s}
+#poSubL.po-off select{background:#f6f8fb;color:#a3adbb;border-color:#e6eaf0;cursor:not-allowed;opacity:1}

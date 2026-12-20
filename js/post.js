@@ -106,13 +106,14 @@ function view(l){
     '<p class="ac-fine">By publishing you agree to the <a href="/terms">Terms</a>. Never ask buyers to pay before they have seen the item.</p></div>'+
   '</form>'+
   /* PC / tablet: live preview beside the form (owner, 2026-12-20: "legyen előnézet gomb a posztolás előtt, extra modern és egyszerű") */
-  '<aside class="po-side" data-rv><div class="po-sidein"><span class="po-lab">Live preview</span><div class="po-card" id="poCard"></div>'+
+  '<aside class="po-side" data-rv><div class="po-sidein"><span class="po-live">Live preview</span><div class="po-card" id="poCard"></div>'+
     '<ul class="po-chk" id="poChk"></ul>'+
     '<div class="po-sbtn"><button type="button" class="btn ghost po-pv" data-prev>'+I.eye+'Preview</button><button type="submit" form="poForm" class="btn red" data-pub>'+(editId?'Save changes':'Publish – free')+'</button></div>'+
     '<p class="ac-fine">Free · buyers contact you directly</p></div></aside></div>';
   form=document.getElementById('poForm');
   var cs=document.getElementById('poCat'),ss=document.getElementById('poSub'),cy=document.getElementById('poCity');
-  function fillSub(keep){var C=catSel(cs.value),cur=keep||'';ss.innerHTML=opts(C.s,cur,C.s.length?'Choose':'—');document.getElementById('poSubL').hidden=!cs.value;}
+  function fillSub(keep){var C=catSel(cs.value),cur=keep||'';/* owner 2026-12-20: the next field is always shown beside Category, grey until a category is chosen, then it becomes available */
+    var off=!cs.value;ss.innerHTML=off?'<option value="">Choose a category first</option>':opts(C.s,cur,C.s.length?'Choose':'—');ss.disabled=off;document.getElementById('poSubL').classList.toggle('po-off',off);}
   function fillArea(keep){var b=document.getElementById('poAreaBox');
     b.innerHTML=cy.value==='Phnom Penh'?'<select name="area" id="poArea">'+opts(PP.indexOf(keep)>=0||!keep?PP:[keep].concat(PP),keep||'','Choose')+'</select>':'<input name="area" id="poArea" maxlength="60" placeholder="District / town" value="'+esc(keep||'')+'">';}
   fillSub(l.subcat);fillArea(area);dyn(spec,l);
