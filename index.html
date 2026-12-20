@@ -52,11 +52,11 @@
   /* PC + tablet: 2 stamps left, 2 right, hanging a little over the centred text, 30% see-through */
   @media (min-width:700px){
     .stamps{position:absolute;inset:0;display:block;pointer-events:none;z-index:2}
-    .st{position:absolute;width:var(--sz);max-width:none;--o:.7;mix-blend-mode:multiply}
+    .st{position:absolute;width:var(--sz);max-width:none}
     .hero{--sz:clamp(108px,11vw,150px);max-width:clamp(660px,72vw,900px);margin:0 auto;padding:12px 0}
     .s1{left:0;top:-3%}.s3{left:7%;bottom:-3%}
     .s2{right:0;top:-3%}.s4{right:7%;bottom:-3%}
-    .tx{padding:0 calc(var(--sz)*.55)}
+    .tx{padding:0 calc(var(--sz)*.8)}
     .ng-km{white-space:nowrap}
   }
   @media (min-width:700px) and (max-width:959px){
@@ -112,32 +112,32 @@
   <section class="hero">
     <div class="stamps">
       <div class="st s1" role="img" aria-label="100% free ads"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ts1" d="M28 100a72 72 0 0 1 144 0"/><path id="bs1" d="M22 100a78 78 0 0 0 156 0"/></defs>
-<g filter="url(#ink)" fill="#e3201b"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.55)"/>
+<g filter="url(#ink)" fill="#e3201b"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.92)"/>
 <circle cx="100" cy="100" r="93" fill="none" stroke="#e3201b" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#e3201b" stroke-width="1.6"/>
 <text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#ts1" startOffset="50%" text-anchor="middle">★ POST FOR FREE ★</textPath></text>
 <text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#bs1" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">100% FREE ADS</textPath></text>
-<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="40" textLength="130" lengthAdjust="spacingAndGlyphs">ឥតគិតថ្លៃ</text>
+<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="24">ឥតគិតថ្លៃ</text>
 <rect x="48" y="120" width="104" height="24" rx="3"/><text x="100" y="137.5" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" letter-spacing="1.5">FREE ADS</text></g></svg></div>
       <div class="st s2" role="img" aria-label="New generation marketplace"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ts2" d="M28 100a72 72 0 0 1 144 0"/><path id="bs2" d="M22 100a78 78 0 0 0 156 0"/></defs>
-<g filter="url(#ink)" fill="#1b3a9e"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.55)"/>
+<g filter="url(#ink)" fill="#1b3a9e"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.92)"/>
 <circle cx="100" cy="100" r="93" fill="none" stroke="#1b3a9e" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#1b3a9e" stroke-width="1.6"/>
 <text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#ts2" startOffset="50%" text-anchor="middle">★ NEW GENERATION ★</textPath></text>
 <text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#bs2" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">MARKETPLACE</textPath></text>
-<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="40" textLength="130" lengthAdjust="spacingAndGlyphs">ជំនាន់ថ្មី</text>
+<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="29">ជំនាន់ថ្មី</text>
 <rect x="48" y="120" width="104" height="24" rx="3"/><text x="100" y="137.5" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" letter-spacing="1.5">NEW</text></g></svg></div>
       <div class="st s3" role="img" aria-label="No fees"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ts3" d="M28 100a72 72 0 0 1 144 0"/><path id="bs3" d="M22 100a78 78 0 0 0 156 0"/></defs>
-<g filter="url(#ink)" fill="#1b3a9e"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.55)"/>
+<g filter="url(#ink)" fill="#1b3a9e"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.92)"/>
 <circle cx="100" cy="100" r="93" fill="none" stroke="#1b3a9e" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#1b3a9e" stroke-width="1.6"/>
 <text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#ts3" startOffset="50%" text-anchor="middle">★ NO FEES ★</textPath></text>
 <text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#bs3" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">NO COMMISSION</textPath></text>
-<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="40" textLength="130" lengthAdjust="spacingAndGlyphs">គ្មានថ្លៃសេវា</text>
+<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="21">គ្មានថ្លៃសេវា</text>
 <rect x="48" y="120" width="104" height="24" rx="3"/><text x="100" y="137.5" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" letter-spacing="1.5">$0 FEES</text></g></svg></div>
       <div class="st s4" role="img" aria-label="Buy and sell easily"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ts4" d="M28 100a72 72 0 0 1 144 0"/><path id="bs4" d="M22 100a78 78 0 0 0 156 0"/></defs>
-<g filter="url(#ink)" fill="#e3201b"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.55)"/>
+<g filter="url(#ink)" fill="#e3201b"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.92)"/>
 <circle cx="100" cy="100" r="93" fill="none" stroke="#e3201b" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#e3201b" stroke-width="1.6"/>
 <text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#ts4" startOffset="50%" text-anchor="middle">★ BUY & SELL ★</textPath></text>
 <text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#bs4" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">ANYTHING</textPath></text>
-<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="40" textLength="130" lengthAdjust="spacingAndGlyphs">ងាយស្រួល</text>
+<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="29">ងាយស្រួល</text>
 <rect x="48" y="120" width="104" height="24" rx="3"/><text x="100" y="137.5" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" letter-spacing="1.5">EASY</text></g></svg></div>
     </div>
     <div class="tx">
