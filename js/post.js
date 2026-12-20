@@ -28,6 +28,7 @@ var CENTRE={'Phnom Penh':[11.5564,104.9282],'Siem Reap':[13.3633,103.8564],'Siha
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var SV=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
 var I={cam:SV('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),x:SV('<path d="M6 6l12 12M18 6 6 18"/>'),star:SV('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
+  eye:SV('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),pin:SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
   ok:SV('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),mail:SV('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),tg:SV('<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>')};
 function toast(msg,bad){var t=document.createElement('div');t.className='ac-toast'+(bad?' bad':'');t.textContent=msg;document.body.appendChild(t);
   requestAnimationFrame(function(){t.classList.add('on')});setTimeout(function(){t.classList.remove('on');setTimeout(function(){t.remove()},300)},4200);}
@@ -69,27 +70,31 @@ function view(l){
   var city=l.city||last.city||'Phnom Penh',area=l.area||last.area||'';
   photos=(l.photos||[]).map(function(p){return {url:/^https?:|^\//.test(p)?p:DB.photoUrl(p),saved:p}});
   pos=l.lat&&l.lng?[l.lat,l.lng]:null;
-  root.innerHTML='<form class="panel form po-form" id="poForm" novalidate data-rv>'+
+  root.innerHTML='<div class="po-wrap"><form class="panel form po-form" id="poForm" novalidate data-rv>'+
     '<div class="po-head"><h2>'+(editId?'Edit your listing':'Post a listing')+'</h2><span class="po-free">'+(editId?'Changes go live at once':'Free · takes a minute')+'</span></div>'+
     /* 1 photos */
+    '<div class="po-sh"><i>1</i>Photos</div>'+
     '<div class="po-ph" id="poPh"><label class="po-add" id="poAdd"><input type="file" id="poFiles" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple>'+I.cam+'<b>Add photos</b><small>Up to '+MAXP+' · first one is the cover</small></label><div class="po-thumbs" id="poThumbs"></div></div>'+
     /* 2 category */
+    '<div class="po-sh"><i>2</i>What you offer</div>'+
     '<div class="row"><label>Category *<select name="cat" id="poCat" required>'+opts(ORDER,cat,'Choose')+'</select></label>'+
       '<label id="poSubL">Sub-category<select name="subcat" id="poSub"></select></label></div>'+
     '<div id="poDyn"></div>'+
     /* 3 title */
     '<label>Title<input name="title" id="poTitle" maxlength="140" value="'+esc(l.title||'')+'" placeholder="'+esc(TITLE_PH[cat]||'What are you selling?')+'"><small class="po-hint">Leave empty and we write it for you</small></label>'+
     /* 4 price */
+    '<div class="po-sh"><i>3</i>Price &amp; details</div>'+
     '<div class="po-price"><label id="poPriceL">Price<input name="price" type="number" inputmode="decimal" min="0" step="any" value="'+(l.price!=null?esc(l.price):'')+'" placeholder="Empty = price on request"></label>'+
       '<div class="po-cur"><span class="po-lab">Currency</span>'+seg('currency',['USD','KHR'],l.currency||'USD')+'</div></div>'+
     '<label id="poUnitL" hidden>Price per<select name="unit" id="poUnit">'+opts(['/month','/day','/week','/hour','/year','/m²'],l.unit||'/month','Total price')+'</select></label>'+
     /* 5 description */
     '<label>Description<textarea name="desc" rows="4" maxlength="8000" placeholder="Condition, what is included, when buyers can see it…">'+esc(l.desc||'')+'</textarea></label>'+
     /* 6 place */
+    '<div class="po-sh"><i>4</i>Where</div>'+
     '<div class="row"><label>City / province *<select name="city" id="poCity" required>'+opts(CITIES,city)+'</select></label>'+
       '<label id="poAreaL">District<span id="poAreaBox"></span></label></div>'+
     /* 7 contact */
-    '<div class="po-sec"><b>Your contact</b><small>Buyers call or message you directly</small></div>'+
+    '<div class="po-sec"><i>5</i><b>Your contact</b><small>Buyers call or message you directly</small></div>'+
     '<div class="row3"><label>Name *<input name="name" maxlength="80" autocomplete="name" required value="'+esc(name)+'"></label>'+
       '<label>Phone *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="012 345 678" value="'+esc(phone)+'"></label>'+
       '<label>Telegram<input name="tg" maxlength="40" placeholder="@username" value="'+esc(tg?('@'+String(tg).replace(/^@/,'')):'')+'"></label></div>'+
@@ -97,9 +102,14 @@ function view(l){
     '<details class="pmore"'+(pos?' open':'')+'><summary>More options</summary><div class="pmore-in">'+
       '<label>Pin the place on the map<small class="po-hint">Tap the map – buyers see it on Map View</small><div class="pick-map" id="poMap"></div></label>'+
     '</div></details>'+
-    '<div class="po-go"><button class="btn red wide" id="poBtn">'+(editId?'Save changes':'Publish – free')+'</button>'+
+    '<div class="po-go"><div class="po-gob"><button type="button" class="btn ghost po-pv" data-prev>'+I.eye+'Preview</button><button class="btn red" data-pub>'+(editId?'Save changes':'Publish – free')+'</button></div>'+
     '<p class="ac-fine">By publishing you agree to the <a href="/terms">Terms</a>. Never ask buyers to pay before they have seen the item.</p></div>'+
-  '</form>';
+  '</form>'+
+  /* PC / tablet: live preview beside the form (owner, 2026-12-20: "legyen előnézet gomb a posztolás előtt, extra modern és egyszerű") */
+  '<aside class="po-side" data-rv><div class="po-sidein"><span class="po-lab">Live preview</span><div class="po-card" id="poCard"></div>'+
+    '<ul class="po-chk" id="poChk"></ul>'+
+    '<div class="po-sbtn"><button type="button" class="btn ghost po-pv" data-prev>'+I.eye+'Preview</button><button type="submit" form="poForm" class="btn red" data-pub>'+(editId?'Save changes':'Publish – free')+'</button></div>'+
+    '<p class="ac-fine">Free · buyers contact you directly</p></div></aside></div>';
   form=document.getElementById('poForm');
   var cs=document.getElementById('poCat'),ss=document.getElementById('poSub'),cy=document.getElementById('poCity');
   function fillSub(keep){var C=catSel(cs.value),cur=keep||'';ss.innerHTML=opts(C.s,cur,C.s.length?'Choose':'—');document.getElementById('poSubL').hidden=!cs.value;}
@@ -120,6 +130,9 @@ function view(l){
     if(r){photos.splice(+r.dataset.rm,1);drawThumbs();}else if(c&&+c.dataset.cov>0){photos.unshift(photos.splice(+c.dataset.cov,1)[0]);drawThumbs();toast('Cover photo changed');}};
   var det=form.querySelector('.pmore');det.addEventListener('toggle',function(){if(det.open)initMap();});if(det.open)initMap();
   form.onsubmit=submit;
+  form.addEventListener('input',live);form.addEventListener('change',function(){setTimeout(live,0)});
+  [].forEach.call(root.querySelectorAll('[data-prev]'),function(b){b.onclick=preview;});
+  live();
   reveal();
 }
 
@@ -147,7 +160,7 @@ function drawThumbs(){var t=document.getElementById('poThumbs'),add=document.get
   t.innerHTML=photos.map(function(p,i){return '<div class="po-th'+(i?'':' cov')+'"><img src="'+esc(p.url)+'" alt=""><button type="button" class="po-rm" data-rm="'+i+'" aria-label="Remove photo">'+I.x+'</button>'+
     (i?'<button type="button" class="po-cov" data-cov="'+i+'">Make cover</button>':'<em>Cover</em>')+'</div>'}).join('');
   add.classList.toggle('mini',photos.length>0);add.querySelector('small').textContent=photos.length?photos.length+' / '+MAXP+' photos':'Up to '+MAXP+' · first one is the cover';
-  document.getElementById('poFiles').disabled=photos.length>=MAXP;add.classList.toggle('full',photos.length>=MAXP);}
+  document.getElementById('poFiles').disabled=photos.length>=MAXP;add.classList.toggle('full',photos.length>=MAXP);live();}
 function addFiles(e){var fs=[].slice.call(e.target.files||[]),room=MAXP-photos.length;if(fs.length>room)toast('Up to '+MAXP+' photos');fs=fs.slice(0,room);
   var add=document.getElementById('poAdd');add.classList.add('busy');
   fs.reduce(function(p,f){return p.then(function(){if(!/^image\//.test(f.type)&&!/\.(heic|heif)$/i.test(f.name))return;
@@ -161,12 +174,44 @@ function initMap(){if(map||!window.L)return;var el=document.getElementById('poMa
   map.on('click',function(e){pos=[e.latlng.lat,e.latlng.lng];mk?mk.setLatLng(pos):(mk=L.marker(pos).addTo(map));});
   setTimeout(function(){map.invalidateSize()},80);}
 
+/* ---------- live card + preview (what buyers will see) ---------- */
+function money(p){if(p.price==null||isNaN(p.price))return 'Price on request';var n=Number(p.price);
+  return (p.currency==='KHR'?'៛'+n.toLocaleString('en-US'):'$'+n.toLocaleString('en-US',{maximumFractionDigits:2}))+(p.unit?' '+p.unit:'');}
+function where(p){return [p.area,p.city].filter(Boolean).join(', ');}
+function live(){var c=document.getElementById('poCard');if(!c||!form)return;var d=collect(),p=d.p,ph=photos[0];
+  c.innerHTML='<div class="po-cimg">'+(ph?'<img src="'+esc(ph.url)+'" alt="">':'<span>'+I.cam+'Your cover photo</span>')+(photos.length>1?'<em>'+photos.length+' photos</em>':'')+'</div>'+
+    '<div class="po-cb"><b class="po-cp">'+esc(money(p))+'</b><h3>'+esc(p.title||'Your title')+'</h3><small>'+I.pin+esc(where(p)||'Cambodia')+'</small>'+
+    '<div class="po-ctags">'+[p.cat,p.subcat].concat(p.specs.filter(function(x){return x[0]!=='Brand'}).slice(0,2).map(function(x){return x[1]})).filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></div>';
+  var ok=function(b,t){return '<li class="'+(b?'on':'')+'">'+I.ok+t+'</li>'};
+  document.getElementById('poChk').innerHTML=ok(photos.length,'Photos')+ok(p.cat,'Category')+ok(p.price!=null,'Price')+ok(d.contact.name.length>=2&&/^\+?[0-9]{8,15}$/.test(d.contact.phone),'Contact');}
+function preview(){if(!form)return;var d=collect(),p=d.p,i=0;
+  var m=document.createElement('div');m.className='po-modal po-pvm';
+  function gal(){return photos.length?'<img src="'+esc(photos[i].url)+'" alt="">'+(photos.length>1?'<button type="button" class="po-ga l" data-g="-1" aria-label="Previous photo">‹</button><button type="button" class="po-ga r" data-g="1" aria-label="Next photo">›</button><em>'+(i+1)+' / '+photos.length+'</em>':''):'<span class="po-noph">'+I.cam+'No photos yet</span>';}
+  m.innerHTML='<div class="po-mback"></div><div class="po-pvbox" role="dialog" aria-modal="true" aria-label="Preview">'+
+    '<div class="po-pvtop"><span>Preview – this is how buyers see your listing</span><button type="button" class="po-mx" aria-label="Close">'+I.x+'</button></div>'+
+    '<div class="po-pvin"><div class="po-pvg" id="poPvg">'+gal()+'</div>'+
+    '<div class="po-pvd"><div class="po-ctags">'+[p.cat,p.subcat].filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+
+      '<h2>'+esc(p.title||'Your title')+'</h2><b class="po-cp">'+esc(money(p))+'</b><p class="po-pvl">'+I.pin+esc(where(p)||'Cambodia')+' · Posted today</p>'+
+      (p.specs.length?'<div class="po-pvs">'+p.specs.map(function(x){return '<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>':'')+
+      (p.desc?'<h4>Description</h4><p class="po-pvdesc">'+esc(p.desc)+'</p>':'')+
+      '<h4>Seller</h4><div class="po-pvsel"><span>'+esc((d.contact.name||'?').charAt(0).toUpperCase())+'</span><div><b>'+esc(d.contact.name||'Your name')+'</b><small>'+esc(d.contact.phone||'Your phone')+(d.contact.tg?' · @'+esc(d.contact.tg):'')+'</small></div></div>'+
+    '</div></div>'+
+    '<div class="po-pvbar"><button type="button" class="btn ghost" data-close>Back to edit</button><button type="button" class="btn red" data-go>'+(editId?'Save changes':'Publish – free')+'</button></div></div>';
+  document.body.appendChild(m);document.documentElement.classList.add('pk-open');requestAnimationFrame(function(){m.classList.add('on')});
+  function close(){m.classList.remove('on');document.documentElement.classList.remove('pk-open');document.removeEventListener('keydown',key);setTimeout(function(){m.remove()},200);}
+  function key(e){if(e.key==='Escape')close();if(e.key==='ArrowRight'||e.key==='ArrowLeft')step(e.key==='ArrowRight'?1:-1);}
+  function step(k){if(photos.length<2)return;i=(i+k+photos.length)%photos.length;m.querySelector('#poPvg').innerHTML=gal();}
+  document.addEventListener('keydown',key);
+  m.addEventListener('click',function(e){if(e.target.closest('.po-mback,.po-mx,[data-close]'))close();var g=e.target.closest('[data-g]');if(g)step(+g.dataset.g);
+    if(e.target.closest('[data-go]')){close();form.requestSubmit();}});}
+
 /* ---------- collect + publish ---------- */
 function phoneNorm(v){v=String(v||'').replace(/[\s().-]/g,'');if(/^0\d{7,9}$/.test(v))v='+855'+v.slice(1);else if(/^855\d+$/.test(v))v='+'+v;return v;}
 function collect(){var f=form,sp=readSpec(),cat=f.cat.value,sub=f.subcat.value,brand=f.brand?f.brand.value:'';
   var specs=[];if(brand&&brand!=='Other')specs.push(['Brand',brand]);Object.keys(sp).forEach(function(k){specs.push([k,sp[k]])});
   var title=f.title.value.trim();
-  if(title.length<3){var what=[brand&&brand!=='Other'?brand:'',sp.Bedrooms?(sp.Bedrooms==='Studio'?'Studio':sp.Bedrooms+'-bedroom'):'',sub&&!/^For (sale|rent)$/.test(sub)?sub:cat].filter(Boolean).join(' ');
+  if(title.length<3){var b0=brand&&brand!=='Other'?brand:'',kind=sub&&!/^For (sale|rent)$/.test(sub)?sub:(b0?'':cat);
+    var what=[b0,sp.Bedrooms?(sp.Bedrooms==='Studio'?'Studio':sp.Bedrooms+'-bedroom'):'',kind,sp.Year||''].filter(Boolean).join(' ');
     var deal=sp.Deal||(/^For (sale|rent)$/.test(sub)?sub:'');title=(what+(deal?' '+deal.toLowerCase():'')+(f.area.value?' in '+f.area.value:f.city.value?' in '+f.city.value:'')).trim();}
   var unitOn=!document.getElementById('poUnitL').hidden;
   var cur=(f.querySelector('input[name=currency]:checked')||{}).value||'USD',pr=f.price.value.trim();
@@ -179,7 +224,7 @@ function check(){var f=form,bad=null;
   mark(f.phone,/^\+?[0-9]{8,15}$/.test(phoneNorm(f.phone.value)));
   if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});toast(f.cat.value?'Please check the marked fields':'Please choose a category',true);return false;}
   return true;}
-function busy(on,txt){var b=document.getElementById('poBtn');if(!b)return;b.disabled=on;b.textContent=on?txt:(editId?'Save changes':'Publish – free');}
+function busy(on,txt){[].forEach.call(document.querySelectorAll('[data-pub]'),function(b){b.disabled=on;b.textContent=on?txt:(editId?'Save changes':'Publish – free');});}
 function submit(e){e.preventDefault();if(!check())return;var d=collect();
   store('phPostContact',{name:d.contact.name,phone:d.contact.phone,tg:d.contact.tg,city:d.p.city,area:d.p.area});
   if(!A.user()){busy(true,'Saving…');
