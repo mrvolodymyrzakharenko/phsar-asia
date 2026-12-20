@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="/css/phsar.css?v=131">
+<link rel="stylesheet" href="/css/phsar.css?v=132">
 <link rel="stylesheet" href="/css/popup.css?v=28">
 <link rel="stylesheet" href="/css/picker.css?v=5">
 <link rel="stylesheet" href="/css/lang.css?v=3">
@@ -577,7 +577,7 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 <script src="/js/map.js?v=22"></script>
 <script src="/js/picker.js?v=4"></script>
 <script src="/js/lang.js?v=3"></script>
-<script src="/js/rowpeek.js?v=2"></script>
+<script src="/js/rowpeek.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
 <script>/* currency: header button (phones), drawer buttons and #cur stay in sync; remembered per browser */
@@ -601,7 +601,8 @@ function upd(){raf=0;var on=mq.matches,rc=r.getBoundingClientRect(),cx=rc.left+r
     var b=li.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx)/(b.width||1),t=Math.max(0,1-d);t=t*t*(3-2*t);
     a.style.setProperty('--s',(.9+.18*t).toFixed(3));});}
 function q(){if(!raf)raf=requestAnimationFrame(upd);}
-function centre(){if(!mq.matches||!r.clientWidth)return;var L=r.children,f=L[0];if(!f)return;   /* centre the furthest card that still leaves at least half of the 1st card in view – no empty room on the left (phones: the 2nd) */
+function centre(){r.dataset.base=0;return;   /* owner, 2026-12-20: the row starts at its 1st tile, in line with the search box – no centring */
+  if(!mq.matches||!r.clientWidth)return;var L=r.children,f=L[0];if(!f)return;   /* centre the furthest card that still leaves at least half of the 1st card in view – no empty room on the left (phones: the 2nd) */
   var rc=r.getBoundingClientRect(),fb=f.getBoundingClientRect(),dx0=0;
   for(var i=1;i<L.length;i++){var b=L[i].getBoundingClientRect(),dx=b.left+b.width/2-(rc.left+rc.width/2);if(fb.left-dx<rc.left-fb.width/2)break;dx0=dx;}
   r.scrollLeft+=dx0;r.dataset.base=r.scrollLeft;}

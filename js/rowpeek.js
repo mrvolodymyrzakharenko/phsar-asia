@@ -13,7 +13,11 @@ function peek(o){var r=o.r;if(o.mv||rm.matches||!vis(r)||document.hidden)return;
   setTimeout(function(){r.classList.remove('ph-peek');},1300);}
 function plan(o){clearTimeout(o.t);o.n=0;if(o.mv)return;
   (function next(d){o.t=setTimeout(function(){if(o.mv)return;if(vis(o.r))peek(o);},d);})(1200);}
-function add(r){if(r._rp)return;var o={r:r,mv:false,n:0,t:0};r._rp=o;L.push(o);
+/* owner, 2026-12-20: every row starts at its first tile, in line with the search box's left edge (the browser could
+   otherwise land a row on its 2nd tile while the page was still being built) */
+function home(o){if(!o.mv&&mq.matches)o.r.scrollLeft=0;}
+addEventListener('load',function(){L.forEach(home);setTimeout(function(){L.forEach(home);},300);});
+function add(r){if(r._rp)return;var o={r:r,mv:false,n:0,t:0};r._rp=o;L.push(o);home(o);
   function me(){if(o.mv)return;o.mv=true;clearTimeout(o.t);r.classList.remove('ph-peek');}
   ['touchstart','pointerdown','wheel'].forEach(function(t){r.addEventListener(t,me,{passive:true})});
   if(!r.matches('.ph-cats'))new MutationObserver(function(){o.mv=false;plan(o);}).observe(r,{childList:true});   /* another level = new row */
