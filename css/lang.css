@@ -1,0 +1,36 @@
+/* PHSAR.ASIA language card (owner, 2026-12-20, screenshot): wide white centred card over the dimmed page, blue spaced
+   LANGUAGE title, round × top-right, flag tiles on a light grey patch; the picked one pink with a red border, red name
+   and red check, the others with a grey arrow. Tiles never scroll. For now English + Khmer (js/lang.js). */
+.lg{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px}
+.lg[hidden]{display:none}
+.lg-back{position:absolute;inset:0;background:rgba(15,23,42,.28);opacity:0;transition:opacity .25s ease}
+.lg-box{position:relative;width:min(calc(var(--n,2) * 238px + (var(--n,2) - 1) * 12px + 36px),100%);background:#fff;border-radius:28px;
+  box-shadow:0 30px 80px rgba(15,23,42,.22),0 4px 14px rgba(15,23,42,.08);opacity:0;transform:translateY(14px) scale(.97);
+  transition:opacity .25s ease,transform .3s cubic-bezier(.22,.61,.36,1)}
+.lg.open .lg-back{opacity:1}.lg.open .lg-box{opacity:1;transform:none}
+.lg-head{position:relative;padding:22px 64px 14px;text-align:center}
+.lg-title{margin:0;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1b3a9e}
+.lg-x{position:absolute;right:14px;top:12px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#0b1d51;
+  box-shadow:0 2px 10px rgba(15,23,42,.14);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.lg-x:hover{background:#F1F3F8}
+.lg-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;display:block}
+.lg-list{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px;margin:0;padding:4px 18px 20px;list-style:none}
+.lg-list li{margin:0}
+.lg-opt{display:flex;align-items:center;gap:14px;width:100%;height:70px;padding:0 16px;border:1px solid transparent;border-radius:16px;
+  background:#F6F7FB;font:inherit;font-size:16px;font-weight:600;letter-spacing:-.01em;color:#0b1d51;text-align:left;cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s}
+.lg-opt:hover{background:#EEF1F7}
+.lg-opt:focus{outline:none}.lg-opt:focus-visible{outline:2px solid #ffc2cb;outline-offset:2px}
+.lg-opt[lang="km"] .lg-name{font-family:"Noto Sans Khmer","Plus Jakarta Sans",sans-serif}
+.lg-flag{flex:none;width:50px;height:34px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,42,.1)}
+.lg-flag svg{display:block;width:100%;height:100%}
+.lg-flag svg[viewBox="0 0 60 30"]{transform:scale(1.14)}
+.lg-name{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-ic{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lg-ar{color:#8A93A6}.lg-ck{display:none;color:#E00025}
+.lg-opt[aria-pressed="true"]{background:#FDF0F2;border-color:#F7B9C3;color:#E00025}
+.lg-opt[aria-pressed="true"] .lg-ck{display:block}.lg-opt[aria-pressed="true"] .lg-ar{display:none}
+@media (max-width:520px){.lg-box{border-radius:24px}.lg-head{padding:20px 56px 12px}.lg-x{right:10px;top:10px}.lg-list{gap:10px;padding:2px 12px 14px}
+  .lg-opt{height:58px;gap:8px;padding:0 10px;font-size:15px}.lg-flag{width:34px;height:23px;border-radius:5px}.lg-ic{width:16px;height:16px}}
+@media (max-width:340px){.lg-list{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.lg-back,.lg-box{transition:none}}
