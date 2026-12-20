@@ -61,6 +61,7 @@
   .fb .t b{font-family:"Noto Sans Khmer",sans-serif;font-weight:700;font-size:clamp(1rem,4.6vw,1.45rem);line-height:1.35;white-space:nowrap}
   .fb .t span{font-weight:700;font-size:clamp(.72rem,3.2vw,.95rem);white-space:nowrap}
 
+  .pw{display:contents}
   /* PC: text + Facebook bar on the left, the photo on the right */
   @media (min-width:960px){
     .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto auto;align-items:center;column-gap:24px;row-gap:18px;max-width:1160px}
@@ -109,19 +110,22 @@
     .tx{gap:max(3px,.7svh)}
     .brand{font-size:min(6.2vw,3.4svh)}
     .sub-k{font-size:min(4.4vw,2.5svh)}
-    .ln.sm{font-size:min(3.1vw,1.75svh);margin-top:0}
+    .ln.sm{font-size:min(2.6vw,1.45svh);margin-top:0}
     .big-k{font-size:min(6.7vw,3.9svh)}
-    .ln{font-size:min(4.3vw,2.4svh);margin-top:-3px}
-    .pic{flex:1 1 0;min-height:0;width:auto;max-width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
-    .fb{flex:none;padding:max(6px,1svh) 18px max(6px,1svh) 10px;gap:12px}
+    .ln{font-size:min(3.5vw,1.95svh);margin-top:-3px}
+    /* Facebook bar sits on the bottom of the photo, right under the girl and the FREE stamp */
+    .pw{display:flex;position:relative;flex:1 1 0;min-height:0;width:100%;justify-content:center}
+    .pic{width:auto;max-width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+    .fb{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:min(94%,460px);padding:max(5px,.8svh) 16px max(5px,.8svh) 8px;gap:10px;animation:fadebg .9s .85s ease-out both}
+    .fb:hover{transform:translateX(-50%) translateY(-2px)}
     .fb .ic{width:min(11vw,6svh);height:min(11vw,6svh)}
-    .fb .t b{font-size:min(4.4vw,2.5svh)}.fb .t span{font-size:min(3.1vw,1.75svh)}
+    .fb .t b{font-size:min(4.2vw,2.35svh)}.fb .t span{font-size:min(2.6vw,1.45svh)}
     .cw{flex:none;gap:max(4px,.8svh)}
-    .ch{font-size:min(3.1vw,1.7svh)}
+    .ch{font-size:min(2.6vw,1.45svh)}.ch small{font-size:1.6em}
     .marq{padding:2px 0 max(6px,1svh)}
     .cats li{flex-basis:min(30vw,15svh);border-radius:12px}
     .cats .nm{min-height:0;padding:max(4px,.7svh) 3px}
-    .cats i{font-size:min(3.6vw,1.9svh)}.cats b{font-size:min(2.8vw,1.45svh)}
+    .cats i{font-size:min(3.6vw,1.9svh)}.cats b{font-size:min(2.4vw,1.25svh)}
     .cats .fr{top:5px;right:5px;font-size:.55rem;padding:3px 6px}
     footer{padding:0 0 max(6px,1svh);font-size:.66rem}
   }
@@ -148,8 +152,10 @@
       <p class="k big-k b3" lang="km">ផ្សាយពាណិជ្ជកម្មដោយ<span class="r">ឥតគិតថ្លៃ</span></p>
       <p class="ln b3">POST FOR FREE</p>
     </div>
-    <img class="pic" src="img/launch-free.webp" width="845" height="810" alt="Posting ads on PHSAR.ASIA is 100% free" decoding="async" fetchpriority="high">
-    <a class="fb" href="https://www.facebook.com/phsarasia" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></span><span class="sep" aria-hidden="true"></span><span class="t"><b lang="km">ចុចចូលចិត្ត តាមដាន និងចែករំលែក</b><span>Like, follow and share on Facebook</span></span></a>
+    <div class="pw">
+      <img class="pic" src="img/launch-free.webp" width="845" height="810" alt="Posting ads on PHSAR.ASIA is 100% free" decoding="async" fetchpriority="high">
+      <a class="fb" href="https://www.facebook.com/phsarasia" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></span><span class="sep" aria-hidden="true"></span><span class="t"><b lang="km">ចុចចូលចិត្ត តាមដាន និងចែករំលែក</b><span>Like, follow and share on Facebook</span></span></a>
+    </div>
   </section>
 
   <section class="cw" aria-label="Categories">
