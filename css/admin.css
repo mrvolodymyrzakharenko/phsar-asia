@@ -1,0 +1,37 @@
+/* PHSAR.ASIA – Admin dashboard (/admin), on top of css/account.css (same cards, tiles, panels and rows). */
+.ad-badge{font-style:normal;display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+.acard.on .ad-badge{background:#fff;color:var(--red)}
+.ad-lock{width:46px;height:46px;border-radius:50%;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;margin:0 auto}
+.ad-lock svg{width:22px;height:22px}
+.ac-auth h2,.ac-auth .ac-sub{text-align:center}
+.ad-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.ad-q{display:flex;gap:8px;flex:1;min-width:240px}
+.ad-q input{flex:1;height:38px;border-radius:99px;padding:0 16px;border:1px solid #e2e6ef;font:inherit;font-size:14px}
+.ad-seg{display:flex;flex-wrap:wrap;gap:6px}
+.ad-seg button{border:0;background:#f1f4fa;color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:7px 13px;border-radius:99px;cursor:pointer}
+.ad-seg button.on{background:#032EA1;color:#fff}
+.ad-msg{white-space:normal!important;background:#f7f8fb;border-radius:10px;padding:6px 10px;margin-top:4px;color:var(--ink)!important;line-height:1.45}
+.arow small a{color:var(--blue)}
+.ad-red{color:var(--red);font-size:12px}
+.ad-top{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--red);border-radius:6px;padding:2px 6px;vertical-align:2px}
+.ad-ex{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);background:#f1f4fa;border-radius:6px;padding:2px 6px}
+.ad-del{color:var(--red)!important}
+.ad-av{font-weight:800;color:#032EA1;font-size:18px}
+.ad-pg{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.ad-pg:empty{display:none}
+.ad-add{display:flex;gap:8px;margin-top:10px}
+.ad-add input{flex:1;height:38px;border-radius:99px;padding:0 16px;border:1px solid #e2e6ef;font:inherit;font-size:14px}
+.ad-bars{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;height:150px;align-items:end}
+.ad-bars>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.ad-bars i{display:block;width:100%;max-width:26px;min-height:3px;border-radius:6px 6px 2px 2px;background:#032EA1}
+.ad-bars>div:last-child i{background:var(--red)}
+.ad-bars em{font-style:normal;font-size:11px;font-weight:700;color:var(--ink)}
+.ad-bars small{font-size:11px}
+.ad-cats{display:flex;flex-direction:column;gap:8px}
+.ad-cats>div{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;font-size:13px}
+.ad-cats span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.ad-cats i{height:10px;border-radius:99px;background:#f1f4fa;overflow:hidden}
+.ad-cats i b{display:block;height:100%;border-radius:99px;background:#032EA1}
+.ad-cats>div:nth-child(even) i b{background:var(--red)}
+.ad-cats em{font-style:normal;text-align:right;font-weight:700}
+@media (max-width:720px){.ad-q{min-width:100%}.ad-bars{gap:3px;height:120px}}
