@@ -195,6 +195,24 @@ function subRow(){
    return '<button type="button" class="sv-sub'+(st.sub===x?' on':'')+'" data-sub="'+esc(x)+'" aria-pressed="'+(st.sub===x)+'">'+esc(x)+(n?' <small>('+n+')</small>':'')+'</button>'}).join('');
  subs.hidden=false;
 }
+/* phones (owner, 2026-12-20: every category like Property on the main page): an open category replaces the category row –
+   only its own services show as tiles, the first one the chosen category in red with × (one level back), then All <category>.
+   PC/tablet keep the chip row under the tiles (css/services.css) */
+var tsub=document.createElement('ul');tsub.className='jb-cats sv-tsub';tsub.id='svTSub';tsub.hidden=true;tsub.setAttribute('aria-label','Services in this category');
+document.querySelector('.sv-cats').after(tsub);
+function subTiles(){var hero=document.querySelector('.sv-hero');if(hero)hero.classList.toggle('sv-open',!!st.cat);
+ if(!st.cat){tsub.hidden=true;tsub.innerHTML='';return;}
+ var src=document.querySelector('.jb-cat[data-c="'+st.cat+'"]'),im=src&&src.querySelector(':scope>img.tp-i'),c=CC[st.cat]||'#1b3a9e',l=CS[st.cat]||[];
+ var pic=im?im.outerHTML:'<svg viewBox="0 0 24 24" aria-hidden="true">'+icon(st.cat)+'</svg>',cls='jb-cat'+(im?' tp ps-ph':'');
+ function cnt(x){return SVC.filter(function(s){return s.cat===st.cat&&(!x||s.sub===x)&&match(s,true)}).length;}
+ function t(a,lb,on,x){return '<li><button type="button" class="'+cls+(on?' on':'')+a+'" aria-pressed="'+on+'" style="--c:'+c+'">'+pic+'<b>'+esc(lb)+'</b><small>('+cnt(x)+')</small></button></li>';}
+ tsub.innerHTML=t(' sv-tbk" data-tbk="1" aria-label="Back to all services',CN[st.cat],true,'')+
+  t('" data-sub="',  'All '+CN[st.cat],!st.sub,'')+
+  l.map(function(x){return t('" data-sub="'+esc(x),x,st.sub===x,x);}).join('');
+ tsub.hidden=false;}
+tsub.addEventListener('click',function(e){var b=e.target.closest('.jb-cat');if(!b)return;
+ if(b.dataset.tbk){st.cat='';st.sub='';syncSel('cat','');update();return;}
+ st.sub=b.dataset.sub===st.sub&&st.sub?'':b.dataset.sub;update();toList();});
 function tiles(){
  [].forEach.call(document.querySelectorAll('.jb-cat[data-c]'),function(b){
   var k=b.dataset.c,n=SVC.filter(function(s){return (!k||s.cat===k)&&match(s,true)}).length;
@@ -203,6 +221,7 @@ function tiles(){
  });
  moreTile();
  subRow();
+ subTiles();
 }
 /* 2 rows of 10 on PC (owner, 2026-12-04: "legyen 2*10 kategória, more-ra nyiljon a többi"): 19 tiles + More;
    More opens the other categories as the centred card. While one of those is open, the More tile shows it in red. */

@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="/css/phsar.css?v=124">
+<link rel="stylesheet" href="/css/phsar.css?v=126">
 <link rel="stylesheet" href="/css/popup.css?v=25">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -1239,6 +1239,12 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
         tl.forEach(function(x,i){var hide=si>=keep?(i>=keep-1&&i!==si):i>=keep;if(hide)x.className+=' ps-ovf';});
         brow.insertAdjacentHTML('beforeend',MORE);}}
     allMoreTT();
+    /* phones (owner, 2026-12-20: every category like Property): a chosen product/type with its own tiles replaces the type
+       row – only its sub-tiles show, the first one the chosen type in red with × (one level back); PC/tablet unchanged (CSS) */
+    var tsel=!C.BODY&&st.t!=='all'&&!bb.hidden&&!!bb.querySelector('.ps-l');box.classList.toggle('ps-tsel',tsel);
+    if(tsel&&!bb.querySelector(':scope>.ps-bk')){var t3=ttype(st.t);
+      bb.insertAdjacentHTML('afterbegin','<button type="button" class="ps-l ps-bk ps-tbk on" data-tbk="1" aria-label="Back to all '+nmL()+'"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
+        '<svg viewBox="0 0 24 24" aria-hidden="true">'+(t3&&t3[2]||C.ICON)+'</svg><span>'+(t3?t3[1]:st.t)+'</span></button>');if(window.PHtp)PHtp();}
     brow.scrollLeft=sl;bb.scrollLeft=0;}   /* the product row keeps its place on phones, so the chosen tile stays in view */
   /* BASE RULE (owner, 2026-12-19): in every category, on every level, the FIRST tile is "All <name>" and the LAST tile of the
      2nd row is "More <name>" (e.g. All cars … More cars, All Toyota … More Toyota). Where a level has neither, they are added
@@ -1349,6 +1355,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     if(C.TT&&!C.BODY&&st.t&&st.t!=='all'){var t=ttype(st.t);L.push({l:t?t[1]:st.t,go:function(){toLvl('type');}});}
     if(st.b)L.push({l:st.b==='Other'&&C.ALL?'Other':st.b,go:function(){toLvl('brand');}});
     if(st.m)L.push({l:st.m,go:function(){}});
+    if(matchMedia('(max-width:820px)').matches&&L.length>4)L.length=4;   /* phones (owner, 2026-12-20): at most the category + 2 sub-levels in the path */
     return L;}
   function ccLabel(){var cc=document.querySelector('.ph-cclose');if(!cc||!hero.classList.contains('ph-'+cat)||!window.PHCrumb)return;PHCrumb(cc,lv());}
   /* only this category's cards are touched, so Phones and Cars never undo each other */
@@ -1383,6 +1390,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     var mo=e.target.closest('.ps-more');if(mo){mR=mo.parentNode;openMB();return;}
     if(e.target.closest('.ps-mfb')){openMF();return;}
     if(e.target.closest('.ps-x,.ps-back')){var a=document.querySelector('.ph-cats a[href="/'+cat+'"]');if(a)a.click();return;}
+    if(e.target.closest('[data-tbk]')){toLvl('cat');return;}
     if(e.target.closest('[data-bk]')){if(history.state&&history.state.phBr===cat){history.back();return;}st.b='';st.m='';if(C.SUBF){subReset(st.x);extUI(box,st);}brands();mark();filter();return;}
     var dl=e.target.closest('.ps-deal[data-t]');if(dl){st.t=st.t===dl.dataset.t?'all':dl.dataset.t;st.x.bud='';extUI(box,st);mark();filter();return;}
     var mt=e.target.closest('[data-m]');if(mt){st.m=st.m===mt.dataset.m?'':mt.dataset.m;mark();filter();return;}

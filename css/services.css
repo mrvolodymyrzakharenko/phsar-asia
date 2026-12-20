@@ -75,3 +75,10 @@
 @media (max-width:720px){.sv-mcats:has(>li:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))!important}
   .sv-mcats:has(>li:nth-child(5):last-child)>li{grid-column:span 2}
   .sv-mcats:has(>li:nth-child(5):last-child)>li:nth-child(n+4){grid-column:span 3}}
+/* phones (owner, 2026-12-20): an open category replaces the category row with its own service tiles (js/services.js subTiles) */
+.sv-tsub{display:none!important}
+@media (max-width:820px){
+  .sv-hero.sv-open .sv-cats,.sv-hero.sv-open .sv-subs{display:none!important}
+  .sv-hero.sv-open .sv-tsub:not([hidden]){display:flex!important}
+  .sv-tsub .jb-cat:not(.sv-tbk)::after{display:none}
+}
