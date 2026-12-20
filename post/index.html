@@ -24,7 +24,7 @@
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
 <link rel="stylesheet" href="/css/account.css?v=3">
-<link rel="stylesheet" href="/css/post.css?v=4">
+<link rel="stylesheet" href="/css/post.css?v=5">
 </head>
 <body>
 <header class="hdr">

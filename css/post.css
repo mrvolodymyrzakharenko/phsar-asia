@@ -15,7 +15,7 @@
 .po-ph.drop{background:#f1f4fc;outline:2px dashed var(--blue);outline-offset:4px}
 .po-add{grid-column:1/-1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;border:2px dashed #c7d2fe;border-radius:18px;background:#fbfcff;cursor:pointer;color:var(--blue);text-align:center;transition:border-color .15s,background .15s}
 .po-add:hover{border-color:var(--blue);background:#f4f7ff}
-.po-add input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.po-add{position:relative}.po-add input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .po-add svg{width:38px;height:38px}
 .po-add b{font-size:16px;color:var(--blue-d)}
 .po-add small{font-size:12.5px;font-weight:500;color:#64748b}
@@ -35,8 +35,8 @@
 
 /* segmented choices (currency, condition, for rent / for sale, job type) – always one full row */
 .po-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#f1f4f9;border-radius:14px;padding:4px}
-.po-seg label{display:block;margin:0}
-.po-seg input{position:absolute;opacity:0;pointer-events:none}
+.po-seg label{display:block;margin:0;position:relative}
+.po-seg input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .po-seg span{display:flex;align-items:center;justify-content:center;height:38px;border-radius:11px;font-size:14px;font-weight:600;color:#475569;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
 .po-seg input:checked+span{background:#fff;color:var(--red);box-shadow:0 2px 8px rgba(15,23,42,.1)}
 .po-seg input:focus-visible+span{outline:2px solid #ffc2cb}
@@ -157,3 +157,6 @@
   html:has(.po-page) .pk{padding:10vh 10vw}
   html:has(.po-page) .pk-box{width:80vw;max-height:80vh}
 }
+
+/* owner 2026-12-20: on PC / tablet the bottom menu covered the form – the Post page has no bottom menu there */
+@media (min-width:721px){html:has(.po-page) .bnav{display:none!important}}
