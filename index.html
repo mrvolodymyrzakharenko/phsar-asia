@@ -79,21 +79,21 @@
 
   /* PC: FREE stamp on the left, the campaign text on the right */
   @media (min-width:960px){
-    .hero{flex-direction:row;justify-content:center;gap:clamp(70px,8vw,120px);padding-right:40px}
-    .lw{width:260px}
-    .tx{align-items:flex-start;text-align:left}
-    /* PC: Khmer big, English small (owner, 2026-12-20) */
-    .km{font-size:4.6rem;line-height:1.3}
-    .en{font-size:2.1rem}
-    .ng-km{order:1;font-size:2.1rem;line-height:1.45;color:var(--blue-deep);white-space:nowrap}
-    .ng{order:2;font-size:1.15rem;font-weight:700}
-    .soon{order:3;font-size:.92rem}
-    .soon small{font-size:1.12em;font-weight:700;color:var(--blue-deep)}
-    .ch{display:flex;flex-direction:column;align-items:center;font-size:1.05rem;font-weight:700}
-    .ch small{order:-1;font-size:1.75rem;font-weight:700;color:var(--blue-deep);margin:0 0 2px}
+    .hero{flex-direction:row;justify-content:center;align-items:center;gap:56px}
+    .lw{width:200px}
+    .tx{align-items:flex-start;text-align:left;gap:8px}
+    /* PC: Khmer big, English small (owner, 2026-12-20) – compact sizes */
+    .km{font-size:2.9rem;line-height:1.3}
+    .en{font-size:1.5rem}
+    .ng-km{order:1;font-size:1.45rem;line-height:1.5;color:var(--blue-deep);white-space:nowrap}
+    .ng{order:2;font-size:.98rem;font-weight:700}
+    .soon{order:3;font-size:.84rem;margin-top:4px}
+    .soon small{font-size:1.08em;font-weight:700;color:var(--blue-deep)}
+    .ch{display:flex;flex-direction:column;align-items:center;font-size:.92rem;font-weight:700}
+    .ch small{order:-1;font-size:1.3rem;font-weight:700;color:var(--blue-deep);margin:0 0 1px}
     .cats .nm{flex-direction:column-reverse}
-    .cats i{font-size:1.05rem;font-weight:700;color:var(--blue-deep)}
-    .cats b{font-size:.8rem;font-weight:700;color:#4a5f96}
+    .cats i{font-size:.95rem;font-weight:700;color:var(--blue-deep)}
+    .cats b{font-size:.76rem;font-weight:700;color:#4a5f96}
   }
   @media (max-width:700px){.soon{white-space:nowrap;font-size:clamp(.72rem,3.7vw,.95rem);padding:9px 16px 9px 13px;gap:9px}.soon .lg{display:none}.soon .sh{display:inline}.soon small{font-size:.9em}.cats li{flex-basis:150px}.cats b{font-size:.9rem}.cats i{font-size:.78rem}}
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
