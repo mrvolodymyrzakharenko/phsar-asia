@@ -9,7 +9,6 @@
 <meta property="og:description" content="Coming soon: Cambodia's new generation marketplace. Posting ads is 100% free in every category.">
 <meta property="og:image" content="https://phsar.asia/banner.webp">
 <link rel="icon" href="logo.webp">
-<link rel="preload" as="image" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -29,9 +28,8 @@
 
   /* ---------- hero ---------- */
   .hero{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8vh,18px);width:100%}
-  .lw{position:relative;width:min(44vw,220px);aspect-ratio:1;flex:none}
-  .logo{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 14px 40px rgba(15,36,112,.22);animation:fadeimg 1s ease-out both}
-  .stamp{position:absolute;width:72%;right:-50%;bottom:-12%;transform:rotate(-14deg);filter:drop-shadow(0 4px 8px rgba(227,32,27,.25));
+  .lw{position:relative;width:min(46vw,210px);aspect-ratio:1;flex:none}
+  .stamp{position:absolute;inset:0;transform:rotate(-14deg);filter:drop-shadow(0 4px 8px rgba(227,32,27,.25));
     animation:stamp .55s 1.15s cubic-bezier(.2,1.6,.4,1) both}
   .stamp svg{display:block;width:100%;height:auto;overflow:visible}
   .tx{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.1vh,12px);min-width:0}
@@ -73,11 +71,10 @@
   .js .rv{opacity:0;transform:translateY(14px)}
   .js .rv.in{opacity:1;transform:none;transition:opacity .8s ease-out var(--d,0ms),transform .8s ease-out var(--d,0ms)}
 
-  /* PC: logo + stamp on the left, the campaign text on the right */
+  /* PC: FREE stamp on the left, the campaign text on the right */
   @media (min-width:960px){
     .hero{flex-direction:row;justify-content:center;gap:clamp(70px,8vw,120px);padding-right:40px}
-    .lw{width:250px}
-    .stamp{right:-34%;bottom:-12%;width:62%}
+    .lw{width:260px}
     .tx{align-items:flex-start;text-align:left}
     .en{font-size:4.4rem}
   }
@@ -85,8 +82,6 @@
   @media (max-width:700px){
     .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .cats b{font-size:.95rem}.cats i{font-size:.8rem}
-    .lw{margin-right:22vw}
-    .stamp{right:-58%;width:72%}
   }
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes fadeimg{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
@@ -101,7 +96,6 @@
 <main>
   <section class="hero">
     <div class="lw">
-      <img class="logo" src="logo.webp" width="360" height="360" alt="PHSAR.ASIA logo">
       <div class="stamp" aria-label="100% free ads">
         <svg viewBox="0 0 200 200" aria-hidden="true">
           <defs>
