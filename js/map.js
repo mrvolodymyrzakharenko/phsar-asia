@@ -14,7 +14,7 @@ var ov=null,api=null,pushed=false;
 
 /* category colours = the icon colours of the category tiles */
 var COL={Cars:'#1b3a9e',Property:'#f26a1b',Phones:'#7b3fe4',Electronics:'#0b7fc1',Motorbikes:'#e3201b',Jobs:'#0e8a5f',
-         Services:'#d48a00',Fashion:'#d63384',Furniture:'#8a5a2b',More:'#1b8fd6'};
+         Services:'#d48a00',Fashion:'#d63384',Furniture:'#8a5a2b',Food:'#e07b00',More:'#1b8fd6'};
 /* fake Phnom Penh points per district; listings from other provinces are parked on other Phnom Penh districts for the preview */
 var PT={'Toul Kork':[11.5772,104.8991],'BKK1':[11.5487,104.9236],'Daun Penh':[11.5702,104.9224],'Sen Sok':[11.6080,104.8700],
         'Toul Tom Poung':[11.5280,104.9150],'Chroy Changvar':[11.6050,104.9420],'Phnom Penh':[11.5550,104.8850]};
@@ -37,6 +37,7 @@ var ICO={Cars:'<path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 1
  Services:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>',
  Fashion:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
  Furniture:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2"/>',
+ Food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2.5-3 6h3M17 3v18"/>',
  More:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/>'};
 /* the pin shows what the item itself is (phone, TV, laptop, car, bike…), read from the title; falls back to the category icon.
    Later this comes from the listing's sub-category in Supabase. */

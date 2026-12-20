@@ -36,6 +36,11 @@
       "permanent": false
     },
     {
+      "source": "/food",
+      "destination": "/start/?cat=food",
+      "permanent": false
+    },
+    {
       "source": "/more",
       "destination": "/start/?cat=more",
       "permanent": false
