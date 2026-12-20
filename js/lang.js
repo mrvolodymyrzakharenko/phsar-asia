@@ -26,7 +26,7 @@ var root=document.documentElement,busy=false,box=null,lastFocus=null;
 if(cur==='km'){root.lang='km';root.classList.add('lg-km');}
 /* the full Khmer list: written into the page right here (same file every page, cached), so Khmer shows at first paint */
 if(cur==='km'&&!window.PH_KM){
-  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=3');
+  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=4');
   if(document.readyState==='loading')document.write('<script src="'+src+'"><\/script>');
   else{var sc=document.createElement('script');sc.src=src;sc.onload=function(){merge();if(cur==='km')apply('km');};document.head.appendChild(sc);}
 }
@@ -221,7 +221,8 @@ document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('#langBtn');if(!b)return;
   e.preventDefault();e.stopPropagation();open();
 },true);
-function init(){
+var inited=false;
+function init(){if(inited)return;inited=true;
   var s=document.getElementById('lang');
   if(s)[].slice.call(s.options).forEach(function(o){if(!LANGS.some(function(l){return l.code===o.value;}))o.remove();});
   setBtn();
@@ -229,5 +230,9 @@ function init(){
     mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
     var tt=document.querySelector('title');if(tt)mo.observe(tt,{childList:true,characterData:true,subtree:true});}
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+function show(){requestAnimationFrame(function(){root.classList.remove('lg-wait');});}
+/* Khmer: translate at once (what is already parsed) and keep translating while the rest of the page arrives,
+   so the page is shown only when it is already Khmer; English: wait for the page as before */
+if(cur==='km'&&document.body){init();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){apply('km');show();});else show();}
+else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){init();show();});else{init();show();}
 })();
