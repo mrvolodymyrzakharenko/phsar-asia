@@ -62,13 +62,34 @@
   .fb .t span{font-weight:700;font-size:clamp(.72rem,3.2vw,.95rem);white-space:nowrap}
 
   .pw{display:contents}
-  /* PC: text + Facebook bar on the left, the photo on the right */
-  @media (min-width:960px){
-    .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto auto;align-items:center;column-gap:24px;row-gap:18px;max-width:1160px}
-    .pic{grid-column:2;grid-row:1/3;width:100%;max-width:500px;justify-self:center}
-    .tx{grid-column:1;grid-row:1;align-self:end}
-    .fb{grid-column:1;grid-row:2;justify-self:center;align-self:start}
-    .big-k{font-size:clamp(2.2rem,3vw,2.6rem)}
+  /* stamps: only on PC and tablet */
+  .stamps{display:none}
+  .st svg{display:block;width:100%;height:auto;overflow:visible}
+  /* PC + tablet: text centred, no photo, 2 stamps left + 2 right hanging a little over the text */
+  @media (min-width:700px){
+    .pic{display:none}
+    .hero{position:relative;--sz:clamp(108px,11vw,150px);max-width:clamp(680px,74vw,940px);margin:0 auto;padding:10px 0}
+    .stamps{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
+    .st{position:absolute;width:var(--sz);aspect-ratio:1;transform:rotate(var(--r));animation:stamp .55s var(--t) cubic-bezier(.2,1.6,.4,1) both}
+    .s1{--r:-14deg;--t:1.1s;left:0;top:-2%}.s3{--r:-7deg;--t:1.6s;left:7%;bottom:-2%}
+    .s2{--r:9deg;--t:1.35s;right:0;top:-2%}.s4{--r:12deg;--t:1.85s;right:7%;bottom:-2%}
+    .tx{padding:0 calc(var(--sz)*.8);gap:min(8px,1svh)}
+    /* everything on one screen: sizes follow the screen height too */
+    main{gap:min(22px,2.4svh);padding-top:min(28px,3svh)}
+    .hero{--sz:min(clamp(108px,11vw,150px),19svh)}
+    .brand{font-size:min(1.8rem,4svh)}
+    .sub-k{font-size:min(1.25rem,2.6svh)}
+    .ln.sm{font-size:min(.82rem,1.6svh)}
+    .big-k{font-size:min(clamp(1.9rem,3vw,2.5rem),5svh)}
+    .ln{font-size:min(1.05rem,2.1svh)}
+    .fb{width:min(100%,420px);margin-top:min(6px,.8svh);padding:6px 20px 6px 8px;gap:12px}
+    .fb .ic{width:min(46px,5.6svh);height:min(46px,5.6svh)}
+    .fb .t b{font-size:min(1.05rem,2.2svh)}.fb .t span{font-size:min(.74rem,1.5svh)}
+    .ch{font-size:min(.85rem,1.6svh)}
+    .marq{padding:4px 0 min(14px,1.6svh)}
+    .cats li{flex-basis:min(clamp(150px,15vw,200px),25svh)}
+    .cats .nm{min-height:0;padding:min(8px,1svh) 4px}
+    footer{padding:4px 0 min(14px,1.6svh)}
   }
 
   /* ---------- free ribbon + category tiles ---------- */
@@ -129,6 +150,7 @@
     .cats .fr{top:5px;right:5px;font-size:.55rem;padding:3px 6px}
     footer{padding:0 0 max(6px,1svh);font-size:.66rem}
   }
+  @keyframes stamp{0%{opacity:0;transform:rotate(calc(var(--r) - 10deg)) scale(2.2)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes fadeimg{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
   @keyframes fadebg{from{opacity:0}}
@@ -139,8 +161,39 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
 <main>
   <section class="hero">
+    <div class="stamps">
+      <div class="st s1" role="img" aria-label="100% free ads"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ts1" d="M28 100a72 72 0 0 1 144 0"/><path id="bs1" d="M22 100a78 78 0 0 0 156 0"/></defs>
+<g filter="url(#ink)" fill="#e3201b"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.92)"/>
+<circle cx="100" cy="100" r="93" fill="none" stroke="#e3201b" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#e3201b" stroke-width="1.6"/>
+<text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#ts1" startOffset="50%" text-anchor="middle">★ POST FOR FREE ★</textPath></text>
+<text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#bs1" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">100% FREE ADS</textPath></text>
+<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="24">ឥតគិតថ្លៃ</text>
+<rect x="48" y="120" width="104" height="24" rx="3"/><text x="100" y="137.5" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" letter-spacing="1.5">FREE ADS</text></g></svg></div>
+      <div class="st s2" role="img" aria-label="New generation marketplace"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ts2" d="M28 100a72 72 0 0 1 144 0"/><path id="bs2" d="M22 100a78 78 0 0 0 156 0"/></defs>
+<g filter="url(#ink)" fill="#1b3a9e"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.92)"/>
+<circle cx="100" cy="100" r="93" fill="none" stroke="#1b3a9e" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#1b3a9e" stroke-width="1.6"/>
+<text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#ts2" startOffset="50%" text-anchor="middle">★ NEW GENERATION ★</textPath></text>
+<text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#bs2" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">MARKETPLACE</textPath></text>
+<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="29">ជំនាន់ថ្មី</text>
+<rect x="48" y="120" width="104" height="24" rx="3"/><text x="100" y="137.5" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" letter-spacing="1.5">NEW</text></g></svg></div>
+      <div class="st s3" role="img" aria-label="No fees"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ts3" d="M28 100a72 72 0 0 1 144 0"/><path id="bs3" d="M22 100a78 78 0 0 0 156 0"/></defs>
+<g filter="url(#ink)" fill="#1b3a9e"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.92)"/>
+<circle cx="100" cy="100" r="93" fill="none" stroke="#1b3a9e" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#1b3a9e" stroke-width="1.6"/>
+<text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#ts3" startOffset="50%" text-anchor="middle">★ NO FEES ★</textPath></text>
+<text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#bs3" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">NO COMMISSION</textPath></text>
+<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="21">គ្មានថ្លៃសេវា</text>
+<rect x="48" y="120" width="104" height="24" rx="3"/><text x="100" y="137.5" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" letter-spacing="1.5">$0 FEES</text></g></svg></div>
+      <div class="st s4" role="img" aria-label="Buy and sell easily"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ts4" d="M28 100a72 72 0 0 1 144 0"/><path id="bs4" d="M22 100a78 78 0 0 0 156 0"/></defs>
+<g filter="url(#ink)" fill="#e3201b"><circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.92)"/>
+<circle cx="100" cy="100" r="93" fill="none" stroke="#e3201b" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#e3201b" stroke-width="1.6"/>
+<text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#ts4" startOffset="50%" text-anchor="middle">★ BUY & SELL ★</textPath></text>
+<text font-family="Montserrat,sans-serif" font-weight="900" font-size="13.5" letter-spacing="2"><textPath href="#bs4" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">ANYTHING</textPath></text>
+<text x="100" y="108" text-anchor="middle" font-family="'Noto Sans Khmer',sans-serif" font-weight="700" font-size="29">ងាយស្រួល</text>
+<rect x="48" y="120" width="104" height="24" rx="3"/><text x="100" y="137.5" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" letter-spacing="1.5">EASY</text></g></svg></div>
+    </div>
     <div class="tx">
       <p class="brand"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M20 18 32 4l12 14" fill="none" stroke="#e3201b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18h56l-6 26H10z" fill="#0f2470"/><path d="M14 26v12M24 26v12M34 26v12M44 26v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="16" width="60" height="6" rx="3" fill="#0f2470"/></svg><i aria-hidden="true"></i><span>www.phsar<span class="r">.asia</span></span></p>
       <div class="b1">
