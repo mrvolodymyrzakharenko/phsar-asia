@@ -44,8 +44,7 @@ html.pop-on{overflow:hidden}
 .pop-sel{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:#F6F8FC}
 .pop-av{width:48px;height:48px;border-radius:50%;background:var(--blue,#1b3a9e);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:none}
 /* owner 2026-12-20: bigger circle – as tall as the seller's text lines together; holds the advertiser's selfie or logo when there is one */
-.pop-sel{align-items:stretch}.pop-sel>div:last-child{align-self:center}
-.pop-av{width:auto;height:auto;min-width:48px;min-height:48px;aspect-ratio:1/1;align-self:stretch;font-size:24px;overflow:hidden}
+.pop-av{width:68px;height:68px;font-size:26px;overflow:hidden}
 .pop-av.img{background:#fff;border:1px solid #e6eaf2}.pop-av img{width:100%;height:100%;object-fit:cover;display:block}
 .pop-sel b{font-size:15.5px;color:#0b1d51}
 .pop-sel .vb{display:inline-flex;align-items:center;gap:3px;margin-left:5px;color:var(--blue,#1b3a9e);font-size:12.5px;font-weight:700}
