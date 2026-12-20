@@ -101,7 +101,30 @@
   .js .rv{opacity:0;transform:translateY(14px)}
   .js .rv.in{opacity:1;transform:none;transition:opacity .8s ease-out var(--d,0ms),transform .8s ease-out var(--d,0ms)}
 
-  @media (max-width:700px){.cats li{flex-basis:150px}}
+  /* phones: the whole page fits one screen, no scrolling (owner, 2026-12-20) – the photo takes whatever height is left */
+  @media (max-width:700px){
+    body{height:100vh;height:100svh;min-height:0;overflow:hidden}
+    main{flex:1 1 auto;min-height:0;justify-content:flex-start;padding:max(8px,1.4svh) 12px 0;gap:max(6px,1.2svh)}
+    .hero{flex:1 1 auto;min-height:0;gap:max(5px,1svh)}
+    .tx{gap:max(3px,.7svh)}
+    .brand{font-size:min(6.2vw,3.4svh)}
+    .sub-k{font-size:min(4.4vw,2.5svh)}
+    .ln.sm{font-size:min(3.1vw,1.75svh);margin-top:0}
+    .big-k{font-size:min(6.7vw,3.9svh)}
+    .ln{font-size:min(4.3vw,2.4svh);margin-top:-3px}
+    .pic{flex:1 1 0;min-height:0;width:auto;max-width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+    .fb{flex:none;padding:max(6px,1svh) 18px max(6px,1svh) 10px;gap:12px}
+    .fb .ic{width:min(11vw,6svh);height:min(11vw,6svh)}
+    .fb .t b{font-size:min(4.4vw,2.5svh)}.fb .t span{font-size:min(3.1vw,1.75svh)}
+    .cw{flex:none;gap:max(4px,.8svh)}
+    .ch{font-size:min(3.1vw,1.7svh)}
+    .marq{padding:2px 0 max(6px,1svh)}
+    .cats li{flex-basis:min(30vw,15svh);border-radius:12px}
+    .cats .nm{min-height:0;padding:max(4px,.7svh) 3px}
+    .cats i{font-size:min(3.6vw,1.9svh)}.cats b{font-size:min(2.8vw,1.45svh)}
+    .cats .fr{top:5px;right:5px;font-size:.55rem;padding:3px 6px}
+    footer{padding:0 0 max(6px,1svh);font-size:.66rem}
+  }
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes fadeimg{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
   @keyframes fadebg{from{opacity:0}}
