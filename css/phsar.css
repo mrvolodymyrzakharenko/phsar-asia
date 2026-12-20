@@ -873,3 +873,11 @@ main#app .ph-sub .ps-l:not(.ps-ph):not(.tp-m):not(.tp)>img{width:100%!important;
   main#app .ph-cclose .cc-bc>a:first-child,main#app .ph-cclose .cc-bc>i,main#app .ph-cclose .cc-ar{flex-shrink:0}
   main#app .ph-cclose .cc-bc>b{flex-shrink:.4}
 }
+/* phones (owner, 2026-12-20): inside a category no tile of the category / type you are in (e.g. no "Laptops" next to
+   "All laptops") – it only took room; the path on top goes back. And every swipeable sub-row has the round arrows (js/rowarrows.js) */
+@media (max-width:820px){
+  main#app .ph-sub .ps-bk{display:none!important}
+  .ph-rarr[hidden]{display:none!important}
+  .ph-rarr.ph-cprev{left:-8px}.ph-rarr.ph-cnext{right:-8px}
+}
+.ph-rarr{transition:opacity .2s}

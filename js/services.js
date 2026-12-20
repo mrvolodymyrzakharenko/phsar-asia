@@ -196,7 +196,8 @@ function subRow(){
  subs.hidden=false;
 }
 /* phones (owner, 2026-12-20: every category like Property on the main page): an open category replaces the category row –
-   only its own services show as tiles, the first one the chosen category in red with × (one level back), then All <category>.
+   only its own services show as tiles, starting with All <category> (owner, 2026-12-20: no tile of the chosen category itself –
+   the path on top goes back).
    PC/tablet keep the chip row under the tiles (css/services.css) */
 var tsub=document.createElement('ul');tsub.className='jb-cats sv-tsub';tsub.id='svTSub';tsub.hidden=true;tsub.setAttribute('aria-label','Services in this category');
 document.querySelector('.sv-cats').after(tsub);
@@ -206,12 +207,10 @@ function subTiles(){var hero=document.querySelector('.sv-hero');if(hero)hero.cla
  var pic=im?im.outerHTML:'<svg viewBox="0 0 24 24" aria-hidden="true">'+icon(st.cat)+'</svg>',cls='jb-cat'+(im?' tp ps-ph':'');
  function cnt(x){return SVC.filter(function(s){return s.cat===st.cat&&(!x||s.sub===x)&&match(s,true)}).length;}
  function t(a,lb,on,x){return '<li><button type="button" class="'+cls+(on?' on':'')+a+'" aria-pressed="'+on+'" style="--c:'+c+'">'+pic+'<b>'+esc(lb)+'</b><small>('+cnt(x)+')</small></button></li>';}
- tsub.innerHTML=t(' sv-tbk" data-tbk="1" aria-label="Back to all services',CN[st.cat],true,'')+
-  t('" data-sub="',  'All '+CN[st.cat],!st.sub,'')+
+ tsub.innerHTML=t('" data-sub="',  'All '+CN[st.cat],!st.sub,'')+
   l.map(function(x){return t('" data-sub="'+esc(x),x,st.sub===x,x);}).join('');
  tsub.hidden=false;}
 tsub.addEventListener('click',function(e){var b=e.target.closest('.jb-cat');if(!b)return;
- if(b.dataset.tbk){st.cat='';st.sub='';syncSel('cat','');update();return;}
  st.sub=b.dataset.sub===st.sub&&st.sub?'':b.dataset.sub;update();toList();});
 function tiles(){
  [].forEach.call(document.querySelectorAll('.jb-cat[data-c]'),function(b){

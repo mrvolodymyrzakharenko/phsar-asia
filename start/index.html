@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/yh-header.css?v=2">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="/css/phsar.css?v=126">
+<link rel="stylesheet" href="/css/phsar.css?v=127">
 <link rel="stylesheet" href="/css/popup.css?v=25">
 <link rel="stylesheet" href="/css/picker.css?v=3">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
@@ -572,6 +572,7 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/map.js?v=22"></script>
 <script src="/js/picker.js?v=3"></script>
+<script src="/js/rowarrows.js?v=1"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
 <script>/* currency: header button (phones), drawer buttons and #cur stay in sync; remembered per browser */
@@ -1240,11 +1241,9 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
         brow.insertAdjacentHTML('beforeend',MORE);}}
     allMoreTT();
     /* phones (owner, 2026-12-20: every category like Property): a chosen product/type with its own tiles replaces the type
-       row – only its sub-tiles show, the first one the chosen type in red with × (one level back); PC/tablet unchanged (CSS) */
+       row – only its sub-tiles show, starting with All <type> (owner, 2026-12-20: no tile of the chosen type itself – the path
+       on top goes back); PC/tablet unchanged (CSS) */
     var tsel=!C.BODY&&st.t!=='all'&&!bb.hidden&&!!bb.querySelector('.ps-l');box.classList.toggle('ps-tsel',tsel);
-    if(tsel&&!bb.querySelector(':scope>.ps-bk')){var t3=ttype(st.t);
-      bb.insertAdjacentHTML('afterbegin','<button type="button" class="ps-l ps-bk ps-tbk on" data-tbk="1" aria-label="Back to all '+nmL()+'"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i>'+
-        '<svg viewBox="0 0 24 24" aria-hidden="true">'+(t3&&t3[2]||C.ICON)+'</svg><span>'+(t3?t3[1]:st.t)+'</span></button>');if(window.PHtp)PHtp();}
     brow.scrollLeft=sl;bb.scrollLeft=0;}   /* the product row keeps its place on phones, so the chosen tile stays in view */
   /* BASE RULE (owner, 2026-12-19): in every category, on every level, the FIRST tile is "All <name>" and the LAST tile of the
      2nd row is "More <name>" (e.g. All cars … More cars, All Toyota … More Toyota). Where a level has neither, they are added
@@ -1390,7 +1389,6 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
     var mo=e.target.closest('.ps-more');if(mo){mR=mo.parentNode;openMB();return;}
     if(e.target.closest('.ps-mfb')){openMF();return;}
     if(e.target.closest('.ps-x,.ps-back')){var a=document.querySelector('.ph-cats a[href="/'+cat+'"]');if(a)a.click();return;}
-    if(e.target.closest('[data-tbk]')){toLvl('cat');return;}
     if(e.target.closest('[data-bk]')){if(history.state&&history.state.phBr===cat){history.back();return;}st.b='';st.m='';if(C.SUBF){subReset(st.x);extUI(box,st);}brands();mark();filter();return;}
     var dl=e.target.closest('.ps-deal[data-t]');if(dl){st.t=st.t===dl.dataset.t?'all':dl.dataset.t;st.x.bud='';extUI(box,st);mark();filter();return;}
     var mt=e.target.closest('[data-m]');if(mt){st.m=st.m===mt.dataset.m?'':mt.dataset.m;mark();filter();return;}
