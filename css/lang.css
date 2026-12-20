@@ -34,3 +34,18 @@
   .lg-opt{height:58px;gap:8px;padding:0 10px;font-size:15px}.lg-flag{width:34px;height:23px;border-radius:5px}.lg-ic{width:16px;height:16px}}
 @media (max-width:340px){.lg-list{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.lg-back,.lg-box{transition:none}}
+/* ===== Khmer (html.lg-km, js/lang.js + js/lang-km.js) – owner, 2026-12-20: "mobile view – nothing may stick out anywhere".
+   Khmer words are longer and the script is taller (vowels above, subscripts below), so in Khmer only:
+   tile labels a touch smaller with room for 2 lines, long buttons may wrap, CTA rows wrap, no grid cell is wider than the screen. */
+html.lg-km body{overflow-wrap:break-word}
+html.lg-km main#app .ph-sub[data-cat] .ps-l.ps-ph>span,html.lg-km main#app .ph-sub[data-cat] .ps-l.tp>span,html.lg-km main#app .ph-sub[data-cat] .ps-l.tp-m>span,
+html.lg-km .ps-l>span,html.lg-km .jb-cat b,html.lg-km .mc-t b{font-size:11.5px!important;line-height:1.18!important;letter-spacing:0!important;padding-top:0!important;padding-bottom:0!important}
+html.lg-km .bnav a{font-size:10.5px;letter-spacing:-.01em}
+html.lg-km .acard b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+html.lg-km [class$="-cta"]>*,html.lg-km [class*="-cta "]>*{min-width:0}
+html.lg-km [class$="-cta-b"]{flex-wrap:wrap}
+html.lg-km [class$="-cta"] .btn,html.lg-km .jb-cand .btn{white-space:normal;max-width:100%;height:auto;min-height:38px;line-height:1.35;text-align:center}
+html.lg-km .jb-lock{display:inline-flex;max-width:100%;line-height:1.4}
+html.lg-km .hdr-view span::after{content:"មើលជាបញ្ជី"}
+html.lg-km .ps-mfb>span{display:inline-flex;flex-direction:row-reverse;gap:.25em}
+html.lg-km .ph-vtag,html.lg-km .vb,html.lg-km .jb-vb{white-space:nowrap}
