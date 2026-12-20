@@ -44,10 +44,10 @@ function draftSet(v){return idb().then(function(db){return new Promise(function(
 function draftGet(){return idb().then(function(db){return new Promise(function(ok){var r=db.transaction('d').objectStore('d').get('post');r.onsuccess=function(){ok(r.result||null)};r.onerror=function(){ok(null)};});}).catch(function(){return null});}
 
 /* ---------- photos: upright, max 1600px, WebP (JPEG where WebP can't be made) ---------- */
-function shrink(file){
+function shrink(file,edge){edge=edge||1600;
   var load=window.createImageBitmap?createImageBitmap(file,{imageOrientation:'from-image'}).catch(function(){return createImageBitmap(file)}):Promise.reject();
   return load.catch(function(){return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im)};im.onerror=no;im.src=URL.createObjectURL(file);});})
-   .then(function(bm){var w=bm.width,h=bm.height,k=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+   .then(function(bm){var w=bm.width,h=bm.height,k=Math.min(1,edge/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
      c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
      return new Promise(function(ok){c.toBlob(function(b){if(b&&b.type==='image/webp')return ok(b);c.toBlob(function(j){ok(j)},'image/jpeg',.82);},'image/webp',.8);});});
 }
@@ -57,7 +57,7 @@ function upload(blob){var u=A.user(),s=A.session();if(!u||!s)return Promise.reje
     .then(function(r){if(!r.ok)return r.text().then(function(t){throw {message:'Photo upload failed'+(t?' – '+t.slice(0,80):'')}});return DB.photoUrl(path);});}
 
 /* ---------- state ---------- */
-var editId=qs().get('edit'),photos=[],pos=null,map=null,mk=null,seller=null,form=null;
+var editId=qs().get('edit'),photos=[],av=null,pos=null,map=null,mk=null,seller=null,form=null;
 
 function catSel(cat){return CATS[cat]||{s:[]};}
 function needsUnit(c,sub){return c==='Property'&&!/sale/i.test(sub||'')||c==='Jobs'||c==='Services'||/rent/i.test(sub||'');}
@@ -70,6 +70,7 @@ function view(l){
   var city=l.city||last.city||'Phnom Penh',area=l.area||last.area||'';
   photos=(l.photos||[]).map(function(p){return {url:/^https?:|^\//.test(p)?p:DB.photoUrl(p),saved:p}});
   pos=l.lat&&l.lng?[l.lat,l.lng]:null;
+  if(!av&&c.logo)av={saved:c.logo,url:c.logo};
   root.innerHTML='<div class="po-wrap"><form class="panel form po-form" id="poForm" novalidate data-rv>'+
     '<div class="po-head"><h2>'+(editId?'Edit your listing':'Post a listing')+'</h2><span class="po-free">'+(editId?'Changes go live at once':'Free · takes a minute')+'</span></div>'+
     /* 1 photos */
@@ -95,6 +96,10 @@ function view(l){
       '<label id="poAreaL">District<span id="poAreaBox"></span></label></div>'+
     /* 7 contact */
     '<div class="po-sec"><i>5</i><b>Your contact</b><small>Buyers call or message you directly</small></div>'+
+    /* owner 2026-12-20: optional selfie, logo or any picture – shown in the big circle of the Seller box on the opened listing */
+    '<div class="po-av" id="poAv"><label class="po-avc" aria-label="Add a selfie or logo"><input type="file" id="poAvF" accept="image/*" hidden><span id="poAvI"></span></label>'+
+      '<div class="po-avt"><b>Selfie or logo</b><small>Optional – shown next to your name on your listing</small>'+
+      '<div class="po-avb"><label class="btn ghost po-avadd" for="poAvF" id="poAvAdd">Add photo</label><button type="button" class="btn ghost po-avrm" id="poAvRm" hidden>Remove</button></div></div></div>'+
     '<div class="row3"><label>Name *<input name="name" maxlength="80" autocomplete="name" required value="'+esc(name)+'"></label>'+
       '<label>Phone *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="012 345 678" value="'+esc(phone)+'"></label>'+
       '<label>Telegram<input name="tg" maxlength="40" placeholder="@username" value="'+esc(tg?('@'+String(tg).replace(/^@/,'')):'')+'"></label></div>'+
@@ -121,7 +126,10 @@ function view(l){
   ss.onchange=function(){dyn(readSpec(),{brand:(form.brand||{}).value})};
   cy.onchange=function(){fillArea();if(map&&!pos)map.setView(CENTRE[cy.value]||CENTRE['Phnom Penh'],12);};
   form.addEventListener('change',function(e){if(e.target.name==='deal')dyn(readSpec(),{brand:(form.brand||{}).value});});
-  drawThumbs();
+  drawThumbs();drawAv();
+  document.getElementById('poAvF').onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;
+    shrink(f,480).then(function(b){if(!b)throw 0;av={blob:b,url:URL.createObjectURL(b)};drawAv();}).catch(function(){toast('Could not read '+f.name,true)}).then(function(){try{e.target.value=''}catch(x){}});};
+  document.getElementById('poAvRm').onclick=function(){av=null;drawAv();};
   document.getElementById('poFiles').onchange=addFiles;
   var ph=document.getElementById('poPh');
   ['dragover','dragenter'].forEach(function(t){ph.addEventListener(t,function(e){e.preventDefault();ph.classList.add('drop')})});
@@ -157,6 +165,9 @@ function dyn(spec,l){
   var un=document.getElementById('poUnitL');un.hidden=!needsUnit(cat,cat==='Property'?deal:sub);
 }
 
+function avHtml(name){return av?'<img src="'+esc(av.url)+'" alt="">':esc((name||'?').charAt(0).toUpperCase());}
+function drawAv(){var i=document.getElementById('poAvI');if(!i)return;i.innerHTML=av?'<img src="'+esc(av.url)+'" alt="">':I.cam||'+';
+  document.getElementById('poAvRm').hidden=!av;document.getElementById('poAvAdd').textContent=av?'Change':'Add photo';document.getElementById('poAv').classList.toggle('on',!!av);}
 function drawThumbs(){var t=document.getElementById('poThumbs'),add=document.getElementById('poAdd');if(!t)return;
   t.innerHTML=photos.map(function(p,i){return '<div class="po-th'+(i?'':' cov')+'"><img src="'+esc(p.url)+'" alt=""><button type="button" class="po-rm" data-rm="'+i+'" aria-label="Remove photo">'+I.x+'</button>'+
     (i?'<button type="button" class="po-cov" data-cov="'+i+'">Make cover</button>':'<em>Cover</em>')+'</div>'}).join('');
@@ -195,7 +206,7 @@ function preview(){if(!form)return;var d=collect(),p=d.p,i=0;
       '<h2>'+esc(p.title||'Your title')+'</h2><b class="po-cp">'+esc(money(p))+'</b><p class="po-pvl">'+I.pin+esc(where(p)||'Cambodia')+' · Posted today</p>'+
       (p.specs.length?'<div class="po-pvs">'+p.specs.map(function(x){return '<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>':'')+
       (p.desc?'<h4>Description</h4><p class="po-pvdesc">'+esc(p.desc)+'</p>':'')+
-      '<h4>Seller</h4><div class="po-pvsel"><span>'+esc((d.contact.name||'?').charAt(0).toUpperCase())+'</span><div><b>'+esc(d.contact.name||'Your name')+'</b><small>'+esc(d.contact.phone||'Your phone')+(d.contact.tg?' · @'+esc(d.contact.tg):'')+'</small></div></div>'+
+      '<h4>Seller</h4><div class="po-pvsel"><span>'+avHtml(d.contact.name)+'</span><div><b>'+esc(d.contact.name||'Your name')+'</b><small>'+esc(d.contact.phone||'Your phone')+(d.contact.tg?' · @'+esc(d.contact.tg):'')+'</small></div></div>'+
     '</div></div>'+
     '<div class="po-pvbar"><button type="button" class="btn ghost" data-close>Back to edit</button><button type="button" class="btn red" data-go>'+(editId?'Save changes':'Publish – free')+'</button></div></div>';
   document.body.appendChild(m);document.documentElement.classList.add('pk-open');requestAnimationFrame(function(){m.classList.add('on')});
@@ -229,18 +240,19 @@ function busy(on,txt){[].forEach.call(document.querySelectorAll('[data-pub]'),fu
 function submit(e){e.preventDefault();if(!check())return;var d=collect();
   store('phPostContact',{name:d.contact.name,phone:d.contact.phone,tg:d.contact.tg,city:d.p.city,area:d.p.area});
   if(!A.user()){busy(true,'Saving…');
-    draftSet({d:d,photos:photos.map(function(p){return p.blob?{blob:p.blob}:{saved:p.saved}}),at:Date.now()}).catch(function(){}).then(function(){busy(false);signIn();});return;}
+    draftSet({d:d,photos:photos.map(function(p){return p.blob?{blob:p.blob}:{saved:p.saved}}),av:av?(av.blob?{blob:av.blob}:{saved:av.saved}):null,at:Date.now()}).catch(function(){}).then(function(){busy(false);signIn();});return;}
   publish(d);}
 function publish(d){
   var n=photos.length,done=0;busy(true,n?'Uploading photos 0/'+n+'…':'Publishing…');
   var ups=photos.reduce(function(p,ph){return p.then(function(arr){if(!ph.blob){arr.push(ph.saved);return arr;}
     return upload(ph.blob).then(function(u){ph.saved=u;delete ph.blob;arr.push(u);done++;busy(true,'Uploading photos '+done+'/'+n+'…');return arr;});});},Promise.resolve([]));
-  ups.then(function(urls){busy(true,'Publishing…');d.p.photos=urls;
-    var c=d.contact,same=seller&&seller.name===c.name&&(seller.phone||'')===c.phone&&(seller.tg||'')===c.tg;
+  ups=ups.then(function(urls){if(!av||!av.blob)return urls;return upload(av.blob).then(function(u){av={saved:u,url:u};return urls;});});
+  ups.then(function(urls){busy(true,'Publishing…');d.p.photos=urls;var logo=av?av.saved:null;
+    var c=d.contact,same=seller&&seller.name===c.name&&(seller.phone||'')===c.phone&&(seller.tg||'')===c.tg&&(seller.logo||null)===logo;
     var sv=same?Promise.resolve({ok:true}):DB.rpc('phsar_save_my_seller',{p:{name:c.name,type:(seller&&seller.type)||'Owner',phone:c.phone,tg:c.tg||null,
-      city:(seller&&seller.city)||d.p.city,area:(seller&&seller.area)||d.p.area,about:seller&&seller.about||null,hours:seller&&seller.hours||null,logo:seller&&seller.logo||null}});
+      city:(seller&&seller.city)||d.p.city,area:(seller&&seller.area)||d.p.area,about:seller&&seller.about||null,hours:seller&&seller.hours||null,logo:logo}});
     return sv.then(function(r){if(!r.ok)throw {message:r.error==='login'?'Please sign in again.':'Please check your name and phone number.'};
-      seller=Object.assign({},seller||{},{name:c.name,phone:c.phone,tg:c.tg});
+      seller=Object.assign({},seller||{},{name:c.name,phone:c.phone,tg:c.tg,logo:logo});
       if(editId)d.p.id=editId;return DB.rpc('phsar_save_listing',{p:d.p});});})
   .then(function(r){if(!r||!r.ok)throw {message:r&&r.error==='no_seller'?'Please add your name and phone.':'Please check the fields and try again.'};
     draftSet(null).catch(function(){});done_(r.id);})
@@ -280,6 +292,7 @@ function start(){
       if(!d||Date.now()-(d.at||0)>3*864e5){history.replaceState(null,'','/post');view();return;}
       var l=Object.assign({},d.d.p);view(l);
       photos=(d.photos||[]).map(function(p){return p.blob?{blob:p.blob,url:URL.createObjectURL(p.blob)}:{saved:p.saved,url:p.saved}});drawThumbs();
+      if(d.av)av=d.av.blob?{blob:d.av.blob,url:URL.createObjectURL(d.av.blob)}:{saved:d.av.saved,url:d.av.saved};drawAv();
       form.name.value=d.d.contact.name;form.phone.value=d.d.contact.phone;form.tg.value=d.d.contact.tg?'@'+d.d.contact.tg:'';
       if(u){toast('Signed in – publishing your listing…');publish(collect());}});}
     view();

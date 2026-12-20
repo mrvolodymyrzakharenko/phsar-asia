@@ -190,7 +190,7 @@ function open(id,push){
   '<h3 class="pop-h">Description</h3><p class="pop-desc">'+esc(l.desc)+'</p>'+
   (rest.length?'<h3 class="pop-h">Details</h3><div class="pop-specs">'+rest.map(function(p){return '<div><small>'+esc(p[0])+'</small><b>'+esc(p[1])+'</b></div>'}).join('')+'</div>':'')+
   '<div id="popContact"><h3 class="pop-h">Seller</h3>'+
-  '<div class="pop-sel"><div class="pop-av">'+esc(s.name.charAt(0))+'</div><div><b>'+esc(s.name)+'</b>'+(s.verified?'<span class="vb">'+I.badge+'Verified</span>':'')+
+  '<div class="pop-sel"><div class="pop-av'+(s.logo?' img':'')+'">'+(s.logo?'<img src="'+esc(s.logo)+'" alt="">':esc(s.name.charAt(0)))+'</div><div><b>'+esc(s.name)+'</b>'+(s.verified?'<span class="vb">'+I.badge+'Verified</span>':'')+
   '<small>'+esc(s.type)+' · Member since '+esc(s.since)+'</small>'+(R.n?'<button type="button" class="pop-srate" data-pop="rev">'+stars(R.avg,'sm')+'<span>'+R.avg.toFixed(1)+' ('+R.n+')</span></button>':'<small>New seller – no reviews yet</small>')+'</div></div>'+
   /* how many the seller has sold (owner, 2026-11-30) + active listings */
   '<div class="pop-stat"><div><b>'+(s.sold||0).toLocaleString('en-US')+'</b><small>'+((s.sold||0)===1?'item sold':'items sold')+'</small></div>'+
