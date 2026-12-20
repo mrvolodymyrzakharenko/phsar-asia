@@ -876,13 +876,15 @@ main#app .ph-sub .ps-l:not(.ps-ph):not(.tp-m):not(.tp)>img{width:100%!important;
   main#app .ph-cclose .cc-bc>b{flex-shrink:.4}
 }
 /* phones (owner, 2026-12-20): inside a category no tile of the category / type you are in (e.g. no "Laptops" next to
-   "All laptops") – it only took room; the path on top goes back. And every swipeable sub-row has the round arrows (js/rowarrows.js) */
-@media (max-width:820px){
-  main#app .ph-sub .ps-bk{display:none!important}
-  .ph-rarr[hidden]{display:none!important}
-  .ph-rarr.ph-cprev{left:-8px}.ph-rarr.ph-cnext{right:-8px}
-}
-.ph-rarr{transition:opacity .2s}
+   "All laptops") – it only took room; the path on top goes back */
+@media (max-width:820px){main#app .ph-sub .ps-bk{display:none!important}}
+/* phones (owner, 2026-12-20, "1+2"): no arrow buttons on the tile rows any more – instead
+   1) the next tile always peeks in at the right edge (about a third of it shows), so the row obviously continues;
+   2) js/rowpeek.js makes a row slide a little to the left and spring back a few times until it is touched */
+@media (max-width:720px){:root{--tw:clamp(92px,calc((100vw - 44px) / 3.35),168px)}}
+@media (max-width:820px){.ph-cwrap .ph-carr{display:none!important}}
+@keyframes ph-peek{0%{translate:0}32%{translate:-52px 0}58%{translate:7px 0}78%{translate:-3px 0}100%{translate:0}}
+.ph-peek>*{animation:ph-peek 1.2s cubic-bezier(.35,.1,.25,1)}
 
 /* sale on cards: old price crossed out, then the new one (owner, 2026-12-20) */
 .card .pov s{opacity:.75;font-weight:600;font-size:.78em;margin-right:4px;text-decoration-thickness:2px}
