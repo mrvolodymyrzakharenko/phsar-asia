@@ -17,6 +17,23 @@ var CATS={"Cars":{"s":["For sale","For rent","Vans & trucks","Tuk tuk","Parts","
 /* same order as the homepage category tiles, Phones first (owner, 2026-12-20) */
 var ORDER=['Phones','Motorbikes','Cars','Property','Electronics','Jobs','Services','Fashion','Furniture','Food','More'];
 /* which extra fields a category shows */
+/* CATEGORY TILES (owner, 2026-12-20): Category opens a box of photo tiles like the homepage row, not a list with a red "Choose".
+   PC / tablet: all tiles fit, no scrolling; phones: 2 per row and the box may scroll. Phones is the big first tile (2 cells wide),
+   so the 11 categories fill complete rows (12 cells). The real <select> stays hidden in the form. */
+var CTP={"Phones":"1695578130353-66457d0b4805","Motorbikes":"1558981033-0f0309284409","Cars":"1506244856291-8910ea843e81","Property":"1721222204126-e7042f2893b1","Electronics":"1607603289612-71ae134aa577","Jobs":"1572021335469-31706a17aaef","Services":"1581783898377-1c85bf937427","Fashion":"1624192647570-1131acc12ccf","Furniture":"1605365070248-299a182a2ca6","Food":"1679541946014-a47f1ec0dc1a","More":["1562176546-95420556c872","1576435728678-68d0fbf94e91","1519640350407-953bc0614f4c"]};
+function ctImg(c,w,h){var u=function(id,ww,hh){return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&crop=entropy&q=70&w='+ww+'&h='+hh};var x=CTP[c];
+  if(!x)return '';if(typeof x!=='string')return '<span class="po-ctcol">'+x.map(function(id){return '<img src="'+u(id,200,200)+'" alt="" loading="lazy">'}).join('')+'</span>';
+  return '<img src="'+u(x,w,h)+'" alt="" loading="lazy">';}
+function catBtn(){var cs=document.getElementById('poCat'),b=document.getElementById('poCatB');if(!cs||!b)return;var v=cs.value;
+  b.classList.toggle('on',!!v);b.innerHTML=v?'<span class="po-cbi">'+ctImg(v,120,80)+'</span><b>'+esc(v)+'</b><small>Change</small>':'<span class="po-cbp">'+I.cam.replace('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>','<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>')+'</span><b>Choose a category</b>';}
+function catBox(){var cs=document.getElementById('poCat'),m=document.createElement('div');m.className='po-modal po-ctm';
+  m.innerHTML='<div class="po-mback"></div><div class="po-ctbox" role="dialog" aria-modal="true" aria-label="Choose a category"><div class="po-cthead"><b>Choose a category</b><button type="button" class="po-mx" aria-label="Close">'+I.x+'</button></div>'+
+    '<div class="po-ctgrid">'+ORDER.map(function(c,i){return '<button type="button" class="po-ct'+(i?'':' big')+(cs.value===c?' sel':'')+'" data-ct="'+esc(c)+'">'+ctImg(c,i?280:600,160)+'<b>'+esc(c)+'</b></button>'}).join('')+'</div></div>';
+  document.body.appendChild(m);document.documentElement.classList.add('po-lock');requestAnimationFrame(function(){m.classList.add('on')});
+  function close(){m.classList.remove('on');document.documentElement.classList.remove('po-lock');setTimeout(function(){m.remove()},200);document.removeEventListener('keydown',esc_);}
+  function esc_(e){if(e.key==='Escape')close();}document.addEventListener('keydown',esc_);
+  m.querySelector('.po-mback').onclick=close;m.querySelector('.po-mx').onclick=close;
+  m.querySelector('.po-ctgrid').onclick=function(e){var t=e.target.closest('[data-ct]');if(!t)return;cs.value=t.dataset.ct;cs.dispatchEvent(new Event('change',{bubbles:true}));catBtn();close();};}
 var COND={Cars:1,Phones:1,Electronics:1,Motorbikes:1,Fashion:1,Furniture:1,More:1};
 var TITLE_PH={Cars:'e.g. Toyota Prius 2012, full option',Property:'e.g. 2-bedroom condo for rent in BKK1',Phones:'e.g. iPhone 15 Pro 256GB, like new',
   Electronics:'e.g. MacBook Air M2 13", 8GB / 256GB',Motorbikes:'e.g. Honda Dream 2022, plate number',Jobs:'e.g. Sales staff needed – Toul Kork',
@@ -79,7 +96,7 @@ function view(l){
     '<div class="po-ph" id="poPh"><label class="po-add" id="poAdd"><input type="file" id="poFiles" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple>'+I.cam+'<b>Add photos</b><small>Up to '+MAXP+' · first one is the cover</small></label><div class="po-thumbs" id="poThumbs"></div></div>'+
     /* 2 category */
     '<div class="po-sh"><i>2</i>What you offer</div>'+
-    '<div class="row"><label>Category *<select name="cat" id="poCat" required>'+opts(ORDER,cat,'Choose')+'</select></label>'+
+    '<div class="row"><label>Category *<select name="cat" id="poCat" required hidden>'+opts(ORDER,cat,'Choose')+'</select><button type="button" class="po-catb" id="poCatB"></button></label>'+
       '<label id="poSubL">Sub-category<select name="subcat" id="poSub"></select></label></div>'+
     '<div id="poDyn"></div>'+
     /* 3 title */
@@ -130,7 +147,7 @@ function view(l){
   ss.onchange=function(){dyn(readSpec(),{brand:(form.brand||{}).value})};
   cy.onchange=function(){fillArea();if(map&&!pos)map.setView(CENTRE[cy.value]||CENTRE['Phnom Penh'],12);};
   form.addEventListener('change',function(e){if(e.target.name==='deal')dyn(readSpec(),{brand:(form.brand||{}).value});});
-  drawThumbs();drawAv();
+  drawThumbs();drawAv();catBtn();document.getElementById('poCatB').onclick=function(e){e.preventDefault();catBox();};
   document.getElementById('poAvF').onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;
     shrink(f,480).then(function(b){if(!b)throw 0;av={blob:b,url:URL.createObjectURL(b)};drawAv();}).catch(function(){toast('Could not read '+f.name,true)}).then(function(){try{e.target.value=''}catch(x){}});};
   document.getElementById('poAvRm').onclick=function(){av=null;drawAv();};
