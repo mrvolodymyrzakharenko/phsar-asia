@@ -14,7 +14,8 @@
 var root=document.getElementById('post');if(!root)return;
 var A=window.PH_AUTH,DB=window.PH_DB,MAXP=10;
 var CATS={"Cars":{"s":["For sale","For rent","Vans & trucks","Tuk tuk","Parts","Repair","Finance","Bicycles","Boats & other"],"b":["Toyota","Lexus","Ford","Hyundai","Kia","Land Rover","Mercedes-Benz","BMW","Mazda","Honda","Nissan","Mitsubishi","BYD","Porsche","Audi","Isuzu","Rolls-Royce","Tesla","Suzuki","Leapmotor","IM","GAC","MG","SsangYong","AVATR","Changan","Cadillac","Chevrolet","Jeep","Volkswagen","Denza","212","Aeolus","Aion","Aiqar","Aito","Aston Martin","BAIC","Baojun","Bentley","Bestune","Buick","Changhe","Chery","Chrysler","Citroen","Daewoo","Daihatsu","DFSK","Dodge","Farizon","Ferrari","Forthing","Foton","Geely","GMC","Great Wall","GTV","GWM","Hawtai","Hino","Hongqi","Hummer","iCar","Infiniti","JAC","Jaguar","Jetour","JMC","Kaiyi","Kenbo","Lamborghini","Li Auto","Lotus","Maserati","Maxus","McLaren","Mini","ORA","Peugeot","Ram","Rivian","Seres","Smart","Soueast","Subaru","Traum","Venucia","VinFast","Volvo","Voyah","Wuling","Xiaomi","XPeng","Zeekr","Zotye","ZX Auto"]},"Property":{"s":["Houses","Apartments","Condos","Villas","Studios","Rooms","Shops","Offices","Hotels","Hostels","Guesthouses","Projects","Warehouses","Land","Townhouses","Shophouses","Boreys","Penthouses","Serviced apts"]},"Phones":{"s":["Smartphones","Tablets","Smartwatches","Accessories","Parts & repair","Keypad phones","SIM & numbers","Refurbished","Trade-in"],"b":["Apple","Samsung","OPPO","vivo","Xiaomi","Huawei","Realme","Honor","Google","OnePlus","Tecno","Infinix","Sony","Motorola","Nokia","ZTE","ASUS","Lenovo","Garmin"]},"Electronics":{"s":["Laptops","Computers","Monitors","TVs","Projectors","Speakers","Headphones","Cameras","Gaming","Printers","Networking","PC parts","Accessories","Air con","Fridges","Washers","Kitchen","CCTV","Repair"],"b":["Apple","Dell","HP","Lenovo","ASUS","Acer","MSI","Huawei","Corsair","Samsung","LG","ViewSonic","Sony","Xiaomi","Panasonic","Toshiba","Philips","Hitachi","Epson","JBL","Bose","Sennheiser","Beats","Audio-Technica","Canon","Nikon","Fujifilm","DJI","GoPro","Insta360","PlayStation","Xbox","Nintendo","Steam","Razer","Logitech","SteelSeries","Kyocera","Kodak","TP-Link","Ubiquiti","MikroTik","Cisco","Netgear","Intel","AMD","NVIDIA","Kingston","WD","HyperX","Anker","Mitsubishi","Electrolux","Bosch","De'Longhi","Imou","Ring"]},"Motorbikes":{"s":["For sale","For rent","Scooters","Electric","Big bikes","Parts","Helmets & gear","Repair","Plate numbers"],"b":["Honda","Yamaha","Suzuki","Yadea","Kawasaki","Vespa","SYM","Piaggio","Kymco","VinFast","Ducati","BMW","KTM","Harley-Davidson","Royal Enfield","Triumph","Benelli","CFMoto","Aprilia","Husqvarna","MV Agusta","Indian","Haojue"]},"Jobs":{"s":["Sales & Retail","Hospitality","Restaurant & Kitchen","Factory & Warehouse","Garment & Textile","Delivery & Driving","Office & Admin","Construction","Teaching","Customer Service","Security","Cleaning & Household","Beauty & Spa","IT & Tech","Finance & Accounting","Marketing & Media","Healthcare","Engineering & Technician","Agriculture","Assistant / Secretary","Audit / Taxation","Banking / Insurance","Cashier / Receptionist","Consultancy","Design","Human Resources","Lawyer / Legal","Management","Merchandising / Purchasing","Operations","Project Management","Quality Control","Resort / Casino","Telecom","Translation / Interpreting","Travel Agent / Tickets","Other"]},"Services":{"s":["Home Repair","Air-con & Appliances","Cleaning & Maid","Movers & Delivery","Construction","Interior Design","Auto Services","Phone & PC Repair","IT & Web","Beauty & Spa","Health & Medical","Education & Training","Visa & Translation","Accounting & Tax","Travel & Tours","Events & Catering","Wedding & Bridal","Photo & Video","Marketing & Printing","Legal","Insurance & Finance","Property Services","Pet Services","Other Services"]},"Fashion":{"s":["Women","Men","Kids","Dresses","Khmer wear","Sportswear","Sneakers","Shoes","Sandals","Handbags","Backpacks","Luggage","Wallets","Watches","Jewelry","Sunglasses","Accessories","Perfume","Tailoring"],"b":["Zara","H&M","Uniqlo","Mango","Shein","Gucci","Chanel","Dior","Levi's","Calvin Klein","Tommy Hilfiger","Lacoste","Hugo Boss","Carter's","Gap","Nike","Adidas","Puma","Under Armour","The North Face","Reebok","FILA","Jordan","New Balance","Converse","Vans","ASICS","Pedro","Charles & Keith","Clarks","Dr. Martens","Timberland","Skechers","Birkenstock","Crocs","Hermès","Louis Vuitton","Prada","Coach","Michael Kors","JanSport","Herschel","Anello","Kipling","Samsonite","American Tourister","Rimowa","Tumi","Delsey","Antler","Rolex","Casio","G-Shock","Seiko","Citizen","Omega","Longines","TAG Heuer","Pandora","Cartier","Tiffany & Co.","Swarovski","Bvlgari","Ray-Ban","Oakley","Gentle Monster","Versace","Burberry","New Era","YSL","Armani"]},"Furniture":{"s":["Sofas","Beds","Mattresses","Tables","Chairs","Wardrobes","Cabinets","Shelves","Office","Outdoor","Kids & baby","Khmer wood","Kitchenware","Curtains","Carpets & rugs","Lighting","Home decor","Art & crafts","Household","Bathroom","Shop & café"]},"Food":{"s":["Khmer dishes","Street food","Fruits","Vegetables","Meat & poultry","Fish & seafood","Rice & grains","Noodles","Spices & pepper","Sauces & oils","Snacks & nuts","Desserts","Bakery & cakes","Coffee & tea","Drinks & juices","Beer & wine","Dairy & eggs","Local products","International","Healthy food","Frozen food","Catering"]},"More":{"s":["Pets","Sports & fitness","Books & music","Baby & kids","Health & beauty","Tools & machines","Plants & flowers","Tickets & vouchers","Collectibles","Other"]}};
-var ORDER=['Cars','Property','Phones','Electronics','Motorbikes','Jobs','Services','Fashion','Furniture','Food','More'];
+/* same order as the homepage category tiles, Phones first (owner, 2026-12-20) */
+var ORDER=['Phones','Motorbikes','Cars','Property','Electronics','Jobs','Services','Fashion','Furniture','Food','More'];
 /* which extra fields a category shows */
 var COND={Cars:1,Phones:1,Electronics:1,Motorbikes:1,Fashion:1,Furniture:1,More:1};
 var TITLE_PH={Cars:'e.g. Toyota Prius 2012, full option',Property:'e.g. 2-bedroom condo for rent in BKK1',Phones:'e.g. iPhone 15 Pro 256GB, like new',
@@ -87,6 +88,9 @@ function view(l){
     '<div class="po-sh"><i>3</i>Price &amp; details</div>'+
     '<div class="po-price"><label id="poPriceL">Price<input name="price" type="number" inputmode="decimal" min="0" step="any" value="'+(l.price!=null?esc(l.price):'')+'" placeholder="Empty = price on request"></label>'+
       '<div class="po-cur"><span class="po-lab">Currency</span>'+seg('currency',['USD','KHR'],l.currency||'USD')+'</div></div>'+
+    /* SALE (owner, 2026-12-20: "áthúzott ár, és utána az olcsóbb"): the earlier price is shown crossed out, then the new, lower one */
+    '<label class="chk po-sale"><input type="checkbox" name="sale" id="poSale"'+(l.old_price?' checked':'')+'> <span><b>On sale</b> – show the old price crossed out</span></label>'+
+    '<label id="poOldL"'+(l.old_price?'':' hidden')+'>Old price (before the sale)<input name="old" type="number" inputmode="decimal" min="0" step="any" value="'+(l.old_price!=null?esc(l.old_price):'')+'" placeholder="Higher than the new price"></label>'+
     '<label id="poUnitL" hidden>Price per<select name="unit" id="poUnit">'+opts(['/month','/day','/week','/hour','/year','/m²'],l.unit||'/month','Total price')+'</select></label>'+
     /* 5 description */
     '<label>Description<textarea name="desc" rows="4" maxlength="8000" placeholder="Condition, what is included, when buyers can see it…">'+esc(l.desc||'')+'</textarea></label>'+
@@ -138,6 +142,7 @@ function view(l){
   document.getElementById('poThumbs').onclick=function(e){var r=e.target.closest('[data-rm]'),c=e.target.closest('[data-cov]');
     if(r){photos.splice(+r.dataset.rm,1);drawThumbs();}else if(c&&+c.dataset.cov>0){photos.unshift(photos.splice(+c.dataset.cov,1)[0]);drawThumbs();toast('Cover photo changed');}};
   var det=form.querySelector('.pmore');det.addEventListener('toggle',function(){if(det.open)initMap();});if(det.open)initMap();
+  document.getElementById('poSale').onchange=function(){var o=document.getElementById('poOldL');o.hidden=!this.checked;if(this.checked)form.old.focus();live();};
   form.onsubmit=submit;
   form.addEventListener('input',live);form.addEventListener('change',function(){setTimeout(live,0)});
   [].forEach.call(root.querySelectorAll('[data-prev]'),function(b){b.onclick=preview;});
@@ -187,12 +192,15 @@ function initMap(){if(map||!window.L)return;var el=document.getElementById('poMa
   setTimeout(function(){map.invalidateSize()},80);}
 
 /* ---------- live card + preview (what buyers will see) ---------- */
+function off(p){return p.old_price&&p.price?Math.round((1-p.price/p.old_price)*100):0}
+function sym(p,n){n=Number(n);return p.currency==='KHR'?'៛'+n.toLocaleString('en-US'):'$'+n.toLocaleString('en-US',{maximumFractionDigits:2});}
+function priceHtml(p){return (p.old_price&&p.price!=null?'<s class="po-old">'+esc(sym(p,p.old_price))+'</s> ':'')+esc(money(p));}
 function money(p){if(p.price==null||isNaN(p.price))return 'Price on request';var n=Number(p.price);
   return (p.currency==='KHR'?'៛'+n.toLocaleString('en-US'):'$'+n.toLocaleString('en-US',{maximumFractionDigits:2}))+(p.unit?' '+p.unit:'');}
 function where(p){return [p.area,p.city].filter(Boolean).join(', ');}
 function live(){var c=document.getElementById('poCard');if(!c||!form)return;var d=collect(),p=d.p,ph=photos[0];
-  c.innerHTML='<div class="po-cimg">'+(ph?'<img src="'+esc(ph.url)+'" alt="">':'<span>'+I.cam+'Your cover photo</span>')+(photos.length>1?'<em>'+photos.length+' photos</em>':'')+'</div>'+
-    '<div class="po-cb"><b class="po-cp">'+esc(money(p))+'</b><h3>'+esc(p.title||'Your title')+'</h3><small>'+I.pin+esc(where(p)||'Cambodia')+'</small>'+
+  c.innerHTML='<div class="po-cimg">'+(ph?'<img src="'+esc(ph.url)+'" alt="">':'<span>'+I.cam+'Your cover photo</span>')+(photos.length>1?'<em>'+photos.length+' photos</em>':'')+(off(p)>0?'<i class="po-salet">−'+off(p)+'%</i>':'')+'</div>'+
+    '<div class="po-cb"><b class="po-cp">'+priceHtml(p)+'</b><h3>'+esc(p.title||'Your title')+'</h3><small>'+I.pin+esc(where(p)||'Cambodia')+'</small>'+
     '<div class="po-ctags">'+[p.cat,p.subcat].concat(p.specs.filter(function(x){return x[0]!=='Brand'}).slice(0,2).map(function(x){return x[1]})).filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></div>';
   var ok=function(b,t){return '<li class="'+(b?'on':'')+'">'+I.ok+t+'</li>'};
   document.getElementById('poChk').innerHTML=ok(photos.length,'Photos')+ok(p.cat,'Category')+ok(p.price!=null,'Price')+ok(d.contact.name.length>=2&&/^\+?[0-9]{8,15}$/.test(d.contact.phone),'Contact');}
@@ -203,7 +211,7 @@ function preview(){if(!form)return;var d=collect(),p=d.p,i=0;
     '<div class="po-pvtop"><span>Preview – this is how buyers see your listing</span><button type="button" class="po-mx" aria-label="Close">'+I.x+'</button></div>'+
     '<div class="po-pvin"><div class="po-pvg" id="poPvg">'+gal()+'</div>'+
     '<div class="po-pvd"><div class="po-ctags">'+[p.cat,p.subcat].filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+
-      '<h2>'+esc(p.title||'Your title')+'</h2><b class="po-cp">'+esc(money(p))+'</b><p class="po-pvl">'+I.pin+esc(where(p)||'Cambodia')+' · Posted today</p>'+
+      '<h2>'+esc(p.title||'Your title')+'</h2><b class="po-cp">'+priceHtml(p)+'</b><p class="po-pvl">'+I.pin+esc(where(p)||'Cambodia')+' · Posted today</p>'+
       (p.specs.length?'<div class="po-pvs">'+p.specs.map(function(x){return '<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>':'')+
       (p.desc?'<h4>Description</h4><p class="po-pvdesc">'+esc(p.desc)+'</p>':'')+
       '<h4>Seller</h4><div class="po-pvsel"><span>'+avHtml(d.contact.name)+'</span><div><b>'+esc(d.contact.name||'Your name')+'</b><small>'+esc(d.contact.phone||'Your phone')+(d.contact.tg?' · @'+esc(d.contact.tg):'')+'</small></div></div>'+
@@ -227,13 +235,16 @@ function collect(){var f=form,sp=readSpec(),cat=f.cat.value,sub=f.subcat.value,b
     var deal=sp.Deal||(/^For (sale|rent)$/.test(sub)?sub:'');title=(what+(deal?' '+deal.toLowerCase():'')+(f.area.value?' in '+f.area.value:f.city.value?' in '+f.city.value:'')).trim();}
   var unitOn=!document.getElementById('poUnitL').hidden;
   var cur=(f.querySelector('input[name=currency]:checked')||{}).value||'USD',pr=f.price.value.trim();
-  return {p:{title:title.slice(0,140),price:pr===''?null:Number(pr),currency:cur,unit:unitOn&&f.unit.value?f.unit.value:null,cat:cat,subcat:sub||null,brand:brand&&brand!=='Other'?brand:null,
+  var od=f.sale.checked?Number(f.old.value):NaN,np=pr===''?null:Number(pr);
+  return {p:{title:title.slice(0,140),price:np,old_price:np!=null&&od>np?od:null,currency:cur,unit:unitOn&&f.unit.value?f.unit.value:null,cat:cat,subcat:sub||null,brand:brand&&brand!=='Other'?brand:null,
     city:f.city.value,area:(f.area.value||'').trim()||null,lat:pos?pos[0]:null,lng:pos?pos[1]:null,desc:f.desc.value.trim()||null,specs:specs},
     contact:{name:f.name.value.trim(),phone:phoneNorm(f.phone.value),tg:f.tg.value.trim().replace(/^@/,'')}};}
 function check(){var f=form,bad=null;
   function mark(el,ok){var l=el.closest('label')||el;l.classList.toggle('po-bad',!ok);if(!ok&&!bad)bad=l;}
   mark(f.cat,!!f.cat.value);mark(f.city,!!f.city.value);mark(f.name,f.name.value.trim().length>=2);
   mark(f.phone,/^\+?[0-9]{8,15}$/.test(phoneNorm(f.phone.value)));
+  if(f.sale.checked){var np=Number(f.price.value),op=Number(f.old.value);mark(f.price,f.price.value!=='');mark(f.old,op>np);
+    if(bad===f.old.closest('label')&&f.price.value!==''){bad.scrollIntoView({behavior:'smooth',block:'center'});toast('The old price must be higher than the new price',true);return false;}}
   if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});toast(f.cat.value?'Please check the marked fields':'Please choose a category',true);return false;}
   return true;}
 function busy(on,txt){[].forEach.call(document.querySelectorAll('[data-pub]'),function(b){b.disabled=on;b.textContent=on?txt:(editId?'Save changes':'Publish – free');});}

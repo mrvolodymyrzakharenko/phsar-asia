@@ -338,3 +338,6 @@ html.pop-on{overflow:hidden}
 @media (max-width:900px){.pop-box,.pop-blur,.pop-img{will-change:transform;backface-visibility:hidden}}
 /* owner, 2026-12-09: the opened listing has no rounded edges – the white details sheet on phones gets square top corners too */
 @media (max-width:900px){.pop-side{border-radius:0}}
+
+/* sale: old price crossed out before the new one (owner, 2026-12-20) */
+.pop-old{color:#94a3b8;font-weight:600;font-size:.7em;text-decoration-thickness:2px;margin-right:2px}

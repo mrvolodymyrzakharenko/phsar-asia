@@ -881,3 +881,6 @@ main#app .ph-sub .ps-l:not(.ps-ph):not(.tp-m):not(.tp)>img{width:100%!important;
   .ph-rarr.ph-cprev{left:-8px}.ph-rarr.ph-cnext{right:-8px}
 }
 .ph-rarr{transition:opacity .2s}
+
+/* sale on cards: old price crossed out, then the new one (owner, 2026-12-20) */
+.card .pov s{opacity:.75;font-weight:600;font-size:.78em;margin-right:4px;text-decoration-thickness:2px}

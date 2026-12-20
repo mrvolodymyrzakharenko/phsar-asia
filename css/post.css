@@ -178,3 +178,8 @@
 .po-avc img{width:100%;height:100%;object-fit:cover;display:block}
 .po-avt{display:grid;gap:2px;min-width:0}.po-avt b{font-size:14px;color:#0b1d51}.po-avt small{font-size:12.5px;color:#64748b;line-height:1.4}
 .po-avb{display:flex;gap:8px;margin-top:6px}.po-avb .btn{height:34px;padding:0 14px;font-size:13px;border-radius:99px;cursor:pointer}
+
+/* sale: old price crossed out, then the new one; −% tag on the card photo (owner, 2026-12-20) */
+.po-sale{font-weight:500;font-size:13.5px;color:#334155}.po-sale b{color:var(--red)}
+s.po-old{color:#94a3b8;font-weight:600;font-size:.72em;text-decoration-thickness:2px;margin-right:4px}
+.po-salet{position:absolute;right:10px;top:10px;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--red);border-radius:99px;padding:3px 9px}
