@@ -94,7 +94,7 @@ function secOverview(u,c,vState){
   if(!a.alerts)need.push(['Turn on Telegram alerts','Messages, price drops and saved searches straight to Telegram','alerts','blue',I.alerts]);
   if(s.hidden)need.push([s.hidden+' hidden listing'+(s.hidden>1?'s':''),'Buyers can’t see them – show them again','listings','blue',I.listings]);
   var top=c.mine.slice().sort(function(x,y){return (y.views||0)-(x.views||0)}).slice(0,5);
-  return panel('What needs you now',need.length?'<div class="aneed">'+need.map(function(n){var ext=n[2].charAt(0)==='/';
+  return panel('What needs you now',(need=need.slice(0,4)).length?'<div class="aneed an'+need.length+'">'+need.map(function(n){var ext=n[2].charAt(0)==='/';
       return '<a class="aneedi n-'+n[3]+'" href="'+(ext?n[2]:'/account?tab='+n[2])+'"'+(ext?'':' data-tab="'+n[2]+'"')+'><span>'+n[4]+'</span><div><b>'+n[0]+'</b><small>'+n[1]+'</small></div><em>›</em></a>';}).join('')+'</div>'
       :'<div class="aok">'+I.check+'<b>All good – nothing needs you right now.</b></div>')+
     '<div class="akpis k6" data-rv>'+

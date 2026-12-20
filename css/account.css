@@ -74,7 +74,8 @@
 .ac-c{text-align:center;margin-top:4px}
 .aok{display:flex;align-items:center;gap:8px;color:#15803d;font-size:13px;padding:4px 0}
 .aok svg{color:#15803d}
-.aneed{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.aneed{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}   /* always full rows: as many columns as items (max 4) */
+.aneed.an1{grid-template-columns:1fr}.aneed.an2{grid-template-columns:1fr 1fr}.aneed.an3{grid-template-columns:repeat(3,1fr)}
 .aneedi{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:12px 14px;border-radius:16px;background:#f5f7ff}
 .aneedi>span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ab);flex:none}
 .aneedi div{display:flex;flex-direction:column;min-width:0;flex:1}
@@ -132,6 +133,7 @@
   .acards{grid-template-columns:repeat(4,1fr)}
   .akpis{grid-template-columns:repeat(3,1fr)}
   .agrid2,.ac-2{grid-template-columns:1fr}
+  .aneed.an4{grid-template-columns:1fr 1fr}.aneed.an3{grid-template-columns:1fr}
 }
 @media (max-width:720px){
   .acards{grid-template-columns:1fr 1fr;gap:10px}
@@ -145,4 +147,5 @@
   .ac-lact{width:100%;justify-content:flex-end}
   .ac-auth{margin:8px auto 24px}
   .form .row{grid-template-columns:1fr}
+  .aneed.an2,.aneed.an4{grid-template-columns:1fr}
 }
