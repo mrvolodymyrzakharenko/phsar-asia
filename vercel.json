@@ -65,6 +65,11 @@
       "source": "/saved",
       "destination": "/account?tab=saved",
       "permanent": false
+    },
+    {
+      "source": "/faq",
+      "destination": "/support#suFaq",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -97,6 +102,14 @@
         }
       ],
       "destination": "/accounts-site/terms/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/legal/terms/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/legal/privacy/index.html"
     },
     {
       "source": "/tg",

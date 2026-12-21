@@ -282,7 +282,7 @@ function publish(d){
     return sv.then(function(r){if(!r.ok)throw {message:r.error==='login'?'Please sign in again.':'Please check your name and phone number.'};
       seller=Object.assign({},seller||{},{name:c.name,phone:c.phone,tg:c.tg,logo:logo});
       if(editId)d.p.id=editId;return DB.rpc('phsar_save_listing',{p:d.p});});})
-  .then(function(r){if(!r||!r.ok)throw {message:r&&r.error==='no_seller'?'Please add your name and phone.':'Please check the fields and try again.'};
+  .then(function(r){if(!r||!r.ok)throw {message:r&&r.error==='no_seller'?'Please add your name and phone.':r&&r.error==='limit'?'You can post up to 10 ads in 24 hours. Please try again later.':'Please check the fields and try again.'};
     draftSet(null).catch(function(){});done_(r.id);})
   .catch(function(x){busy(false);toast((x&&x.message)||'Could not publish – please try again.',true);});}
 function done_(code){history.replaceState(null,'','/post'+(editId?'?edit='+encodeURIComponent(code):''));

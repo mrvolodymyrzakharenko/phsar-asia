@@ -1,0 +1,13 @@
+/* PHSAR.ASIA – text pages (/about, /how-it-works, /safety, /blog, /terms, /privacy). Owner, 2026-12-21: footer links must work.
+   Built on css/partners.css (hero, cards, steps). Gaps follow the base rule: every gap = the category-tile gap (--g). */
+.hero.pt-hero .pg-h1{margin:var(--g) 0 8px;font-size:28px;line-height:1.2;letter-spacing:-.02em;color:var(--blue-d)}
+.pg-doc{display:flex;flex-direction:column;gap:var(--g)}
+.pg-block{padding:18px 20px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.pg-block h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em;color:var(--blue-d)}
+.pg-block p{margin:0;color:#4a5878;font-size:14.5px;line-height:1.55}
+.pg-block p+p{margin-top:8px}
+.pg-block ul{margin:6px 0 0;padding-left:20px;color:#4a5878;font-size:14.5px;line-height:1.55}
+.pg-block ul li+li{margin-top:4px}
+.pg-block ul+p{margin-top:8px}
+.pt-sec:last-child{margin-bottom:calc(var(--g)*2)}
+@media (max-width:720px){.hero.pt-hero .pg-h1{font-size:23px}.pg-block{padding:14px 16px}}

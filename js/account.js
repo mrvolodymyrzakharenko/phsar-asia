@@ -126,6 +126,10 @@ function secOverview(u,c,vState){
 }
 /* $10 boost gift for the first 50 accounts (owner, 2026-12-21) */
 function giftPanel(g){
+  /* the gift is earned by registering AND posting an ad (owner, 2026-12-21) – until the first ad: an invitation */
+  if(g&&g.need_ad)return '<section class="apanel ac-gift" data-rv><span class="acg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>'+
+    '<div class="acg-t"><b>Post your first ad – get a $10 boost gift</b><small>The first 50 accounts that post an ad get $10 credit to boost their ads on phsar.asia.</small></div>'+
+    '<div class="acg-b"><b>'+Number(g.left||0)+'</b><small>gifts left</small><a class="btn acg-go" href="/post">Post for free</a></div></section>';
   if(!g||!g.gift)return '';
   var bal=Number(g.balance||0),amt=Number(g.amount||10);
   return '<section class="apanel ac-gift" data-rv><span class="acg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>'+
