@@ -90,7 +90,7 @@ var SORT={
 };
 /* the red top button is the path – Home / Shops – like every category (owner base rule, 2026-12-19; js/crumbs.js) */
 function crumb(){var el=document.querySelector('.ph-cclose');if(!el||!window.PHCrumb)return;
- PHCrumb(el,[{l:'Home',go:function(){location.href='/';}},{l:'Shops',go:function(){var a=document.querySelector('.sh-types [data-t="all"]');if(a&&!a.classList.contains('on'))a.click();}}]);}
+ PHCrumb(el,[{l:'Home',go:function(){location.href='/start/';}},{l:'Shops',go:function(){var a=document.querySelector('.sh-types [data-t="all"]');if(a&&!a.classList.contains('on'))a.click();}}]);}
 function render(){
  crumb();
  var r=ALL.filter(match).sort(SORT[st.sort]||SORT['']);

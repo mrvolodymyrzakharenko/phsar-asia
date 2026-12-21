@@ -59,17 +59,6 @@ D.listings.forEach(function(l,i){if(!l||!l.id||have[l.id])return;
   if(!p){var c=DIST[l.area]||CENTRE[l.city]||CENTRE['Phnom Penh'];   /* no own pin: near the district / city centre, each pin its own spot */
     var a=(i*137.5)*Math.PI/180,r=.004+.0016*(i%7);p=[c[0]+Math.sin(a)*r,c[1]+Math.cos(a)*r];}
   P[x.id]=p;});
-/* launch (owner, 2026-12-21): once 50 real listings are live, the preview (example) listings, their advertisers,
-   map pins and cards disappear everywhere – only real ones are left */
-var REAL=D.listings.filter(function(l){return l&&l.id;}).length>=50;
-if(REAL){
-  for(var j=L.length-1;j>=0;j--)if(!L[j].live)L.splice(j,1);
-  Object.keys(S).forEach(function(k){if(!S[k].live)delete S[k];});
-  var liveIds={};add.forEach(function(x){liveIds[x.id]=1;});
-  Object.keys(P).forEach(function(k){if(!liveIds[k])delete P[k];});
-  document.querySelectorAll('#newRow .card:not([data-live]),#lpGrid .card:not([data-live])').forEach(function(c){c.remove();});
-  document.documentElement.classList.add('ph-real');
-}
 if(!add.length)return;
 add.sort(function(a,b){return (b.top?1:0)-(a.top?1:0)});   /* boosted (TOP) first, then newest (owner, 2026-12-21) */
 L.unshift.apply(L,add);

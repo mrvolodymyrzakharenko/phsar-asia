@@ -202,7 +202,7 @@ function tiles(){
 }
 /* the red top button is the path – Home / Jobs / IT – like every category (owner base rule, 2026-12-19; js/crumbs.js) */
 function crumb(){var el=document.querySelector('.ph-cclose');if(!el||!window.PHCrumb)return;
- var it=[{l:'Home',go:function(){location.href='/';}},{l:'Jobs',go:function(){st.cat='';syncSel('cat','');mfOpen(false);update();}}];
+ var it=[{l:'Home',go:function(){location.href='/start/';}},{l:'Jobs',go:function(){st.cat='';syncSel('cat','');mfOpen(false);update();}}];
  if(st.cat)it.push({l:CN[st.cat]||st.cat,go:function(){}});PHCrumb(el,it);}
 function render(){
  crumb();
