@@ -5,10 +5,10 @@
 //   POST ?a=login  {code} → after the person pressed "Confirm" in the bot: one-time token for Supabase Auth (verify type=magiclink)
 //   POST ?a=admin_status|admin_setup|admin_test {k, token?, channel?} → /admin Overview → Telegram bot (admin key checked in the DB)
 import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";
+import { srvFetch, tgCall, tgFile } from "./srv.ts";
 
 const SITE = "https://phsar.asia";
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
-const SRV = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const FN_URL = SB_URL + "/functions/v1/phsar-telegram";
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 3, idle_timeout: 20 });
 
@@ -37,8 +37,7 @@ async function cfg(fresh = false): Promise<Cfg> {
 async function tg(method: string, body: Record<string, unknown>, token?: string) {
   const t = token ?? (await cfg()).bot_token;
   if (!t) return { ok: false, description: "no bot token" };
-  const r = await fetch(`https://api.telegram.org/bot${t}/${method}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  return await r.json().catch(() => ({ ok: false }));
+  return await tgCall(t, method, body);
 }
 const send = (chat: number | string, text: string, extra: Record<string, unknown> = {}) =>
   tg("sendMessage", { chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true, ...extra });
@@ -69,8 +68,8 @@ async function ensureAccount(u: TU): Promise<string> {
   const [ex] = await sql`select id from auth.users where email = ${email}`;
   if (ex) uid = ex.id;
   else {
-    const r = await fetch(`${SB_URL}/auth/v1/admin/users`, {
-      method: "POST", headers: { apikey: SRV, Authorization: `Bearer ${SRV}`, "Content-Type": "application/json" },
+    const r = await srvFetch("/auth/v1/admin/users", {
+      method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, email_confirm: true, user_metadata: { full_name: u.first_name || u.username || "Telegram user", telegram: u.username, tg_id: u.tg_id, signup_site: "phsar" } }),
     });
     const d = await r.json();
@@ -225,12 +224,11 @@ async function savePhoto(u: TU, fileId: string, uniq: string): Promise<string | 
   const uid = await ensureAccount(u);
   const f = await tg("getFile", { file_id: fileId });
   if (!f.ok) return null;
-  const token = (await cfg()).bot_token;
-  const bin = await fetch(`https://api.telegram.org/file/bot${token}/${f.result.file_path}`);
+  const bin = await tgFile((await cfg()).bot_token!, f.result.file_path);
   if (!bin.ok) return null;
   const path = `${uid}/tg-${uniq}.jpg`;
-  const up = await fetch(`${SB_URL}/storage/v1/object/phsar-photos/${path}`, {
-    method: "POST", headers: { apikey: SRV, Authorization: `Bearer ${SRV}`, "Content-Type": "image/jpeg", "x-upsert": "true" }, body: await bin.arrayBuffer(),
+  const up = await srvFetch(`/storage/v1/object/phsar-photos/${path}`, {
+    method: "POST", headers: { "Content-Type": "image/jpeg", "x-upsert": "true" }, body: await bin.arrayBuffer(),
   });
   return up.ok ? path : null;
 }
@@ -547,8 +545,8 @@ async function login(code: string) {
   if (!c) return json({ ok: true, waiting: true });
   const [t] = await sql`select t.tg_id, u.email from phsar.tg_users t join auth.users u on u.id = t.user_id where t.tg_id = ${c.tg_id}`;
   if (!t?.email) return json({ ok: false, error: "no_account" });
-  const r = await fetch(`${SB_URL}/auth/v1/admin/generate_link`, {
-    method: "POST", headers: { apikey: SRV, Authorization: `Bearer ${SRV}`, "Content-Type": "application/json" },
+  const r = await srvFetch("/auth/v1/admin/generate_link", {
+    method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ type: "magiclink", email: t.email }),
   });
   const d = await r.json();
@@ -584,7 +582,7 @@ async function adminStatus() {
 }
 async function adminSetup(token: string, channel?: string) {
   token = (token || "").trim();
-  if (!/^\d{5,15}:[A-Za-z0-9_-]{30,50}$/.test(token)) return json({ ok: false, error: "This is not a bot token. Copy the whole token BotFather sent you (numbers:letters)." });
+  if (!/^\d{5,15}:[\w-]{30,50}$/.test(token)) return json({ ok: false, error: "This is not a bot token. Copy the whole token BotFather sent you (numbers:letters)." });
   const me = await tg("getMe", {}, token);
   if (!me.ok) return json({ ok: false, error: "Telegram did not accept this token." });
   const c = await cfg(true);
