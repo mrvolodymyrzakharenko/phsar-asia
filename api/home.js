@@ -1,5 +1,5 @@
 // PHSAR.ASIA → HOMEPAGE SWITCH (owner, 2026-12-21: "ha megvan az 50 …, akkor működjön az oldal alap linken").
-// "/" is rewritten here (vercel.json). Until the first 50 live ads are posted (public.phsar_ad_count – the same number
+// "/" is rewritten here (vercel.json); /start is redirected to "/" by middleware.js once launched. Until the first 50 live ads are posted (public.phsar_ad_count – the same number
 // the homepage counter shows) visitors get the Coming Soon page (coming-soon/index.html); from the 50th ad on, "/"
 // serves the real portal homepage (start/index.html), with no redirect – the address stays phsar.asia.
 // The count is cached at the Vercel edge for 60 s. If Supabase is slow or down, the Coming Soon page is shown
