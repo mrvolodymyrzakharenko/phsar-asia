@@ -1,21 +1,30 @@
-// PHSAR.ASIA → /start switch (owner, 2026-12-21): until the first 50 live ads, phsar.asia shows the registration
-// (Coming Soon) page and the portal runs on /start. From the 50th live ad on, the portal runs on the base domain
-// (api/home.js serves it on "/"), and every /start address is sent there, query kept (/start/?cat=cars → /?cat=cars).
-// Runs only for /start; if Supabase can't be reached, /start keeps working as before.
+// PHSAR.ASIA → /start (owner, 2026-12-21).
+// Before launch (fewer than 50 live ads): /start shows the same registration page as phsar.asia – every visitor is
+// sent to "/" (query kept, so Facebook/utm tracking still counts), whichever of the two links they clicked.
+// Owner preview: phsar.asia/start/?preview=1 once → a cookie lets that browser see the portal on /start;
+// phsar.asia/start/?preview=0 switches it off.
+// From the 50th live ad on: the portal runs on the base domain (api/home.js) and /start always goes to "/".
+// If Supabase can't be reached, visitors still get the registration page.
 export const config = { matcher: ['/start', '/start/'] };
 
 const SB_URL = 'https://uuzevmbfcxtvjuguiygy.supabase.co';
 const SB_KEY = 'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';
 const GOAL = 50;
 
+function toHome(u) { const q = new URLSearchParams(u.search); q.delete('preview'); const s = q.toString(); return u.origin + '/' + (s ? '?' + s : ''); }
+
 export default async function middleware(request) {
-  // Facebook / Instagram ad clicks that land on /start go to the registration page on "/" instead (owner, 2026-12-21:
-  // the paid ad pointed at /start/); the query (utm_*, fbclid) is kept so the visit still counts as the ad's.
-  const u0 = new URL(request.url);
-  const src = (u0.searchParams.get('utm_source') || '').toLowerCase();
-  if (u0.searchParams.has('fbclid') || ['fb', 'facebook', 'ig', 'instagram'].includes(src)) {
-    return Response.redirect(u0.origin + '/' + u0.search, 307);
+  const u = new URL(request.url);
+  const pv = u.searchParams.get('preview');
+  if (pv === '1' || pv === '0') {
+    const q = new URLSearchParams(u.search); q.delete('preview'); const s = q.toString();
+    return new Response(null, { status: 307, headers: {
+      Location: u.origin + '/start/' + (s ? '?' + s : ''),
+      'Set-Cookie': pv === '1' ? 'ph_preview=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure' : 'ph_preview=; Path=/; Max-Age=0; SameSite=Lax; Secure',
+      'Cache-Control': 'no-store' } });
   }
+  const preview = /(?:^|;\s*)ph_preview=1/.test(request.headers.get('cookie') || '');
+  let launched = false;
   try {
     const ac = new AbortController();
     const t = setTimeout(() => ac.abort(), 2000);
@@ -24,13 +33,10 @@ export default async function middleware(request) {
       headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: '{}'
     });
     clearTimeout(t);
-    if (r.ok) {
-      const n = await r.json();
-      if (typeof n === 'number' && n >= GOAL) {
-        const u = new URL(request.url);
-        return Response.redirect(u.origin + '/' + u.search, 307);
-      }
-    }
-  } catch (e) { /* keep /start */ }
-  // no return → the request continues to start/index.html
+    if (r.ok) { const n = await r.json(); launched = typeof n === 'number' && n >= GOAL; }
+  } catch (e) { /* not launched */ }
+  if (launched || !preview) {
+    return new Response(null, { status: 307, headers: { Location: toHome(u), 'Cache-Control': 'no-store' } });
+  }
+  // owner preview before launch → the portal (start/index.html)
 }
