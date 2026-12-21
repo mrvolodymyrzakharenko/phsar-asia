@@ -3,17 +3,32 @@
    Email: one-tap sign-in link. Google / Apple: enabled automatically once the provider is switched on in Supabase Auth.
    Telegram (2026-12-21): PH_AUTH.telegram() – opens our bot (/tg?start=login_<code>), the person taps Confirm there, the page
    polls the "phsar-telegram" edge function and gets a one-time token that Supabase Auth turns into a normal session. */
-/* PH_TGOPEN (owner 2026-12-21: "megnyitva marad a page ahol start bot van"): opens our bot through /tg?start=… in a new tab and
-   closes that leftover t.me tab again – at once when the job is done (sign-in / connect: done()), otherwise after a few seconds,
-   when Telegram has already opened. Every link to /tg on the site goes through it. */
-if(!window.PH_TGOPEN){window.PH_TGOPEN=function(start,waitDone){
-  var u='/tg?start='+encodeURIComponent(start).replace(/%2F/g,'/'),w=null;try{w=window.open(u,'_blank');}catch(e){}
-  if(!w){location.href=u;return {done:function(){}};}
-  function shut(){try{if(!w.closed)w.close();}catch(e){}try{window.focus();}catch(e){}}
-  if(!waitDone)setTimeout(shut,7000);else setTimeout(shut,10*60000);
-  return {done:shut};};
+/* PH_TGOPEN (owner 2026-12-21: "megnyitva marad a page ahol start bot van" – "számítógépen is?"): opens our bot for /tg?start=….
+   Computer: straight into the Telegram app (tg://), no extra tab at all; a small "Not opening? Open Telegram Web" note stays for
+   a few seconds in case the app is not installed. Phone: /tg in a new tab (it jumps into the app) and that leftover tab closes
+   by itself – when the job is done (sign-in / connect: done()) or after a few seconds. Every /tg link on the site goes through it. */
+if(!window.PH_TGOPEN){(function(){
+  var BOT='phsarasia_bot';try{BOT=localStorage.getItem('phTgBot')||BOT;}catch(e){}
+  try{fetch('https://osocxhmniltiekgavslq.supabase.co/rest/v1/rpc/phsar_tg_info',{method:'POST',headers:{apikey:'sb_publishable_hbf8GHO4SuFMTD0agChDbg_U9ObE3hz','Content-Type':'application/json'},body:'{}'})
+    .then(function(r){return r.json()}).then(function(d){if(d&&d.bot){BOT=d.bot;try{localStorage.setItem('phTgBot',d.bot)}catch(e){}}}).catch(function(){});}catch(e){}
+  var desk=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+  function note(u){var n=document.createElement('div');n.setAttribute('role','status');
+    n.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#fff;color:#111;border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.18);padding:10px 14px;font:500 13.5px/1.35 inherit;display:flex;gap:10px;align-items:center;max-width:calc(100% - 24px)';
+    n.innerHTML='<span>Opening Telegram… Not opening?</span><a href="'+u+'" target="_blank" rel="noopener" style="color:#229ED9;font-weight:600;white-space:nowrap">Open Telegram Web</a><button type="button" aria-label="Close" style="border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:#888">×</button>';
+    document.body.appendChild(n);function rm(){if(n.parentNode)n.parentNode.removeChild(n);}n.querySelector('button').onclick=rm;n.querySelector('a').addEventListener('click',function(){setTimeout(rm,300)});setTimeout(rm,15000);return rm;}
+  window.PH_TGOPEN=function(start,waitDone){
+    start=String(start||'').replace(/[^A-Za-z0-9_-]/g,'');var u='/tg?start='+start;
+    if(desk){var rm=note('https://t.me/'+BOT+(start?'?start='+start:''));
+      location.href='tg://resolve?domain='+BOT+(start?'&start='+start:'');
+      return {done:rm};}
+    var w=null;try{w=window.open(u,'_blank');}catch(e){}
+    if(!w){location.href=u;return {done:function(){}};}
+    function shut(){try{if(!w.closed)w.close();}catch(e){}try{window.focus();}catch(e){}}
+    setTimeout(shut,waitDone?10*60000:7000);
+    return {done:shut};};
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/tg?start="]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    e.preventDefault();window.PH_TGOPEN(decodeURIComponent(a.getAttribute('href').split('start=')[1]||''));},true);}
+    e.preventDefault();window.PH_TGOPEN(a.getAttribute('href').split('start=')[1]||'');},true);
+})();}
 (function(){
 var DB=window.PH_DB,URL=DB.url,KEY=DB.key,LS='phAuth',sess=null,listeners=[];
 function H(tok){var h={'apikey':KEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;return h;}
