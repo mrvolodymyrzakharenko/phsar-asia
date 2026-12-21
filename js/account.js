@@ -50,7 +50,7 @@ function viewLogin(){
   A.providers().then(function(ex){[].forEach.call(root.querySelectorAll('.ac-prov'),function(b){var p=b.dataset.p,on=p==='telegram'||!!ex[p];
     b.classList.toggle('off',!on);b.querySelector('.ac-soon').hidden=on;b.onclick=function(){if(p==='telegram')return tgIn();if(on)A.oauth(p);else toast((p==='telegram'?'Telegram':'Google')+' sign-in is coming soon – use your email for now.');};});});
   var f=document.getElementById('acMail');
-  f.onsubmit=function(e){e.preventDefault();if(needIn())return;var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
+  f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
     A.emailLink(em).then(function(){f.outerHTML='<div class="ac-sent">'+I.mail+'<b>Check your email</b><small>We sent a sign-in link to '+esc(em)+'. Open it on this device to continue.</small></div>';})
     .catch(function(x){b.disabled=false;b.textContent='Send sign-in link';toast((x&&(x.msg||x.message||x.error_description))||'Could not send the link – try again.',true);});};
   reveal();
@@ -69,9 +69,8 @@ function load(force){
     .then(function(r){cache={acc:r[0]||{},mine:r[1]||[],saved:r[2]||[],tg:r[3]||{linked:false}};return cache;});
 }
 function render(){
-  /* owner 2026-12-20: for now the Account link opens the dashboard straight away – no sign-in page in between.
-     Signed out = guest dashboard (empty numbers); saving asks to sign in later. The sign-in card (viewLogin) is kept for later. */
-  var u=A.user();if(!u){dash(GUEST,{acc:{stats:{}},mine:[],saved:[]});return;}
+  /* owner 2026-12-21: signed out = the standard sign-in card again (Google, Telegram, email link) – no guest dashboard */
+  var u=A.user();if(!u)return viewLogin();
   if(!cache.acc)root.innerHTML='<div class="ac-load" data-rv="off"><span></span>Loading your dashboard…</div>';
   load().then(function(c){dash(u,c)}).catch(function(){root.innerHTML='<div class="apanel ac-empty">Could not load your account. <a href="">Try again</a></div>';});
 }
