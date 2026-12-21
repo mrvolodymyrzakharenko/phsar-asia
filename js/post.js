@@ -295,7 +295,9 @@ var G='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path 
 function signIn(){var m=document.createElement('div');m.className='po-modal';
   m.innerHTML='<div class="po-mback"></div><div class="po-mbox auth form ac-auth" role="dialog" aria-modal="true"><button type="button" class="po-mx" aria-label="Close">'+I.x+'</button>'+
     '<h2>Last step: sign in</h2><p class="ac-sub">Your listing is saved on this device. Sign in once and it publishes by itself.</p>'+
+    '<button type="button" class="btn blue wide ac-prov" id="poTg"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path fill="#fff" d="M5.4 11.8 16.9 7.4c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1L8.2 13.7l-3-.9c-.6-.2-.6-.6.2-1z"/></svg> Continue with Telegram</button>'+
     '<button type="button" class="btn ghost wide ac-prov" id="poG" style="display:none">'+G+' Continue with Google</button>'+
+    '<div class="sep">or</div>'+
     '<form id="poMail" class="form"><input type="email" name="email" placeholder="Your email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>'+
     '<p class="ac-fine">No password – we email you a link. Open it on this device.</p></div>';
   document.body.appendChild(m);requestAnimationFrame(function(){m.classList.add('on')});
@@ -303,7 +305,10 @@ function signIn(){var m=document.createElement('div');m.className='po-modal';
   m.querySelector('.po-mback').onclick=close;m.querySelector('.po-mx').onclick=close;
   history.replaceState(null,'','/post?resume=1');   /* the link / Google bring them back here */
   A.providers().then(function(ex){var g=document.getElementById('poG');if(g&&ex.google){g.style.display="";g.onclick=function(){A.oauth('google')};}});
-  var f=document.getElementById('poMail');f.email.focus();
+  /* 2026-12-21: Telegram sign-up / sign-in – one tap in our bot, then the draft publishes by itself */
+  document.getElementById('poTg').onclick=function(){var b=this;b.disabled=true;toast('Telegram opened – tap Start, then Confirm.');
+    A.telegram().then(function(){location.replace('/post?resume=1');}).catch(function(x){b.disabled=false;toast((x&&x.message)||'Telegram sign-in failed – try again.',true);});};
+  var f=document.getElementById('poMail');
   f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
     A.emailLink(em).then(function(){f.outerHTML='<div class="ac-sent">'+I.mail+'<b>Check your email</b><small>We sent a link to '+esc(em)+'. Open it on this device – your listing then publishes by itself.</small></div>';})
     .catch(function(x){b.disabled=false;b.textContent='Send sign-in link';toast((x&&(x.msg||x.message||x.error_description))||'Could not send the link – try again.',true);});};}

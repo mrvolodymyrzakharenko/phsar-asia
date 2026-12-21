@@ -149,3 +149,12 @@
   .form .row{grid-template-columns:1fr}
   .aneed.an2,.aneed.an4{grid-template-columns:1fr}
 }
+/* Telegram sign-up for guests (2026-12-21) */
+.dxb.dxb-tg{background:#229ED9;color:#fff;border-color:#229ED9}
+.dxb.dxb-tg svg circle{fill:#fff}.dxb.dxb-tg svg path{fill:#229ED9}
+.ac-tgup{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.ac-tgup>svg{width:34px;height:34px;flex:none}
+.ac-tgup>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ac-tgup small{color:var(--muted,#6b7280);font-size:12.5px}
+.ac-tgup .btn{flex:none}
+@media (max-width:640px){.dxb.dxb-tg span{display:none}.ac-tgup{padding:10px 12px;gap:10px}.ac-tgup>svg{width:28px;height:28px}}
