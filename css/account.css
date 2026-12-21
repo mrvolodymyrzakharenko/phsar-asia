@@ -209,3 +209,7 @@ button.ac-pki{cursor:pointer}.ac-pki.on{border-color:#e3201b;background:#fff1f1}
 .ac-gifthead small{display:block;font-size:12.5px;font-weight:600;opacity:.95;line-height:1.35;margin-top:2px}
 .ac-gifthead em{font-style:normal;font-weight:800;color:#ffe14d}
 .ac-auth h2 span[lang=km]{font-family:'Noto Sans Khmer',sans-serif}
+/* Google inside the Facebook in-app browser: how to continue (owner, 2026-12-21) */
+.ac-iab{margin:-2px 0 4px;padding:10px 12px;border-radius:12px;background:#fff6e0;border:1px solid #f3d38a;color:#5a4300;text-align:left;line-height:1.4}
+.ac-iab b{display:block;font-family:"Noto Sans Khmer",sans-serif;font-weight:700;font-size:.92rem}
+.ac-iab small{display:block;font-size:.76rem;margin-top:2px;opacity:.85}

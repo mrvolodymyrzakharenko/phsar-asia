@@ -40,6 +40,14 @@ function tgLink(){var code=rcode(),tw=window.PH_TGOPEN('link_'+code,true);
   var n=0,iv=setInterval(function(){if(++n>90)return clearInterval(iv);DB.rpc('phsar_my_telegram').then(function(t){if(t&&t.linked){clearInterval(iv);tw.done();toast('Telegram connected ✓');load(true).then(render);}}).catch(function(){});},3000);}
 
 /* ===================== signed out: the sign-in card ===================== */
+/* Google refuses sign-in inside the Facebook / Instagram / TikTok in-app browser ("disallowed_useragent") – the campaign's
+   visitors all arrive there (owner, 2026-12-21: registrations matter). Android: open this page in Chrome, where the
+   Google sign-in starts by itself (?g=1). iPhone: Chrome can't be opened from there, so say how (Khmer + English). */
+function inApp(){return /FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|Line\//i.test(navigator.userAgent||'');}
+function googleOut(){var ua=navigator.userAgent||'';
+  if(/Android/i.test(ua)){var path='/account?g=1';
+    location.href='intent://'+location.host+path+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.origin+path)+';end';return;}
+  var box=document.getElementById('acIab');if(box){box.hidden=false;box.scrollIntoView({block:'center',behavior:'smooth'});return;}}
 function viewLogin(){
   var err=A.error();
   root.innerHTML='<div class="auth panel form ac-auth" data-rv>'+
@@ -48,11 +56,13 @@ function viewLogin(){
     '<h2><span lang="km">ចុះឈ្មោះ ឬចូល</span> · Sign up or sign in</h2><p class="ac-sub"><span lang="km">ប្រកាសលក់ ឥតគិតថ្លៃ 100%</span> · Posting is 100% free. New here? The buttons below create your account in one tap.</p>'+
     (err?'<p class="ac-err">'+esc(err)+' – please request a new link.</p>':'')+
     '<button type="button" class="btn ghost wide ac-prov" data-p="google">'+G+' Continue with Google<em class="ac-soon" hidden>Soon</em></button>'+
+    '<p class="ac-iab" id="acIab" hidden><b lang="km">Google មិនដំណើរការក្នុង Facebook ទេ។ ចុច ⋯ ខាងលើ → «បើកក្នុង Browser» ឬចុះឈ្មោះជាមួយ Telegram / Email ខាងក្រោម។</b><small>Google doesn\'t work inside Facebook. Tap ⋯ at the top → “Open in browser”, or sign up with Telegram or email below.</small></p>'+
     '<button type="button" class="btn ghost wide ac-prov" data-p="telegram">'+TG+' Continue with Telegram<em class="ac-soon" hidden>Soon</em></button>'+
     '<div class="sep">or</div><form id="acMail" class="form"><input type="email" name="email" placeholder="Email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>'+
     '<p class="ac-fine">No password needed – we email you a link that signs you in. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p></div>';
   A.providers().then(function(ex){[].forEach.call(root.querySelectorAll('.ac-prov'),function(b){var p=b.dataset.p,on=p==='telegram'||!!ex[p];
-    b.classList.toggle('off',!on);b.querySelector('.ac-soon').hidden=on;b.onclick=function(){if(p==='telegram')return tgIn();if(on)A.oauth(p);else toast((p==='telegram'?'Telegram':'Google')+' sign-in is coming soon – use your email for now.');};});});
+    b.classList.toggle('off',!on);b.querySelector('.ac-soon').hidden=on;b.onclick=function(){if(p==='telegram')return tgIn();if(on&&p==='google'&&inApp())return googleOut();if(on)A.oauth(p);else toast((p==='telegram'?'Telegram':'Google')+' sign-in is coming soon – use your email for now.');};});
+    if(qs().get('g')==='1'&&ex.google&&!inApp()){history.replaceState(null,'',location.pathname);A.oauth('google');}});   /* sent here from the Facebook in-app browser */
   var f=document.getElementById('acMail');
   f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
     A.emailLink(em).then(function(){f.outerHTML='<div class="ac-sent">'+I.mail+'<b>Check your email</b><small>We sent a sign-in link to '+esc(em)+'. Open it on this device to continue.</small></div>';})
