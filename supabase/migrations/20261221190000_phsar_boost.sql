@@ -90,22 +90,22 @@ alter table phsar.boost_gifts drop constraint if exists boost_gifts_no_check;
 -- boost an own listing: from the gift, or as a Telegram-paid request
 create or replace function public.phsar_boost(p_code text, p_days int, p_pay text default 'gift')
 returns json language plpgsql volatile security definer set search_path = '' as $$
-declare l phsar.listings; c numeric := phsar.boost_price(p_days); bal numeric; u timestamptz; bid bigint;
+declare r phsar.listings; c numeric := phsar.boost_price(p_days); bal numeric; u timestamptz; bid bigint;
 begin
   if auth.uid() is null then return json_build_object('ok', false, 'error', 'login'); end if;
   if c is null then return json_build_object('ok', false, 'error', 'days'); end if;
-  select l.* into l from phsar.listings l join phsar.sellers s on s.id = l.seller_id where l.code = p_code and s.user_id = auth.uid();
+  select x.* into r from phsar.listings x join phsar.sellers s on s.id = x.seller_id where x.code = p_code and s.user_id = auth.uid();
   if not found then return json_build_object('ok', false, 'error', 'listing'); end if;
-  if l.status <> 'active' then return json_build_object('ok', false, 'error', 'not_live'); end if;
+  if r.status <> 'active' then return json_build_object('ok', false, 'error', 'not_live'); end if;
   if p_pay = 'gift' then
     select amount - spent into bal from phsar.boost_gifts where user_id = auth.uid() for update;
     if bal is null or bal < c then return json_build_object('ok', false, 'error', 'balance', 'balance', coalesce(bal, 0)); end if;
     update phsar.boost_gifts set spent = spent + c where user_id = auth.uid();
-    u := phsar.boost_apply(l.id, p_days);
-    insert into phsar.boosts (listing_id, user_id, days, cost, paid_with, status, until) values (l.id, auth.uid(), p_days, c, 'gift', 'active', u);
+    u := phsar.boost_apply(r.id, p_days);
+    insert into phsar.boosts (listing_id, user_id, days, cost, paid_with, status, until) values (r.id, auth.uid(), p_days, c, 'gift', 'active', u);
     return json_build_object('ok', true, 'until', u, 'balance', bal - c);
   end if;
-  insert into phsar.boosts (listing_id, user_id, days, cost, paid_with, status) values (l.id, auth.uid(), p_days, c, 'telegram', 'requested')
+  insert into phsar.boosts (listing_id, user_id, days, cost, paid_with, status) values (r.id, auth.uid(), p_days, c, 'telegram', 'requested')
   returning id into bid;
   return json_build_object('ok', true, 'requested', true, 'id', bid, 'cost', c);
 end $$;
