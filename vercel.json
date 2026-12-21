@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/auth/verify",
+      "destination": "https://uuzevmbfcxtvjuguiygy.supabase.co/auth/v1/verify",
+      "permanent": false
+    },
+    {
       "source": "/cars",
       "destination": "/start/?cat=cars",
       "permanent": false
