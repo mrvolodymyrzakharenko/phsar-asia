@@ -86,7 +86,7 @@ function dash(u,c){
   root.innerHTML='<div class="adm">'+
     '<div class="atop" data-rv><div class="atl"><span class="alogo">'+esc(name(u).charAt(0).toUpperCase())+'</span><div><b>Hello, '+esc(name(u))+'</b><small>Dashboard · '+esc(kind)+(vState==='done'?' · <span class="ac-vb">✓ Verified</span>':'')+'</small></div></div>'+
     '<div class="atr"><a class="dxb" href="/start/">'+I.back+'<span>Back to site</span></a>'+(u.guest?'<button type="button" class="dxb dxb-tg" id="acTgUp">'+TG+'<span>Sign up with Telegram</span></button>':'<button type="button" class="dxb dxb-out" id="acOut">'+I.out+'<span>Sign out</span></button>')+'</div></div>'+
-    (u.guest?'<div class="apanel ac-tgup" data-rv>'+TG+'<div><b>Create your free account with Telegram</b><small>One tap in our bot – no password, no email. Then post, save and get alerts.</small></div><button type="button" class="btn blue" id="acTgUp2">Sign up</button></div>':'')+
+    (u.guest?'<div class="apanel ac-tgup" data-rv>'+TG+'<div><b>Create your free account with Telegram</b><small>One tap in our bot – no password, no email. Then post, save and get alerts.</small></div><span class="ac-upb"><button type="button" class="btn ghost ac-gup" id="acGUp" aria-label="Sign in with Google">'+G+'<span>Google</span></button><button type="button" class="btn blue" id="acTgUp2">Sign up</button></span></div>':'')+
     '<nav class="acards" aria-label="Dashboard" data-rv>'+SECS.map(function(k){return '<a href="'+(k==='post'?'/post':'/account'+(k==='overview'?'':'?tab='+k))+'" data-tab="'+k+'" class="acard'+(tab===k?' on':'')+(k==='post'?' ac-post':'')+'"'+(tab===k?' aria-current="page"':'')+'><span class="aci">'+I[k]+'</span><b>'+nm[k]+'</b><small>'+sub[k]+'</small></a>';}).join('')+'</nav>'+
     '<div class="asec">'+body+'</div></div>';
   bind(tab);reveal();
@@ -197,6 +197,7 @@ function bind(tab){
   root.querySelectorAll('[data-pop]').forEach(function(a){a.onclick=function(e){if(!window.PHPopup||e.ctrlKey||e.metaKey)return;try{if(window.PHPopup.open(a.dataset.pop)!==false)e.preventDefault();}catch(x){}};});
   function out(){A.signOut().then(function(){cache={};history.replaceState(null,'','/account');render();});}
   ['acTgUp','acTgUp2'].forEach(function(id){var b=document.getElementById(id);if(b)b.onclick=tgIn;});
+  var gu=document.getElementById('acGUp');if(gu)gu.onclick=function(){A.oauth('google');};   /* owner 2026-12-21: Google sign-in */
   var o=document.getElementById('acOut');if(o)o.onclick=out;var o2=document.getElementById('acOut2');if(o2)o2.onclick=out;
   root.querySelectorAll('select[data-status]').forEach(function(s){s.onchange=function(){if(needIn())return;DB.rpc('phsar_set_listing_status',{p_code:s.dataset.status,p_status:s.value})
     .then(function(r){if(!r.ok)throw r;toast('Status saved: '+ST(s.value));load(true).then(function(){render()});}).catch(function(){toast('Could not save the status.',true)});};});
