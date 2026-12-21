@@ -176,7 +176,7 @@
 @media (max-width:560px){.apanel.ac-gift{flex-wrap:wrap}.ac-gift .acg-t{flex-basis:calc(100% - 60px)}.ac-gift .acg-b{width:100%;text-align:left;display:flex;align-items:baseline;gap:8px;padding-left:60px}}
 
 /* BOOST (2026-12-21): 9 section cards – PC one row of 9, tablet 3 x 3, mobile 2 columns with the last card full width (no half rows) */
-@media (max-width:560px){.acards .acard:last-child{grid-column:1/-1}}
+@media (max-width:560px){#acc .acards .acard:last-child{grid-column:1/-1}}
 .ac-gift .acg-go{margin-top:8px;background:#fff;color:#e3201b;height:34px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center}
 @media (max-width:560px){.ac-gift .acg-go{margin:0 0 0 auto}}
 .apanel.ac-bhead{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1d4ed8,#0f2470);color:#fff;border:0}
