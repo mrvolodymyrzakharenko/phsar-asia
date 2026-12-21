@@ -40,10 +40,10 @@ function img(u,w){return String(u).replace(/w=\d+/,'w='+w)}
 
 /* one record per seller */
 var ALL=Object.keys(S).map(function(id,i){
- var s=S[id],m=META[id]||{},ls=L.filter(function(x){return x.seller===id}),cats=[];
+ var s=S[id],m=META[id]||s||{},ls=L.filter(function(x){return x.seller===id}),cats=[];
  ls.forEach(function(x){if(cats.indexOf(x.cat)<0)cats.push(x.cat)});
  return {id:id,i:i,name:s.name,type:s.type,verified:!!s.verified,since:s.since||'',sold:s.sold||0,r:rate(s),
-   city:m.city||'',area:m.area||'',about:m.about||'',hours:m.hours||'',tg:m.tg||'',list:ls,cats:cats};
+   city:m.city||'',area:m.area||'',about:m.about||'',hours:m.hours||'',tg:m.tg||'',logo:s.logo||'',list:ls,cats:cats};
 });
 var byId={};ALL.forEach(function(x){byId[x.id]=x});
 
@@ -61,7 +61,7 @@ function card(x){
  return '<a class="sh-card'+(x.verified?' v':'')+'" href="/shops?s='+esc(x.id)+'" data-shop="'+esc(x.id)+'" data-rv>'+
   '<span class="sh-top">'+cover(x)+'<span class="sh-type t-'+esc(x.type.toLowerCase())+'">'+esc(typeLabel(x))+'</span></span>'+
   '<span class="sh-body">'+
-   '<span class="sh-av">'+esc(x.name.charAt(0))+'</span>'+
+   '<span class="sh-av'+(x.logo?' img':'')+'">'+(x.logo?'<img src="'+esc(x.logo)+'" alt="">':esc(x.name.charAt(0)))+'</span>'+
    '<span class="sh-nm"><b>'+esc(x.name)+'</b>'+(x.verified?'<span class="sh-vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</span>'+
    '<span class="sh-loc">'+IC.pin+esc(x.area&&x.area!==x.city?x.area+', '+x.city:x.city)+'</span>'+
    '<span class="sh-rt">'+(r.n?stars(r.avg)+'<b>'+r.avg.toFixed(1)+'</b><em>('+r.n+')</em>':'<em class="sh-new">New seller</em>')+'</span>'+
@@ -145,7 +145,7 @@ function fill(x){
  sc.innerHTML=
   '<div class="shw-head">'+cover(x)+'</div>'+
   '<div class="shw-prof">'+
-   '<span class="shw-av">'+esc(x.name.charAt(0))+'</span>'+
+   '<span class="shw-av'+(x.logo?' img':'')+'">'+(x.logo?'<img src="'+esc(x.logo)+'" alt="">':esc(x.name.charAt(0)))+'</span>'+
    '<div class="shw-id"><h2 id="spName">'+esc(x.name)+(x.verified?'<span class="sh-vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</h2>'+
     '<p class="shw-sub"><span class="sh-type t-'+esc(x.type.toLowerCase())+'">'+esc(type)+'</span><span>'+IC.pin+esc(x.area&&x.area!==x.city?x.area+', '+x.city:x.city)+'</span>'+(x.hours?'<span>'+IC.clock+esc(x.hours)+'</span>':'')+'</p></div>'+
    '<div class="shw-acts">'+
