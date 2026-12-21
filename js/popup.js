@@ -243,8 +243,8 @@ function open(id,push){
   '<small class="pop-id">Listing no. '+esc(l.id.toUpperCase())+'</small>'+
   /* scrolling further down: more offers and categories (owner, 2026-11-30) */
   '<h3 class="pop-h">More offers</h3><div class="pop-more">'+more(l).map(mini).join('')+'</div>'+
-  '<h3 class="pop-h">Browse categories</h3><div class="pop-cats">'+CATS.map(function(c){return '<a href="/start/?cat='+c[0]+'"'+(c[1]===l.cat?' class="on"':'')+'>'+c[1]+'</a>'}).join('')+'</div>'+
-  '<a class="pop-all" href="/start/">See all listings →</a>';
+  '<h3 class="pop-h">Browse categories</h3><div class="pop-cats">'+CATS.map(function(c){return '<a href="/?cat='+c[0]+'"'+(c[1]===l.cat?' class="on"':'')+'>'+c[1]+'</a>'}).join('')+'</div>'+
+  '<a class="pop-all" href="/">See all listings →</a>';
  /* sale (owner, 2026-12-20): old price crossed out, then the cheaper one */
  var prE=dlg.querySelector('.pr');prE.innerHTML=(l.old?'<s class="pop-old">'+esc(l.old)+'</s> ':'')+esc(l.price+(l.unit||''));
  dlg.querySelector('[data-pop=save]').setAttribute('aria-pressed',saved().indexOf(l.id)>=0);

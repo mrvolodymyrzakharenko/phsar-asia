@@ -16,7 +16,7 @@ function count(){var n=[].filter.call(grid.querySelectorAll('.card'),function(c)
   if(blk)blk.hidden=false;   /* the heading stays; an empty grid shows the note below it */
   if(em){em.hidden=n>0;if(!n)em.textContent=cur?'No '+NAMES[cur]+' listings match this search yet.':'No listings match this search.';}}
 function crumb(){var el=document.querySelector('.ph-cclose');if(!el||!window.PHCrumb)return;
-  var it=[{l:'Home',go:function(){location.href='/start/';}},{l:'All listings',go:function(){set('');}}];
+  var it=[{l:'Home',go:function(){location.href='/';}},{l:'All listings',go:function(){set('');}}];
   if(cur)it.push({l:NAMES[cur],go:function(){}});PHCrumb(el,it);}
 function set(c,silent){cur=c||'';
   [].forEach.call(bar.querySelectorAll('[data-c]'),function(b){var on=b.dataset.c===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});

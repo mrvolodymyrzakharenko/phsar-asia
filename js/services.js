@@ -264,7 +264,7 @@ mf.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mf.hidden)mfOpen(false);});
 /* the red top button is the path – Home / Services / Repairs / Phone repair – like every category (owner base rule, 2026-12-19; js/crumbs.js) */
 function crumb(){var el=document.querySelector('.ph-cclose');if(!el||!window.PHCrumb)return;
- var it=[{l:'Home',go:function(){location.href='/start/';}},{l:'Services',go:function(){st.cat='';st.sub='';syncSel('cat','');mfOpen(false);update();}}];
+ var it=[{l:'Home',go:function(){location.href='/';}},{l:'Services',go:function(){st.cat='';st.sub='';syncSel('cat','');mfOpen(false);update();}}];
  if(st.cat)it.push({l:CN[st.cat]||st.cat,go:function(){st.sub='';update();}});
  if(st.cat&&st.sub)it.push({l:st.sub,go:function(){}});PHCrumb(el,it);}
 function render(){

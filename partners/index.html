@@ -42,14 +42,14 @@
       <a href="/account" class="rb" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
       <a href="/post" class="btn red hdr-post">+ <span class="mf-l">Post for free</span><span class="mf-s hp-short">Post</span><span class="hp-pf">Post free</span></a>
       <a href="/shops" class="btn ghost hdr-partner hdr-prj">Shops</a>
-      <a href="/start/?view=map" class="btn ghost hdr-partner hdr-view" id="viewBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map View</span></a>
+      <a href="/?view=map" class="btn ghost hdr-partner hdr-view" id="viewBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map View</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     </div>
   </div>
   <nav class="drawer" id="drawer" hidden>
     <button type="button" class="dr-close" id="drClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close menu</span></button>
     <a href="/search">Listings</a>
-    <a href="/start/?view=map">Map</a>
+    <a href="/?view=map">Map</a>
     <a href="/cars">Cars</a>
     <a href="/property">Property</a>
     <a href="/phones">Phones</a>
@@ -75,7 +75,7 @@
 <main id="app"><div class="wrap">
   <!-- Partnership page (owner, 2026-12-19). Form → Supabase public.phsar_partner_apply (js/partners.js). -->
   <section class="hero ph-hero pt-hero ph-catsel">
-    <a class="ph-cclose" href="/start/" aria-label="Close – back to main page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close – Back to main page</span></a>
+    <a class="ph-cclose" href="/" aria-label="Close – back to main page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close – Back to main page</span></a>
     <h1 class="vh">Partnership</h1>
     <p class="pt-lead" data-rv>Grow your business with PHSAR.ASIA – Cambodia's marketplace that advertisers run straight from Telegram. Pick the partnership that fits you.</p>
     <div class="pt-hb" data-rv><a class="btn red" href="#ptForm">Become a partner</a><a class="btn ghost" href="https://t.me/websupportasia" target="_blank" rel="noopener">Talk to us on Telegram</a></div>
@@ -221,7 +221,7 @@
   <a href="/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
   <a href="/saved" data-nav="saved"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg><span>Saved</span></a>
   <a href="/post" data-nav="post" class="bnav-post"><span class="bp"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Post</span></a>
-  <a href="/start/?view=map" data-nav="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
+  <a href="/?view=map" data-nav="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
   <a href="/account" data-nav="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Account</span></a>
 </nav>
 <script src="/js/reveal.js?v=4"></script>
@@ -249,7 +249,7 @@ document.getElementById('drClose').addEventListener('click',function(e){e.stopPr
 /* Header "Map View" button, menu "Map" and bottom-bar "Map": open the map as a window over the listings (js/map.js PHMap),
    closed with the X in the top right corner, Esc or Back (owner, 2026-12-03). The listings, the filters and the scroll position
    stay as they were underneath, so there is no page change – nothing flashes or jumps. */
-document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,a[href^="/start/?view=map"]');
+document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,a[href^="/?view=map"]');
   if(!a||!window.PHMap||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   e.preventDefault();var d=document.getElementById('drawer');if(d)d.hidden=true;window.PHMap.open(true);});
 </script>

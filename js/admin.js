@@ -50,7 +50,7 @@ function box(html){root.innerHTML='<div class="auth panel form ac-auth" data-rv>
 /* ---------- access ---------- */
 function viewNoKey(bad){
   box('<div class="ad-lock">'+I.lock+'</div><h2>Admin</h2><p class="ac-sub">'+(bad?'This admin link is not valid.':'Open your admin link once on this device – after that /admin opens straight away.')+'</p>'+
-    '<div class="ac-btns ad-c"><a class="btn ghost" href="/start/">Back to site</a></div>');
+    '<div class="ac-btns ad-c"><a class="btn ghost" href="/">Back to site</a></div>');
 }
 
 /* ---------- layout ---------- */
@@ -61,7 +61,7 @@ function shell(tab,body){
   var red={live:vv.online,reports:o.reports,verify:o.verify,support:o.support,partners:o.partners};
   root.innerHTML='<div class="adm">'+
     '<div class="atop" data-rv><div class="atl"><span class="alogo">A</span><div><b>Admin dashboard</b><small>PHSAR.ASIA · '+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small></div></div>'+
-    '<div class="atr"><a class="dxb" href="/start/">'+I.back+'<span>Back to site</span></a><button type="button" class="dxb" id="adRef">'+I.refresh+'<span>Refresh</span></button></div></div>'+
+    '<div class="atr"><a class="dxb" href="/">'+I.back+'<span>Back to site</span></a><button type="button" class="dxb" id="adRef">'+I.refresh+'<span>Refresh</span></button></div></div>'+
     '<nav class="acards" aria-label="Admin" data-rv>'+SECS.map(function(k){return '<a href="/admin'+(k==='overview'?'':'?tab='+k)+'" data-tab="'+k+'" class="acard'+(tab===k?' on':'')+(k==='live'?' ad-live':'')+'"'+(tab===k?' aria-current="page"':'')+'><span class="aci">'+I[k]+'</span><b>'+NM[k]+(red[k]?' <i class="ad-badge">'+red[k]+'</i>':'')+'</b><small>'+sub[k]+'</small></a>';}).join('')+'</nav>'+
     '<div class="asec">'+body+'</div></div>';
   root.querySelectorAll('[data-tab]').forEach(function(a){a.onclick=function(e){if(e.ctrlKey||e.metaKey)return;e.preventDefault();go(a.dataset.tab)}});

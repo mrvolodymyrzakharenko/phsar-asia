@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/start",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/start/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
@@ -9,7 +19,7 @@
         }
       ],
       "destination": "/home",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/auth/verify",
@@ -18,47 +28,47 @@
     },
     {
       "source": "/cars",
-      "destination": "/start/?cat=cars",
+      "destination": "/?cat=cars",
       "permanent": false
     },
     {
       "source": "/property",
-      "destination": "/start/?cat=property",
+      "destination": "/?cat=property",
       "permanent": false
     },
     {
       "source": "/phones",
-      "destination": "/start/?cat=phones",
+      "destination": "/?cat=phones",
       "permanent": false
     },
     {
       "source": "/electronics",
-      "destination": "/start/?cat=electronics",
+      "destination": "/?cat=electronics",
       "permanent": false
     },
     {
       "source": "/motorbikes",
-      "destination": "/start/?cat=motorbikes",
+      "destination": "/?cat=motorbikes",
       "permanent": false
     },
     {
       "source": "/fashion",
-      "destination": "/start/?cat=fashion",
+      "destination": "/?cat=fashion",
       "permanent": false
     },
     {
       "source": "/furniture",
-      "destination": "/start/?cat=furniture",
+      "destination": "/?cat=furniture",
       "permanent": false
     },
     {
       "source": "/food",
-      "destination": "/start/?cat=food",
+      "destination": "/?cat=food",
       "permanent": false
     },
     {
       "source": "/more",
-      "destination": "/start/?cat=more",
+      "destination": "/?cat=more",
       "permanent": false
     },
     {
