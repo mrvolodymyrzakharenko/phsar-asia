@@ -21,7 +21,8 @@ var KM={
 'Close – Back to main page':'បិទ – ត្រឡប់ទៅទំព័រដើម','Home':'ទំព័រដើម'
 };
 var ATTRS=['placeholder','title'];  /* aria-labels stay English: the CSS uses them as selectors */
-var cur='en';try{cur=localStorage.getItem('phLang')==='km'?'km':'en';}catch(e){}
+/* Khmer is the default (owner, 2026-12-21); English only when the visitor picked it */
+var cur='km';try{cur=localStorage.getItem('phLang')==='en'?'en':'km';}catch(e){}
 var root=document.documentElement,busy=false,box=null,lastFocus=null;
 if(cur==='km'){root.lang='km';root.classList.add('lg-km');}
 /* the full Khmer list: written into the page right here (same file every page, cached), so Khmer shows at first paint */

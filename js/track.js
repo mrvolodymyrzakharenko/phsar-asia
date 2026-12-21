@@ -22,7 +22,7 @@ var sent=false;
 function send(){if(sent)return;sent=true;
   var q=location.search.replace(/[?&](nocount|utm_[a-z]+|fbclid|gclid|k)=[^&]*/g,'').replace(/^&/,'?');
   var p=new URLSearchParams(location.search),utm=[p.get('utm_source'),p.get('utm_medium'),p.get('utm_campaign')].filter(Boolean).join(' / ')||null;
-  var body=JSON.stringify({path:location.pathname+q,v:vid(),ref:source(),utm:utm,lang:get('phLang')||'en',device:device(),wd:!!navigator.webdriver});
+  var body=JSON.stringify({path:location.pathname+q,v:vid(),ref:source(),utm:utm,lang:get('phLang')||'km',device:device(),wd:!!navigator.webdriver});
   try{if(!navigator.sendBeacon('/api/track',new Blob([body],{type:'application/json'})))throw 0}
   catch(e){fetch('/api/track',{method:'POST',body:body,headers:{'Content-Type':'application/json'},keepalive:true}).catch(function(){})}}
 var ev=['pointerdown','keydown','scroll','touchstart'];

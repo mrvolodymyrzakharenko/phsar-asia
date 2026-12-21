@@ -101,6 +101,10 @@
     {
       "source": "/tg",
       "destination": "/api/tg"
+    },
+    {
+      "source": "/",
+      "destination": "/api/home"
     }
   ],
   "headers": [
@@ -122,5 +126,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/home.js": {
+      "includeFiles": "{start/index.html,coming-soon/index.html}"
+    }
+  }
 }
