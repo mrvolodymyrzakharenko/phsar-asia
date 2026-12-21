@@ -9,6 +9,13 @@ const SB_KEY = 'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';
 const GOAL = 50;
 
 export default async function middleware(request) {
+  // Facebook / Instagram ad clicks that land on /start go to the registration page on "/" instead (owner, 2026-12-21:
+  // the paid ad pointed at /start/); the query (utm_*, fbclid) is kept so the visit still counts as the ad's.
+  const u0 = new URL(request.url);
+  const src = (u0.searchParams.get('utm_source') || '').toLowerCase();
+  if (u0.searchParams.has('fbclid') || ['fb', 'facebook', 'ig', 'instagram'].includes(src)) {
+    return Response.redirect(u0.origin + '/' + u0.search, 307);
+  }
   try {
     const ac = new AbortController();
     const t = setTimeout(() => ac.abort(), 2000);
