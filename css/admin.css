@@ -82,3 +82,9 @@ body.adm-mode .ac-page{padding-top:14px}
   .ad-cats>div{grid-template-columns:90px 1fr 62px}
 }
 body.adm-mode .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Telegram bot panel (2026-12-21) */
+.ad-tgf{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end}
+.ad-tgf label{min-width:0}
+.ad-tgs .ac-err{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0}
+.ad-tgs .ac-btns{margin-top:8px}
+@media (max-width:640px){.ad-tgf{grid-template-columns:1fr}}

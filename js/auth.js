@@ -1,7 +1,8 @@
 /* PHSAR.ASIA – sign-in (Supabase Auth over plain fetch, no library). Load after js/supabase.js.
    The session is kept in localStorage "phAuth" and handed to PH_DB, so PH_DB.rpc() calls run as the signed-in user.
    Email: one-tap sign-in link. Google / Apple: enabled automatically once the provider is switched on in Supabase Auth.
-   Telegram: shown as "Soon" until the Telegram login bot is connected. */
+   Telegram (2026-12-21): PH_AUTH.telegram() – opens our bot (/tg?start=login_<code>), the person taps Confirm there, the page
+   polls the "phsar-telegram" edge function and gets a one-time token that Supabase Auth turns into a normal session. */
 (function(){
 var DB=window.PH_DB,URL=DB.url,KEY=DB.key,LS='phAuth',sess=null,listeners=[];
 function H(tok){var h={'apikey':KEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;return h;}
@@ -36,6 +37,25 @@ window.PH_AUTH={
     body:JSON.stringify({email:email,create_user:true,data:{signup_site:'phsar'}})});},
   oauth:function(provider){location.href=URL+'/auth/v1/authorize?provider='+encodeURIComponent(provider)+'&redirect_to='+encodeURIComponent(back());},
   update:function(data){return api('user',{method:'PUT',headers:H(sess.access_token),body:JSON.stringify({data:data})}).then(function(u){sess.user=u;save(sess);return u;});},
+  /* Continue with Telegram. Call it straight from the click (it opens the Telegram tab). Resolves with the session. */
+  telegram:function(){
+    var abc='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',code='',r=new Uint32Array(28);crypto.getRandomValues(r);
+    for(var i=0;i<28;i++)code+=abc[r[i]%abc.length];
+    var w=window.open('/tg?start=login_'+code,'_blank');if(!w)location.href='/tg?start=login_'+code;
+    DB.rpc('phsar_tg_login_code',{p_code:code}).catch(function(){});
+    var FN=URL+'/functions/v1/phsar-telegram?a=login',t0=Date.now();
+    return new Promise(function(ok,bad){
+      var busy=false,stop=false;
+      function poll(){if(stop||busy)return;if(Date.now()-t0>14*60000){stop=true;return bad({message:'The Telegram sign-in timed out – please try again.'});}
+        busy=true;fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({code:code})}).then(function(r){return r.json()})
+        .then(function(d){busy=false;if(!d||!d.token_hash){if(d&&d.ok===false&&d.error!=='invalid')return;return;}stop=true;
+          return api('verify',{method:'POST',headers:H(),body:JSON.stringify({type:'magiclink',token_hash:d.token_hash})})
+            .then(function(t){var s=fromTokens(t);save(s);return getUser(s);}).then(ok,bad);})
+        .catch(function(){busy=false;});}
+      var iv=setInterval(function(){if(stop)return clearInterval(iv);poll();},2000);
+      document.addEventListener('visibilitychange',function(){if(!document.hidden)poll();});
+    });
+  },
   signOut:function(){var t=sess&&sess.access_token;save(null);return t?api('logout',{method:'POST',headers:H(t)}).catch(function(){}):Promise.resolve();}
 };
 })();

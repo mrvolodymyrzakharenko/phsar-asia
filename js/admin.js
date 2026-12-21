@@ -81,6 +81,7 @@ function secOverview(){
   if(o.partners)need.push([o.partners+' partner application'+(o.partners>1?'s':''),'New – get in touch','partners','blue',I.partners]);
   return panel('What needs you now',need.length?'<div class="aneed an'+need.length+'">'+need.map(function(n){return '<a class="aneedi n-'+n[3]+'" href="/admin?tab='+n[2]+'" data-tab="'+n[2]+'"><span>'+n[4]+'</span><div><b>'+n[0]+'</b><small>'+n[1]+'</small></div><em>›</em></a>'}).join('')+'</div>'
       :'<div class="aok">'+I.check+'<b>All good – nothing needs you right now.</b></div>')+
+    panel('Telegram bot','<div id="adTg"><div class="ac-load" data-rv="off"><span></span>Checking the bot…</div></div>')+
     '<div class="akpis" data-rv>'+
       kpi((st.vis||{}).online,'Online now','on the site in the last 5 min','red','live')+
       kpi((st.vis||{}).today,'Visitors today',((st.vis||{}).today_pv||0)+' page views','blue','visitors')+
@@ -100,6 +101,32 @@ function secOverview(){
       panel('New listings · last 14 days','<div class="ad-bars">'+days.map(function(d){return '<div title="'+esc(date(d.d))+': '+d.n+'"><i style="height:'+Math.round(d.n/mx*100)+'%"></i><em>'+d.n+'</em><small>'+new Date(d.d).getDate()+'</small></div>'}).join('')+'</div>')+
       panel('Listings by category',cats.length?'<div class="ad-cats">'+cats.map(function(c){return '<div><span>'+esc(c.cat)+'</span><i><b style="width:'+Math.max(3,Math.round(c.n/cm*100))+'%"></b></i><em>'+c.n+'</em></div>'}).join('')+'</div>':empty('No listings yet.'))+
     '</div>';
+}
+/* ---------- Telegram bot (owner 2026-12-21: "be kell kötni minden ami a telegrammal megy") ----------
+   Paste the token from @BotFather once: the edge function "phsar-telegram" checks it, sets the webhook, commands and description,
+   and from then on posts every new listing to the channel and sends alerts. The token is kept only in the database. */
+function tgCall(a,b){b=b||{};b.k=KEY;return fetch(DB.url+'/functions/v1/phsar-telegram?a='+a,{method:'POST',headers:{'Content-Type':'application/json',apikey:DB.key},body:JSON.stringify(b)}).then(function(r){return r.json()});}
+function tgPanel(){var box=document.getElementById('adTg');if(!box)return;
+  tgCall('admin_status').then(function(d){
+    if(!d||d.ok===false)throw d;
+    var chOk=d.channel_status==='administrator'||d.channel_status==='creator';
+    var form='<form id="adTgF" class="form ad-tgf"><label>Bot token from @BotFather<input name="token" autocomplete="off" spellcheck="false" placeholder="123456789:AA…" required></label>'+
+      '<label>Channel<input name="channel" value="'+esc(d.channel||'@phsarasia')+'"></label><button class="btn blue">'+(d.on?'Change bot':'Connect bot')+'</button></form>';
+    if(!d.on){box.innerHTML='<p class="ac-sub"><b>Not connected yet.</b> 1) In Telegram open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>, send <code>/newbot</code>, give it a name (e.g. PHSAR.ASIA) and a username ending in “bot”. 2) Copy the token it sends and paste it here. 3) Add the bot to the @phsarasia channel as an admin.</p>'+form;}
+    else box.innerHTML='<div class="ad-tgs">'+
+      '<div class="'+(d.webhook&&d.webhook.url&&!d.webhook.error?'aok':'ac-err')+'">'+I.check+'<b>Bot <a href="https://t.me/'+esc(d.bot)+'" target="_blank" rel="noopener">@'+esc(d.bot)+'</a> '+(d.webhook&&d.webhook.url?'is live':'– webhook not set')+'</b>'+(d.webhook&&d.webhook.error?' · '+esc(d.webhook.error):'')+'</div>'+
+      '<div class="'+(chOk?'aok':'ac-err')+'">'+I.check+'<b>Channel '+esc(d.channel)+': '+(chOk?'bot is admin – new listings are posted':'add the bot to the channel as an admin')+'</b></div>'+
+      '<p class="ac-sub">'+d.users+' people use the bot · '+d.linked+' connected to an account · '+d.posted+' listings posted to the channel'+(d.waiting?' · '+d.waiting+' waiting':'')+(d.last_error?' · last problem: '+esc(d.last_error):'')+'</p>'+
+      '<div class="ac-btns"><button type="button" class="btn ghost" id="adTgT">Send a test to the channel</button><a class="btn ghost" href="https://t.me/'+esc(d.bot)+'" target="_blank" rel="noopener">Open the bot</a><button type="button" class="btn ghost" id="adTgC">Change bot</button></div>'+
+      '<div id="adTgW" hidden>'+form+'</div></div>';
+    var f=document.getElementById('adTgF');
+    if(f)f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Connecting…';
+      tgCall('admin_setup',{token:f.token.value,channel:f.channel.value}).then(function(r){if(!r||r.ok===false)throw r;toast('Bot connected ✓');tgPanel();})
+      .catch(function(x){b.disabled=false;b.textContent='Connect bot';toast((x&&x.error)||'Could not connect the bot',true);});};
+    var t=document.getElementById('adTgT');if(t)t.onclick=function(){tgCall('admin_test').then(function(r){toast(r&&r.ok?'Test message sent to the channel ✓':'Channel: '+((r&&r.error)||'failed'),!(r&&r.ok));tgPanel();});};
+    var c=document.getElementById('adTgC');if(c)c.onclick=function(){document.getElementById('adTgW').hidden=false;c.hidden=true;};
+    reveal();
+  }).catch(function(){box.innerHTML='<p class="ac-err">Could not reach the bot service – try again in a minute.</p>';});
 }
 /* ---------- lists ---------- */
 function stl(s){return '<span class="ac-st st-'+esc(s)+'">'+esc(LBL[s]||s)+'</span>';}
@@ -215,7 +242,7 @@ function loadLive(){return rpc('phsar_admin_live',{p_minutes:st.mins}).then(func
 
 /* ---------- render ---------- */
 function draw(){var tab=tabNow();clearInterval(st.timer);
-  if(tab==='overview'){shell(tab,secOverview());}
+  if(tab==='overview'){shell(tab,secOverview());tgPanel();}
   else if(tab==='visitors'){shell(tab,secVisitors());}
   else if(tab==='live'){shell(tab,secLive());st.timer=setInterval(function(){if(tabNow()!=='live'){clearInterval(st.timer);return}loadLive().then(function(){var y=scrollY;shell('live',secLive());bindSeg();scrollTo(0,y);})},15000);}
   else {shell(tab,secList(tab));bindTools(tab);loadRows(tab);}

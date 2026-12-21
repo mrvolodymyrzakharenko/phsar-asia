@@ -30,6 +30,14 @@ function date(d){try{return new Date(d).toLocaleDateString('en-GB',{day:'numeric
 function name(u){var m=u.user_metadata||{};return m.full_name||m.name||(u.email||'').split('@')[0]||'there';}
 function ST(s){return {active:'Active',sold:'Sold',hidden:'Hidden'}[s]||s;}
 
+/* ---------- Telegram (owner 2026-12-21) ---------- */
+function rcode(){var a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',c='',r=new Uint32Array(28);crypto.getRandomValues(r);for(var i=0;i<28;i++)c+=a[r[i]%a.length];return c;}
+function tgIn(){toast('Telegram opened – tap Start, then Confirm. This page signs you in by itself.');
+  A.telegram().then(function(){toast('Signed in with Telegram ✓');cache={};render();}).catch(function(x){toast((x&&x.message)||'Telegram sign-in failed – try again.',true);});}
+function tgLink(){var code=rcode(),w=window.open('/tg?start=link_'+code,'_blank');if(!w)location.href='/tg?start=link_'+code;
+  DB.rpc('phsar_tg_link_code',{p_code:code}).catch(function(){});toast('Telegram opened – tap Start in our bot.');
+  var n=0,iv=setInterval(function(){if(++n>90)return clearInterval(iv);DB.rpc('phsar_my_telegram').then(function(t){if(t&&t.linked){clearInterval(iv);toast('Telegram connected ✓');load(true).then(render);}}).catch(function(){});},3000);}
+
 /* ===================== signed out: the sign-in card ===================== */
 function viewLogin(){
   var err=A.error();
@@ -39,8 +47,8 @@ function viewLogin(){
     '<button type="button" class="btn ghost wide ac-prov" data-p="telegram">'+TG+' Continue with Telegram<em class="ac-soon" hidden>Soon</em></button>'+
     '<div class="sep">or</div><form id="acMail" class="form"><input type="email" name="email" placeholder="Email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>'+
     '<p class="ac-fine">No password needed – we email you a link that signs you in. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p></div>';
-  A.providers().then(function(ex){[].forEach.call(root.querySelectorAll('.ac-prov'),function(b){var p=b.dataset.p,on=p!=='telegram'&&!!ex[p];
-    b.classList.toggle('off',!on);b.querySelector('.ac-soon').hidden=on;b.onclick=function(){if(on)A.oauth(p);else toast((p==='telegram'?'Telegram':'Google')+' sign-in is coming soon – use your email for now.');};});});
+  A.providers().then(function(ex){[].forEach.call(root.querySelectorAll('.ac-prov'),function(b){var p=b.dataset.p,on=p==='telegram'||!!ex[p];
+    b.classList.toggle('off',!on);b.querySelector('.ac-soon').hidden=on;b.onclick=function(){if(p==='telegram')return tgIn();if(on)A.oauth(p);else toast((p==='telegram'?'Telegram':'Google')+' sign-in is coming soon – use your email for now.');};});});
   var f=document.getElementById('acMail');
   f.onsubmit=function(e){e.preventDefault();if(needIn())return;var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
     A.emailLink(em).then(function(){f.outerHTML='<div class="ac-sent">'+I.mail+'<b>Check your email</b><small>We sent a sign-in link to '+esc(em)+'. Open it on this device to continue.</small></div>';})
@@ -55,8 +63,9 @@ var SECS=['overview','listings','saved','post','shop','alerts','verify','setting
 var cache={};
 function load(force){
   if(cache.acc&&!force)return Promise.resolve(cache);
-  return Promise.all([DB.rpc('phsar_my_account'),DB.rpc('phsar_my_listings').catch(function(){return []}),DB.rpc('phsar_my_favorites').catch(function(){return []})])
-    .then(function(r){cache={acc:r[0]||{},mine:r[1]||[],saved:r[2]||[]};return cache;});
+  return Promise.all([DB.rpc('phsar_my_account'),DB.rpc('phsar_my_listings').catch(function(){return []}),DB.rpc('phsar_my_favorites').catch(function(){return []}),
+    DB.rpc('phsar_my_telegram').catch(function(){return {linked:false}})])
+    .then(function(r){cache={acc:r[0]||{},mine:r[1]||[],saved:r[2]||[],tg:r[3]||{linked:false}};return cache;});
 }
 function render(){
   /* owner 2026-12-20: for now the Account link opens the dashboard straight away – no sign-in page in between.
@@ -144,13 +153,18 @@ function secShop(u,c){
     '<li>'+I.alerts+'<div><b>Post from Telegram</b><small>manage listings without opening the website</small></div></li></ul></div></div>';
 }
 function secAlerts(u,c){
-  var al=c.acc.alerts,k=(al&&al.kinds)||['messages','price','saved'];
+  /* owner 2026-12-21 ("be kell kötni minden ami a telegrammal megy"): alerts come from our bot, so the account is connected to
+     Telegram with one tap (bot link) instead of typing a username. Guests: the same button signs them in with Telegram. */
+  var al=c.acc.alerts,t=c.tg||{},k=(al&&al.kinds)||['messages','price','saved'],on=!!(t.linked&&al);
   function ck(v,l,sm){return '<label class="chk ac-chk"><input type="checkbox" name="k" value="'+v+'"'+(k.indexOf(v)>=0?' checked':'')+'><span><b>'+l+'</b><small>'+sm+'</small></span></label>';}
-  return '<form class="apanel form ac-narrow" id="acAlerts" data-rv><div class="aph"><h3>Telegram alerts</h3>'+(al?'<span class="ac-on">'+I.check+' On</span>':'')+'</div>'+
-    '<p class="ac-sub">Get messages from buyers, price drops on listings you saved and new listings for your searches – straight to Telegram.</p>'+
-    '<label>Your Telegram username<input name="tg" required maxlength="40" placeholder="@username" value="'+esc(al?'@'+al.telegram:'')+'"></label>'+
-    ck('messages','Messages from buyers','when someone writes about your listing')+ck('price','Price drops','on listings you saved')+ck('saved','New listings','matching your saved searches')+
-    '<div class="ac-btns"><button class="btn blue">'+(al?'Save alerts':'Turn on alerts')+'</button>'+(al?'<button type="button" class="btn ghost" id="acAlOff">Turn off</button>':'')+
+  var who=t.linked?'<div class="aok">'+I.check+'<b>Connected to Telegram'+(t.username?' as @'+esc(t.username):(t.name?' – '+esc(t.name):''))+'</b></div>':
+    '<p class="ac-sub"><b>Step 1:</b> connect Telegram – tap the button, then tap <b>Start</b> in our bot.</p>'+
+    '<button type="button" class="btn blue wide" id="acTgCon">'+TG+' Connect Telegram</button>';
+  return '<form class="apanel form ac-narrow" id="acAlerts" data-rv><div class="aph"><h3>Telegram alerts</h3>'+(on?'<span class="ac-on">'+I.check+' On</span>':'')+'</div>'+
+    '<p class="ac-sub">Get messages from buyers, price drops on listings you saved and new listings for your searches – straight to Telegram. You can also post and manage your listings in the bot.</p>'+
+    who+ck('messages','Messages from buyers','when someone writes about your listing')+ck('price','Price drops','on listings you saved')+ck('saved','New listings','in the categories you follow in the bot')+
+    '<div class="ac-btns">'+(t.linked?'<button class="btn blue">Save alerts</button><a class="btn ghost" href="/tg?start=alerts" target="_blank" rel="noopener">Choose categories</a><button type="button" class="btn ghost" id="acAlOff">Disconnect</button>':'')+
+    '<a class="btn ghost" href="/tg?start=post" target="_blank" rel="noopener">Post from Telegram</a>'+
     '<a class="btn ghost" href="https://t.me/phsarasia" target="_blank" rel="noopener">Join our channel</a></div></form>';
 }
 function secVerify(u,c,vState){
@@ -191,8 +205,10 @@ function bind(tab){
     return DB.rpc('phsar_save_my_seller',{p:{name:f.name.value.trim(),type:f.type.value,city:f.city.value||null,area:f.area.value.trim()||null,hours:f.hours.value.trim()||null,
       phone:ph||null,tg:f.tg.value.trim().replace(/^@/,'')||null,about:f.about.value.trim()||null}}).then(function(r){if(!r.ok)throw {message:r.error==='login'?'Please sign in again.':'Please check the name and phone (+855…).'};return 'Profile saved';});});
   form('acAlerts',function(f){var k=[].map.call(f.querySelectorAll('input[name=k]:checked'),function(i){return i.value});
-    return DB.rpc('phsar_save_alerts',{p_telegram:f.tg.value,p_kinds:k.length?k:null}).then(function(r){if(!r.ok)throw {message:'Please enter your Telegram username.'};return 'Telegram alerts are on';});});
-  var off=document.getElementById('acAlOff');if(off)off.onclick=function(){if(needIn())return;DB.rpc('phsar_save_alerts',{p_telegram:''}).then(function(){toast('Telegram alerts are off');return load(true)}).then(render);};
+    var t=cache.tg||{};if(!t.linked)throw {message:'Connect Telegram first.'};
+    return DB.rpc('phsar_save_alerts',{p_telegram:t.username||(cache.acc.alerts&&cache.acc.alerts.telegram)||'telegram',p_kinds:k.length?k:null}).then(function(r){if(!r.ok)throw {message:'Could not save – try again.'};return 'Telegram alerts saved';});});
+  var off=document.getElementById('acAlOff');if(off)off.onclick=function(){if(needIn())return;DB.rpc('phsar_tg_unlink').then(function(){toast('Telegram disconnected');return load(true)}).then(render);};
+  var con=document.getElementById('acTgCon');if(con)con.onclick=function(){if(!A.user())return tgIn();tgLink();};
   form('acVerify',function(f){return DB.rpc('phsar_request_verify',{p:{method:f.method.value,contact:f.contact.value,time:f.time.value,note:f.note.value}})
     .then(function(r){if(!r.ok)throw {message:'Please enter a phone number or username.'};return 'Request sent – we will contact you soon';});});
   form('acSet',function(f){return A.update({full_name:f.name.value.trim()}).then(function(){return 'Saved'});});

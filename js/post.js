@@ -324,7 +324,7 @@ function start(){
       form.name.value=d.d.contact.name;form.phone.value=d.d.contact.phone;form.tg.value=d.d.contact.tg?'@'+d.d.contact.tg:'';
       if(u){toast('Signed in – publishing your listing…');publish(collect());}});}
     view();
-    if(qs().get('via')==='telegram')toast('Posting from Telegram is coming soon – post here in a minute.');
+    if(qs().get('via')==='telegram'){location.replace('/tg?start=post');return;}
   });
 }
 A.init().then(start,start);

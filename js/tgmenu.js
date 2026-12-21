@@ -19,7 +19,7 @@
   var MENUS={
     tg:{title:'PHSAR.ASIA on Telegram',ic:'tg',items:[
       ['ch','Join our channel','Every new listing','https://t.me/phsarasia',1],
-      ['plus','Post from Telegram','Photos + one message','/post?via=telegram',0],
+      ['plus','Post from Telegram','Free · in our bot','/tg?start=post',1],
       ['msg','Message us','@'+TG_USER,'https://t.me/'+TG_USER,1],
       ['wa','Chat on WhatsApp',PHONE_TXT,WA,1,'wa']]},
     ph:{title:'Contact PHSAR.ASIA',ic:'ph',items:[

@@ -50,5 +50,11 @@
       "destination": "/account?tab=saved",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/tg",
+      "destination": "/api/tg"
+    }
   ]
 }

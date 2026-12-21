@@ -272,7 +272,9 @@ function onClick(e){
  else if(a==='save'){var sv=saved(),i=sv.indexOf(cur.id),on=i<0;if(on)sv.push(cur.id);else sv.splice(i,1);setSaved(sv);b.setAttribute('aria-pressed',on);toast(on?'Saved ♥':'Removed from saved');}
  else if(a==='alert'){var al=alerts(),k=al.indexOf(cur.id),on2=k<0;if(on2)al.push(cur.id);else al.splice(k,1);setAlerts(al);
   dlg.querySelectorAll('[data-pop=alert]').forEach(function(e){e.setAttribute('aria-pressed',on2)});
-  toast(on2?'Price alert on – we\'ll message you on Telegram if it gets cheaper':'Price alert off');}
+  /* 2026-12-21: real listings (ph-…) open our bot, which turns the alert on for that Telegram chat */
+  if(on2&&/^ph-/.test(String(cur.id))){var w=window.open('/tg?start=pa_'+encodeURIComponent(cur.id),'_blank');if(!w)location.href='/tg?start=pa_'+encodeURIComponent(cur.id);}
+  toast(on2?'Price alert on – tap Start in Telegram and we\'ll message you there if it gets cheaper':'Price alert off');}
  else if(a==='report'){var r=dlg.querySelector('.pop-rep');r.hidden=false;requestAnimationFrame(function(){r.classList.add('open')});r.querySelector('input:checked').focus();}
  else if(a==='repx')repShut();
  else if(a==='repsend'){repShut();toast('Thanks – our team will check this listing');}
