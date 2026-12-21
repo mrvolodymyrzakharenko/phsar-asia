@@ -247,6 +247,12 @@
   @keyframes shine{0%{left:-40%}45%,100%{left:130%}}
   @keyframes stripes{to{background-position:22.6px 0,0 0}}
   @keyframes wig{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-14deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(4deg)}}
+
+  /* whole page leads to sign-up (owner, 2026-12-21): photo + counter are links too */
+  a.ctr{color:inherit;text-decoration:none;cursor:pointer}
+  a.ctr .cl em{font-style:normal;font-family:Montserrat,sans-serif;font-weight:900;color:var(--red)}
+  .picl{display:contents}
+  .picl .pic{cursor:pointer}
   @keyframes stamp{0%{opacity:0;transform:rotate(calc(var(--r) - 10deg)) scale(2.2)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes fadeimg{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
@@ -299,23 +305,23 @@
       </div>
       <h1 class="k big-k gl b2" lang="km">បើកដំណើរការ ពេលមាន<span class="r">ការផ្សាយ ៥០</span></h1>
       <p class="ln b2">GOES LIVE AT THE FIRST 50 ADS</p>
-      <div class="ctr b3" id="ctr" role="status" aria-live="polite">
+      <a class="ctr b3" id="ctr" href="/account" role="status" aria-live="polite">
         <span class="live" aria-hidden="true"><i></i>LIVE</span>
-        <div class="cn"><b id="cn">0</b><span>/50</span></div>
+        <div class="cn"><b id="cn">50</b></div>
         <div class="cb">
-          <p class="cl"><span class="k" lang="km">ការផ្សាយបានដាក់រួច</span><small id="cl">Ads posted · 50 to go</small></p>
+          <p class="cl"><span class="k" lang="km">កន្លែងអំណោយ <em>$10</em> នៅសល់</span><small id="cl">$10 gift places left</small></p>
           <div class="bar"><i id="bar"></i></div>
         </div>
-      </div>
+      </a>
       <a class="reg b3" href="/account">
         <span class="gift" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>
-        <span class="rt"><b class="k" lang="km">ចុះឈ្មោះ + ប្រកាសលក់ ទទួលបាន <em>$10</em> Boost</b><small>First 50: register + post an ad = <em>$10</em> boost</small></span>
+        <span class="rt"><b class="k" lang="km">ចុះឈ្មោះ ឥតគិតថ្លៃ</b><small>Sign up free <em>+ $10</em> gift</small></span>
         <span class="ar" aria-hidden="true">›</span>
       </a>
       <p class="gn b3"><span class="k" lang="km">ប្រាក់អំណោយប្រើបានតែសម្រាប់ Boost នៅលើគេហទំព័រ</span><small>The gift credit can only be spent on boosting ads on phsar.asia</small></p>
     </div>
     <div class="pw">
-      <img class="pic" src="/img/launch-free.webp" width="845" height="810" alt="Posting ads on PHSAR.ASIA is 100% free" decoding="async" fetchpriority="high">
+      <a class="picl" href="/account" aria-label="Sign up free"><img class="pic" src="/img/launch-free.webp" width="845" height="810" alt="Posting ads on PHSAR.ASIA is 100% free" decoding="async" fetchpriority="high"></a>
       <a class="fb" href="https://www.facebook.com/phsarasia" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></span><span class="sep" aria-hidden="true"></span><span class="t"><b lang="km">ចុចចូលចិត្ត តាមដាន និងចែករំលែក</b><span>Like, follow and share on Facebook</span></span></a>
     </div>
   </section>
@@ -336,8 +342,10 @@
 (function(){var GOAL=50,n=document.getElementById('cn'),bar=document.getElementById('bar'),cl=document.getElementById('cl');
   function show(v){v=Math.max(0,v|0);var t0=null,dur=1200;
     bar.style.width=Math.min(100,v/GOAL*100)+'%';
-    cl.textContent=v>=GOAL?'Goal reached – going live!':'Ads posted · '+(GOAL-v)+' to go';
-    (function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);n.textContent=Math.round(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now());}
+    /* owner 2026-12-21: show the $10 gift places still left (50 → 0) instead of "0 ads" – a 0 makes the site look empty */
+    var left=Math.max(0,GOAL-v);
+    cl.textContent=v>=GOAL?'Goal reached – going live!':'$10 gift places left';
+    (function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);n.textContent=Math.round(GOAL-(GOAL-left)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now());}
   function load(){fetch('https://uuzevmbfcxtvjuguiygy.supabase.co/rest/v1/rpc/phsar_ad_count',{method:'POST',headers:{apikey:'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34','Content-Type':'application/json'},body:'{}'})
     .then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==='number')show(v)}).catch(function(){});}
   setTimeout(load,700);setInterval(load,60000);
