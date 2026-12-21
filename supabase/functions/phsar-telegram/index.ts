@@ -430,7 +430,7 @@ async function onCallback(q: any) {
       where code = ${code} and kind = 'login' and used_at is null and expires_at > now() returning code`;
     await ack(c ? "Signed in" : "Expired");
     return tg("editMessageText", { chat_id: chat, message_id: q.message.message_id, parse_mode: "HTML",
-      text: c ? "✅ <b>You are signed in.</b> Go back to phsar.asia – the page opens your account by itself." : "This sign-in link has expired. Tap Continue with Telegram on phsar.asia again." });
+      text: c ? "✅ <b>You are signed in.</b>\n\nJust switch back to your browser – the PHSAR.ASIA page has already signed you in. No need to tap anything here." : "This sign-in link has expired. Tap Continue with Telegram on phsar.asia again." });
   }
   if (data.startsWith("pa_off:")) {
     await sql`delete from phsar.price_alerts a using phsar.listings l where l.id = a.listing_id and l.code = ${data.slice(7)} and a.tg_id = ${u.tg_id}`;
