@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PHSAR.ASIA – Cambodia's New Generation Marketplace – Coming Soon</title>
+<title>PHSAR.ASIA – Cambodia's New Generation Marketplace – Goes live at the first 50 ads</title>
 <meta name="description" content="PHSAR.ASIA – Cambodia's new generation marketplace is coming soon. Posting ads is 100% free: phones, motorbikes, cars, property, electronics, jobs, services, fashion, furniture and food.">
 <meta property="og:title" content="PHSAR.ASIA – Cambodia's New Generation Marketplace – Coming Soon">
 <meta property="og:description" content="Coming soon: Cambodia's new generation marketplace. Posting ads is 100% free in every category.">
@@ -150,6 +150,49 @@
     .cats .fr{top:5px;right:5px;font-size:.55rem;padding:3px 6px}
     footer{padding:0 0 max(6px,1svh);font-size:.66rem}
   }
+
+  /* ---------- ads counter + register (owner, 2026-12-21: site goes live at the first 50 ads, $10 boost gift) ---------- */
+  .big-k.gl{white-space:normal;text-wrap:balance}
+  .ctr{display:flex;align-items:center;gap:16px;width:min(100%,460px);padding:10px 18px;margin-top:2px;background:rgba(255,255,255,.92);border-radius:18px;
+    box-shadow:0 8px 24px rgba(15,36,112,.12),inset 0 0 0 1px rgba(27,58,158,.08)}
+  .cn{display:flex;align-items:baseline;flex:none;font-weight:900;color:var(--blue-deep);line-height:1;font-variant-numeric:tabular-nums}
+  .cn b{font-size:clamp(2rem,9vw,2.8rem);color:var(--red);letter-spacing:-.02em}
+  .cn span{font-size:clamp(1rem,4.4vw,1.35rem);opacity:.75;margin-left:2px}
+  .cb{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;text-align:left}
+  .cl{display:flex;flex-direction:column;line-height:1.25}
+  .cl .k{font-size:clamp(.92rem,4vw,1.08rem);font-weight:700}
+  .cl small{font-size:clamp(.66rem,2.8vw,.76rem);font-weight:700;color:#4a5f96}
+  .bar{height:10px;border-radius:999px;background:#e3eafa;overflow:hidden;box-shadow:inset 0 1px 2px rgba(15,36,112,.12)}
+  .bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ff5a3c,var(--red));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .reg{display:flex;align-items:center;gap:12px;width:min(100%,460px);padding:8px 14px 8px 8px;border-radius:999px;color:#fff;text-decoration:none;
+    background:linear-gradient(180deg,#f2362f 0%,#c8140f 100%);box-shadow:0 10px 24px rgba(227,32,27,.35),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,box-shadow .15s}
+  .reg:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(227,32,27,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+  .reg .gift{width:clamp(38px,10vw,46px);height:clamp(38px,10vw,46px);flex:none;border-radius:50%;background:#fff;display:grid;place-items:center}
+  .reg .gift svg{width:58%;height:58%;fill:var(--red)}
+  .reg .rt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+  .reg .rt b{color:#fff;font-size:clamp(.95rem,4.3vw,1.18rem);font-weight:800;white-space:nowrap}
+  .reg .rt small{font-size:clamp(.66rem,2.8vw,.78rem);font-weight:700;opacity:.92;white-space:nowrap}
+  .reg em{font-style:normal;font-family:Montserrat,sans-serif;font-weight:900;color:#ffe14d}
+  .reg .ar{font-size:1.8rem;font-weight:800;line-height:1;padding:0 4px 3px;flex:none}
+  @media (min-width:701px){
+    .ctr{width:min(100%,440px);padding:min(10px,1.1svh) 18px}
+    .cn b{font-size:min(2.6rem,5.4svh)}.cn span{font-size:min(1.25rem,2.6svh)}
+    .cl .k{font-size:min(1.02rem,2.1svh)}.cl small{font-size:min(.74rem,1.5svh)}
+    .reg{width:min(100%,440px);padding:min(6px,.7svh) 14px min(6px,.7svh) 7px}
+    .reg .gift{width:min(42px,5.2svh);height:min(42px,5.2svh)}
+    .reg .rt b{font-size:min(1.1rem,2.3svh)}.reg .rt small{font-size:min(.76rem,1.5svh)}
+  }
+  @media (max-width:700px){
+    .ctr{padding:max(5px,.8svh) 14px;gap:12px;border-radius:14px}
+    .cn b{font-size:min(9vw,4.6svh)}.cn span{font-size:min(4.2vw,2.2svh)}
+    .cl .k{font-size:min(3.9vw,2.1svh)}.cl small{font-size:min(2.6vw,1.4svh)}
+    .bar{height:max(6px,.9svh)}
+    .cb{gap:max(3px,.5svh)}
+    .reg{padding:max(4px,.6svh) 10px max(4px,.6svh) 6px;gap:8px}
+    .reg .gift{width:min(10vw,5.2svh);height:min(10vw,5.2svh)}
+    .reg .rt b{font-size:min(4vw,2.2svh)}.reg .rt small{font-size:min(2.6vw,1.4svh)}
+    .reg .ar{font-size:min(6vw,3svh)}
+  }
   @keyframes stamp{0%{opacity:0;transform:rotate(calc(var(--r) - 10deg)) scale(2.2)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes fadeimg{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
@@ -200,10 +243,20 @@
         <p class="k sub-k" lang="km">ទីផ្សារអនឡាញ<span class="r">ជំនាន់ថ្មី</span>របស់កម្ពុជា</p>
         <p class="ln sm"><span>Cambodia's <span style="color:var(--red)">New Generation</span> Marketplace</span></p>
       </div>
-      <h1 class="k big-k b2" lang="km">នឹងបើកដំណើរការ<span class="r">ឆាប់ៗនេះ</span></h1>
-      <p class="ln b2">LAUNCHING SOON</p>
-      <p class="k big-k b3" lang="km">ផ្សាយពាណិជ្ជកម្មដោយ<span class="r">ឥតគិតថ្លៃ</span></p>
-      <p class="ln b3">POST FOR FREE</p>
+      <h1 class="k big-k gl b2" lang="km">បើកដំណើរការ ពេលមាន<span class="r">ការផ្សាយ ៥០</span></h1>
+      <p class="ln b2">GOES LIVE AT THE FIRST 50 ADS</p>
+      <div class="ctr b3" id="ctr" role="status" aria-live="polite">
+        <div class="cn"><b id="cn">0</b><span>/50</span></div>
+        <div class="cb">
+          <p class="cl"><span class="k" lang="km">ការផ្សាយបានដាក់រួច</span><small id="cl">Ads posted · 50 to go</small></p>
+          <div class="bar"><i id="bar"></i></div>
+        </div>
+      </div>
+      <a class="reg b3" href="/account">
+        <span class="gift" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>
+        <span class="rt"><b class="k" lang="km">ចុះឈ្មោះ ទទួលបាន <em>$10</em> Boost ជាអំណោយ</b><small>Register now – get a <em>$10</em> boost gift</small></span>
+        <span class="ar" aria-hidden="true">›</span>
+      </a>
     </div>
     <div class="pw">
       <img class="pic" src="img/launch-free.webp" width="845" height="810" alt="Posting ads on PHSAR.ASIA is 100% free" decoding="async" fetchpriority="high">
@@ -220,6 +273,18 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px'});
   /* the first row's delays start after the hero has faded in */
   setTimeout(function(){els.forEach(function(e){io.observe(e)})},650);
+})();
+</script>
+<script>
+/* ads counter: live listings from Supabase (public.phsar_ad_count) – the site goes live at 50 */
+(function(){var GOAL=50,n=document.getElementById('cn'),bar=document.getElementById('bar'),cl=document.getElementById('cl');
+  function show(v){v=Math.max(0,v|0);var t0=null,dur=1200;
+    bar.style.width=Math.min(100,v/GOAL*100)+'%';
+    cl.textContent=v>=GOAL?'Goal reached – going live!':'Ads posted · '+(GOAL-v)+' to go';
+    (function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);n.textContent=Math.round(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now());}
+  function load(){fetch('https://uuzevmbfcxtvjuguiygy.supabase.co/rest/v1/rpc/phsar_ad_count',{method:'POST',headers:{apikey:'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34','Content-Type':'application/json'},body:'{}'})
+    .then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==='number')show(v)}).catch(function(){});}
+  setTimeout(load,700);setInterval(load,60000);
 })();
 </script>
 <script src="/js/track.js?v=1" defer></script>
