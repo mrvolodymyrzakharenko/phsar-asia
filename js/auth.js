@@ -3,6 +3,17 @@
    Email: one-tap sign-in link. Google / Apple: enabled automatically once the provider is switched on in Supabase Auth.
    Telegram (2026-12-21): PH_AUTH.telegram() – opens our bot (/tg?start=login_<code>), the person taps Confirm there, the page
    polls the "phsar-telegram" edge function and gets a one-time token that Supabase Auth turns into a normal session. */
+/* PH_TGOPEN (owner 2026-12-21: "megnyitva marad a page ahol start bot van"): opens our bot through /tg?start=… in a new tab and
+   closes that leftover t.me tab again – at once when the job is done (sign-in / connect: done()), otherwise after a few seconds,
+   when Telegram has already opened. Every link to /tg on the site goes through it. */
+if(!window.PH_TGOPEN){window.PH_TGOPEN=function(start,waitDone){
+  var u='/tg?start='+encodeURIComponent(start).replace(/%2F/g,'/'),w=null;try{w=window.open(u,'_blank');}catch(e){}
+  if(!w){location.href=u;return {done:function(){}};}
+  function shut(){try{if(!w.closed)w.close();}catch(e){}try{window.focus();}catch(e){}}
+  if(!waitDone)setTimeout(shut,7000);else setTimeout(shut,10*60000);
+  return {done:shut};};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/tg?start="]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();window.PH_TGOPEN(decodeURIComponent(a.getAttribute('href').split('start=')[1]||''));},true);}
 (function(){
 var DB=window.PH_DB,URL=DB.url,KEY=DB.key,LS='phAuth',sess=null,listeners=[];
 function H(tok){var h={'apikey':KEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;return h;}
@@ -41,7 +52,7 @@ window.PH_AUTH={
   telegram:function(){
     var abc='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',code='',r=new Uint32Array(28);crypto.getRandomValues(r);
     for(var i=0;i<28;i++)code+=abc[r[i]%abc.length];
-    var w=window.open('/tg?start=login_'+code,'_blank');if(!w)location.href='/tg?start=login_'+code;
+    var tw=window.PH_TGOPEN('login_'+code,true);
     DB.rpc('phsar_tg_login_code',{p_code:code}).catch(function(){});
     var FN=URL+'/functions/v1/phsar-telegram?a=login',t0=Date.now();
     return new Promise(function(ok,bad){
@@ -50,7 +61,7 @@ window.PH_AUTH={
         busy=true;fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({code:code})}).then(function(r){return r.json()})
         .then(function(d){busy=false;if(!d||!d.token_hash){if(d&&d.ok===false&&d.error!=='invalid')return;return;}stop=true;
           return api('verify',{method:'POST',headers:H(),body:JSON.stringify({type:'magiclink',token_hash:d.token_hash})})
-            .then(function(t){var s=fromTokens(t);save(s);return getUser(s);}).then(ok,bad);})
+            .then(function(t){tw.done();var s=fromTokens(t);save(s);return getUser(s);}).then(ok,bad);})
         .catch(function(){busy=false;});}
       var iv=setInterval(function(){if(stop)return clearInterval(iv);poll();},2000);
       document.addEventListener('visibilitychange',function(){if(!document.hidden)poll();});

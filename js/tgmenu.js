@@ -4,6 +4,17 @@
      choices: channel · post from Telegram · message support on Telegram · WhatsApp. Header one drops under the header, bottom one
      sits above the bottom menu.
    - Phone button in the header (.rb[aria-label=Contact]): the same card with Call · WhatsApp · Telegram · Email. */
+/* PH_TGOPEN (owner 2026-12-21: "megnyitva marad a page ahol start bot van"): opens our bot through /tg?start=… in a new tab and
+   closes that leftover t.me tab again – at once when the job is done (sign-in / connect: done()), otherwise after a few seconds,
+   when Telegram has already opened. Every link to /tg on the site goes through it. */
+if(!window.PH_TGOPEN){window.PH_TGOPEN=function(start,waitDone){
+  var u='/tg?start='+encodeURIComponent(start).replace(/%2F/g,'/'),w=null;try{w=window.open(u,'_blank');}catch(e){}
+  if(!w){location.href=u;return {done:function(){}};}
+  function shut(){try{if(!w.closed)w.close();}catch(e){}try{window.focus();}catch(e){}}
+  if(!waitDone)setTimeout(shut,7000);else setTimeout(shut,10*60000);
+  return {done:shut};};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/tg?start="]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();window.PH_TGOPEN(decodeURIComponent(a.getAttribute('href').split('start=')[1]||''));},true);}
 (function(){
   var PHONE='+855963068590',PHONE_TXT='+855 96 306 8590',TG_USER='websupportasia',WA='https://wa.me/855963068590';
   var I={

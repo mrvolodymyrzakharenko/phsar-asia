@@ -34,9 +34,9 @@ function ST(s){return {active:'Active',sold:'Sold',hidden:'Hidden'}[s]||s;}
 function rcode(){var a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',c='',r=new Uint32Array(28);crypto.getRandomValues(r);for(var i=0;i<28;i++)c+=a[r[i]%a.length];return c;}
 function tgIn(){toast('Telegram opened – tap Start, then Confirm. This page signs you in by itself.');
   A.telegram().then(function(){toast('Signed in with Telegram ✓');cache={};render();}).catch(function(x){toast((x&&x.message)||'Telegram sign-in failed – try again.',true);});}
-function tgLink(){var code=rcode(),w=window.open('/tg?start=link_'+code,'_blank');if(!w)location.href='/tg?start=link_'+code;
+function tgLink(){var code=rcode(),tw=window.PH_TGOPEN('link_'+code,true);
   DB.rpc('phsar_tg_link_code',{p_code:code}).catch(function(){});toast('Telegram opened – tap Start in our bot.');
-  var n=0,iv=setInterval(function(){if(++n>90)return clearInterval(iv);DB.rpc('phsar_my_telegram').then(function(t){if(t&&t.linked){clearInterval(iv);toast('Telegram connected ✓');load(true).then(render);}}).catch(function(){});},3000);}
+  var n=0,iv=setInterval(function(){if(++n>90)return clearInterval(iv);DB.rpc('phsar_my_telegram').then(function(t){if(t&&t.linked){clearInterval(iv);tw.done();toast('Telegram connected ✓');load(true).then(render);}}).catch(function(){});},3000);}
 
 /* ===================== signed out: the sign-in card ===================== */
 function viewLogin(){
