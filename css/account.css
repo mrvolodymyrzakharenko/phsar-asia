@@ -201,3 +201,11 @@ button.ac-pki{cursor:pointer}.ac-pki.on{border-color:#e3201b;background:#fff1f1}
 .ac-bxc .ac-pk{grid-template-columns:1fr 1fr;margin-bottom:12px}
 .ac-bxg{margin:10px 0 0;font-size:12.5px;color:#475569;text-align:center}
 .ac-bxc .btn.wide{width:100%;height:46px}
+
+/* $10 gift header on the sign-in card (owner, 2026-12-21: Facebook campaign landing) */
+.ac-gifthead{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,#f2463f,#c9140f);color:#fff;box-shadow:0 10px 24px rgba(227,32,27,.3);text-align:left}
+.ac-gifthead>span{font-size:30px;line-height:1;flex:none}
+.ac-gifthead b{display:block;font-family:'Noto Sans Khmer',sans-serif;font-weight:700;font-size:17px;line-height:1.45}
+.ac-gifthead small{display:block;font-size:12.5px;font-weight:600;opacity:.95;line-height:1.35;margin-top:2px}
+.ac-gifthead em{font-style:normal;font-weight:800;color:#ffe14d}
+.ac-auth h2 span[lang=km]{font-family:'Noto Sans Khmer',sans-serif}

@@ -42,7 +42,10 @@ function tgLink(){var code=rcode(),tw=window.PH_TGOPEN('link_'+code,true);
 /* ===================== signed out: the sign-in card ===================== */
 function viewLogin(){
   var err=A.error();
-  root.innerHTML='<div class="auth panel form ac-auth" data-rv><h2>Sign in</h2><p class="ac-sub">Sign in to post and manage your listings. Posting is free.</p>'+
+  root.innerHTML='<div class="auth panel form ac-auth" data-rv>'+
+    /* owner 2026-12-21: the Facebook campaign lands here – say first, in Khmer and English, what the $10 gift is for */
+    '<div class="ac-gifthead"><span aria-hidden="true">🎁</span><div><b lang="km">ចុះឈ្មោះ + ប្រកាសលក់ ទទួលបាន <em>$10</em> Boost ជាអំណោយ</b><small>Register + post your first ad – get a <em>$10</em> boost gift (first 50 accounts)</small></div></div>'+
+    '<h2><span lang="km">ចុះឈ្មោះ ឬចូល</span> · Sign up or sign in</h2><p class="ac-sub"><span lang="km">ប្រកាសលក់ ឥតគិតថ្លៃ 100%</span> · Posting is 100% free. New here? The buttons below create your account in one tap.</p>'+
     (err?'<p class="ac-err">'+esc(err)+' – please request a new link.</p>':'')+
     '<button type="button" class="btn ghost wide ac-prov" data-p="google">'+G+' Continue with Google<em class="ac-soon" hidden>Soon</em></button>'+
     '<button type="button" class="btn ghost wide ac-prov" data-p="telegram">'+TG+' Continue with Telegram<em class="ac-soon" hidden>Soon</em></button>'+
