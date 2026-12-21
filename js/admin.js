@@ -133,10 +133,14 @@ function stl(s){return '<span class="ac-st st-'+esc(s)+'">'+esc(LBL[s]||s)+'</sp
 function sel(kind,id,cur){return '<select data-set="'+kind+'" data-id="'+esc(id)+'" aria-label="Status">'+SETS[kind].map(function(x){return '<option value="'+x+'"'+(x===cur?' selected':'')+'>'+LBL[x]+'</option>'}).join('')+'</select>';}
 function contact(c){c=String(c||'');if(/^@|^[a-z0-9_]{5,}$/i.test(c)&&!/^\+?\d+$/.test(c))return '<a href="https://t.me/'+esc(c.replace(/^@/,''))+'" target="_blank" rel="noopener">'+esc(c)+'</a>';
   if(/^\+?[\d\s-]{8,}$/.test(c))return '<a href="tel:'+esc(c.replace(/[\s-]/g,''))+'">'+esc(c)+'</a>';return esc(c);}
+/* BOOST (2026-12-21): boosted until / waiting Telegram-paid request; "Start boost" once it is paid */
+var BST={};
+function boostLine(id){var b=BST[id];if(!b)return '';return '<small>'+(b.until&&new Date(b.until)>new Date()?'<b class="ad-red">Boosted until '+date(b.until)+'</b>':'')+(b.req?(b.until?' · ':'')+'<b class="ad-red">Boost requested: '+b.req+' days – waiting for payment</b>':'')+'</small>';}
+function boostBtn(id){var b=BST[id];return b&&b.req?'<button type="button" class="btn red sm" data-bst="'+esc(id)+'" data-d="'+b.req+'">Start boost</button>':'';}
 var ROW={
   listings:function(l){return '<div class="arow"><a class="ath" href="/listing/?id='+esc(l.id)+'" target="_blank">'+thumb(l)+'</a><div><b>'+(l.top?'<i class="ad-top">TOP</i> ':'')+esc(l.title)+'</b>'+
-    '<small>'+money(l)+' · '+esc(l.cat)+(l.subcat?' / '+esc(l.subcat):'')+' · '+esc(l.area||l.city||'')+'</small><small>'+esc(l.seller)+(l.verified?' ✓':'')+' · '+date(l.created_at)+' · '+(l.views||0)+' views · '+stl(l.status)+(l.reports?' · <b class="ad-red">'+l.reports+' report'+(l.reports>1?'s':'')+'</b>':'')+'</small></div>'+
-    '<div class="ac-lact">'+sel('listings',l.id,l.status)+'<button type="button" class="btn ghost sm" data-top="'+esc(l.id)+'" data-v="'+(!l.top)+'">'+(l.top?'Untop':'Top')+'</button><a class="btn ghost sm" href="/post?edit='+encodeURIComponent(l.id)+'">Edit</a><button type="button" class="btn ghost sm ad-del" data-del="'+esc(l.id)+'">Delete</button></div></div>';},
+    '<small>'+money(l)+' · '+esc(l.cat)+(l.subcat?' / '+esc(l.subcat):'')+' · '+esc(l.area||l.city||'')+'</small><small>'+esc(l.seller)+(l.verified?' ✓':'')+' · '+date(l.created_at)+' · '+(l.views||0)+' views · '+stl(l.status)+(l.reports?' · <b class="ad-red">'+l.reports+' report'+(l.reports>1?'s':'')+'</b>':'')+'</small>'+boostLine(l.id)+'</div>'+
+    '<div class="ac-lact">'+sel('listings',l.id,l.status)+boostBtn(l.id)+'<button type="button" class="btn ghost sm" data-top="'+esc(l.id)+'" data-v="'+(!l.top)+'">'+(l.top?'Untop':'Top')+'</button><a class="btn ghost sm" href="/post?edit='+encodeURIComponent(l.id)+'">Edit</a><button type="button" class="btn ghost sm ad-del" data-del="'+esc(l.id)+'">Delete</button></div></div>';},
   sellers:function(s){return '<div class="arow"><span class="ath ad-av">'+(s.logo?'<img src="'+esc(s.logo)+'" alt="">':esc((s.name||'?').charAt(0).toUpperCase()))+'</span><div><b>'+esc(s.name)+(s.verified?' <span class="ac-vb">✓ Verified</span>':'')+'</b>'+
     '<small>'+esc(s.type)+' · '+esc(s.area||s.city||'–')+' · '+s.listings+' listing'+(s.listings==1?'':'s')+' · since '+date(s.created_at)+'</small><small>'+[s.email&&esc(s.email),s.phone&&contact(s.phone),s.telegram&&contact(s.telegram)].filter(Boolean).join(' · ')+'</small></div>'+
     '<div class="ac-lact"><a class="btn ghost sm" href="/shops?s='+encodeURIComponent(s.id)+'" target="_blank">Profile</a><button type="button" class="btn '+(s.verified?'ghost':'red')+' sm" data-ver="'+esc(s.id)+'" data-v="'+(!s.verified)+'">'+(s.verified?'Remove badge':'Verify')+'</button><button type="button" class="btn ghost sm ad-del" data-hideall="'+esc(s.id)+'">Hide all</button></div></div>';},
@@ -161,7 +165,7 @@ function secList(tab){
 }
 function loadRows(tab){
   var kind=kindOf(tab),box=document.getElementById('adRows');
-  rpc('phsar_admin_list',{p_kind:kind,p_q:st.q||null,p_status:st.status||null,p_limit:LIM,p_offset:st.off}).then(function(r){
+  (kind==='listings'?rpc('phsar_admin_boosts').then(function(b){BST=b||{}}).catch(function(){}):Promise.resolve()).then(function(){return rpc('phsar_admin_list',{p_kind:kind,p_q:st.q||null,p_status:st.status||null,p_limit:LIM,p_offset:st.off});}).then(function(r){
     st.rows=r;box.innerHTML=r.length?r.map(ROW[kind]).join(''):empty('Nothing here.');
     document.getElementById('adPg').innerHTML=(st.off?'<button type="button" class="btn ghost sm" data-pg="-1">‹ Previous</button>':'')+(r.length===LIM?'<button type="button" class="btn ghost sm" data-pg="1">Next ›</button>':'');
     bindRows(tab);reveal();
@@ -172,6 +176,8 @@ function refreshOv(){rpc('phsar_admin_overview').then(function(o){st.ov=o;}).cat
 function bindRows(tab){
   var R=function(){loadRows(tab)};
   root.querySelectorAll('select[data-set]').forEach(function(s){s.onchange=function(){set(s.dataset.set,s.dataset.id,'status',s.value).then(function(){toast('Saved: '+LBL[s.value]);R()})}});
+  root.querySelectorAll('[data-bst]').forEach(function(b){b.onclick=function(){if(!confirm('Payment received? Start the '+b.dataset.d+'-day boost now.'))return;b.disabled=true;
+    rpc('phsar_admin_boost',{p_code:b.dataset.bst,p_days:+b.dataset.d}).then(function(){toast('Boost started');R()}).catch(function(x){b.disabled=false;toast(errMsg(x),true)});}});
   root.querySelectorAll('[data-top]').forEach(function(b){b.onclick=function(){set('listings',b.dataset.top,'top',b.dataset.v).then(R)}});
   root.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){if(!confirm('Delete this listing for good? This cannot be undone.'))return;set('listings',b.dataset.del,'delete','').then(function(){toast('Listing deleted');R()})}});
   root.querySelectorAll('[data-ver]').forEach(function(b){b.onclick=function(){set('sellers',b.dataset.ver,'verified',b.dataset.v).then(function(){toast(b.dataset.v==='true'?'Verified badge on':'Verified badge removed');R()})}});

@@ -41,7 +41,7 @@
 .dxb-out{color:var(--red)!important}
 .ac-vb{color:#15803d;font-weight:700;white-space:nowrap}
 
-.acards{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-bottom:16px}
+.acards{display:grid;grid-template-columns:repeat(9,1fr);gap:12px;margin-bottom:16px}
 .acard{position:relative;background:#fff;border-radius:18px;padding:14px 12px 13px;text-decoration:none;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,background .2s;min-width:0}
 .acard:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(15,23,42,.06),0 16px 36px rgba(15,23,42,.10)}
 .acard b{font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -130,7 +130,7 @@
 .ac-toast.bad{background:var(--red)}
 
 @media (max-width:1180px){
-  .acards{grid-template-columns:repeat(4,1fr)}
+  .acards{grid-template-columns:repeat(3,1fr)}
   .akpis{grid-template-columns:repeat(3,1fr)}
   .agrid2,.ac-2{grid-template-columns:1fr}
   .aneed.an4{grid-template-columns:1fr 1fr}.aneed.an3{grid-template-columns:1fr}
@@ -174,3 +174,30 @@
 .ac-gift .acg-b b{display:block;font-size:24px;line-height:1}
 .ac-gift .acg-b small{font-size:11.5px;opacity:.9}
 @media (max-width:560px){.apanel.ac-gift{flex-wrap:wrap}.ac-gift .acg-t{flex-basis:calc(100% - 60px)}.ac-gift .acg-b{width:100%;text-align:left;display:flex;align-items:baseline;gap:8px;padding-left:60px}}
+
+/* BOOST (2026-12-21): 9 section cards – PC one row of 9, tablet 3 x 3, mobile 2 columns with the last card full width (no half rows) */
+@media (max-width:560px){.acards .acard:last-child{grid-column:1/-1}}
+.ac-gift .acg-go{margin-top:8px;background:#fff;color:#e3201b;height:34px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center}
+@media (max-width:560px){.ac-gift .acg-go{margin:0 0 0 auto}}
+.apanel.ac-bhead{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1d4ed8,#0f2470);color:#fff;border:0}
+.ac-bhead .acg-ic{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ac-bhead .acg-ic svg{width:56%;height:56%;fill:#e3201b;stroke:#e3201b}
+.ac-bhead .acg-t{flex:1;min-width:0}.ac-bhead .acg-t b{display:block;font-size:16px}.ac-bhead .acg-t small{display:block;font-size:12.5px;opacity:.92;margin-top:2px}
+.ac-bhead .acg-b{text-align:right;flex:none}.ac-bhead .acg-b b{display:block;font-size:24px;line-height:1}.ac-bhead .acg-b small{font-size:11.5px;opacity:.9}
+@media (max-width:560px){.apanel.ac-bhead{flex-wrap:wrap}.ac-bhead .acg-t{flex-basis:calc(100% - 60px)}.ac-bhead .acg-b{width:100%;text-align:left;display:flex;align-items:baseline;gap:8px;padding-left:60px}}
+.ac-pk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ac-pki{background:#f6f8fc;border:2px solid transparent;border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:2px;font:inherit;color:inherit}
+.ac-pki b{font-size:15px}.ac-pki span{font-size:22px;font-weight:800;color:#e3201b}.ac-pki small{font-size:11.5px;color:#64748b}
+button.ac-pki{cursor:pointer}.ac-pki.on{border-color:#e3201b;background:#fff1f1}
+@media (max-width:560px){.ac-pk{grid-template-columns:1fr 1fr}}
+.ac-bon{color:#e3201b;font-weight:700}.ac-breq{color:#b45309;font-weight:700}
+.ac-bx{position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:10%;animation:acbx .2s ease-out}
+@media (max-width:560px){.ac-bx{padding:10% 5%}}
+@keyframes acbx{from{opacity:0}}
+.ac-bxc{position:relative;background:#fff;border-radius:20px;padding:22px 20px 20px;width:min(460px,100%);max-height:100%;overflow:auto;box-shadow:0 24px 60px rgba(15,23,42,.3)}
+.ac-bxc h3{margin:0 0 4px;display:flex;align-items:center;gap:8px;font-size:18px}.ac-bxc h3 svg{width:20px;height:20px;color:#e3201b}
+.ac-bxx{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:#f1f5f9;font-size:22px;line-height:1;cursor:pointer}
+.ac-bxt{margin:0 0 10px;font-size:13.5px;color:#475569}
+.ac-bxc .ac-pk{grid-template-columns:1fr 1fr;margin-bottom:12px}
+.ac-bxg{margin:10px 0 0;font-size:12.5px;color:#475569;text-align:center}
+.ac-bxc .btn.wide{width:100%;height:46px}

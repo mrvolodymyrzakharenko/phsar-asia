@@ -12,6 +12,7 @@ var I={overview:SV('<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" 
   listings:SV('<path d="M4 7h16M4 12h16M4 17h10"/>'),saved:SV('<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>'),
   post:SV('<path d="M12 5v14M5 12h14"/>'),shop:SV('<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M10 20v-5h4v5"/>'),
   alerts:SV('<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>'),verify:SV('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>'),
+  boost:SV('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
   settings:SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/>'),back:SV('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
   out:SV('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>'),check:SV('<path d="m5 12 5 5 9-10"/>'),open:SV('<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'),
   mail:SV('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),eye:SV('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')};
@@ -60,14 +61,14 @@ function viewLogin(){
 var GUEST={guest:true,email:'',created_at:null,user_metadata:{full_name:'Guest'}};
 /* 2026-12-21: guests sign up with Telegram (one tap in our bot) – no sign-in page in between */
 function needIn(){if(A.user())return false;tgIn();return true;}
-var SECS=['overview','listings','saved','post','shop','alerts','verify','settings'];
+var SECS=['overview','listings','boost','saved','post','shop','alerts','verify','settings'];
 var cache={};
 function load(force){
   if(cache.acc&&!force)return Promise.resolve(cache);
   return Promise.all([DB.rpc('phsar_my_account'),DB.rpc('phsar_my_listings').catch(function(){return []}),DB.rpc('phsar_my_favorites').catch(function(){return []}),
     DB.rpc('phsar_my_telegram').catch(function(){return {linked:false}}),
     /* owner 2026-12-21: the first 50 accounts get a $10 boost gift – claimed on first dashboard visit */
-    DB.rpc('phsar_my_boost_gift').catch(function(){return null})])
+    DB.rpc('phsar_my_boost_gift',{p_admin_key:(function(){try{return localStorage.getItem('phAdminKey')||null}catch(e){return null}})()}).catch(function(){return null})])
     .then(function(r){cache={acc:r[0]||{},mine:r[1]||[],saved:r[2]||[],tg:r[3]||{linked:false},gift:r[4]};return cache;});
 }
 function render(){
@@ -80,10 +81,10 @@ function dash(u,c){
   var tab=tabNow(),a=c.acc||{},s=a.stats||{},sel=a.seller,v=a.verify,al=a.alerts;
   var vState=sel&&sel.verified?'done':v?v.status==='verified'?'done':v.status:'';
   var kind=sel?sel.type:'Private seller';
-  var sub={overview:(s.views||0)+' views',listings:(s.live||0)+' live',saved:(s.saved||0)+' saved',post:'Free',shop:sel?esc(sel.name):'Create',
+  var sub={overview:(s.views||0)+' views',listings:(s.live||0)+' live',boost:boostSub(c),saved:(s.saved||0)+' saved',post:'Free',shop:sel?esc(sel.name):'Create',
     alerts:al?'On':'Off',verify:vState==='done'?'✓ Verified':vState==='pending'?'Pending':'Not yet',settings:'Name & sign out'};
-  var nm={overview:'Overview',listings:'My listings',saved:'Saved',post:'Post a listing',shop:'Shop profile',alerts:'Telegram alerts',verify:'Get verified',settings:'Settings'};
-  var body=({overview:secOverview,listings:secListings,saved:secSaved,shop:secShop,alerts:secAlerts,verify:secVerify,settings:secSettings}[tab]||secOverview)(u,c,vState);
+  var nm={overview:'Overview',listings:'My listings',boost:'Boost',saved:'Saved',post:'Post a listing',shop:'Shop profile',alerts:'Telegram alerts',verify:'Get verified',settings:'Settings'};
+  var body=({overview:secOverview,listings:secListings,boost:secBoost,saved:secSaved,shop:secShop,alerts:secAlerts,verify:secVerify,settings:secSettings}[tab]||secOverview)(u,c,vState);
   root.innerHTML='<div class="adm">'+
     '<div class="atop" data-rv><div class="atl"><span class="alogo">'+esc(name(u).charAt(0).toUpperCase())+'</span><div><b>Hello, '+esc(name(u))+'</b><small>Dashboard · '+esc(kind)+(vState==='done'?' · <span class="ac-vb">✓ Verified</span>':'')+'</small></div></div>'+
     '<div class="atr"><a class="dxb" href="/start/">'+I.back+'<span>Back to site</span></a>'+(u.guest?'<button type="button" class="dxb dxb-tg" id="acTgUp">'+TG+'<span>Sign up with Telegram</span></button>':'<button type="button" class="dxb dxb-out" id="acOut">'+I.out+'<span>Sign out</span></button>')+'</div></div>'+
@@ -96,7 +97,7 @@ function panel(t,inner,extra){return '<section class="apanel" data-rv><div class
 function empty(x){return '<div class="aempty">'+x+'</div>';}
 function kpi(n,l,sm,col,tab){return '<a class="akpi k-'+col+'" href="/account?tab='+tab+'" data-tab="'+tab+'"><b>'+n+'</b><span>'+l+'</span>'+(sm?'<small>'+sm+'</small>':'')+'</a>';}
 function row(l,act){return '<div class="arow"><a class="ath" href="/listing/?id='+esc(l.id)+'" data-pop="'+esc(l.id)+'">'+thumb(l)+'</a><div><b>'+esc(l.title)+'</b><small>'+money(l)+' · '+esc(l.area||l.city||'')+(l.created_at?' · '+date(l.created_at):'')+'</small>'+
-  (act?'<small>'+(l.views||0)+' views · <span class="ac-st st-'+esc(l.status)+'">'+ST(l.status)+'</span></small>':'')+'</div>'+(act||'<em>'+I.open+'</em>')+'</div>';}
+  (act?'<small>'+(l.views||0)+' views · <span class="ac-st st-'+esc(l.status)+'">'+ST(l.status)+'</span>'+(bstate(l)?' · '+bstate(l):'')+'</small>':'')+'</div>'+(act||'<em>'+I.open+'</em>')+'</div>';}
 
 function secOverview(u,c,vState){
   var a=c.acc,s=a.stats||{},sel=a.seller,need=[];
@@ -129,12 +130,53 @@ function giftPanel(g){
   var bal=Number(g.balance||0),amt=Number(g.amount||10);
   return '<section class="apanel ac-gift" data-rv><span class="acg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>'+
     '<div class="acg-t"><b>Your $'+amt.toFixed(0)+' boost gift</b><small>You are one of the first 50 accounts on PHSAR.ASIA. The gift credit can only be spent on boosting your ads on phsar.asia.</small></div>'+
-    '<div class="acg-b"><b>$'+bal.toFixed(2)+'</b><small>Gift balance</small></div></section>';
+    '<div class="acg-b"><b>$'+bal.toFixed(2)+'</b><small>Gift balance</small><a class="btn acg-go" href="/account?tab=boost" data-tab="boost">Boost a listing</a></div></section>';
+}
+/* BOOST (owner, 2026-12-21): TOP spots for 3/7/15/30 days – paid from the gift, or requested and paid via Telegram support */
+var PK=[[3,2],[7,4],[15,7],[30,10]],SUPTG='https://t.me/websupportasia';
+function bal(c){return c.gift&&c.gift.gift?Number(c.gift.balance||0):0;}
+function boostOn(l){return l.boosted_until&&new Date(l.boosted_until)>new Date();}
+function boostSub(c){var n=c.mine.filter(boostOn).length;return n?n+' boosted':bal(c)?'$'+bal(c).toFixed(2)+' gift':'Top spots';}
+function bstate(l){return boostOn(l)?'<span class="ac-bon">TOP until '+date(l.boosted_until)+'</span>':l.boost_req?'<span class="ac-breq">Boost requested · '+l.boost_req+' days</span>':'';}
+function secBoost(u,c){
+  var b=bal(c),live=c.mine.filter(function(l){return l.status==='active'});
+  var head='<section class="apanel ac-bhead" data-rv><span class="acg-ic" aria-hidden="true">'+I.boost+'</span><div class="acg-t"><b>Boost your listing to the TOP</b>'+
+    '<small>A boosted listing gets the TOP badge and shows first in its category and in search, so many more buyers see it.</small></div>'+
+    (c.gift&&c.gift.gift?'<div class="acg-b"><b>$'+b.toFixed(2)+'</b><small>Gift balance</small></div>':'')+'</section>';
+  var pk='<div class="ac-pk" data-rv>'+PK.map(function(p){return '<div class="ac-pki"><b>'+p[0]+' days</b><span>$'+p[1]+'</span><small>'+(b>=p[1]?'pay with your gift':'pay via Telegram')+'</small></div>';}).join('')+'</div>';
+  var list=live.length?'<div class="alist">'+live.map(function(l){return '<div class="arow"><a class="ath" href="/listing/?id='+esc(l.id)+'" data-pop="'+esc(l.id)+'">'+thumb(l)+'</a><div><b>'+esc(l.title)+'</b><small>'+money(l)+' · '+(l.views||0)+' views</small>'+(bstate(l)?'<small>'+bstate(l)+'</small>':'')+'</div>'+
+      '<div class="ac-lact"><button type="button" class="btn red sm" data-boost="'+esc(l.id)+'">'+(boostOn(l)?'Extend boost':'Boost')+'</button></div></div>';}).join('')+'</div>'
+    :empty('You have no live listings to boost yet.')+'<div class="ac-c"><a class="btn red" href="/post">+ Post for free</a></div>';
+  return head+panel('Boost prices',pk)+panel('Your live listings',list);
+}
+function boostBox(code){
+  var c=cache,l=c.mine.filter(function(x){return x.id===code})[0];if(!l)return;var b=bal(c),pick=b>=4?7:b>=2?3:7;
+  var ov=document.createElement('div');ov.className='ac-bx';
+  function draw(){var p=PK.filter(function(x){return x[0]===pick})[0],gift=b>=p[1];
+    ov.innerHTML='<div class="ac-bxc" role="dialog" aria-modal="true" aria-label="Boost listing"><button type="button" class="ac-bxx" aria-label="Close">×</button>'+
+      '<h3>'+I.boost+' Boost listing</h3><p class="ac-bxt">'+esc(l.title)+'</p>'+(bstate(l)?'<p class="ac-bxt">'+bstate(l)+'</p>':'')+
+      '<div class="ac-pk ac-pk-sel">'+PK.map(function(x){return '<button type="button" class="ac-pki'+(x[0]===pick?' on':'')+'" data-d="'+x[0]+'"><b>'+x[0]+' days</b><span>$'+x[1]+'</span></button>';}).join('')+'</div>'+
+      (c.gift&&c.gift.gift?'<p class="ac-bxg">Gift balance: <b>$'+b.toFixed(2)+'</b>'+(gift?' → $'+(b-p[1]).toFixed(2)+' after this boost':' – not enough for this one')+'</p>':'')+
+      (gift?'<button type="button" class="btn red wide" id="bxGo">Boost now with my gift – $'+p[1]+'</button>'
+           :'<button type="button" class="btn red wide" id="bxTg">Boost '+p[0]+' days – $'+p[1]+' · pay via Telegram</button><p class="ac-bxg">We send you the payment details on Telegram and start the boost as soon as it is paid.</p>')+'</div>';
+    ov.querySelector('.ac-bxx').onclick=close;
+    ov.querySelectorAll('[data-d]').forEach(function(x){x.onclick=function(){pick=+x.dataset.d;draw();};});
+    var go=ov.querySelector('#bxGo'),tg=ov.querySelector('#bxTg');
+    if(go)go.onclick=function(){go.disabled=true;DB.rpc('phsar_boost',{p_code:code,p_days:pick,p_pay:'gift'}).then(function(r){if(!r.ok)throw r;close();toast('Boosted – TOP until '+date(r.until));return load(true)}).then(render)
+      .catch(function(r){go.disabled=false;toast(r&&r.error==='balance'?'Not enough gift credit.':'Could not boost – try again.',true)});};
+    if(tg)tg.onclick=function(){tg.disabled=true;var w=window.open('about:blank','_blank');DB.rpc('phsar_boost',{p_code:code,p_days:pick,p_pay:'telegram'}).then(function(r){if(!r.ok)throw r;
+        if(w)w.location.href=SUPTG;else location.href=SUPTG;close();toast('Boost requested – write to us on Telegram to pay');return load(true)}).then(render)
+      .catch(function(){if(w)w.close();tg.disabled=false;toast('Could not send the request – try again.',true)});};
+  }
+  function close(){document.removeEventListener('keydown',kd);ov.remove();}
+  function kd(e){if(e.key==='Escape')close();}
+  ov.onclick=function(e){if(e.target===ov)close();};document.addEventListener('keydown',kd);
+  draw();document.body.appendChild(ov);
 }
 function secListings(u,c){
   if(!c.mine.length)return panel('My listings',empty('You have no listings yet.')+'<div class="ac-c"><a class="btn red" href="/post">+ Post for free</a></div>');
   return panel('My listings · '+c.mine.length,'<div class="alist">'+c.mine.map(function(l){
-    return row(l,'<div class="ac-lact"><select data-status="'+esc(l.id)+'" aria-label="Status">'+['active','hidden','sold'].map(function(x){return '<option value="'+x+'"'+(l.status===x?' selected':'')+'>'+ST(x)+'</option>'}).join('')+'</select><a class="btn ghost sm" href="/post?edit='+encodeURIComponent(l.id)+'">Edit</a></div>');}).join('')+'</div>',
+    return row(l,'<div class="ac-lact"><select data-status="'+esc(l.id)+'" aria-label="Status">'+['active','hidden','sold'].map(function(x){return '<option value="'+x+'"'+(l.status===x?' selected':'')+'>'+ST(x)+'</option>'}).join('')+'</select><a class="btn ghost sm" href="/post?edit='+encodeURIComponent(l.id)+'">Edit</a>'+(l.status==='active'?'<button type="button" class="btn red sm" data-boost="'+esc(l.id)+'">'+(boostOn(l)?'Extend boost':'Boost')+'</button>':'')+'</div>');}).join('')+'</div>',
     '<a class="alink" href="/post">+ Post a listing</a>');
 }
 function secSaved(u,c){
@@ -210,6 +252,7 @@ function bind(tab){
   var o=document.getElementById('acOut');if(o)o.onclick=out;var o2=document.getElementById('acOut2');if(o2)o2.onclick=out;
   root.querySelectorAll('select[data-status]').forEach(function(s){s.onchange=function(){if(needIn())return;DB.rpc('phsar_set_listing_status',{p_code:s.dataset.status,p_status:s.value})
     .then(function(r){if(!r.ok)throw r;toast('Status saved: '+ST(s.value));load(true).then(function(){render()});}).catch(function(){toast('Could not save the status.',true)});};});
+  root.querySelectorAll('[data-boost]').forEach(function(b){b.onclick=function(){if(needIn())return;boostBox(b.dataset.boost);};});
   root.querySelectorAll('[data-unsave]').forEach(function(b){b.onclick=function(){if(needIn())return;b.disabled=true;DB.rpc('phsar_toggle_favorite',{p_code:b.dataset.unsave})
     .then(function(){toast('Removed from saved');return load(true)}).then(render).catch(function(){b.disabled=false;toast('Could not remove it.',true)});};});
   function form(id,fn){var f=document.getElementById(id);if(!f)return;f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;
@@ -226,7 +269,7 @@ function bind(tab){
     .then(function(r){if(!r.ok)throw {message:'Please enter a phone number or username.'};return 'Request sent – we will contact you soon';});});
   form('acSet',function(f){return A.update({full_name:f.name.value.trim()}).then(function(){return 'Saved'});});
 }
-var NM={overview:'Overview',listings:'My listings',saved:'Saved',shop:'Shop profile',alerts:'Telegram alerts',verify:'Get verified',settings:'Settings'};
+var NM={overview:'Overview',listings:'My listings',boost:'Boost',saved:'Saved',shop:'Shop profile',alerts:'Telegram alerts',verify:'Get verified',settings:'Settings'};
 /* top red button = path (js/crumbs.js): Home / Account / <section> – one level back each tap */
 function crumb(){var el=document.querySelector('.ph-cclose');if(!el||!window.PHCrumb)return;
   var it=[{l:'Home',go:function(){location.href='/start/';}},{l:'Account',go:function(){go('overview');}}],t=tabNow();

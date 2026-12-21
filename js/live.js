@@ -60,6 +60,7 @@ D.listings.forEach(function(l,i){if(!l||!l.id||have[l.id])return;
     var a=(i*137.5)*Math.PI/180,r=.004+.0016*(i%7);p=[c[0]+Math.sin(a)*r,c[1]+Math.cos(a)*r];}
   P[x.id]=p;});
 if(!add.length)return;
+add.sort(function(a,b){return (b.top?1:0)-(a.top?1:0)});   /* boosted (TOP) first, then newest (owner, 2026-12-21) */
 L.unshift.apply(L,add);
 
 /* cards – same markup as the preview cards */
