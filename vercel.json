@@ -58,6 +58,36 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "accounts.phsar.asia"
+        }
+      ],
+      "destination": "/accounts-site/index.html"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "accounts.phsar.asia"
+        }
+      ],
+      "destination": "/accounts-site/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "accounts.phsar.asia"
+        }
+      ],
+      "destination": "/accounts-site/terms/index.html"
+    },
+    {
       "source": "/tg",
       "destination": "/api/tg"
     }
