@@ -49,6 +49,10 @@ function init(){var s=readHash()||load();if(!s||!s.refresh_token){save(null);ret
   sess=s;DB.setSession(s.access_token);
   var p=(s.expires_at||0)-60<Date.now()/1000?refresh(s):Promise.resolve(s);
   return p.then(function(x){return x?getUser(x).catch(function(){return refresh(x).then(function(y){return y&&getUser(y)})}):null;}).catch(function(){save(null);return null;});}
+/* 2026-12-21 ("ne kelljen frissíteni a böngészőt"): signed in or out in another tab (e.g. one Telegram opened) → this tab follows
+   by itself, no refresh needed */
+window.addEventListener('storage',function(e){if(e.key!==LS)return;var n=load(),was=!!(sess&&sess.refresh_token),now=!!(n&&n.refresh_token);
+  if(was!==now||(n&&sess&&n.access_token!==sess.access_token&&!now)){location.reload();return;}if(now){sess=n;DB.setSession(n.access_token);}});
 /* keep the token fresh while the page is open */
 setInterval(function(){if(sess&&(sess.expires_at||0)-120<Date.now()/1000)refresh(sess);},60000);
 function back(){return location.origin+location.pathname+location.search;}
