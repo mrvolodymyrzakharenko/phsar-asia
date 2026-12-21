@@ -577,7 +577,7 @@ main#app .ph-hero .ph-sub{margin-bottom:-4px!important}
 /* small round logo at the left end of the header, the slogan right after it (owner, 2026-12-21) – on phones only the logo */
 .hdr-in>.ph-hslogan{display:flex;align-items:center;gap:7px}
 .hdr-in>.ph-hslogan span{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.hdr-in>.ph-hslogan img.ph-hlg{width:auto;height:22px;flex:none;display:block;border-radius:0;box-shadow:none;background:none}   /* PHSAR.ASIA wordmark copied from the logo, without the basket (owner, 2026-12-21) */
+.hdr-in>.ph-hslogan img.ph-hlg{width:auto;height:11px;flex:none;display:block;border-radius:0;box-shadow:none;background:none}   /* PHSAR.ASIA wordmark copied from the logo, without the basket (owner, 2026-12-21) */
 @media (max-width:899px){.hdr-in>.ph-hslogan{flex:none;padding-right:0}}
 @media (max-width:500px){.hdr-in>.ph-hslogan{display:none}}   /* phones: the header row is full of buttons – no room, as before */
 
