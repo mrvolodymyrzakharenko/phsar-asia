@@ -111,8 +111,8 @@ function tgPanel(){var box=document.getElementById('adTg');if(!box)return;
     if(!d||d.ok===false)throw d;
     var chOk=d.channel_status==='administrator'||d.channel_status==='creator';
     var form='<form id="adTgF" class="form ad-tgf"><label>Bot token from @BotFather<input name="token" autocomplete="off" spellcheck="false" placeholder="123456789:AA…" required></label>'+
-      '<label>Channel<input name="channel" value="'+esc(d.channel||'@phsarasia')+'"></label><button class="btn blue">'+(d.on?'Change bot':'Connect bot')+'</button></form>';
-    if(!d.on){box.innerHTML='<p class="ac-sub"><b>Not connected yet.</b> 1) In Telegram open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>, send <code>/newbot</code>, give it a name (e.g. PHSAR.ASIA) and a username ending in “bot”. 2) Copy the token it sends and paste it here. 3) Add the bot to the @phsarasia channel as an admin.</p>'+form;}
+      '<label>Channel<input name="channel" value="'+esc(d.channel||'@phsar_asia')+'"></label><button class="btn blue">'+(d.on?'Change bot':'Connect bot')+'</button></form>';
+    if(!d.on){box.innerHTML='<p class="ac-sub"><b>Not connected yet.</b> 1) In Telegram open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>, send <code>/newbot</code>, give it a name (e.g. PHSAR.ASIA) and a username ending in “bot”. 2) Copy the token it sends and paste it here. 3) Add the bot to the @phsar_asia channel as an admin.</p>'+form;}
     else box.innerHTML='<div class="ad-tgs">'+
       '<div class="'+(d.webhook&&d.webhook.url&&!d.webhook.error?'aok':'ac-err')+'">'+I.check+'<b>Bot <a href="https://t.me/'+esc(d.bot)+'" target="_blank" rel="noopener">@'+esc(d.bot)+'</a> '+(d.webhook&&d.webhook.url?'is live':'– webhook not set')+'</b>'+(d.webhook&&d.webhook.error?' · '+esc(d.webhook.error):'')+'</div>'+
       '<div class="'+(chOk?'aok':'ac-err')+'">'+I.check+'<b>Channel '+esc(d.channel)+': '+(chOk?'bot is admin – new listings are posted':'add the bot to the channel as an admin')+'</b></div>'+

@@ -8,12 +8,12 @@
 var L=window.PH_LISTINGS||[],S=window.PH_SELLERS||{};
 /* extra shop details (preview data) */
 var META={
- 's-autopp':  {city:'Phnom Penh',area:'Toul Kork',about:'Imported and local used cars with complete tax papers. Every car checked by our own mechanics. Test drive by appointment.',hours:'Mon–Sat · 8:00–18:00',tg:'phsarasia'},
- 's-mobile':  {city:'Phnom Penh',area:'Daun Penh',about:'New and used phones, tablets and smartwatches. Warranty on every phone, trade-in welcome.',hours:'Daily · 9:00–20:00',tg:'phsarasia'},
- 's-techzone':{city:'Phnom Penh',area:'Sen Sok',about:'Laptops, TVs and home electronics – new and refurbished, tested before sale. Delivery in Phnom Penh.',hours:'Daily · 9:00–21:00',tg:'phsarasia'},
- 's-camera':  {city:'Phnom Penh',area:'Toul Tom Poung',about:'Cameras, lenses and accessories. Come and test any camera at our shop before you buy.',hours:'Mon–Sat · 9:00–19:00',tg:'phsarasia'},
- 's-kicks':   {city:'Phnom Penh',area:'Daun Penh',about:'Sneakers, sportswear and smart watches – original brands only.',hours:'Daily · 10:00–21:00',tg:'phsarasia'},
- 'a-sreap':   {city:'Siem Reap',area:'Siem Reap',about:'Villas, houses and condos for rent and sale in Siem Reap. English and Khmer speaking agents.',hours:'Mon–Sat · 8:00–17:30',tg:'phsarasia'},
+ 's-autopp':  {city:'Phnom Penh',area:'Toul Kork',about:'Imported and local used cars with complete tax papers. Every car checked by our own mechanics. Test drive by appointment.',hours:'Mon–Sat · 8:00–18:00',tg:'phsar_asia'},
+ 's-mobile':  {city:'Phnom Penh',area:'Daun Penh',about:'New and used phones, tablets and smartwatches. Warranty on every phone, trade-in welcome.',hours:'Daily · 9:00–20:00',tg:'phsar_asia'},
+ 's-techzone':{city:'Phnom Penh',area:'Sen Sok',about:'Laptops, TVs and home electronics – new and refurbished, tested before sale. Delivery in Phnom Penh.',hours:'Daily · 9:00–21:00',tg:'phsar_asia'},
+ 's-camera':  {city:'Phnom Penh',area:'Toul Tom Poung',about:'Cameras, lenses and accessories. Come and test any camera at our shop before you buy.',hours:'Mon–Sat · 9:00–19:00',tg:'phsar_asia'},
+ 's-kicks':   {city:'Phnom Penh',area:'Daun Penh',about:'Sneakers, sportswear and smart watches – original brands only.',hours:'Daily · 10:00–21:00',tg:'phsar_asia'},
+ 'a-sreap':   {city:'Siem Reap',area:'Siem Reap',about:'Villas, houses and condos for rent and sale in Siem Reap. English and Khmer speaking agents.',hours:'Mon–Sat · 8:00–17:30',tg:'phsar_asia'},
  'u-dara':    {city:'Phnom Penh',area:'BKK1'},
  'u-vannak':  {city:'Siem Reap',area:'Siem Reap'},
  'u-sreymom': {city:'Sihanoukville',area:'Sihanoukville'},
@@ -149,7 +149,7 @@ function fill(x){
    '<div class="shw-id"><h2 id="spName">'+esc(x.name)+(x.verified?'<span class="sh-vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</h2>'+
     '<p class="shw-sub"><span class="sh-type t-'+esc(x.type.toLowerCase())+'">'+esc(type)+'</span><span>'+IC.pin+esc(x.area&&x.area!==x.city?x.area+', '+x.city:x.city)+'</span>'+(x.hours?'<span>'+IC.clock+esc(x.hours)+'</span>':'')+'</p></div>'+
    '<div class="shw-acts">'+
-    '<a class="shw-btn tg" href="https://t.me/'+esc(x.tg||'phsarasia')+'" target="_blank" rel="noopener">'+IC.tg+'<span>Telegram</span></a>'+
+    '<a class="shw-btn tg" href="https://t.me/'+esc(x.tg||'phsar_asia')+'" target="_blank" rel="noopener">'+IC.tg+'<span>Telegram</span></a>'+
     '<a class="shw-btn call" href="tel:'+PHONE+'">'+IC.call+'<span>Call</span></a>'+
     '<button type="button" class="shw-btn" data-sp="share">'+IC.share+'<span>Share</span></button></div>'+
   '</div>'+

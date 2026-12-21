@@ -356,7 +356,7 @@ function fill(s){
    '<div><small>Language</small><b>'+esc(s.lang.join(', '))+'</b></div>'+
   '</div>'+
   '<div class="jw-acts">'+
-   '<a class="jw-btn tg" href="https://t.me/phsarasia?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Message on Telegram</span><span class="s">Telegram</span></a>'+
+   '<a class="jw-btn tg" href="https://t.me/phsar_asia?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Message on Telegram</span><span class="s">Telegram</span></a>'+
    '<a class="jw-btn call" href="tel:'+PHONE+'">'+IC.call+'<span>Call</span></a>'+
    '<button type="button" class="jw-btn" data-jw="share">'+IC.share+'<span>Share</span></button></div>'+
   '<p class="jw-ex"><b>Example service.</b> This offer is only an example – it shows how providers\' services will look here. Real services will replace it soon.</p>'+

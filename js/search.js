@@ -201,7 +201,7 @@ function build(){
     var r=e.target.closest('[data-id]');if(r){remember(q.value);close();if(window.PHPopup)setTimeout(function(){PHPopup.open(r.dataset.id,true)},120);else location.href='/listing/?id='+r.dataset.id;}
   });
   go.addEventListener('click',function(){
-    if(go.classList.contains('tg')){window.open('https://t.me/phsarasia','_blank','noopener');return;}
+    if(go.classList.contains('tg')){window.open('https://t.me/phsar_asia','_blank','noopener');return;}
     apply('');});
   sp.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.querySelector('.pop:not([hidden])')){e.preventDefault();close();}});
   /* voice search where the browser has it */

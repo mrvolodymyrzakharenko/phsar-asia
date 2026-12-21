@@ -2,7 +2,7 @@
 -- One bot for the whole portal, run by the Supabase edge function "phsar-telegram" (supabase/functions/phsar-telegram):
 --   * webhook for the bot (posting a listing from Telegram, My listings, alerts, follow categories, price alerts)
 --   * "Continue with Telegram" sign-in and connecting Telegram to an existing account (/account → Telegram alerts)
---   * new listings go to the channel (@phsarasia) and to the people who follow that category
+--   * new listings go to the channel (@phsar_asia) and to the people who follow that category
 --   * price drops go to the people who turned on a price alert or saved the listing
 -- The bot token is pasted once on /admin (Overview → Telegram bot); it lives only in phsar.tg_config (private schema).
 
@@ -14,7 +14,7 @@ create table if not exists phsar.tg_config (
   bot_token      text,
   bot_username   text,
   bot_name       text,
-  channel        text not null default '@phsarasia',
+  channel        text not null default '@phsar_asia',
   channel_ok     boolean not null default false,
   webhook_secret text not null default encode(extensions.gen_random_bytes(24), 'hex'),
   cron_secret    text not null default encode(extensions.gen_random_bytes(24), 'hex'),

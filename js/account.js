@@ -165,7 +165,7 @@ function secAlerts(u,c){
     who+ck('messages','Messages from buyers','when someone writes about your listing')+ck('price','Price drops','on listings you saved')+ck('saved','New listings','in the categories you follow in the bot')+
     '<div class="ac-btns">'+(t.linked?'<button class="btn blue">Save alerts</button><a class="btn ghost" href="/tg?start=alerts" target="_blank" rel="noopener">Choose categories</a><button type="button" class="btn ghost" id="acAlOff">Disconnect</button>':'')+
     '<a class="btn ghost" href="/tg?start=post" target="_blank" rel="noopener">Post from Telegram</a>'+
-    '<a class="btn ghost" href="https://t.me/phsarasia" target="_blank" rel="noopener">Join our channel</a></div></form>';
+    '<a class="btn ghost" href="https://t.me/phsar_asia" target="_blank" rel="noopener">Join our channel</a></div></form>';
 }
 function secVerify(u,c,vState){
   var s=c.acc.seller||{},box;

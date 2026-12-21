@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
       cache = { at: Date.now(), bot };
     } catch (e) { /* keep the old one */ }
   }
-  const to = bot ? 'https://t.me/' + bot + (start ? '?start=' + start : '') : 'https://t.me/phsarasia';
+  const to = bot ? 'https://t.me/' + bot + (start ? '?start=' + start : '') : 'https://t.me/phsar_asia';
   res.statusCode = 302;
   res.setHeader('Location', to);
   res.setHeader('Cache-Control', 'no-store');
