@@ -161,3 +161,4 @@
 .ac-gup{display:inline-flex;align-items:center;gap:6px;background:#fff}
 .ac-gup svg{width:18px;height:18px;flex:none}
 @media (max-width:640px){.ac-tgup{padding:10px 12px;gap:10px}.ac-tgup>svg{width:28px;height:28px}}
+@media (max-width:640px){.ac-tgup{flex-wrap:wrap}.ac-tgup>div{flex:1 1 calc(100% - 40px)}.ac-upb{width:100%}.ac-upb .btn{flex:1;justify-content:center}}
