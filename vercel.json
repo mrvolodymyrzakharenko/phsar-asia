@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "accounts.phsar.asia"
+        }
+      ],
+      "destination": "/home",
+      "permanent": true
+    },
+    {
       "source": "/auth/verify",
       "destination": "https://uuzevmbfcxtvjuguiygy.supabase.co/auth/v1/verify",
       "permanent": false
@@ -58,7 +69,7 @@
   ],
   "rewrites": [
     {
-      "source": "/",
+      "source": "/home",
       "has": [
         {
           "type": "host",
