@@ -2,8 +2,8 @@
 // Every Telegram button on the site points to /tg?start=<what> (post, my, alerts, login_<code>, link_<code>, pa_<listing>).
 // Here we look up the bot's username (set once on /admin → Overview → Telegram bot) and send the visitor to t.me/<bot>?start=…
 // Until a bot is connected the links open the channel, so nothing on the site is ever a dead end.
-const SB_URL = 'https://osocxhmniltiekgavslq.supabase.co';
-const SB_KEY = 'sb_publishable_hbf8GHO4SuFMTD0agChDbg_U9ObE3hz';
+const SB_URL = 'https://uuzevmbfcxtvjuguiygy.supabase.co';
+const SB_KEY = 'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';
 let cache = { at: 0, bot: null };
 
 module.exports = async (req, res) => {

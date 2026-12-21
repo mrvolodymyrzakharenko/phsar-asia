@@ -82,7 +82,7 @@ begin
   select * into c from phsar.tg_config where id = 1;
   if c.bot_token is null then return; end if;
   perform net.http_post(
-    url := 'https://osocxhmniltiekgavslq.supabase.co/functions/v1/phsar-telegram?a=tick',
+    url := 'https://uuzevmbfcxtvjuguiygy.supabase.co/functions/v1/phsar-telegram?a=tick',
     headers := jsonb_build_object('Content-Type','application/json','x-phsar-cron', c.cron_secret),
     body := '{}'::jsonb, timeout_milliseconds := 20000);
 end $$;

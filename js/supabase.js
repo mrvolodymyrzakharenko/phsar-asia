@@ -1,5 +1,5 @@
 /* PHSAR.ASIA – Supabase connection (no library needed).
-   One shared Supabase project for all sites (Singapore, ap-southeast-1); PHSAR.ASIA uses its own prefix:
+   One shared Supabase project for all sites ("eleon", Frankfurt eu-central-1); PHSAR.ASIA uses its own prefix:
    tables in the private "phsar" schema, the site only calls public.phsar_* functions (see supabase/migrations).
    The publishable key below is meant to be public; the tables themselves cannot be read with it.
 
@@ -10,7 +10,7 @@
                    phsar_set_listing_status, phsar_my_listings
    Photos: storage bucket "phsar-photos" (public read, users upload into their own <user id>/ folder). */
 (function(){
-var URL='https://osocxhmniltiekgavslq.supabase.co',KEY='sb_publishable_hbf8GHO4SuFMTD0agChDbg_U9ObE3hz';
+var URL='https://uuzevmbfcxtvjuguiygy.supabase.co',KEY='sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';
 var token=null;   /* set with PH_DB.setSession(access_token) after sign-in */
 function rpc(name,args){
   var h={'apikey':KEY,'Content-Type':'application/json'};

@@ -2,8 +2,8 @@
 // per page shown (only after a real touch/scroll/key or 8 s visible, never from the admin's own browser – localStorage phNoCount).
 // Here we add country/city from Vercel's headers and the browser/OS from the user agent, mark bots, and store ONE row in
 // phsar.pageviews through public.phsar_track (publishable key). NO cookie, NO IP address is stored.
-const SB_URL = 'https://osocxhmniltiekgavslq.supabase.co';
-const SB_KEY = 'sb_publishable_hbf8GHO4SuFMTD0agChDbg_U9ObE3hz';
+const SB_URL = 'https://uuzevmbfcxtvjuguiygy.supabase.co';
+const SB_KEY = 'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|pingdom|monitor|curl|wget|python|axios|node-fetch|go-http|facebookexternalhit|whatsapp|telegrambot|vercel/i;
 // FACEBOOK'S AD CHECKER (owner, 2026-11-27: "a robotot… ne tüntesd fel" – but "hiába szerverparkos városok, lehet onnan rendes
 // vizitor is"): the town is NEVER a reason. A visit is marked as a bot only by its behaviour: the UA test above, the webdriver flag,

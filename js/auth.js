@@ -9,7 +9,7 @@
    by itself – when the job is done (sign-in / connect: done()) or after a few seconds. Every /tg link on the site goes through it. */
 if(!window.PH_TGOPEN){(function(){
   var BOT='phsarasia_bot';try{BOT=localStorage.getItem('phTgBot')||BOT;}catch(e){}
-  try{fetch('https://osocxhmniltiekgavslq.supabase.co/rest/v1/rpc/phsar_tg_info',{method:'POST',headers:{apikey:'sb_publishable_hbf8GHO4SuFMTD0agChDbg_U9ObE3hz','Content-Type':'application/json'},body:'{}'})
+  try{fetch('https://uuzevmbfcxtvjuguiygy.supabase.co/rest/v1/rpc/phsar_tg_info',{method:'POST',headers:{apikey:'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34','Content-Type':'application/json'},body:'{}'})
     .then(function(r){return r.json()}).then(function(d){if(d&&d.bot){BOT=d.bot;try{localStorage.setItem('phTgBot',d.bot)}catch(e){}}}).catch(function(){});}catch(e){}
   var desk=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
   function note(u){var n=document.createElement('div');n.setAttribute('role','status');
