@@ -65,8 +65,10 @@ var cache={};
 function load(force){
   if(cache.acc&&!force)return Promise.resolve(cache);
   return Promise.all([DB.rpc('phsar_my_account'),DB.rpc('phsar_my_listings').catch(function(){return []}),DB.rpc('phsar_my_favorites').catch(function(){return []}),
-    DB.rpc('phsar_my_telegram').catch(function(){return {linked:false}})])
-    .then(function(r){cache={acc:r[0]||{},mine:r[1]||[],saved:r[2]||[],tg:r[3]||{linked:false}};return cache;});
+    DB.rpc('phsar_my_telegram').catch(function(){return {linked:false}}),
+    /* owner 2026-12-21: the first 50 accounts get a $10 boost gift – claimed on first dashboard visit */
+    DB.rpc('phsar_my_boost_gift').catch(function(){return null})])
+    .then(function(r){cache={acc:r[0]||{},mine:r[1]||[],saved:r[2]||[],tg:r[3]||{linked:false},gift:r[4]};return cache;});
 }
 function render(){
   /* owner 2026-12-21: signed out = the standard sign-in card again (Google, Telegram, email link) – no guest dashboard */
@@ -104,7 +106,7 @@ function secOverview(u,c,vState){
   if(!a.alerts)need.push(['Turn on Telegram alerts','Messages, price drops and saved searches straight to Telegram','alerts','blue',I.alerts]);
   if(s.hidden)need.push([s.hidden+' hidden listing'+(s.hidden>1?'s':''),'Buyers can’t see them – show them again','listings','blue',I.listings]);
   var top=c.mine.slice().sort(function(x,y){return (y.views||0)-(x.views||0)}).slice(0,5);
-  return panel('What needs you now',(need=need.slice(0,4)).length?'<div class="aneed an'+need.length+'">'+need.map(function(n){var ext=n[2].charAt(0)==='/';
+  return giftPanel(c.gift)+panel('What needs you now',(need=need.slice(0,4)).length?'<div class="aneed an'+need.length+'">'+need.map(function(n){var ext=n[2].charAt(0)==='/';
       return '<a class="aneedi n-'+n[3]+'" href="'+(ext?n[2]:'/account?tab='+n[2])+'"'+(ext?'':' data-tab="'+n[2]+'"')+'><span>'+n[4]+'</span><div><b>'+n[0]+'</b><small>'+n[1]+'</small></div><em>›</em></a>';}).join('')+'</div>'
       :'<div class="aok">'+I.check+'<b>All good – nothing needs you right now.</b></div>')+
     '<div class="akpis k6" data-rv>'+
@@ -120,6 +122,14 @@ function secOverview(u,c,vState){
         :empty('No listings yet.')+'<div class="ac-c"><a class="btn red" href="/post">+ Post for free</a></div>','<a class="alink" href="/account?tab=listings" data-tab="listings">My listings ›</a>')+
       panel('Recently saved',c.saved.length?'<div class="alist">'+c.saved.slice(0,5).map(function(l){return row(l)}).join('')+'</div>':empty('Tap ♡ on any listing to keep it here.'),'<a class="alink" href="/account?tab=saved" data-tab="saved">All saved ›</a>')+
     '</div>';
+}
+/* $10 boost gift for the first 50 accounts (owner, 2026-12-21) */
+function giftPanel(g){
+  if(!g||!g.gift)return '';
+  var bal=Number(g.balance||0),amt=Number(g.amount||10);
+  return '<section class="apanel ac-gift" data-rv><span class="acg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>'+
+    '<div class="acg-t"><b>Your $'+amt.toFixed(0)+' boost gift</b><small>You are one of the first 50 accounts on PHSAR.ASIA. The gift credit can only be spent on boosting your ads on phsar.asia.</small></div>'+
+    '<div class="acg-b"><b>$'+bal.toFixed(2)+'</b><small>Gift balance</small></div></section>';
 }
 function secListings(u,c){
   if(!c.mine.length)return panel('My listings',empty('You have no listings yet.')+'<div class="ac-c"><a class="btn red" href="/post">+ Post for free</a></div>');

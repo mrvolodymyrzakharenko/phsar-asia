@@ -162,3 +162,15 @@
 .ac-gup svg{width:18px;height:18px;flex:none}
 @media (max-width:640px){.ac-tgup{padding:10px 12px;gap:10px}.ac-tgup>svg{width:28px;height:28px}}
 @media (max-width:640px){.ac-tgup{flex-wrap:wrap}.ac-tgup>div{flex:1 1 calc(100% - 40px)}.ac-upb{width:100%}.ac-upb .btn{flex:1;justify-content:center}}
+
+/* $10 boost gift – first 50 accounts (2026-12-21) */
+.apanel.ac-gift{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#e3201b,#b5120e);color:#fff;border:0}
+.ac-gift .acg-ic{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ac-gift .acg-ic svg{width:58%;height:58%;fill:#e3201b}
+.ac-gift .acg-t{flex:1;min-width:0}
+.ac-gift .acg-t b{display:block;font-size:16px}
+.ac-gift .acg-t small{display:block;font-size:12.5px;opacity:.92;margin-top:2px}
+.ac-gift .acg-b{text-align:right;flex:none}
+.ac-gift .acg-b b{display:block;font-size:24px;line-height:1}
+.ac-gift .acg-b small{font-size:11.5px;opacity:.9}
+@media (max-width:560px){.apanel.ac-gift{flex-wrap:wrap}.ac-gift .acg-t{flex-basis:calc(100% - 60px)}.ac-gift .acg-b{width:100%;text-align:left;display:flex;align-items:baseline;gap:8px;padding-left:60px}}

@@ -2063,4 +2063,5 @@ window.PH_KM={"\" on PHSAR.ASIA.":"\" នៅលើ PHSAR.ASIA។",
 "2 stars":"2 ផ្កាយ",
 "3 stars":"3 ផ្កាយ",
 "4 stars":"4 ផ្កាយ",
-"5 stars":"5 ផ្កាយ"};
+"5 stars":"5 ផ្កាយ",
+"Gift balance":"សមតុល្យអំណោយ"};
