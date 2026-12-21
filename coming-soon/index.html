@@ -253,6 +253,7 @@
   a.ctr .cl em{font-style:normal;font-family:Montserrat,sans-serif;font-weight:900;color:var(--red)}
   .picl{display:contents}
   .picl .pic{cursor:pointer}
+  html,body{cursor:pointer}
   @keyframes stamp{0%{opacity:0;transform:rotate(calc(var(--r) - 10deg)) scale(2.2)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes fadeimg{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
@@ -350,6 +351,12 @@
     .then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==='number')show(v)}).catch(function(){});}
   setTimeout(load,700);setInterval(load,60000);
 })();
+</script>
+<script>
+/* owner 2026-12-21: a tap anywhere on the page (text, picture, background, stamps…) opens the sign-up page;
+   only the Facebook bar keeps going to Facebook */
+document.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(e.target.closest&&e.target.closest('a'))return;location.href='/account';});
 </script>
 <script src="/js/track.js?v=1" defer></script>
 </body>
