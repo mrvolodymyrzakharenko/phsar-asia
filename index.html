@@ -193,6 +193,26 @@
     .reg .rt b{font-size:min(4vw,2.2svh)}.reg .rt small{font-size:min(2.6vw,1.4svh)}
     .reg .ar{font-size:min(6vw,3svh)}
   }
+
+  /* counter twice as tall (owner, 2026-12-21) */
+  .ctr{padding:22px 22px;gap:20px;border-radius:22px}
+  .cn b{font-size:clamp(3.6rem,17vw,5.2rem)}.cn span{font-size:clamp(1.6rem,7vw,2.3rem)}
+  .cb{gap:12px}
+  .cl .k{font-size:clamp(1.1rem,4.8vw,1.35rem)}.cl small{font-size:clamp(.76rem,3.2vw,.9rem)}
+  .bar{height:16px}
+  @media (min-width:701px){
+    .ctr{padding:min(30px,3.2svh) 26px}
+    .cn b{font-size:min(5.6rem,11svh)}.cn span{font-size:min(2.2rem,4.6svh)}
+    .cl .k{font-size:min(1.3rem,2.7svh)}.cl small{font-size:min(.9rem,1.8svh)}
+    .bar{height:min(16px,1.8svh)}
+  }
+  @media (max-width:700px){
+    .ctr{padding:max(14px,2.2svh) 16px;gap:14px;border-radius:18px}
+    .cn b{font-size:min(17vw,8.8svh)}.cn span{font-size:min(7vw,3.8svh)}
+    .cb{gap:max(6px,1svh)}
+    .cl .k{font-size:min(4.6vw,2.5svh)}.cl small{font-size:min(3vw,1.6svh)}
+    .bar{height:max(10px,1.5svh)}
+  }
   @keyframes stamp{0%{opacity:0;transform:rotate(calc(var(--r) - 10deg)) scale(2.2)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes fadeimg{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
