@@ -51,7 +51,8 @@ D.listings.forEach(function(l,i){if(!l||!l.id||have[l.id])return;
   var x={id:l.id,seller:l.seller.id,title:l.title||'Listing',price:money(l.price,l.currency),unit:l.price==null?'':unit(l.unit),
     old:l.old_price!=null&&l.price!=null&&Number(l.old_price)>Number(l.price)?money(l.old_price,l.currency):'',
     cat:l.cat||'More',subcat:l.subcat||'',brand:l.brand||'',city:l.city||'',area:area,date:ago(l.created_at),top:!!l.top,
-    photos:photos,specs:Array.isArray(l.specs)?l.specs:[],desc:l.desc||'',views:l.views||0,live:true};
+    photos:photos,specs:Array.isArray(l.specs)?l.specs:[],desc:l.desc||'',views:l.views||0,live:true,
+    n:l.price==null?null:Number(l.price),ccy:l.currency||'USD',rawUnit:l.unit||'',created:l.created_at||'',ownPhoto:!!(l.photos&&l.photos.length)};   /* raw values for /jobs and /services */
   add.push(x);have[x.id]=1;
   var p=l.lat!=null&&l.lng!=null?[+l.lat,+l.lng]:null;
   if(!p){var c=DIST[l.area]||CENTRE[l.city]||CENTRE['Phnom Penh'];   /* no own pin: near the district / city centre, each pin its own spot */

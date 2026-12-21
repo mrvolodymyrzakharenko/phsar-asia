@@ -48,7 +48,7 @@ function reviews(l,s,r){
 }
 function find(id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
 function url(l){var q=new URLSearchParams(location.search);q.set('l',l.id);return location.origin+location.pathname+'?'+q.toString()}
-function saved(){try{return JSON.parse(localStorage.getItem('ph_saved')||'[]')}catch(e){return []}}
+function saved(){if(window.PH_SAVES)return PH_SAVES.list();try{return JSON.parse(localStorage.getItem('ph_saved')||'[]')}catch(e){return []}}
 /* owner, 2026-12-04: price alert, report, previous/next listing, views/saves – under the share column on PC,
    on phones (and short PC screens) under the title / on the photo / as a row on top of the details */
 function alerts(){try{return JSON.parse(localStorage.getItem('ph_alerts')||'[]')}catch(e){return []}}
@@ -56,7 +56,8 @@ function setAlerts(a){try{localStorage.setItem('ph_alerts',JSON.stringify(a))}ca
 function hsh(t){var h=7;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h}
 function kfmt(n){return n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':String(n)}
 /* preview counts (sample until Supabase) */
-function stats(l){var h=hsh(l.id),v=180+h%2300,sv=Math.round(v/28)+(h%7)+(saved().indexOf(l.id)>=0?1:0);return {v:v,s:sv}}
+/* real listings (js/live.js): real counts from Supabase – phsar_listing counts this view and returns views + saves (owner, 2026-12-21) */
+function stats(l){if(l.live)return {v:l.views||0,s:l.saves||0};var h=hsh(l.id),v=180+h%2300,sv=Math.round(v/28)+(h%7)+(saved().indexOf(l.id)>=0?1:0);return {v:v,s:sv}}
 var order=[];
 function listOrder(){var seen={},ids=[];document.querySelectorAll('a[href^="/listing/?id="]').forEach(function(a){if(dlg&&dlg.contains(a))return;
  var id=new URLSearchParams(a.getAttribute('href').split('?')[1]).get('id');if(id&&!seen[id]&&find(id)){seen[id]=1;ids.push(id)}});
@@ -211,6 +212,8 @@ function open(id,push){
  var st=stats(l),oi=order.indexOf(l.id),al=alerts().indexOf(l.id)>=0;
  dlg.querySelectorAll('.pv').forEach(function(e){e.textContent=kfmt(st.v)});dlg.querySelectorAll('.ps').forEach(function(e){e.textContent=kfmt(st.s)});
  dlg.querySelectorAll('[data-pop=alert]').forEach(function(e){e.setAttribute('aria-pressed',al)});
+ if(l.live&&window.PH_DB&&!l._seen){l._seen=1;PH_DB.rpc('phsar_listing',{p_code:l.id}).then(function(r){if(!r)return;l.views=r.views||l.views;l.saves=r.saves||0;
+   if(cur&&cur.id===l.id){dlg.querySelectorAll('.pv').forEach(function(e){e.textContent=kfmt(l.views)});dlg.querySelectorAll('.ps').forEach(function(e){e.textContent=kfmt(l.saves)});}}).catch(function(){});}
  dlg.querySelectorAll('[data-pop=lprev]').forEach(function(e){e.disabled=oi<=0});
  dlg.querySelectorAll('[data-pop=lnext]').forEach(function(e){e.disabled=oi<0||oi>=order.length-1});
  dlg.querySelector('.pop-lpos').textContent=oi>=0?(oi+1)+' / '+order.length:'';
@@ -269,7 +272,11 @@ function onClick(e){
  else if(a==='fb')pop('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u));
  else if(a==='wa')pop('https://wa.me/?text='+encodeURIComponent(text+' '+u));
  else if(a==='copy')copy(u);
- else if(a==='save'){var sv=saved(),i=sv.indexOf(cur.id),on=i<0;if(on)sv.push(cur.id);else sv.splice(i,1);setSaved(sv);b.setAttribute('aria-pressed',on);toast(on?'Saved ♥':'Removed from saved');}
+ else if(a==='save'){var sid=cur.id,sl=cur;
+  if(window.PH_SAVES){PH_SAVES.toggle(sid).then(function(on){b.setAttribute('aria-pressed',on);
+     if(sl.live){sl.saves=Math.max(0,(sl.saves||0)+(on?1:-1));if(cur===sl)dlg.querySelectorAll('.ps').forEach(function(e){e.textContent=kfmt(sl.saves)});}
+     var A=window.PH_AUTH,inAcc=sl.live&&A&&A.session();toast(on?(inAcc?'Saved ♥ – also in your account':'Saved ♥'):'Removed from saved');});}
+  else{var sv=saved(),i=sv.indexOf(sid),on=i<0;if(on)sv.push(sid);else sv.splice(i,1);setSaved(sv);b.setAttribute('aria-pressed',on);toast(on?'Saved ♥':'Removed from saved');}}
  else if(a==='alert'){var al=alerts(),k=al.indexOf(cur.id),on2=k<0;if(on2)al.push(cur.id);else al.splice(k,1);setAlerts(al);
   dlg.querySelectorAll('[data-pop=alert]').forEach(function(e){e.setAttribute('aria-pressed',on2)});
   /* 2026-12-21: real listings (ph-…) open our bot, which turns the alert on for that Telegram chat */
@@ -277,7 +284,10 @@ function onClick(e){
   toast(on2?'Price alert on – tap Start in Telegram and we\'ll message you there if it gets cheaper':'Price alert off');}
  else if(a==='report'){var r=dlg.querySelector('.pop-rep');r.hidden=false;requestAnimationFrame(function(){r.classList.add('open')});r.querySelector('input:checked').focus();}
  else if(a==='repx')repShut();
- else if(a==='repsend'){repShut();toast('Thanks – our team will check this listing');}
+ else if(a==='repsend'){var rc=dlg.querySelector('input[name=poprep]:checked'),rt=rc&&rc.nextElementSibling?rc.nextElementSibling.textContent:'Something else';
+  /* real listings: the report goes to Supabase (public.phsar_report) → /admin → Reports (owner, 2026-12-21) */
+  if(cur.live&&window.PH_DB)PH_DB.rpc('phsar_report',{p_code:cur.id,p_reason:rt}).catch(function(){});
+  repShut();toast('Thanks – our team will check this listing');}
  else if(a==='lprev')step(-1);else if(a==='lnext')step(1);
  else if(a==='contact'){var sc=dlg.querySelector('.pop-scroll'),c=dlg.querySelector('#popContact');sc.scrollTo({top:c.offsetTop-20,behavior:'smooth'});}
 }

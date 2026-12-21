@@ -124,10 +124,18 @@ var IC={
 var PHONE='+855963068590',PER=12;   /* 12 = full rows of 4, 3 and 2 */
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function money(n){return '$'+n.toLocaleString('en-US')}
-function pay(j){return money(j.min)+(j.max&&j.max!==j.min?'–'+money(j.max):'')+' / month'}
+function money(n){return n==null||isNaN(n)?'Negotiable':'$'+Number(n).toLocaleString('en-US')}
+function pay(j){return j.min==null?'Negotiable':money(j.min)+(j.max&&j.max!==j.min?'–'+money(j.max):'')+' / month'}
 function day(s){var p=s.split('-');return (+p[2])+' '+MON[+p[1]-1]+' '+p[0]}
 function logo(j){var c=CC[j.cat]||'#1b3a9e';return '<span class="jb-logo" style="--lc:'+c+';--lb:'+c+'1a">'+esc(j.co.charAt(0))+'</span>'}
+/* REAL JOBS (owner, 2026-12-21: "amint valaki hirdet, így eltűnik"): jobs posted on /post or with the Telegram bot
+   (category Jobs, from Supabase via /api/live + js/live.js) replace ALL the example jobs as soon as there is at least one */
+var REAL=(function(){var L=window.PH_LISTINGS||[],S=window.PH_SELLERS||{},K={};CATS.forEach(function(c){K[c[1].toLowerCase()]=c[0]});
+ return L.filter(function(l){return l.live&&l.cat==='Jobs'}).map(function(l){var s=S[l.seller]||{},sp={};(l.specs||[]).forEach(function(x){sp[x[0]]=x[1]});
+  return {id:l.id,t:l.title,co:s.name||'Employer',v:s.verified?1:0,city:l.city||'Phnom Penh',area:l.area||l.city||'',cat:K[String(l.subcat||'').toLowerCase()]||'other',
+   type:sp['Job type']||'Full-time',min:l.n,max:l.n,lang:[],permit:'',start:'',date:String(l.created||'').slice(0,10)||new Date().toISOString().slice(0,10),
+   tags:[],d:l.desc||'',req:[],ben:[],pimg:l.ownPhoto?l.photos[0]:'',tg:s.tg||'',real:true};});})();
+if(REAL.length){JOBS=REAL;var exNote=document.querySelector('.jb-note');if(exNote)exNote.remove();}
 var byId={};JOBS.forEach(function(j,i){j.i=i;byId[j.id]=j});
 
 /* ---------- state + filters ---------- */
@@ -159,16 +167,16 @@ var PH={sales:'1441986300917-64674bd600d8',hospitality:'1566073771259-6a85060999
  teaching:'1503676260728-1c00da094a0b',service:'1553877522-43269d4ea984',security:'1558002038-1055907df827',cleaning:'1581578731548-c64695cc6952',
  beauty:'1544161515-4ab6ce6db874',it:'1461749280684-dccba630e2f6',finance:'1554224155-6726b3ff858f',marketing:'1460925895917-afdab827c52f',
  health:'1587854692152-cbe660dbde88',engineering:'1581092160562-40aa08e78837',agriculture:'1500937386664-56d1dfef3854',other:'1521791136064-7986c2920216'};
-function photo(j,w){var id=j.img||PH[j.cat]||PH.other;return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=max&w='+w+'&q='+(w<100?40:70)}
+function photo(j,w){if(j.pimg)return j.pimg;var id=j.img||PH[j.cat]||PH.other;return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=max&w='+w+'&q='+(w<100?40:70)}
 function card(j,small){
  /* job CARD like the start-page listings (owner, 2026-12-04): photo on top with the salary written on it (white pill),
     Example tag and Save on the photo; under it the title, company + Verified, place · type. 6 per row PC, 4 tablet, 2 phones */
  var sal=money(j.min)+(j.max&&j.max!==j.min?'–'+money(j.max):'');
  return '<a class="jb-card'+(small?' sm':'')+'" href="/jobs?j='+esc(j.id)+'" data-job="'+esc(j.id)+'" data-rv>'+
   '<span class="jb-ph" style="--bg:url(\''+photo(j,60)+'\')"><img src="'+photo(j,600)+'" alt="'+esc(j.t)+'" loading="lazy" decoding="async">'+
-   '<span class="jb-ex">Example</span>'+
+   (j.real?'':'<span class="jb-ex">Example</span>')+
    (small?'':'<button type="button" class="jb-heart'+(saved(j.id)?' on':'')+'" data-save="'+esc(j.id)+'" aria-label="Save job">'+IC.heart+'</button>')+
-   '<span class="jb-price">'+esc(sal)+'<small>/ month</small></span>'+
+   '<span class="jb-price">'+esc(j.min==null?'Negotiable':sal)+(j.min==null?'':'<small>/ month</small>')+'</span>'+
   '</span>'+
   '<span class="jb-cb">'+
    '<h3 class="jb-t">'+esc(j.t)+'</h3>'+
@@ -318,20 +326,22 @@ function fill(j){
    '<div class="pay"><small>Salary</small><b>'+esc(pay(j))+'</b></div>'+
    '<div><small>Job type</small><b>'+esc(j.type)+'</b></div>'+
    '<div><small>Category</small><b>'+esc(CN[j.cat])+'</b></div>'+
+   (j.real?'<div><small>Location</small><b>'+esc(j.area&&j.area!==j.city?j.area+', '+j.city:j.city)+'</b></div>'+
+     '<div><small>Posted</small><b>'+esc(day(j.date))+'</b></div>'+'<div><small>Employer</small><b>'+esc(j.co)+'</b></div>':
    '<div><small>Start</small><b>'+esc(START[j.start])+'</b></div>'+
    '<div><small>Language</small><b>'+esc(j.lang.join(', '))+'</b></div>'+
-   '<div><small>Work permit help</small><b>'+(j.permit==='help'?'Included':'Not needed')+'</b></div>'+
+   '<div><small>Work permit help</small><b>'+(j.permit==='help'?'Included':'Not needed')+'</b></div>')+
   '</div>'+
   '<div class="jw-acts">'+
-   '<a class="jw-btn tg" href="https://t.me/phsar_asia?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Apply on Telegram</span><span class="s">Telegram</span></a>'+
+   '<a class="jw-btn tg" href="https://t.me/'+(j.tg?esc(j.tg):'phsar_asia')+'?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Apply on Telegram</span><span class="s">Telegram</span></a>'+
    '<a class="jw-btn call" href="tel:'+PHONE+'">'+IC.call+'<span>Call</span></a>'+
    '<button type="button" class="jw-btn" data-jw="share">'+IC.share+'<span>Share</span></button></div>'+
-  '<p class="jw-ex"><b>Example offer.</b> This job is only an example – it shows how employers\' offers will look here. Real offers will replace it soon.</p>'+
-  '<div class="jw-sec"><h3>About the job</h3><p>'+esc(j.d)+'</p></div>'+
-  '<div class="jw-sec"><h3>Requirements</h3><ul>'+j.req.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
-  '<div class="jw-sec"><h3>What you get</h3><ul>'+j.ben.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+  (j.real?'':'<p class="jw-ex"><b>Example offer.</b> This job is only an example – it shows how employers\' offers will look here. Real offers will replace it soon.</p>')+
+  (j.d?'<div class="jw-sec"><h3>About the job</h3><p>'+esc(j.d)+'</p></div>':'')+
+  (j.req.length?'<div class="jw-sec"><h3>Requirements</h3><ul>'+j.req.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')+
+  (j.ben.length?'<div class="jw-sec"><h3>What you get</h3><ul>'+j.ben.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')+
   (j.v?'<p class="jw-ver">'+BADGE+'<span><b>Verified employer.</b> Company and phone number checked by PHSAR.ASIA. The badge shows on every job of this employer.</span></p>':'')+
-  '<h3 class="jw-mh">More jobs</h3><div class="jw-more">'+more(j).map(function(x){return card(x,true)}).join('')+'</div>'+
+  (more(j).length?'<h3 class="jw-mh">More jobs</h3><div class="jw-more">'+more(j).map(function(x){return card(x,true)}).join('')+'</div>':'')+
   '<h3 class="jw-mh">Job categories</h3><div class="jw-cats">'+CATS.map(function(c){return '<button type="button" data-jc="'+c[0]+'">'+esc(c[1])+'</button>'}).join('')+'</div>'+
   '<p class="jw-safe">Never pay an employer to get a job. Meet at the company\'s address, and report suspicious offers to PHSAR.ASIA.</p>';
  sc.scrollTop=0;

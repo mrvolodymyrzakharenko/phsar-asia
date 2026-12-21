@@ -248,7 +248,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,
   e.preventDefault();var d=document.getElementById('drawer');if(d)d.hidden=true;window.PHMap.open(true);});
 </script>
 <script src="/js/listings.js?v=5"></script>
-<script src="/js/popup.js?v=20"></script>
+<script src="/api/live"></script>
+<script src="/js/live.js?v=2"></script>
+<script src="/js/popup.js?v=21"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/picker.js?v=4"></script>
 <script src="/js/lang.js?v=3"></script>
@@ -265,7 +267,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function f(){var x=[].filter.call(r.children,function(e){return e.offsetParent})[0];if(x){var v=Math.round(x.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px';h.style.setProperty('--hfade',v);try{sessionStorage.setItem('ph-hfade-'+innerWidth,v)}catch(e){}}}
 f();addEventListener('resize',f);addEventListener('load',f);})();</script>
 <script src="/js/crumbs.js?v=1"></script>
-<script src="/js/jobs.js?v=26"></script>
+<script src="/js/jobs.js?v=27"></script>
 <script src="/js/rowpeek.js?v=3"></script>
 <script src="/js/track.js?v=1" defer></script>
 </body>

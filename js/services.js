@@ -116,7 +116,7 @@ var SVC=[
   tags:['24/7','Trained guards'],d:'Trained, uniformed guards for condos, houses, shops, factories and events. Day, night or 24-hour cover with a supervisor.',inc:['Uniformed guard','Supervisor checks','Replacement if sick'],areas:['Phnom Penh','Kandal']}
 ];
 var UNIT={job:'',hour:'/ hour',day:'/ day',month:'/ month',visit:'/ visit',person:'/ person',lesson:'/ lesson',unit:'/ unit'};
-var WHERE={home:'Comes to you',shop:'At their place',online:'Online'};
+var WHERE={home:'Comes to you',shop:'At their place',online:'Online',any:'Ask the provider'};
 var AV={same:'Same day',weekend:'Weekends',247:'24/7'};
 var BADGE='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="r" d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path class="k" d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>';
 var IC={
@@ -139,7 +139,16 @@ function priceS(s){return s.unit==='quote'?'':UNIT[s.unit]||''}
 function day(x){var p=x.split('-');return (+p[2])+' '+MON[+p[1]-1]+' '+p[0]}
 function icon(k){var c=null;CATS.forEach(function(x){if(x[0]===k)c=x;});return c?c[3]:'';}
 function logo(s){var c=CC[s.cat]||'#1b3a9e';return '<span class="jb-logo sv-logo" style="--lc:'+c+';--lb:'+c+'1a"><svg viewBox="0 0 24 24" aria-hidden="true">'+icon(s.cat)+'</svg></span>'}
-function stars(s){return '<span class="sv-rate" title="'+s.rate.toFixed(1)+' out of 5 – '+s.rev+' reviews">'+IC.star+'<b>'+s.rate.toFixed(1)+'</b><small>('+s.rev+')</small></span>'}
+function stars(s){if(!s.rev)return '';return '<span class="sv-rate" title="'+s.rate.toFixed(1)+' out of 5 – '+s.rev+' reviews">'+IC.star+'<b>'+s.rate.toFixed(1)+'</b><small>('+s.rev+')</small></span>'}
+/* REAL SERVICES (owner, 2026-12-21: "amint valaki hirdet, így eltűnik"): services posted on /post or with the Telegram bot
+   (category Services, from Supabase via /api/live + js/live.js) replace ALL the example services as soon as there is at least one */
+var REAL=(function(){var L=window.PH_LISTINGS||[],S=window.PH_SELLERS||{},K={};CATS.forEach(function(c){K[c[1].toLowerCase()]=c[0]});
+ var U={'/hour':'hour','/day':'day','/month':'month'};
+ return L.filter(function(l){return l.live&&l.cat==='Services'}).map(function(l){var s=S[l.seller]||{},k=K[String(l.subcat||'').toLowerCase()]||'other';
+  return {id:l.id,t:l.title,co:s.name||'Provider',v:s.verified?1:0,city:l.city||'Phnom Penh',area:l.area||l.city||'',cat:k,sub:CN[k]||'Service',
+   price:l.n,unit:l.n==null?'quote':(U[l.rawUnit]||'job'),where:'any',avail:[],lang:[],rate:0,rev:0,
+   date:String(l.created||'').slice(0,10)||new Date().toISOString().slice(0,10),tags:[],d:l.desc||'',inc:[],areas:[],tg:s.tg||'',by:s.type==='Owner'?'person':'company',real:true};});})();
+if(REAL.length){SVC=REAL;var exNote=document.querySelector('.jb-note');if(exNote)exNote.remove();}
 var byId={};SVC.forEach(function(s,i){s.i=i;s.by=s.by||'company';byId[s.id]=s});
 
 /* ---------- state + filters ---------- */
@@ -175,7 +184,7 @@ function card(s,small){
    '<span class="jb-top"><h3 class="jb-t">'+esc(s.t)+'</h3><span class="jb-pay'+(s.unit==='quote'?' q':'')+'"><b>'+esc(priceB(s))+'</b>'+(priceS(s)?'<small>'+esc(priceS(s))+'</small>':'')+'</span></span>'+
    '<span class="jb-co"><span>'+esc(s.co)+'</span>'+(s.v?'<span class="jb-vb" title="Verified provider – business and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+stars(s)+'</span>'+
    '<span class="jb-meta"><span>'+IC.pin+esc(s.area&&s.area!==s.city&&!small?s.area+', '+s.city:s.city)+'</span><span>'+IC.where+esc(WHERE[s.where])+'</span>'+(small?'':'<span class="jb-date">'+IC.cal+day(s.date)+'</span>')+'</span>'+
-   (small?'':'<span class="jb-tags"><i class="ex">Example only</i><i class="c" style="--tc:'+CC[s.cat]+'">'+esc(s.sub)+'</i>'+s.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+'</span>')+
+   (small?'':'<span class="jb-tags">'+(s.real?'':'<i class="ex">Example only</i>')+'<i class="c" style="--tc:'+CC[s.cat]+'">'+esc(s.sub)+'</i>'+s.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+'</span>')+
   '</span>'+
   (small?'':'<span class="jb-end"><button type="button" class="jb-heart'+(saved(s.id)?' on':'')+'" data-save="'+esc(s.id)+'" aria-label="Save service">'+IC.heart+'</button><span class="jb-go">View details</span></span>')+
  '</a>';
@@ -353,18 +362,18 @@ function fill(s){
    '<div><small>Category</small><b>'+esc(CN[s.cat])+'</b></div>'+
    '<div><small>Where</small><b>'+esc(WHERE[s.where])+'</b></div>'+
    '<div><small>Available</small><b>'+esc(s.avail.length?s.avail.map(function(a){return AV[a]}).join(', '):'By appointment')+'</b></div>'+
-   '<div><small>Language</small><b>'+esc(s.lang.join(', '))+'</b></div>'+
+   '<div><small>Language</small><b>'+esc(s.lang.length?s.lang.join(', '):'Ask the provider')+'</b></div>'+
   '</div>'+
   '<div class="jw-acts">'+
-   '<a class="jw-btn tg" href="https://t.me/phsar_asia?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Message on Telegram</span><span class="s">Telegram</span></a>'+
+   '<a class="jw-btn tg" href="https://t.me/'+(s.tg?esc(s.tg):'phsar_asia')+'?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Message on Telegram</span><span class="s">Telegram</span></a>'+
    '<a class="jw-btn call" href="tel:'+PHONE+'">'+IC.call+'<span>Call</span></a>'+
    '<button type="button" class="jw-btn" data-jw="share">'+IC.share+'<span>Share</span></button></div>'+
-  '<p class="jw-ex"><b>Example service.</b> This offer is only an example – it shows how providers\' services will look here. Real services will replace it soon.</p>'+
-  '<div class="jw-sec"><h3>About the service</h3><p>'+esc(s.d)+'</p></div>'+
-  '<div class="jw-sec"><h3>What\'s included</h3><ul>'+s.inc.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
-  '<div class="jw-sec"><h3>Service area</h3><ul>'+s.areas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+  (s.real?'':'<p class="jw-ex"><b>Example service.</b> This offer is only an example – it shows how providers\' services will look here. Real services will replace it soon.</p>')+
+  (s.d?'<div class="jw-sec"><h3>About the service</h3><p>'+esc(s.d)+'</p></div>':'')+
+  (s.inc.length?'<div class="jw-sec"><h3>What\'s included</h3><ul>'+s.inc.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')+
+  (s.areas.length?'<div class="jw-sec"><h3>Service area</h3><ul>'+s.areas.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')+
   (s.v?'<p class="jw-ver">'+BADGE+'<span><b>Verified provider.</b> Business and phone number checked by PHSAR.ASIA. The badge shows on every service of this provider.</span></p>':'')+
-  '<h3 class="jw-mh">More services</h3><div class="jw-more">'+more(s).map(function(x){return card(x,true)}).join('')+'</div>'+
+  (more(s).length?'<h3 class="jw-mh">More services</h3><div class="jw-more">'+more(s).map(function(x){return card(x,true)}).join('')+'</div>':'')+
   '<h3 class="jw-mh">Service categories</h3><div class="jw-cats">'+CATS.map(function(c){return '<button type="button" data-sc="'+c[0]+'">'+esc(c[1])+'</button>'}).join('')+'</div>'+
   '<p class="jw-safe">Agree on the price before the work starts and pay only when it is done. Report suspicious offers to PHSAR.ASIA.</p>';
  sc.scrollTop=0;
