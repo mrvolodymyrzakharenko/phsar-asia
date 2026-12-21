@@ -121,6 +121,9 @@ var IC={
  close:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  heart:'<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg>'
 };
+/* real ads: the advertiser's own phone / Telegram (owner, 2026-12-21: "old meg"); examples keep PHSAR.ASIA support */
+function telOf(x){var p=String(x.phone||'').replace(/[^\d+]/g,'');if(!p)return PHONE;if(p.charAt(0)==='+')return p;if(p.charAt(0)==='0')return '+855'+p.slice(1);return '+'+p}
+function tgOf(x){var t=String(x.tg||'').trim().replace(/^@/,'').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i,'');return /^[A-Za-z][\w]{3,31}$/.test(t)?t:'phsar_asia'}
 var PHONE='+855963068590',PER=12;   /* 12 = full rows of 4, 3 and 2 */
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -134,7 +137,7 @@ var REAL=(function(){var L=window.PH_LISTINGS||[],S=window.PH_SELLERS||{},K={};C
  return L.filter(function(l){return l.live&&l.cat==='Jobs'}).map(function(l){var s=S[l.seller]||{},sp={};(l.specs||[]).forEach(function(x){sp[x[0]]=x[1]});
   return {id:l.id,t:l.title,co:s.name||'Employer',v:s.verified?1:0,city:l.city||'Phnom Penh',area:l.area||l.city||'',cat:K[String(l.subcat||'').toLowerCase()]||'other',
    type:sp['Job type']||'Full-time',min:l.n,max:l.n,lang:[],permit:'',start:'',date:String(l.created||'').slice(0,10)||new Date().toISOString().slice(0,10),
-   tags:[],d:l.desc||'',req:[],ben:[],pimg:l.ownPhoto?l.photos[0]:'',tg:s.tg||'',real:true};});})();
+   tags:[],d:l.desc||'',req:[],ben:[],pimg:l.ownPhoto?l.photos[0]:'',tg:s.tg||'',phone:s.phone||'',real:true};});})();
 if(REAL.length){JOBS=REAL;var exNote=document.querySelector('.jb-note');if(exNote)exNote.remove();}
 var byId={};JOBS.forEach(function(j,i){j.i=i;byId[j.id]=j});
 
@@ -333,8 +336,8 @@ function fill(j){
    '<div><small>Work permit help</small><b>'+(j.permit==='help'?'Included':'Not needed')+'</b></div>')+
   '</div>'+
   '<div class="jw-acts">'+
-   '<a class="jw-btn tg" href="https://t.me/'+(j.tg?esc(j.tg):'phsar_asia')+'?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Apply on Telegram</span><span class="s">Telegram</span></a>'+
-   '<a class="jw-btn call" href="tel:'+PHONE+'">'+IC.call+'<span>Call</span></a>'+
+   '<a class="jw-btn tg" href="https://t.me/'+esc(tgOf(j))+'?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Apply on Telegram</span><span class="s">Telegram</span></a>'+
+   '<a class="jw-btn call" href="tel:'+esc(telOf(j))+'">'+IC.call+'<span>Call</span></a>'+
    '<button type="button" class="jw-btn" data-jw="share">'+IC.share+'<span>Share</span></button></div>'+
   (j.real?'':'<p class="jw-ex"><b>Example offer.</b> This job is only an example – it shows how employers\' offers will look here. Real offers will replace it soon.</p>')+
   (j.d?'<div class="jw-sec"><h3>About the job</h3><p>'+esc(j.d)+'</p></div>':'')+

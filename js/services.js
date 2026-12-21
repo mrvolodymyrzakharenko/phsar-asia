@@ -130,6 +130,9 @@ var IC={
  close:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  heart:'<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg>'
 };
+/* real ads: the advertiser's own phone / Telegram (owner, 2026-12-21: "old meg"); examples keep PHSAR.ASIA support */
+function telOf(x){var p=String(x.phone||'').replace(/[^\d+]/g,'');if(!p)return PHONE;if(p.charAt(0)==='+')return p;if(p.charAt(0)==='0')return '+855'+p.slice(1);return '+'+p}
+function tgOf(x){var t=String(x.tg||'').trim().replace(/^@/,'').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i,'');return /^[A-Za-z][\w]{3,31}$/.test(t)?t:'phsar_asia'}
 var PHONE='+855963068590',PER=6;
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -147,7 +150,7 @@ var REAL=(function(){var L=window.PH_LISTINGS||[],S=window.PH_SELLERS||{},K={};C
  return L.filter(function(l){return l.live&&l.cat==='Services'}).map(function(l){var s=S[l.seller]||{},k=K[String(l.subcat||'').toLowerCase()]||'other';
   return {id:l.id,t:l.title,co:s.name||'Provider',v:s.verified?1:0,city:l.city||'Phnom Penh',area:l.area||l.city||'',cat:k,sub:CN[k]||'Service',
    price:l.n,unit:l.n==null?'quote':(U[l.rawUnit]||'job'),where:'any',avail:[],lang:[],rate:0,rev:0,
-   date:String(l.created||'').slice(0,10)||new Date().toISOString().slice(0,10),tags:[],d:l.desc||'',inc:[],areas:[],tg:s.tg||'',by:s.type==='Owner'?'person':'company',real:true};});})();
+   date:String(l.created||'').slice(0,10)||new Date().toISOString().slice(0,10),tags:[],d:l.desc||'',inc:[],areas:[],tg:s.tg||'',phone:s.phone||'',by:s.type==='Owner'?'person':'company',real:true};});})();
 if(REAL.length){SVC=REAL;var exNote=document.querySelector('.jb-note');if(exNote)exNote.remove();}
 var byId={};SVC.forEach(function(s,i){s.i=i;s.by=s.by||'company';byId[s.id]=s});
 
@@ -365,8 +368,8 @@ function fill(s){
    '<div><small>Language</small><b>'+esc(s.lang.length?s.lang.join(', '):'Ask the provider')+'</b></div>'+
   '</div>'+
   '<div class="jw-acts">'+
-   '<a class="jw-btn tg" href="https://t.me/'+(s.tg?esc(s.tg):'phsar_asia')+'?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Message on Telegram</span><span class="s">Telegram</span></a>'+
-   '<a class="jw-btn call" href="tel:'+PHONE+'">'+IC.call+'<span>Call</span></a>'+
+   '<a class="jw-btn tg" href="https://t.me/'+esc(tgOf(s))+'?text='+msg+'" target="_blank" rel="noopener">'+IC.tg+'<span class="l">Message on Telegram</span><span class="s">Telegram</span></a>'+
+   '<a class="jw-btn call" href="tel:'+esc(telOf(s))+'">'+IC.call+'<span>Call</span></a>'+
    '<button type="button" class="jw-btn" data-jw="share">'+IC.share+'<span>Share</span></button></div>'+
   (s.real?'':'<p class="jw-ex"><b>Example service.</b> This offer is only an example – it shows how providers\' services will look here. Real services will replace it soon.</p>')+
   (s.d?'<div class="jw-sec"><h3>About the service</h3><p>'+esc(s.d)+'</p></div>':'')+

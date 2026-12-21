@@ -33,6 +33,9 @@ var IC={
  heart:'<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg>'
 };
 var PHONE='+855963068590';
+/* real advertisers (js/live.js): their own phone and Telegram (owner, 2026-12-21: "old meg"); preview shops keep PHSAR.ASIA support */
+function tel(x){var p=String(x.phone||'').replace(/[^\d+]/g,'');if(!p)return PHONE;if(p.charAt(0)==='+')return p;if(p.charAt(0)==='0')return '+855'+p.slice(1);return '+'+p}
+function tgn(x){var t=String(x.tg||'').trim().replace(/^@/,'').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i,'');return /^[A-Za-z][\w]{3,31}$/.test(t)?t:'phsar_asia'}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function rate(s){var m=String(s.rating||'').match(/([\d.]+)\s*\((\d+)\)/);return m?{avg:+m[1],n:+m[2]}:{avg:0,n:0}}
 function stars(v){var h='';for(var i=1;i<=5;i++){var f=Math.max(0,Math.min(1,v-i+1));h+='<i style="--f:'+Math.round(f*100)+'%"></i>'}return '<span class="sh-st" role="img" aria-label="'+v.toFixed(1)+' out of 5 stars">'+h+'</span>'}
@@ -43,7 +46,7 @@ var ALL=Object.keys(S).map(function(id,i){
  var s=S[id],m=META[id]||s||{},ls=L.filter(function(x){return x.seller===id}),cats=[];
  ls.forEach(function(x){if(cats.indexOf(x.cat)<0)cats.push(x.cat)});
  return {id:id,i:i,name:s.name,type:s.type,verified:!!s.verified,since:s.since||'',sold:s.sold||0,r:rate(s),
-   city:m.city||'',area:m.area||'',about:m.about||'',hours:m.hours||'',tg:m.tg||'',logo:s.logo||'',list:ls,cats:cats};
+   city:m.city||'',area:m.area||'',about:m.about||'',hours:m.hours||'',tg:m.tg||'',phone:s.live?(s.phone||''):'',logo:s.logo||'',list:ls,cats:cats};
 });
 var byId={};ALL.forEach(function(x){byId[x.id]=x});
 
@@ -149,8 +152,8 @@ function fill(x){
    '<div class="shw-id"><h2 id="spName">'+esc(x.name)+(x.verified?'<span class="sh-vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</h2>'+
     '<p class="shw-sub"><span class="sh-type t-'+esc(x.type.toLowerCase())+'">'+esc(type)+'</span><span>'+IC.pin+esc(x.area&&x.area!==x.city?x.area+', '+x.city:x.city)+'</span>'+(x.hours?'<span>'+IC.clock+esc(x.hours)+'</span>':'')+'</p></div>'+
    '<div class="shw-acts">'+
-    '<a class="shw-btn tg" href="https://t.me/'+esc(x.tg||'phsar_asia')+'" target="_blank" rel="noopener">'+IC.tg+'<span>Telegram</span></a>'+
-    '<a class="shw-btn call" href="tel:'+PHONE+'">'+IC.call+'<span>Call</span></a>'+
+    '<a class="shw-btn tg" href="https://t.me/'+esc(tgn(x))+'" target="_blank" rel="noopener">'+IC.tg+'<span>Telegram</span></a>'+
+    '<a class="shw-btn call" href="tel:'+esc(tel(x))+'">'+IC.call+'<span>Call</span></a>'+
     '<button type="button" class="shw-btn" data-sp="share">'+IC.share+'<span>Share</span></button></div>'+
   '</div>'+
   '<div class="shw-stats">'+

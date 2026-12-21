@@ -26,7 +26,7 @@ var root=document.documentElement,busy=false,box=null,lastFocus=null;
 if(cur==='km'){root.lang='km';root.classList.add('lg-km');}
 /* the full Khmer list: written into the page right here (same file every page, cached), so Khmer shows at first paint */
 if(cur==='km'&&!window.PH_KM){
-  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=4');
+  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=5');
   if(document.readyState==='loading')document.write('<script src="'+src+'"><\/script>');
   else{var sc=document.createElement('script');sc.src=src;sc.onload=function(){merge();if(cur==='km')apply('km');};document.head.appendChild(sc);}
 }
@@ -67,6 +67,7 @@ var PAT=[
  [/^Show (\d[\d,.]*) items?$/,function(m){return 'បង្ហាញ '+m[1]+' មុខ';}],
  [/^(\d[\d,.]*) items?$/,function(m){return m[1]+' មុខ';}],
  [/^Posted (.+)$/,function(m){var x=look(m[1])||trPat(m[1]);return 'ដាក់ '+(x||m[1]);}],
+ [/^Hello, (.+)$/,function(m){return 'សួស្តី '+(look(m[1])||m[1]);}],
  [/^Listing no\. (.+)$/,function(m){return 'លេខការផ្សាយ '+m[1];}],
  [/^(\d[\d,.]*) sold$/,function(m){return 'លក់បាន '+m[1];}],
  [/^(\d+)\s*[–-]\s*(\d+) months?$/,function(m){return m[1]+'–'+m[2]+' ខែ';}],

@@ -38,6 +38,7 @@ function stars(v,sz){var h='';for(var i=1;i<=5;i++){var f=Math.max(0,Math.min(1,
 function spread(r){var a=r.avg,w=[0,0,0,0,0];if(!r.n)return w;var p5=Math.max(0,Math.min(1,(a-3.6)/1.4)),rest=1-p5;w[4]=p5;w[3]=rest*.62;w[2]=rest*.22;w[1]=rest*.1;w[0]=rest*.06;
  var c=w.map(function(x){return Math.round(x*r.n)}),d=r.n-c.reduce(function(x,y){return x+y},0);c[4]+=d;return c}
 function reviews(l,s,r){
+ if(s.live)return '<h3 class="pop-h" id="popRev">Reviews</h3><div class="pop-rlive"><p class="pop-norev">Loading reviews…</p></div>';
  if(!r.n)return '<h3 class="pop-h" id="popRev">Reviews</h3><p class="pop-norev">No reviews yet. Buyers can rate this seller after contacting them through PHSAR.ASIA.</p>';
  var c=spread(r),k=l.id.charCodeAt(l.id.length-1);
  var bars=[5,4,3,2,1].map(function(st){var n=c[st-1];return '<div class="pop-rb"><span>'+st+'★</span><i><b style="width:'+Math.round(n/r.n*100)+'%"></b></i><em>'+n+'</em></div>'}).join('');
@@ -46,6 +47,39 @@ function reviews(l,s,r){
   two.map(function(j){var st=j===0?5:(r.avg>=4.7?5:4);return '<div class="pop-rc"><div class="pop-rch"><span class="pop-rav">'+RN[(k+j)%RN.length].charAt(0)+'</span><b>'+RN[(k+j)%RN.length]+'</b>'+stars(st,'sm')+'<small>'+(j===0?'2 weeks ago':'1 month ago')+'</small></div><p>'+RV[(k+j*2)%RV.length]+'</p><small class="pop-rver">✓ Contacted through PHSAR.ASIA</small></div>'}).join('')+
   '<p class="pop-rnote">Sample reviews for the preview – real reviews appear after launch.</p>';
 }
+/* contact buttons (owner, 2026-12-21: "old meg"): a real advertiser's own Telegram / WhatsApp / phone from /post or the bot;
+   preview sellers (and an advertiser without any contact) keep PHSAR.ASIA support */
+function digits(p){p=String(p||'').replace(/[^\d+]/g,'');if(!p)return '';if(p.charAt(0)==='+')return p.slice(1);if(p.charAt(0)==='0')return '855'+p.slice(1);return p}
+function tgName(t){t=String(t||'').trim().replace(/^@/,'').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i,'');return /^[A-Za-z][\w]{3,31}$/.test(t)?t:''}
+function cbtn(s){var t=s.live?tgName(s.tg):'',d=s.live?digits(s.phone):'',h='',n=0;
+ if(!t&&!d)return '<div class="pop-cbtn"><a class="tg" href="https://t.me/'+TGCH+'" target="_blank" rel="noopener">Telegram</a><a class="wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:'+PHONE+'">Call</a></div>';
+ if(t){h+='<a class="tg" href="https://t.me/'+esc(t)+'" target="_blank" rel="noopener">Telegram</a>';n++}
+ if(d){h+='<a class="wa" href="https://wa.me/'+d+'" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:+'+d+'">Call</a>';n+=2}
+ return '<div class="pop-cbtn n'+n+'">'+h+'</div>'}
+/* real reviews (owner, 2026-12-21: "élesítsd az értékelést"): real advertisers' reviews from Supabase (phsar_seller_reviews);
+   signed-in buyers rate the advertiser 1–5 stars + optional comment (phsar_add_review – one per buyer, writing again updates it) */
+function ago(iso){var d=(Date.now()-new Date(iso))/864e5;if(!(d>=0))return '';if(d<1)return 'today';if(d<2)return 'yesterday';if(d<14)return Math.floor(d)+' days ago';
+ if(d<60)return Math.floor(d/7)+' weeks ago';if(d<730)return Math.floor(d/30)+' months ago';return Math.floor(d/365)+' years ago'}
+function liveReviews(l){var box=dlg.querySelector('.pop-rlive');if(!box)return;if(!window.PH_DB){box.innerHTML='<p class="pop-norev">No reviews yet.</p>';return;}var s=S[l.seller]||{};
+ PH_DB.rpc('phsar_seller_reviews',{p_seller:l.seller,p_limit:20}).then(function(rows){if(!cur||cur.seller!==l.seller)return;rows=Array.isArray(rows)?rows:[];
+  var n=rows.length,sum=0,c=[0,0,0,0,0],mine=false;rows.forEach(function(r){sum+=r.rating;c[r.rating-1]++;if(r.mine)mine=true;});
+  var btn='<button type="button" class="pop-wbtn" data-pop="wrev">'+(mine?'Edit your review':'Write a review')+'</button>';
+  if(!n){box.innerHTML='<p class="pop-norev">No reviews yet. Bought from this seller or met them? Be the first to rate them.</p>'+btn;return;}
+  var avg=Math.round(sum/n*10)/10;s.rating=avg+' ('+n+')';
+  box.innerHTML='<div class="pop-rev"><div class="pop-ravg"><b>'+avg.toFixed(1)+'</b>'+stars(avg)+'<small>'+n+(n===1?' review':' reviews')+'</small></div><div class="pop-rbars">'+
+   [5,4,3,2,1].map(function(st){return '<div class="pop-rb"><span>'+st+'★</span><i><b style="width:'+Math.round(c[st-1]/n*100)+'%"></b></i><em>'+c[st-1]+'</em></div>'}).join('')+'</div></div>'+
+   rows.slice(0,10).map(function(r){var a=r.author||'Buyer';return '<div class="pop-rc"><div class="pop-rch"><span class="pop-rav">'+esc(a.charAt(0).toUpperCase())+'</span><b>'+esc(a)+'</b>'+stars(r.rating,'sm')+'<small>'+esc(ago(r.created_at))+'</small></div>'+(r.body?'<p>'+esc(r.body)+'</p>':'')+'</div>'}).join('')+btn;
+ }).catch(function(){box.innerHTML='<p class="pop-norev">No reviews yet.</p>';});}
+var wv=0;
+function wrevOpen(){var A=window.PH_AUTH;if(!A||!A.session()){toast('Please sign in to write a review – opening sign-in…');setTimeout(function(){location.href='/account'},1400);return;}
+ var w=dlg.querySelector('.pop-wrv');wv=0;w.querySelector('textarea').value='';wst();w.hidden=false;requestAnimationFrame(function(){w.classList.add('open')});}
+function wrevShut(){var w=dlg&&dlg.querySelector('.pop-wrv');if(w&&!w.hidden){w.classList.remove('open');w.hidden=true}}
+function wst(){dlg.querySelectorAll('[data-pop=wst]').forEach(function(b){b.classList.toggle('on',+b.dataset.v<=wv);b.setAttribute('aria-pressed',+b.dataset.v===wv)});}
+function wrevSend(b){if(!wv){toast('Tap the stars to choose a rating');return;}var l=cur,t=dlg.querySelector('.pop-wrv textarea').value;b.disabled=true;
+ PH_DB.rpc('phsar_add_review',{p_seller:l.seller,p_rating:wv,p_body:t}).then(function(r){b.disabled=false;
+  if(!r||!r.ok){toast(r&&r.error==='own'?'You cannot rate your own shop':r&&r.error==='login'?'Please sign in again':'Could not send – please try again');return;}
+  wrevShut();toast('Thank you – your review is live');var s=S[l.seller];if(s&&r.reviews)s.rating=r.rating+' ('+r.reviews+')';if(cur===l)liveReviews(l);
+ }).catch(function(){b.disabled=false;toast('Could not send – please try again');});}
 function find(id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
 function url(l){var q=new URLSearchParams(location.search);q.set('l',l.id);return location.origin+location.pathname+'?'+q.toString()}
 function saved(){if(window.PH_SAVES)return PH_SAVES.list();try{return JSON.parse(localStorage.getItem('ph_saved')||'[]')}catch(e){return []}}
@@ -106,13 +140,18 @@ function build(){
    '<p class="pop-toast" role="status" aria-live="polite"></p></div></div>'+
  '<div class="pop-rep" hidden><div class="pop-repbox" role="dialog" aria-modal="true" aria-labelledby="popRepT"><h3 id="popRepT">Report this listing</h3>'+
   ['Scam or fraud','Item already sold','Wrong category or price','Fake or stolen photos','Offensive content','Something else'].map(function(t,i){return '<label><input type="radio" name="poprep" value="'+i+'"'+(i?'':' checked')+'><span>'+t+'</span></label>'}).join('')+
-  '<div class="pop-repbtn"><button type="button" data-pop="repx">Cancel</button><button type="button" class="send" data-pop="repsend">Send report</button></div></div></div>';
+  '<div class="pop-repbtn"><button type="button" data-pop="repx">Cancel</button><button type="button" class="send" data-pop="repsend">Send report</button></div></div></div>'+
+ '<div class="pop-rep pop-wrv" hidden><div class="pop-repbox" role="dialog" aria-modal="true" aria-labelledby="popWrT"><h3 id="popWrT">Rate this seller</h3>'+
+  '<div class="pop-wstars" role="group" aria-label="Rating">'+[1,2,3,4,5].map(function(v){return '<button type="button" data-pop="wst" data-v="'+v+'" aria-label="'+v+(v===1?' star':' stars')+'">★</button>'}).join('')+'</div>'+
+  '<textarea maxlength="1000" rows="4" placeholder="How was it? (optional)"></textarea>'+
+  '<div class="pop-repbtn"><button type="button" data-pop="wrx">Cancel</button><button type="button" class="send" data-pop="wrsend">Send review</button></div></div></div>';
  document.body.appendChild(dlg);
  dlg.addEventListener('click',onClick);
  /* owner, 2026-12-05: zoom pop on the clicked icon of the top bar/strip */
  dlg.querySelector('.pop-tools').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;
   b.classList.remove('zoom');void b.offsetWidth;b.classList.add('zoom');setTimeout(function(){b.classList.remove('zoom')},400)});
  dlg.querySelector('.pop-rep').addEventListener('click',function(e){if(e.target===this)repShut()});
+ dlg.querySelector('.pop-wrv').addEventListener('click',function(e){if(e.target===this)wrevShut()});
  /* phones: swipe the details sideways for the previous / next listing (the photo keeps its own photo swipe) */
  var sd=dlg.querySelector('.pop-side'),sx=null,sy=0;
  sd.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
@@ -123,6 +162,7 @@ function build(){
  g.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
  document.addEventListener('keydown',function(e){if(!dlg||dlg.hidden)return;
   var rp=dlg.querySelector('.pop-rep');if(e.key==='Escape'&&rp&&!rp.hidden){repShut();return;}
+  var wr=dlg.querySelector('.pop-wrv');if(wr&&!wr.hidden){if(e.key==='Escape')wrevShut();return;}
   if(e.key==='Escape'){if(mapOn)photos();else close();}else if(mapOn)return;else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
 }
 function showPhoto(first){
@@ -197,7 +237,7 @@ function open(id,push){
   '<div class="pop-stat"><div><b>'+(s.sold||0).toLocaleString('en-US')+'</b><small>'+((s.sold||0)===1?'item sold':'items sold')+'</small></div>'+
   '<div><b>'+active(l.seller)+'</b><small>active listings</small></div>'+
   '<button type="button" data-pop="rev"><b>'+(R.n?R.avg.toFixed(1)+'★':'–')+'</b><small>'+(R.n?R.n+' reviews':'no reviews yet')+'</small></button></div>'+
-  '<div class="pop-cbtn"><a class="tg" href="https://t.me/'+TGCH+'" target="_blank" rel="noopener">Telegram</a><a class="wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="tel:'+PHONE+'">Call</a></div></div>'+
+  cbtn(s)+'</div>'+
   reviews(l,s,R)+
   '<div class="pop-safe"><b>Stay safe</b><span>Meet in a public place, check the item and any papers, and never pay before you have seen it.</span></div>'+
   '<small class="pop-id">Listing no. '+esc(l.id.toUpperCase())+'</small>'+
@@ -212,12 +252,15 @@ function open(id,push){
  var st=stats(l),oi=order.indexOf(l.id),al=alerts().indexOf(l.id)>=0;
  dlg.querySelectorAll('.pv').forEach(function(e){e.textContent=kfmt(st.v)});dlg.querySelectorAll('.ps').forEach(function(e){e.textContent=kfmt(st.s)});
  dlg.querySelectorAll('[data-pop=alert]').forEach(function(e){e.setAttribute('aria-pressed',al)});
+ if(l.live)liveReviews(l);
+ /* bottom-bar Telegram: the advertiser's own Telegram on real listings (owner, 2026-12-21) */
+ var tgo=dlg.querySelector('.pop-tgo'),so=S[l.seller]||{};if(tgo)tgo.href='https://t.me/'+((so.live&&tgName(so.tg))||TGCH);
  if(l.live&&window.PH_DB&&!l._seen){l._seen=1;PH_DB.rpc('phsar_listing',{p_code:l.id}).then(function(r){if(!r)return;l.views=r.views||l.views;l.saves=r.saves||0;
    if(cur&&cur.id===l.id){dlg.querySelectorAll('.pv').forEach(function(e){e.textContent=kfmt(l.views)});dlg.querySelectorAll('.ps').forEach(function(e){e.textContent=kfmt(l.saves)});}}).catch(function(){});}
  dlg.querySelectorAll('[data-pop=lprev]').forEach(function(e){e.disabled=oi<=0});
  dlg.querySelectorAll('[data-pop=lnext]').forEach(function(e){e.disabled=oi<0||oi>=order.length-1});
  dlg.querySelector('.pop-lpos').textContent=oi>=0?(oi+1)+' / '+order.length:'';
- repShut();
+ repShut();wrevShut();
  dlg.querySelector('.pop-scroll').scrollTop=0;
  showPhoto(true);
  if(push==='swap'){history.replaceState(history.state,'',url(l));}
@@ -284,6 +327,7 @@ function onClick(e){
   toast(on2?'Price alert on – tap Start in Telegram and we\'ll message you there if it gets cheaper':'Price alert off');}
  else if(a==='report'){var r=dlg.querySelector('.pop-rep');r.hidden=false;requestAnimationFrame(function(){r.classList.add('open')});r.querySelector('input:checked').focus();}
  else if(a==='repx')repShut();
+ else if(a==='wrev')wrevOpen();else if(a==='wrx')wrevShut();else if(a==='wst'){wv=+b.dataset.v;wst();}else if(a==='wrsend')wrevSend(b);
  else if(a==='repsend'){var rc=dlg.querySelector('input[name=poprep]:checked'),rt=rc&&rc.nextElementSibling?rc.nextElementSibling.textContent:'Something else';
   /* real listings: the report goes to Supabase (public.phsar_report) → /admin → Reports (owner, 2026-12-21) */
   if(cur.live&&window.PH_DB)PH_DB.rpc('phsar_report',{p_code:cur.id,p_reason:rt}).catch(function(){});

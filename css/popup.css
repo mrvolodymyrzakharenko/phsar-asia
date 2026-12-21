@@ -341,3 +341,15 @@ html.pop-on{overflow:hidden}
 
 /* sale: old price crossed out before the new one (owner, 2026-12-20) */
 .pop-old{color:#94a3b8;font-weight:600;font-size:.7em;text-decoration-thickness:2px;margin-right:2px}
+
+/* contact: only the advertiser's own buttons – rows always complete (owner, 2026-12-21) */
+.pop-cbtn.n1{grid-template-columns:minmax(0,1fr)}.pop-cbtn.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* real reviews: Write a review + the star picker card (same card as Report) */
+.pop-wbtn{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin-top:10px;border:1.5px solid #DCE2EE;border-radius:999px;background:#fff;color:#0b1d51;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pop-wbtn:hover{border-color:#0b1d51}
+.pop-wstars{display:flex;justify-content:center;gap:6px;margin:4px 0 12px}
+.pop-wstars button{width:46px;height:46px;border:0;border-radius:12px;background:#F6F8FC;color:#cfd5e1;font-size:28px;line-height:1;cursor:pointer;transition:color .12s,transform .12s}
+.pop-wstars button.on{color:#f5a623}
+.pop-wstars button:active{transform:scale(.92)}
+.pop-wrv textarea{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE2EE;border-radius:12px;font:inherit;font-size:14.5px;color:#1b2a4a;resize:vertical;min-height:90px}
+.pop-wrv textarea:focus{outline:none;border-color:#1b3a9e}
