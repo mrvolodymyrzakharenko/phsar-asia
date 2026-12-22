@@ -569,6 +569,20 @@ async function tick() {
   let done = 0;
   for (const j of jobs) {
     try {
+      // owner_alert: to the owner (new account / listing / $10 gift); dm: one message to one person (welcome nudge, 2026-12-22)
+      if (j.kind === "owner_alert" || j.kind === "dm") {
+        const to = j.kind === "dm" ? j.payload?.chat : c.owner;
+        if (!to) { await sql`update phsar.tg_outbox set done_at = now(), error = 'no chat' where id = ${j.id}`; continue; }
+        const kb = Array.isArray(j.payload?.rows) ? ik(j.payload.rows) : j.payload?.url ? ik([[[String(j.payload?.button || "🔎 Open"), String(j.payload.url)]]]) : {};
+        const r = await send(to, String(j.payload?.text || ""), kb);
+        if (!r.ok && j.kind === "dm" && /blocked|deactivated|not found/i.test(r.description || "")) {
+          await sql`update phsar.tg_users set blocked = true where tg_id = ${to}`;
+          await sql`update phsar.tg_outbox set done_at = now(), error = ${r.description || "blocked"} where id = ${j.id}`; continue;
+        }
+        if (!r.ok) throw new Error(j.kind + ": " + (r.description || "failed"));
+        await sql`update phsar.tg_outbox set done_at = now(), error = null where id = ${j.id}`;
+        done++; continue;
+      }
       const l = await getListing({ id: j.listing_id });
       if (!l || l.status !== "active") { await sql`update phsar.tg_outbox set done_at = now(), error = 'not active' where id = ${j.id}`; continue; }
       if (j.kind === "new_listing") {

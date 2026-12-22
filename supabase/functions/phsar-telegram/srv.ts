@@ -10,12 +10,12 @@ export function srvFetch(path: string, init: RequestInit & { headers?: Record<st
 }
 
 // bot settings (phsar.tg_config): t = bot token, bot = username, channel
-export type Cfg = { t: string | null; bot: string | null; channel: string; hook: string; cron: string };
+export type Cfg = { t: string | null; bot: string | null; channel: string; hook: string; cron: string; owner: string | null };
 let cache: { at: number; c: Cfg } | null = null;
 export async function cfg(fresh = false): Promise<Cfg> {
   if (!fresh && cache && Date.now() - cache.at < 30000) return cache.c;
-  const [r] = await sql`select bot_token, bot_username, channel, webhook_secret, cron_secret from phsar.tg_config where id = 1`;
-  cache = { at: Date.now(), c: { t: r.bot_token, bot: r.bot_username, channel: r.channel, hook: r.webhook_secret, cron: r.cron_secret } };
+  const [r] = await sql`select bot_token, bot_username, channel, webhook_secret, cron_secret, owner_chat from phsar.tg_config where id = 1`;
+  cache = { at: Date.now(), c: { t: r.bot_token, bot: r.bot_username, channel: r.channel, hook: r.webhook_secret, cron: r.cron_secret, owner: r.owner_chat ? String(r.owner_chat) : null } };
   return cache.c;
 }
 export const dropCfg = () => { cache = null; };
