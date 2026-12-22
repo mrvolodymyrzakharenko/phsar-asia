@@ -257,3 +257,5 @@ html.ac-out .ac-hero{display:none!important}
 /* owner 2026-12-22: email field like the sign-in buttons – no outline, soft shadow */
 .ac-auth input[type=email]{border:0!important;box-shadow:0 6px 18px rgba(15,36,112,.14),0 1px 3px rgba(15,36,112,.1)}
 .ac-auth input[type=email]:focus{outline:0;box-shadow:0 0 0 2px rgba(27,58,158,.35),0 8px 22px rgba(15,36,112,.18)}
+/* owner 2026-12-22: footer links on /account are switched off (before launch nobody should get into the portal from here) */
+html.ac-dash footer a{pointer-events:none;cursor:default;text-decoration:none}
