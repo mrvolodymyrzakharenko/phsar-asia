@@ -237,3 +237,5 @@ html.ac-dash body{padding-bottom:0!important}
 
 /* owner 2026-12-22: heading + text above the sign-in buttons centred */
 .ac-auth h2,.ac-auth .ac-sub{text-align:center}
+/* owner 2026-12-22: email field text (and placeholder) centred */
+.ac-auth input[type=email]{text-align:center}
