@@ -49,7 +49,7 @@ function googleOut(){var ua=navigator.userAgent||'';
     location.href='intent://'+location.host+path+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.origin+path)+';end';return;}
   var box=document.getElementById('acIab');if(box){box.hidden=false;box.scrollIntoView({block:'center',behavior:'smooth'});return;}}
 function viewLogin(){
-  document.documentElement.classList.remove('ac-dash');
+  document.documentElement.classList.add('ac-dash');   /* owner 2026-12-22: no bottom menu on the sign-in page either */
   var err=A.error();
   root.innerHTML='<div class="auth panel form ac-auth" data-rv>'+
     /* owner 2026-12-22: the card starts with signing in; the 0/50 ads counter and the $10 gift come after it */
