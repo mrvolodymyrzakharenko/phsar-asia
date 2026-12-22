@@ -569,6 +569,20 @@ async function tick() {
   let done = 0;
   for (const j of jobs) {
     try {
+      // email: welcome email to Google / email sign-ups the bot can't reach (owner 2026-12-22), sent through Resend
+      if (j.kind === "email") {
+        const key = Deno.env.get("RESEND_API_KEY");
+        if (!key) { await sql`update phsar.tg_outbox set done_at = now(), error = 'no RESEND_API_KEY' where id = ${j.id}`; continue; }
+        const r = await fetch("https://api.resend.com/emails", {
+          method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ from: `PHSAR.ASIA <${Deno.env.get("FROM_PHSAR") || "system@phsar.asia"}>`, to: [String(j.payload?.to)],
+            subject: String(j.payload?.subject || "PHSAR.ASIA"), html: String(j.payload?.html || ""), text: String(j.payload?.text || "") }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!r.ok) throw new Error("email: " + r.status + " " + (await r.text()).slice(0, 200));
+        await sql`update phsar.tg_outbox set done_at = now(), error = null where id = ${j.id}`;
+        done++; continue;
+      }
       // owner_alert: to the owner (new account / listing / $10 gift); dm: one message to one person (welcome nudge, 2026-12-22)
       if (j.kind === "owner_alert" || j.kind === "dm") {
         const to = j.kind === "dm" ? j.payload?.chat : c.owner;
