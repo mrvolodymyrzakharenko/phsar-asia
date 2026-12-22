@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My account | PHSAR.ASIA</title>
-<script>document.documentElement.classList.add('ac-dash')/* owner 2026-12-22: no bottom menu anywhere on /account – set before paint, no flash */</script>
+<script>document.documentElement.classList.add('ac-dash','ac-out')/* owner 2026-12-22: no bottom menu anywhere on /account – set before paint, no flash */</script>
 <meta name="description" content="Your PHSAR.ASIA account – sign in, manage your listings, saved items, shop profile, Telegram alerts and the Verified badge.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1b3a9e">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/css/reveal.css?v=12">
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/account.css?v=16">
+<link rel="stylesheet" href="/css/account.css?v=17">
 </head>
 <body>
 <header class="hdr">
@@ -165,7 +165,7 @@ f();addEventListener('resize',f);addEventListener('load',f);})();</script>
 <script src="/js/crumbs.js?v=1"></script>
 <script src="/js/supabase.js?v=2"></script>
 <script src="/js/auth.js?v=2"></script>
-<script src="/js/account.js?v=21"></script>
+<script src="/js/account.js?v=22"></script>
 <script src="/js/track.js?v=1" defer></script>
 </body>
 </html>

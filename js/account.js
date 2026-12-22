@@ -50,6 +50,7 @@ function googleOut(){var ua=navigator.userAgent||'';
   var box=document.getElementById('acIab');if(box){box.hidden=false;box.scrollIntoView({block:'center',behavior:'smooth'});return;}}
 function viewLogin(){
   document.documentElement.classList.add('ac-dash');   /* owner 2026-12-22: no bottom menu on the sign-in page either */
+  document.documentElement.classList.add('ac-out');    /* owner 2026-12-22: no Home / Account bar above the sign-in card for now */
   var err=A.error();
   root.innerHTML='<div class="auth panel form ac-auth" data-rv>'+
     /* owner 2026-12-22: the card starts with signing in; the 0/50 ads counter and the $10 gift come after it */
@@ -98,6 +99,7 @@ function render(){
 }
 function dash(u,c){
   document.documentElement.classList.add('ac-dash');   /* owner 2026-12-22: no bottom menu on the advertiser dashboard (like the Post page) */
+  document.documentElement.classList.remove('ac-out');
   var tab=tabNow(),a=c.acc||{},s=a.stats||{},sel=a.seller,v=a.verify,al=a.alerts;
   var vState=sel&&sel.verified?'done':v?v.status==='verified'?'done':v.status:'';
   var kind=sel?sel.type:'Private seller';

@@ -241,3 +241,5 @@ html.ac-dash body{padding-bottom:0!important}
 .ac-auth input[type=email]{text-align:center}
 /* owner 2026-12-22: "Posting is 100% free" line always on one line (Chrome on phones wrapped it) */
 .ac-auth .ac-sub{white-space:nowrap;font-size:min(14px,3.2vw);letter-spacing:-.01em}
+/* owner 2026-12-22: signed out – no Home / Account bar above the sign-in card (html.ac-out, removed once signed in) */
+html.ac-out .ac-hero{display:none!important}
