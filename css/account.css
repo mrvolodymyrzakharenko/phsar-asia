@@ -219,3 +219,9 @@ html.ac-dash .bnav{display:none!important}
 html.ac-dash body{padding-bottom:0!important}
 .ac-gift-go{cursor:pointer;transition:transform .2s,box-shadow .2s}
 .ac-gift-go:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(227,32,27,.28)}
+
+/* Back to site / Sign out as section tiles (owner, 2026-12-22) */
+.atr.ac-tiles{display:grid;grid-template-columns:repeat(2,minmax(150px,170px));gap:12px}
+.ac-tiles .acard{border:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.ac-tgtile .aci{background:#e6f4fb!important}
+@media (max-width:720px){.atr.ac-tiles{width:100%;grid-template-columns:1fr 1fr;gap:10px}}

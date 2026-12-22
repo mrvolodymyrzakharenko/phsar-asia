@@ -102,7 +102,10 @@ function dash(u,c){
   var body=({overview:secOverview,listings:secListings,boost:secBoost,saved:secSaved,shop:secShop,alerts:secAlerts,verify:secVerify,settings:secSettings}[tab]||secOverview)(u,c,vState);
   root.innerHTML='<div class="adm">'+
     '<div class="atop" data-rv><div class="atl"><span class="alogo">'+esc(name(u).charAt(0).toUpperCase())+'</span><div><b>Hello, '+esc(name(u))+'</b><small>Dashboard · '+esc(kind)+(vState==='done'?' · <span class="ac-vb">✓ Verified</span>':'')+'</small></div></div>'+
-    '<div class="atr"><a class="dxb" href="/start/">'+I.back+'<span>Back to site</span></a>'+(u.guest?'<button type="button" class="dxb dxb-tg" id="acTgUp">'+TG+'<span>Sign up with Telegram</span></button>':'<button type="button" class="dxb dxb-out" id="acOut">'+I.out+'<span>Sign out</span></button>')+'</div></div>'+
+    '<div class="atr ac-tiles">'+   /* owner 2026-12-22: Back to site / Sign out look like the section tiles */
+      '<a class="acard" href="/start/"><span class="aci">'+I.back+'</span><b>Back to site</b><small>Main page</small></a>'+
+      (u.guest?'<button type="button" class="acard ac-tgtile" id="acTgUp"><span class="aci">'+TG+'</span><b>Sign up</b><small>with Telegram</small></button>'
+              :'<button type="button" class="acard" id="acOut"><span class="aci">'+I.out+'</span><b>Sign out</b><small>See you soon</small></button>')+'</div></div>'+
     (u.guest?'<div class="apanel ac-tgup" data-rv>'+TG+'<div><b>Create your free account with Telegram</b><small>One tap in our bot – no password, no email. Then post, save and get alerts.</small></div><span class="ac-upb"><button type="button" class="btn ghost ac-gup" id="acGUp" aria-label="Sign in with Google">'+G+'<span>Google</span></button><button type="button" class="btn blue" id="acTgUp2">Sign up</button></span></div>':'')+
     '<nav class="acards" aria-label="Dashboard" data-rv>'+SECS.map(function(k){return '<a href="'+(k==='post'?'/post':'/account'+(k==='overview'?'':'?tab='+k))+'" data-tab="'+k+'" class="acard'+(tab===k?' on':'')+(k==='post'?' ac-post':'')+'"'+(tab===k?' aria-current="page"':'')+'><span class="aci">'+I[k]+'</span><b>'+nm[k]+'</b><small>'+sub[k]+'</small></a>';}).join('')+'</nav>'+
     '<div class="asec">'+body+'</div></div>';
