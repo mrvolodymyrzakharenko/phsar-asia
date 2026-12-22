@@ -239,3 +239,5 @@ html.ac-dash body{padding-bottom:0!important}
 .ac-auth h2,.ac-auth .ac-sub{text-align:center}
 /* owner 2026-12-22: email field text (and placeholder) centred */
 .ac-auth input[type=email]{text-align:center}
+/* owner 2026-12-22: "Posting is 100% free" line always on one line (Chrome on phones wrapped it) */
+.ac-auth .ac-sub{white-space:nowrap;font-size:min(14px,3.2vw);letter-spacing:-.01em}

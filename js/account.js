@@ -60,9 +60,9 @@ function viewLogin(){
     '<button type="button" class="btn ghost wide ac-prov" data-p="telegram">'+TG+' Continue with Telegram<em class="ac-soon" hidden>Soon</em></button>'+
     '<form id="acMail" class="form"><input type="email" name="email" placeholder="Email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>'+
     /* 0/50 ads counter (owner 2026-12-22) – live from Supabase phsar_ad_count; the site goes live at 50 ads */
+    '<div class="ac-gifthead"><span aria-hidden="true">🎁</span><div><b lang="km">ចុះឈ្មោះ + ប្រកាសលក់ ទទួលបាន <em>$10</em> Boost ជាអំណោយ</b><small>Register + post your first ad – get a <em>$10</em> boost gift (first 50 accounts)</small></div></div>'+
     '<div class="ac-ctr" id="acCtr" role="status" aria-live="polite"><div class="ac-cn"><b id="acCn">0</b><span>/50</span></div>'+
       '<div class="ac-cb"><b lang="km">ការផ្សាយ – គេហទំព័របើកដំណើរការនៅ ៥០</b><small>ads posted – the site goes live at 50</small><div class="ac-bar"><i id="acBar"></i></div></div></div>'+
-    '<div class="ac-gifthead"><span aria-hidden="true">🎁</span><div><b lang="km">ចុះឈ្មោះ + ប្រកាសលក់ ទទួលបាន <em>$10</em> Boost ជាអំណោយ</b><small>Register + post your first ad – get a <em>$10</em> boost gift (first 50 accounts)</small></div></div>'+
     '<p class="ac-fine">No password needed – we email you a link that signs you in. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p></div>';
   A.providers().then(function(ex){[].forEach.call(root.querySelectorAll('.ac-prov'),function(b){var p=b.dataset.p,on=p==='telegram'||!!ex[p];
     b.classList.toggle('off',!on);b.querySelector('.ac-soon').hidden=on;b.onclick=function(){if(p==='telegram')return tgIn();if(on&&p==='google'&&inApp())return googleOut();if(on)A.oauth(p);else toast((p==='telegram'?'Telegram':'Google')+' sign-in is coming soon – use your email for now.');};});
