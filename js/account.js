@@ -106,6 +106,10 @@ function dash(u,c){
     (u.guest?'<div class="apanel ac-tgup" data-rv>'+TG+'<div><b>Create your free account with Telegram</b><small>One tap in our bot – no password, no email. Then post, save and get alerts.</small></div><span class="ac-upb"><button type="button" class="btn ghost ac-gup" id="acGUp" aria-label="Sign in with Google">'+G+'<span>Google</span></button><button type="button" class="btn blue" id="acTgUp2">Sign up</button></span></div>':'')+
     '<nav class="acards" aria-label="Dashboard" data-rv>'+SECS.map(function(k){return '<a href="'+(k==='post'?'/post':'/account'+(k==='overview'?'':'?tab='+k))+'" data-tab="'+k+'" class="acard'+(tab===k?' on':'')+(k==='post'?' ac-post':'')+'"'+(tab===k?' aria-current="page"':'')+'><span class="aci">'+I[k]+'</span><b>'+nm[k]+'</b><small>'+sub[k]+'</small></a>';}).join('')+'</nav>'+
     '<div class="asec">'+body+'</div></div>';
+  /* owner 2026-12-22: until the advertiser has a shop profile AND a listing, "What needs you now" comes first, the section tiles under it;
+     once both exist, the normal order (tiles first) returns by itself */
+  if(tab==='overview'&&!(sel&&(c.mine||[]).length)){var nh=root.querySelector('.ac-needh'),np=nh&&nh.closest('.apanel'),cards=root.querySelector('.acards');
+    if(np&&cards)cards.parentNode.insertBefore(np,cards);}
   bind(tab);reveal();
 }
 function panel(t,inner,extra){return '<section class="apanel" data-rv><div class="aph"><h3>'+t+'</h3>'+(extra||'')+'</div>'+inner+'</section>';}
@@ -122,7 +126,7 @@ function secOverview(u,c,vState){
   if(!a.alerts)need.push(['Turn on Telegram alerts','Messages, price drops and saved searches straight to Telegram','alerts','blue',I.alerts]);
   if(s.hidden)need.push([s.hidden+' hidden listing'+(s.hidden>1?'s':''),'Buyers can’t see them – show them again','listings','blue',I.listings]);
   var top=c.mine.slice().sort(function(x,y){return (y.views||0)-(x.views||0)}).slice(0,5);
-  return giftPanel(c.gift)+panel('What needs you now',(need=need.slice(0,4)).length?'<div class="aneed an'+need.length+'">'+need.map(function(n){var ext=n[2].charAt(0)==='/';
+  return giftPanel(c.gift)+panel('<span class="ac-needh">What needs you now</span>',(need=need.slice(0,4)).length?'<div class="aneed an'+need.length+'">'+need.map(function(n){var ext=n[2].charAt(0)==='/';
       return '<a class="aneedi n-'+n[3]+'" href="'+(ext?n[2]:'/account?tab='+n[2])+'"'+(ext?'':' data-tab="'+n[2]+'"')+'><span>'+n[4]+'</span><div><b>'+n[0]+'</b><small>'+n[1]+'</small></div><em>›</em></a>';}).join('')+'</div>'
       :'<div class="aok">'+I.check+'<b>All good – nothing needs you right now.</b></div>')+
     '<div class="akpis k6" data-rv>'+
