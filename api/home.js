@@ -9,6 +9,9 @@ const path = require('path');
 const SB_URL = 'https://uuzevmbfcxtvjuguiygy.supabase.co';
 const SB_KEY = 'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';
 const GOAL = 50;
+// owner 2026-12-22: before launch, people go straight to the sign-in page (/account – sign in, $10 gift line, 0/50 counter);
+// link-preview robots (Facebook, Messenger, Telegram, WhatsApp…) still get the campaign page for its title/image.
+const BOT = /facebookexternalhit|facebot|meta-externalagent|twitterbot|telegrambot|whatsapp|linkedinbot|slackbot|discordbot|skypeuripreview|pinterest|googlebot|bingbot|applebot|vkshare|line-poker|viber|kakaotalk|embedly|quora link preview|redditbot|ia_archiver/i;
 
 function file(rel) { return fs.readFileSync(path.join(process.cwd(), rel), 'utf8'); }
 
@@ -25,12 +28,19 @@ module.exports = async (req, res) => {
   } catch (e) { /* fall back to Coming Soon */ }
   clearTimeout(t);
   const live = count >= GOAL;
+  if (!live && !BOT.test(req.headers['user-agent'] || '')) {
+    const q = (req.url || '').indexOf('?');
+    res.statusCode = 307;
+    res.setHeader('Location', '/account' + (q >= 0 ? req.url.slice(q) : ''));   // Facebook/utm query kept
+    res.setHeader('Cache-Control', 'no-store');
+    return res.end();
+  }
   let html;
   try { html = file(live ? 'start/index.html' : 'coming-soon/index.html'); }
   catch (e) { html = file('coming-soon/index.html'); }
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('X-Phsar-Home', live ? 'portal' : 'coming-soon');
-  res.setHeader('Cache-Control', count < 0 ? 'public, max-age=0, s-maxage=5' : 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+  res.setHeader('Cache-Control', !live ? 'no-store' : 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
   res.end(html);
 };
