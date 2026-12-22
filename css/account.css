@@ -234,3 +234,6 @@ html.ac-dash body{padding-bottom:0!important}
 .ac-tiles .acard{border:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
 .ac-tgtile .aci{background:#e6f4fb!important}
 @media (max-width:720px){.atr.ac-tiles{width:100%;grid-template-columns:1fr 1fr;gap:10px}}
+
+/* owner 2026-12-22: heading + text above the sign-in buttons centred */
+.ac-auth h2,.ac-auth .ac-sub{text-align:center}
