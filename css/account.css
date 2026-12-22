@@ -213,3 +213,7 @@ button.ac-pki{cursor:pointer}.ac-pki.on{border-color:#e3201b;background:#fff1f1}
 .ac-iab{margin:-2px 0 4px;padding:10px 12px;border-radius:12px;background:#fff6e0;border:1px solid #f3d38a;color:#5a4300;text-align:left;line-height:1.4}
 .ac-iab b{display:block;font-family:"Noto Sans Khmer",sans-serif;font-weight:700;font-size:.92rem}
 .ac-iab small{display:block;font-size:.76rem;margin-top:2px;opacity:.85}
+
+/* advertiser dashboard: no bottom menu / floating Search on any device (owner, 2026-12-22 – same as the Post page) */
+html.ac-dash .bnav{display:none!important}
+html.ac-dash body{padding-bottom:0!important}
