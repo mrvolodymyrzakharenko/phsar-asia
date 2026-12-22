@@ -45,10 +45,16 @@ function readHash(){var h=location.hash.replace(/^#/,'');if(!/access_token=|erro
   var p=new URLSearchParams(h);history.replaceState(null,'',location.pathname+location.search);
   if(p.get('error')){hashErr=(p.get('error_description')||p.get('error')).replace(/\+/g,' ');return null;}
   return fromTokens({access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_in:p.get('expires_in'),expires_at:p.get('expires_at')});}
-function init(){var s=readHash()||load();if(!s||!s.refresh_token){save(null);return Promise.resolve(null);}
+/* a brand-new account from Google can't carry signup_site, so mark it here right after the first sign-in – the owner's
+   Telegram bot then reports it as a phsar.asia sign-up (owner 2026-12-22) */
+function markSite(s){try{var u=s&&s.user;if(!u||(u.user_metadata&&u.user_metadata.signup_site))return s;
+  if(Date.now()-new Date(u.created_at).getTime()>15*60*1000)return s;
+  api('user',{method:'PUT',headers:H(s.access_token),body:JSON.stringify({data:{signup_site:'phsar'}})}).then(function(nu){s.user=nu;save(s);}).catch(function(){});}catch(e){}return s;}
+function init(){var fresh=readHash(),s=fresh||load();if(!s||!s.refresh_token){save(null);return Promise.resolve(null);}
   sess=s;DB.setSession(s.access_token);
   var p=(s.expires_at||0)-60<Date.now()/1000?refresh(s):Promise.resolve(s);
-  return p.then(function(x){return x?getUser(x).catch(function(){return refresh(x).then(function(y){return y&&getUser(y)})}):null;}).catch(function(){save(null);return null;});}
+  return p.then(function(x){return x?getUser(x).catch(function(){return refresh(x).then(function(y){return y&&getUser(y)})}):null;})
+    .then(function(x){return fresh&&x?markSite(x):x;}).catch(function(){save(null);return null;});}
 /* 2026-12-21 ("ne kelljen frissíteni a böngészőt"): signed in or out in another tab (e.g. one Telegram opened) → this tab follows
    by itself, no refresh needed */
 window.addEventListener('storage',function(e){if(e.key!==LS)return;var n=load(),was=!!(sess&&sess.refresh_token),now=!!(n&&n.refresh_token);
