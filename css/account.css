@@ -251,3 +251,6 @@ html.ac-out .ac-hero{display:none!important}
 .ac-cb small{grid-column:1/-1;grid-row:2;text-align:center;white-space:nowrap;font-size:min(12px,calc(100cqi / 19))}
 .ac-cn{grid-column:1;grid-row:3}
 .ac-bar{grid-column:2;grid-row:3;margin-top:0}
+/* owner 2026-12-22: sign-in buttons – no outline, a soft shadow so they stand out */
+.ac-auth .btn.ac-prov{border:0!important;box-shadow:0 6px 18px rgba(15,36,112,.14),0 1px 3px rgba(15,36,112,.1);transition:box-shadow .15s,transform .15s}
+.ac-auth .btn.ac-prov:hover{box-shadow:0 10px 24px rgba(15,36,112,.2),0 2px 5px rgba(15,36,112,.12);transform:translateY(-1px)}
