@@ -264,3 +264,5 @@ html.ac-out .ac-hero{display:none!important}
 .ac-gate-e{margin:0 0 16px;font-size:13px;font-weight:600;color:#4a5f96}
 .ac-gate .btn.wide{width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .ac-gate .btn span[lang=km]{font-family:'Noto Sans Khmer',sans-serif}
+/* "not exchangeable for cash" in Khmer under the $10 credit line (owner 2026-12-22) */
+.ac-gifthead small[lang=km]{font-family:'Noto Sans Khmer',sans-serif;font-size:13.5px;font-weight:700;color:#ffe14d;opacity:1}

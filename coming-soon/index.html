@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PHSAR.ASIA – Cambodia's New Generation Marketplace – Goes live at the first 50 ads</title>
 <meta name="description" content="PHSAR.ASIA – Cambodia's new generation marketplace is coming soon. Posting ads is 100% free: phones, motorbikes, cars, property, electronics, jobs, services, fashion, furniture and food.">
-<meta property="og:title" content="ចុះឈ្មោះ ទទួល $10 Boost ឥតគិតថ្លៃ – Register &amp; get a $10 boost free">
-<meta property="og:description" content="ផ្សាយលក់ឥតគិតថ្លៃ · Boost ដោយអំណោយ $10 · ៥០ នាក់ដំបូង – Free ads · $10 boost gift · first 50 only">
+<meta property="og:title" content="ចុះឈ្មោះ ទទួលក្រេឌីត $10 សម្រាប់ Boost – Register &amp; get $10 credit for boosting your ads">
+<meta property="og:description" content="ផ្សាយលក់ឥតគិតថ្លៃ · ក្រេឌីត $10 សម្រាប់ Boost · មិនអាចប្តូរជាសាច់ប្រាក់ – Free ads · $10 credit for boosting ads · not exchangeable for cash · first 50 only">
 <meta property="og:url" content="https://phsar.asia/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PHSAR.ASIA">
@@ -310,13 +310,13 @@
         <span class="live" aria-hidden="true"><i></i>LIVE</span>
         <div class="cn"><b id="cn">50</b></div>
         <div class="cb">
-          <p class="cl"><span class="k" lang="km">កន្លែងអំណោយ <em>$10</em> នៅសល់</span><small id="cl">$10 gift places left</small></p>
+          <p class="cl"><span class="k" lang="km">កន្លែងក្រេឌីត Boost <em>$10</em> នៅសល់</span><small id="cl">$10 boost-credit places left</small></p>
           <div class="bar"><i id="bar"></i></div>
         </div>
       </a>
       <a class="reg b3" href="/account">
         <span class="gift" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>
-        <span class="rt"><b class="k" lang="km">ចុះឈ្មោះ ឥតគិតថ្លៃ</b><small>Sign up free <em>+ $10</em> gift</small></span>
+        <span class="rt"><b class="k" lang="km">ចុះឈ្មោះ ឥតគិតថ្លៃ</b><small>Sign up free <em>+ $10</em> boost credit</small></span>
         <span class="ar" aria-hidden="true">›</span>
       </a>
       <p class="gn b3"><span class="k" lang="km">ប្រាក់អំណោយប្រើបានតែសម្រាប់ Boost នៅលើគេហទំព័រ</span><small>The gift credit can only be spent on boosting ads on phsar.asia</small></p>
@@ -345,7 +345,7 @@
     bar.style.width=Math.min(100,v/GOAL*100)+'%';
     /* owner 2026-12-21: show the $10 gift places still left (50 → 0) instead of "0 ads" – a 0 makes the site look empty */
     var left=Math.max(0,GOAL-v);
-    cl.textContent=v>=GOAL?'Goal reached – going live!':'$10 gift places left';
+    cl.textContent=v>=GOAL?'Goal reached – going live!':'$10 boost-credit places left';
     (function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);n.textContent=Math.round(GOAL-(GOAL-left)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now());}
   function load(){fetch('https://uuzevmbfcxtvjuguiygy.supabase.co/rest/v1/rpc/phsar_ad_count',{method:'POST',headers:{apikey:'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34','Content-Type':'application/json'},body:'{}'})
     .then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==='number')show(v)}).catch(function(){});}

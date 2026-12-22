@@ -19,13 +19,13 @@
 <link rel="stylesheet" href="/css/popup.css?v=29">
 <link rel="stylesheet" href="/css/picker.css?v=5">
 <link rel="stylesheet" href="/css/lang.css?v=3">
-<script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(localStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=4"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
+<script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(localStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=5"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=13">
 <link rel="stylesheet" href="/css/reveal.css?v=12">
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/account.css?v=23">
+<link rel="stylesheet" href="/css/account.css?v=24">
 </head>
 <body>
 <header class="hdr">
@@ -165,7 +165,7 @@ f();addEventListener('resize',f);addEventListener('load',f);})();</script>
 <script src="/js/crumbs.js?v=1"></script>
 <script src="/js/supabase.js?v=2"></script>
 <script src="/js/auth.js?v=2"></script>
-<script src="/js/account.js?v=23"></script>
+<script src="/js/account.js?v=24"></script>
 <script>/* owner 2026-12-22: before launch, a visitor who hasn't posted an ad yet can't leave /account through the header/footer links –
    a tap shows "sign up + post an ad first, then you see the site". Once signed in with at least one ad, js/account.js sets the
    ph_member cookie: links work again and phsar.asia shows the portal homepage (api/home.js, middleware.js). Allowed always:

@@ -61,7 +61,7 @@ function viewLogin(){
     '<button type="button" class="btn ghost wide ac-prov" data-p="telegram">'+TG+' Continue with Telegram<em class="ac-soon" hidden>Soon</em></button>'+
     '<form id="acMail" class="form"><input type="email" name="email" placeholder="Email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>'+
     /* 0/50 ads counter (owner 2026-12-22) – live from Supabase phsar_ad_count; the site goes live at 50 ads */
-    '<div class="ac-gifthead"><span aria-hidden="true">🎁</span><div><b lang="km">ចុះឈ្មោះ + ប្រកាសលក់ ទទួលបាន <em>$10</em> Boost ជាអំណោយ</b><small>Register + post your first ad – get a <em>$10</em> boost gift (first 50 accounts)</small></div></div>'+
+    '<div class="ac-gifthead"><span aria-hidden="true">🎁</span><div><b lang="km">ចុះឈ្មោះ + ប្រកាសលក់ ទទួលបានក្រេឌីត <em>$10</em> សម្រាប់ Boost ការផ្សាយ</b><small lang="km" data-notr>មិនអាចប្តូរជាសាច់ប្រាក់បានទេ</small><small data-notr>Register + post your first ad – get <em>$10</em> credit for boosting your ads (first 50 accounts). Not exchangeable for cash.</small></div></div>'+
     '<div class="ac-ctr" id="acCtr" role="status" aria-live="polite"><div class="ac-cn"><b id="acCn">0</b><span>/50</span></div>'+
       '<div class="ac-cb"><b lang="km">ការផ្សាយ – គេហទំព័របើកដំណើរការនៅ ៥០</b><small>ads posted – the site goes live at 50</small><div class="ac-bar"><i id="acBar"></i></div></div></div>'+
     '<p class="ac-fine">No password needed – we email you a link that signs you in. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p></div>';
@@ -164,14 +164,14 @@ function secOverview(u,c,vState){
 /* $10 boost gift for the first 50 accounts (owner, 2026-12-21) */
 function giftPanel(g){
   /* the gift is earned by registering AND posting an ad (owner, 2026-12-21) – until the first ad: an invitation */
-  if(g&&g.need_ad)return '<section class="apanel ac-gift ac-gift-go" role="link" tabindex="0" aria-label="Post your first ad – get a $10 boost gift" data-rv><span class="acg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>'+
-    '<div class="acg-t"><b>Post your first ad – get a $10 boost gift</b><small>The first 50 accounts that post an ad get $10 credit to boost their ads on phsar.asia.</small></div>'+
-    '<div class="acg-b"><b>'+Number(g.left||0)+'</b><small>gifts left</small><a class="btn acg-go" href="/post">Post for free</a></div></section>';
+  if(g&&g.need_ad)return '<section class="apanel ac-gift ac-gift-go" role="link" tabindex="0" aria-label="Post your first ad – get $10 credit for boosting your ads" data-rv><span class="acg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>'+
+    '<div class="acg-t"><b>Post your first ad – get $10 credit for boosting your ads</b><small>The first 50 accounts that post an ad get $10 credit to boost their ads on phsar.asia. Not exchangeable for cash.</small></div>'+
+    '<div class="acg-b"><b>'+Number(g.left||0)+'</b><small>credits left</small><a class="btn acg-go" href="/post">Post for free</a></div></section>';
   if(!g||!g.gift)return '';
   var bal=Number(g.balance||0),amt=Number(g.amount||10);
   return '<section class="apanel ac-gift" data-rv><span class="acg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>'+
-    '<div class="acg-t"><b>Your $'+amt.toFixed(0)+' boost gift</b><small>You are one of the first 50 accounts on PHSAR.ASIA. The gift credit can only be spent on boosting your ads on phsar.asia.</small></div>'+
-    '<div class="acg-b"><b>$'+bal.toFixed(2)+'</b><small>Gift balance</small><a class="btn acg-go" href="/account?tab=boost" data-tab="boost">Boost a listing</a></div></section>';
+    '<div class="acg-t"><b>Your $'+amt.toFixed(0)+' boost credit</b><small>You are one of the first 50 accounts on PHSAR.ASIA. The credit can only be spent on boosting your ads on phsar.asia. Not exchangeable for cash.</small></div>'+
+    '<div class="acg-b"><b>$'+bal.toFixed(2)+'</b><small>Credit balance</small><a class="btn acg-go" href="/account?tab=boost" data-tab="boost">Boost a listing</a></div></section>';
 }
 /* BOOST (owner, 2026-12-21): TOP spots for 3/7/15/30 days – paid from the gift, or requested and paid via Telegram support */
 var PK=[[3,2],[7,4],[15,7],[30,10]],SUPTG='https://t.me/websupportasia';
@@ -183,7 +183,7 @@ function secBoost(u,c){
   var b=bal(c),live=c.mine.filter(function(l){return l.status==='active'});
   var head='<section class="apanel ac-bhead" data-rv><span class="acg-ic" aria-hidden="true">'+I.boost+'</span><div class="acg-t"><b>Boost your listing to the TOP</b>'+
     '<small>A boosted listing gets the TOP badge and shows first in its category and in search, so many more buyers see it.</small></div>'+
-    (c.gift&&c.gift.gift?'<div class="acg-b"><b>$'+b.toFixed(2)+'</b><small>Gift balance</small></div>':'')+'</section>';
+    (c.gift&&c.gift.gift?'<div class="acg-b"><b>$'+b.toFixed(2)+'</b><small>Credit balance</small></div>':'')+'</section>';
   var pk='<div class="ac-pk" data-rv>'+PK.map(function(p){return '<div class="ac-pki"><b>'+p[0]+' days</b><span>$'+p[1]+'</span><small>'+(b>=p[1]?'pay with your gift':'pay via Telegram')+'</small></div>';}).join('')+'</div>';
   var list=live.length?'<div class="alist">'+live.map(function(l){return '<div class="arow"><a class="ath" href="/listing/?id='+esc(l.id)+'" data-pop="'+esc(l.id)+'">'+thumb(l)+'</a><div><b>'+esc(l.title)+'</b><small>'+money(l)+' · '+(l.views||0)+' views</small>'+(bstate(l)?'<small>'+bstate(l)+'</small>':'')+'</div>'+
       '<div class="ac-lact"><button type="button" class="btn red sm" data-boost="'+esc(l.id)+'">'+(boostOn(l)?'Extend boost':'Boost')+'</button></div></div>';}).join('')+'</div>'
