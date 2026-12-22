@@ -190,7 +190,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,
 <script src="/js/popup.js?v=22"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/picker.js?v=4"></script>
-<script src="/js/lang.js?v=5"></script>
+<script src="/js/lang.js?v=6"></script>
 <script>/* currency: header button (phones), drawer buttons and #cur stay in sync; remembered per browser */
 (function(){var sel=document.getElementById('cur'),btn=document.getElementById('curBtn');if(!sel)return;
 function show(v){if(btn)btn.querySelector('.lcd').textContent=v;[].forEach.call(document.querySelectorAll('[data-cur]'),function(b){b.classList.toggle('on',b.dataset.cur===v)});try{localStorage.setItem('phCur',v)}catch(e){}}
