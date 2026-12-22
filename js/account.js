@@ -58,7 +58,7 @@ function viewLogin(){
     '<button type="button" class="btn ghost wide ac-prov" data-p="google">'+G+' Continue with Google<em class="ac-soon" hidden>Soon</em></button>'+
     '<p class="ac-iab" id="acIab" hidden><b lang="km">Google មិនដំណើរការក្នុង Facebook ទេ។ ចុច ⋯ ខាងលើ → «បើកក្នុង Browser» ឬចុះឈ្មោះជាមួយ Telegram / Email ខាងក្រោម។</b><small>Google doesn\'t work inside Facebook. Tap ⋯ at the top → “Open in browser”, or sign up with Telegram or email below.</small></p>'+
     '<button type="button" class="btn ghost wide ac-prov" data-p="telegram">'+TG+' Continue with Telegram<em class="ac-soon" hidden>Soon</em></button>'+
-    '<div class="sep">or</div><form id="acMail" class="form"><input type="email" name="email" placeholder="Email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>'+
+    '<form id="acMail" class="form"><input type="email" name="email" placeholder="Email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>'+
     /* 0/50 ads counter (owner 2026-12-22) – live from Supabase phsar_ad_count; the site goes live at 50 ads */
     '<div class="ac-ctr" id="acCtr" role="status" aria-live="polite"><div class="ac-cn"><b id="acCn">0</b><span>/50</span></div>'+
       '<div class="ac-cb"><b lang="km">ការផ្សាយ – គេហទំព័របើកដំណើរការនៅ ៥០</b><small>ads posted – the site goes live at 50</small><div class="ac-bar"><i id="acBar"></i></div></div></div>'+
