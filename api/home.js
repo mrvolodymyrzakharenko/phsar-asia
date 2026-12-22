@@ -27,7 +27,8 @@ module.exports = async (req, res) => {
     if (r.ok) { const v = await r.json(); if (typeof v === 'number') count = v; }
   } catch (e) { /* fall back to Coming Soon */ }
   clearTimeout(t);
-  const live = count >= GOAL;
+  const member = /(?:^|;\s*)ph_member=1/.test(req.headers.cookie || '');   // owner 2026-12-22: signed up + posted an ad → sees the portal
+  const live = count >= GOAL || member;
   if (!live && !BOT.test(req.headers['user-agent'] || '')) {
     const q = (req.url || '').indexOf('?');
     res.statusCode = 307;
@@ -41,6 +42,6 @@ module.exports = async (req, res) => {
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('X-Phsar-Home', live ? 'portal' : 'coming-soon');
-  res.setHeader('Cache-Control', !live ? 'no-store' : 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+  res.setHeader('Cache-Control', (!live || member) ? 'no-store' : 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
   res.end(html);
 };

@@ -100,6 +100,8 @@ function render(){
 function dash(u,c){
   document.documentElement.classList.add('ac-dash');   /* owner 2026-12-22: no bottom menu on the advertiser dashboard (like the Post page) */
   document.documentElement.classList.remove('ac-out');
+  /* owner 2026-12-22: registered + at least one ad → this browser may see the whole site before launch (api/home.js, middleware.js) */
+  try{if((c.mine||[]).length)document.cookie='ph_member=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure';}catch(e){}
   var tab=tabNow(),a=c.acc||{},s=a.stats||{},sel=a.seller,v=a.verify,al=a.alerts;
   var vState=sel&&sel.verified?'done':v?v.status==='verified'?'done':v.status:'';
   var kind=sel?sel.type:'Private seller';

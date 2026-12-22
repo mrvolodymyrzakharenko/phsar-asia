@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/css/reveal.css?v=12">
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/account.css?v=22">
+<link rel="stylesheet" href="/css/account.css?v=23">
 </head>
 <body>
 <header class="hdr">
@@ -165,8 +165,28 @@ f();addEventListener('resize',f);addEventListener('load',f);})();</script>
 <script src="/js/crumbs.js?v=1"></script>
 <script src="/js/supabase.js?v=2"></script>
 <script src="/js/auth.js?v=2"></script>
-<script src="/js/account.js?v=22"></script>
-<script>/* owner 2026-12-22: footer links do nothing on /account (keyboard/Enter too) */(function(f){if(!f)return;[].forEach.call(f.querySelectorAll('a'),function(a){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.tabIndex=-1;});f.addEventListener('click',function(e){if(e.target.closest('a')){e.preventDefault();e.stopPropagation();}},true);})(document.querySelector('footer'));</script>
+<script src="/js/account.js?v=23"></script>
+<script>/* owner 2026-12-22: before launch, a visitor who hasn't posted an ad yet can't leave /account through the header/footer links –
+   a tap shows "sign up + post an ad first, then you see the site". Once signed in with at least one ad, js/account.js sets the
+   ph_member cookie: links work again and phsar.asia shows the portal homepage (api/home.js, middleware.js). Allowed always:
+   the sign-in card (#acc), posting (/post), Terms and Privacy. */
+(function(d){
+  function member(){return /(?:^|;\s*)ph_member=1/.test(d.cookie)}
+  function ok(a){var h=a.getAttribute('href')||'';return a.closest('#acc')||/^\/(post|terms|privacy)(\/|\?|$)/.test(h);}
+  function box(){if(d.querySelector('.ac-gate'))return;var signed=!!(window.PH_AUTH&&PH_AUTH.user());
+    var ov=d.createElement('div');ov.className='ac-bx ac-gate';
+    ov.innerHTML='<div class="ac-bxc" role="dialog" aria-modal="true" aria-label="Sign up first"><button type="button" class="ac-bxx" aria-label="Close">×</button>'+
+      '<div class="ac-gate-i" aria-hidden="true">🔒</div>'+
+      '<p class="ac-gate-k" lang="km">'+(signed?'ប្រកាសលក់ ១ ជាមុនសិន បន្ទាប់មកអ្នកនឹងឃើញគេហទំព័រទាំងមូល':'ចុះឈ្មោះ និងប្រកាសលក់ជាមុនសិន បន្ទាប់មកអ្នកនឹងឃើញគេហទំព័រទាំងមូល')+'</p>'+
+      '<p class="ac-gate-e">'+(signed?'Post your first ad – then you can see the whole site.':'Sign up and post an ad first – then you can see the whole site.')+'</p>'+
+      (signed?'<a class="btn red wide" href="/post"><span lang="km">ប្រកាសលក់ឥឡូវនេះ</span> · Post an ad</a>'
+             :'<button type="button" class="btn red wide ac-gate-go"><span lang="km">ចុះឈ្មោះ ឥតគិតថ្លៃ</span> · Sign up free</button>')+'</div>';
+    function close(){ov.remove()}
+    ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.ac-bxx'))close();if(e.target.closest('.ac-gate-go')){close();scrollTo({top:0,behavior:'smooth'});}});
+    d.body.appendChild(ov);}
+  d.addEventListener('click',function(e){if(member())return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||ok(a)||a.closest('.ac-gate'))return;
+    e.preventDefault();e.stopPropagation();box();},true);
+})(document);</script>
 <script src="/js/track.js?v=1" defer></script>
 </body>
 </html>

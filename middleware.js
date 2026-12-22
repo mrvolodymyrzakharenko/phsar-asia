@@ -23,7 +23,7 @@ export default async function middleware(request) {
       'Set-Cookie': pv === '1' ? 'ph_preview=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure' : 'ph_preview=; Path=/; Max-Age=0; SameSite=Lax; Secure',
       'Cache-Control': 'no-store' } });
   }
-  const preview = /(?:^|;\s*)ph_preview=1/.test(request.headers.get('cookie') || '');
+  const preview = /(?:^|;\s*)ph_(?:preview|member)=1/.test(request.headers.get('cookie') || '');   // ph_member (2026-12-22): signed up + posted an ad
   let launched = false;
   try {
     const ac = new AbortController();
