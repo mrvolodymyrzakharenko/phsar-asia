@@ -244,5 +244,10 @@ html.ac-dash body{padding-bottom:0!important}
 /* owner 2026-12-22: signed out – no Home / Account bar above the sign-in card (html.ac-out, removed once signed in) */
 html.ac-out .ac-hero{display:none!important}
 /* owner 2026-12-22: 0/50 counter – the Khmer line on one line */
-.ac-cb>b{white-space:nowrap;font-size:min(15px,3.65vw)}
-@media (max-width:480px){.ac-ctr{gap:10px;padding:10px 12px}.ac-cn b{font-size:32px}.ac-cn span{font-size:17px}}
+/* owner 2026-12-22: the Khmer line runs across the whole box on top (normal size), number + English + bar under it */
+.ac-ctr{container-type:inline-size;display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:4px;align-items:center}
+.ac-cb{display:contents}
+.ac-cb>b{grid-column:1/-1;grid-row:1;white-space:nowrap;text-align:center;font-size:min(15px,calc(100cqi / 16.6))}
+.ac-cb small{grid-column:1/-1;grid-row:2;text-align:center;white-space:nowrap;font-size:min(12px,calc(100cqi / 19))}
+.ac-cn{grid-column:1;grid-row:3}
+.ac-bar{grid-column:2;grid-row:3;margin-top:0}
