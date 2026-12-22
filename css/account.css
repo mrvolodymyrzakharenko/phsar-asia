@@ -217,3 +217,5 @@ button.ac-pki{cursor:pointer}.ac-pki.on{border-color:#e3201b;background:#fff1f1}
 /* advertiser dashboard: no bottom menu / floating Search on any device (owner, 2026-12-22 – same as the Post page) */
 html.ac-dash .bnav{display:none!important}
 html.ac-dash body{padding-bottom:0!important}
+.ac-gift-go{cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ac-gift-go:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(227,32,27,.28)}

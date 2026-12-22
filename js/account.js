@@ -110,6 +110,12 @@ function dash(u,c){
      once both exist, the normal order (tiles first) returns by itself */
   if(tab==='overview'&&!(sel&&(c.mine||[]).length)){var nh=root.querySelector('.ac-needh'),np=nh&&nh.closest('.apanel'),cards=root.querySelector('.acards');
     if(np&&cards)cards.parentNode.insertBefore(np,cards);}
+  /* owner 2026-12-22: the red $10 gift box is always the first box of the Overview; the invitation box is one big link to the Post page */
+  if(tab==='overview'){var gb=root.querySelector('.ac-gift'),first=root.querySelector('.ac-needh');first=first&&first.closest('.apanel');
+    var cards2=root.querySelector('.acards'),before=first&&first.compareDocumentPosition(cards2)&Node.DOCUMENT_POSITION_FOLLOWING?first:cards2;
+    if(gb&&before)before.parentNode.insertBefore(gb,before);
+    if(gb&&gb.classList.contains('ac-gift-go')){gb.addEventListener('click',function(e){if(e.target.closest('a'))return;location.href='/post';});
+      gb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();location.href='/post';}});}}
   bind(tab);reveal();
 }
 function panel(t,inner,extra){return '<section class="apanel" data-rv><div class="aph"><h3>'+t+'</h3>'+(extra||'')+'</div>'+inner+'</section>';}
@@ -146,7 +152,7 @@ function secOverview(u,c,vState){
 /* $10 boost gift for the first 50 accounts (owner, 2026-12-21) */
 function giftPanel(g){
   /* the gift is earned by registering AND posting an ad (owner, 2026-12-21) – until the first ad: an invitation */
-  if(g&&g.need_ad)return '<section class="apanel ac-gift" data-rv><span class="acg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>'+
+  if(g&&g.need_ad)return '<section class="apanel ac-gift ac-gift-go" role="link" tabindex="0" aria-label="Post your first ad – get a $10 boost gift" data-rv><span class="acg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8h.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-6-1.8a1.6 1.6 0 1 1 1.6 1.8H13.6c0-.7.1-1.3.4-1.8ZM9.2 5a1.6 1.6 0 0 1 1.6 2H9.2a1 1 0 1 1 0-2ZM11 20H6.5v-8H11Zm0-10H5V9h6Zm6.5 10H13v-8h4.5Zm1.5-10h-6V9h6Z"/></svg></span>'+
     '<div class="acg-t"><b>Post your first ad – get a $10 boost gift</b><small>The first 50 accounts that post an ad get $10 credit to boost their ads on phsar.asia.</small></div>'+
     '<div class="acg-b"><b>'+Number(g.left||0)+'</b><small>gifts left</small><a class="btn acg-go" href="/post">Post for free</a></div></section>';
   if(!g||!g.gift)return '';
