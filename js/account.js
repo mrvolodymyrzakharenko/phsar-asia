@@ -261,7 +261,9 @@ function secSettings(u){
 }
 
 function bind(tab){
-  root.querySelectorAll('[data-tab]').forEach(function(a){a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();go(a.dataset.tab);};});
+  root.querySelectorAll('[data-tab]').forEach(function(a){a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+    if(a.dataset.tab==='post')return;   /* the Post-a-listing tile opens /post (2026-12-22: it was swallowed by the tab switch and did nothing) */
+    e.preventDefault();go(a.dataset.tab);};});
   root.querySelectorAll('[data-pop]').forEach(function(a){a.onclick=function(e){if(!window.PHPopup||e.ctrlKey||e.metaKey)return;try{if(window.PHPopup.open(a.dataset.pop)!==false)e.preventDefault();}catch(x){}};});
   function out(){A.signOut().then(function(){cache={};history.replaceState(null,'','/account');render();});}
   ['acTgUp','acTgUp2'].forEach(function(id){var b=document.getElementById(id);if(b)b.onclick=tgIn;});
