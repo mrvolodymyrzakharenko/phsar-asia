@@ -209,6 +209,15 @@ button.ac-pki{cursor:pointer}.ac-pki.on{border-color:#e3201b;background:#fff1f1}
 .ac-gifthead small{display:block;font-size:12.5px;font-weight:600;opacity:.95;line-height:1.35;margin-top:2px}
 .ac-gifthead em{font-style:normal;font-weight:800;color:#ffe14d}
 .ac-auth h2 span[lang=km]{font-family:'Noto Sans Khmer',sans-serif}
+/* 0/50 ads counter on the sign-in card (owner, 2026-12-22) */
+.ac-ctr{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:#fff;border:1px solid #e3e9f6;box-shadow:0 8px 22px rgba(15,36,112,.1);text-align:left}
+.ac-cn{display:flex;align-items:baseline;flex:none;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:#0f2470}
+.ac-cn b{font-size:38px;color:#e3201b;letter-spacing:-.02em}.ac-cn span{font-size:20px;opacity:.75;margin-left:1px}
+.ac-cb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ac-cb>b{font-family:'Noto Sans Khmer',sans-serif;font-weight:700;font-size:15px;line-height:1.45;color:#0f2470}
+.ac-cb small{font-size:12px;font-weight:600;color:#4a5f96;line-height:1.3}
+.ac-bar{height:8px;margin-top:6px;border-radius:99px;background:#e7edf9;overflow:hidden}
+.ac-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#f2463f,#c9140f);transition:width 1.2s ease-out}
 /* Google inside the Facebook in-app browser: how to continue (owner, 2026-12-21) */
 .ac-iab{margin:-2px 0 4px;padding:10px 12px;border-radius:12px;background:#fff6e0;border:1px solid #f3d38a;color:#5a4300;text-align:left;line-height:1.4}
 .ac-iab b{display:block;font-family:"Noto Sans Khmer",sans-serif;font-weight:700;font-size:.92rem}

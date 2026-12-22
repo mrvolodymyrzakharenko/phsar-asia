@@ -52,18 +52,23 @@ function viewLogin(){
   document.documentElement.classList.remove('ac-dash');
   var err=A.error();
   root.innerHTML='<div class="auth panel form ac-auth" data-rv>'+
-    /* owner 2026-12-21: the Facebook campaign lands here – say first, in Khmer and English, what the $10 gift is for */
-    '<div class="ac-gifthead"><span aria-hidden="true">🎁</span><div><b lang="km">ចុះឈ្មោះ + ប្រកាសលក់ ទទួលបាន <em>$10</em> Boost ជាអំណោយ</b><small>Register + post your first ad – get a <em>$10</em> boost gift (first 50 accounts)</small></div></div>'+
-    '<h2><span lang="km">ចុះឈ្មោះ ឬចូល</span> · Sign up or sign in</h2><p class="ac-sub"><span lang="km">ប្រកាសលក់ ឥតគិតថ្លៃ 100%</span> · Posting is 100% free. New here? The buttons below create your account in one tap.</p>'+
+    /* owner 2026-12-22: the card starts with signing in; the 0/50 ads counter and the $10 gift come after it */
+    '<h2><span lang="km">ចូល ឬចុះឈ្មោះ</span> · Sign in or sign up</h2><p class="ac-sub"><span lang="km">ប្រកាសលក់ ឥតគិតថ្លៃ 100%</span> · Posting is 100% free. New here? The buttons below create your account in one tap.</p>'+
     (err?'<p class="ac-err">'+esc(err)+' – please request a new link.</p>':'')+
     '<button type="button" class="btn ghost wide ac-prov" data-p="google">'+G+' Continue with Google<em class="ac-soon" hidden>Soon</em></button>'+
     '<p class="ac-iab" id="acIab" hidden><b lang="km">Google មិនដំណើរការក្នុង Facebook ទេ។ ចុច ⋯ ខាងលើ → «បើកក្នុង Browser» ឬចុះឈ្មោះជាមួយ Telegram / Email ខាងក្រោម។</b><small>Google doesn\'t work inside Facebook. Tap ⋯ at the top → “Open in browser”, or sign up with Telegram or email below.</small></p>'+
     '<button type="button" class="btn ghost wide ac-prov" data-p="telegram">'+TG+' Continue with Telegram<em class="ac-soon" hidden>Soon</em></button>'+
     '<div class="sep">or</div><form id="acMail" class="form"><input type="email" name="email" placeholder="Email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>'+
+    /* 0/50 ads counter (owner 2026-12-22) – live from Supabase phsar_ad_count; the site goes live at 50 ads */
+    '<div class="ac-ctr" id="acCtr" role="status" aria-live="polite"><div class="ac-cn"><b id="acCn">0</b><span>/50</span></div>'+
+      '<div class="ac-cb"><b lang="km">ការផ្សាយ – គេហទំព័របើកដំណើរការនៅ ៥០</b><small>ads posted – the site goes live at 50</small><div class="ac-bar"><i id="acBar"></i></div></div></div>'+
+    '<div class="ac-gifthead"><span aria-hidden="true">🎁</span><div><b lang="km">ចុះឈ្មោះ + ប្រកាសលក់ ទទួលបាន <em>$10</em> Boost ជាអំណោយ</b><small>Register + post your first ad – get a <em>$10</em> boost gift (first 50 accounts)</small></div></div>'+
     '<p class="ac-fine">No password needed – we email you a link that signs you in. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p></div>';
   A.providers().then(function(ex){[].forEach.call(root.querySelectorAll('.ac-prov'),function(b){var p=b.dataset.p,on=p==='telegram'||!!ex[p];
     b.classList.toggle('off',!on);b.querySelector('.ac-soon').hidden=on;b.onclick=function(){if(p==='telegram')return tgIn();if(on&&p==='google'&&inApp())return googleOut();if(on)A.oauth(p);else toast((p==='telegram'?'Telegram':'Google')+' sign-in is coming soon – use your email for now.');};});
     if(qs().get('g')==='1'&&ex.google&&!inApp()){history.replaceState(null,'',location.pathname);A.oauth('google');}});   /* sent here from the Facebook in-app browser */
+  DB.rpc('phsar_ad_count').then(function(v){if(typeof v!=='number')return;v=Math.max(0,v|0);
+    var cn=document.getElementById('acCn'),bar=document.getElementById('acBar');if(cn)cn.textContent=Math.min(v,50);if(bar)bar.style.width=Math.min(100,v/50*100)+'%';}).catch(function(){});
   var f=document.getElementById('acMail');
   f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
     A.emailLink(em).then(function(){f.outerHTML='<div class="ac-sent">'+I.mail+'<b>Check your email</b><small>We sent a sign-in link to '+esc(em)+'. Open it on this device to continue.</small></div>';})
