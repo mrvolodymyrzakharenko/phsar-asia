@@ -53,7 +53,7 @@ function viewLogin(){
   var err=A.error();
   root.innerHTML='<div class="auth panel form ac-auth" data-rv>'+
     /* owner 2026-12-22: the card starts with signing in; the 0/50 ads counter and the $10 gift come after it */
-    '<h2><span lang="km">ចូល ឬចុះឈ្មោះ</span> · Sign in or sign up</h2><p class="ac-sub"><span lang="km">ប្រកាសលក់ ឥតគិតថ្លៃ 100%</span> · Posting is 100% free. New here? The buttons below create your account in one tap.</p>'+
+    '<h2><span lang="km">ចូល ឬចុះឈ្មោះ</span> · Sign in or sign up</h2><p class="ac-sub"><span lang="km">ប្រកាសលក់ ឥតគិតថ្លៃ 100%</span> · Posting is 100% free.</p>'+
     (err?'<p class="ac-err">'+esc(err)+' – please request a new link.</p>':'')+
     '<button type="button" class="btn ghost wide ac-prov" data-p="google">'+G+' Continue with Google<em class="ac-soon" hidden>Soon</em></button>'+
     '<p class="ac-iab" id="acIab" hidden><b lang="km">Google មិនដំណើរការក្នុង Facebook ទេ។ ចុច ⋯ ខាងលើ → «បើកក្នុង Browser» ឬចុះឈ្មោះជាមួយ Telegram / Email ខាងក្រោម។</b><small>Google doesn\'t work inside Facebook. Tap ⋯ at the top → “Open in browser”, or sign up with Telegram or email below.</small></p>'+
