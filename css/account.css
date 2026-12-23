@@ -318,3 +318,9 @@ html.ac-out .ac-hero{display:none!important}
 #acc .ac-tiles .acard>b,#acc .ac-tiles .acard>small{white-space:nowrap!important;overflow:visible!important}
 #acc .ac-tiles .acard{padding-right:12px!important;column-gap:10px}
 #acc .ac-tiles .acard::after{content:none}
+/* fix (owner screenshot 2026-12-23): in every menu row and in Back to site / Sign out the small line sits UNDER the title, not beside it */
+#acc .acards .acard,#acc .ac-tiles .acard,#acc .acard.ac-postrow{display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-items:center}
+#acc .acards .acard .aci,#acc .ac-tiles .acard .aci,#acc .acard.ac-postrow .aci{grid-row:1 / span 2;grid-column:1}
+#acc .acards .acard>b,#acc .ac-tiles .acard>b,#acc .acard.ac-postrow>b{grid-column:2;grid-row:1;align-self:end}
+#acc .acards .acard>small,#acc .ac-tiles .acard>small,#acc .acard.ac-postrow>small{grid-column:2;grid-row:2;align-self:start}
+#acc .ac-tiles .acard{column-gap:10px}
