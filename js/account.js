@@ -141,7 +141,7 @@ function admRow(){
   if(!ADM||root.querySelector('.ac-admrow'))return;
   var pc=root.querySelector('.ac-postrow')||root.querySelector('.atop');if(!pc)return;
   var a=document.createElement('a');a.className='acard ac-postrow ac-admrow';a.href='/admin';
-  a.innerHTML='<span class="aci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><b>Admin panel</b><small>Visitors, listings, reports – PHSAR.ASIA admin</small>';
+  a.innerHTML='<span class="aci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><b>Admin panel</b><small>PHSAR.ASIA</small>';
   pc.parentNode.insertBefore(a,pc.nextSibling);
 }
 function panel(t,inner,extra){return '<section class="apanel" data-rv><div class="aph"><h3>'+t+'</h3>'+(extra||'')+'</div>'+inner+'</section>';}
