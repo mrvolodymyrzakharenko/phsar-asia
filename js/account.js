@@ -128,6 +128,9 @@ function dash(u,c){
     if(gb&&before)before.parentNode.insertBefore(gb,before);
     if(gb&&gb.classList.contains('ac-gift-go')){gb.addEventListener('click',function(e){if(e.target.closest('a'))return;location.href='/post';});
       gb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();location.href='/post';}});}}
+  /* owner 2026-12-23: Back to site + Sign out in one row, right under them the red Post for free row (taken out of the menu) */
+  {var pc=root.querySelector('.acards .ac-post'),top=root.querySelector('.atop');
+   if(pc&&top){pc.classList.add('ac-postrow');var pb=pc.querySelector('b');if(pb)pb.textContent='Post for free';top.parentNode.insertBefore(pc,top.nextSibling);}}
   bind(tab);reveal();
 }
 function panel(t,inner,extra){return '<section class="apanel" data-rv><div class="aph"><h3>'+t+'</h3>'+(extra||'')+'</div>'+inner+'</section>';}

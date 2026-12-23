@@ -305,3 +305,10 @@ html.ac-out .ac-hero{display:none!important}
 #acc .acard:not(.ac-post) b{color:#0b1d51!important}
 #acc .acard:not(.ac-post) small{color:#4a5878!important;opacity:1!important}
 #acc .acard:not(.ac-post) .aci{background:#f1f4fd!important}
+/* Back to site + Sign out side by side on every device; the red Post for free row under them, full width (owner, 2026-12-23) */
+@media (max-width:720px){#acc .atr.ac-tiles{grid-template-columns:1fr 1fr!important}#acc .ac-tiles .acard>b,#acc .ac-tiles .acard>small{white-space:nowrap}}
+#acc .acard.ac-postrow{margin:0 0 14px;background:var(--red)!important}
+#acc .atop{margin-bottom:10px}
+/* the menu now has 8 rows: 4 per row on PC & tablet = 2 full rows, one per row on phones */
+#acc .acards{grid-template-columns:repeat(4,1fr)!important}
+@media (max-width:720px){#acc .acards{grid-template-columns:1fr!important}}
