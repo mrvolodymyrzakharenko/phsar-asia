@@ -273,7 +273,6 @@ html.ac-out .ac-hero{display:none!important}
 #acc .acards{grid-template-columns:repeat(3,1fr)!important;gap:10px}
 #acc .acards .acard,#acc .ac-tiles .acard{display:flex!important;flex-direction:row;align-items:center;gap:12px;padding:12px 14px!important;border-radius:16px!important;
   background:#f5f7ff;box-shadow:none;min-height:0;grid-column:auto!important}
-#acc .acards .acard:nth-child(even),#acc .ac-tiles .acard:nth-child(even){background:#fff1f3}
 #acc .acard .aci{width:34px!important;height:34px!important;margin:0!important;flex:none;background:#fff!important;grid-row:auto}
 #acc .acard>b,#acc .acard>small{display:block}
 #acc .acard{position:relative;padding-right:30px!important}
@@ -285,10 +284,15 @@ html.ac-out .ac-hero{display:none!important}
 #acc .acard .aci{grid-row:1 / span 2}
 #acc .acard>b,#acc .acard>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the section you are in and Post a listing keep their colour */
-#acc .acard.on{background:var(--ab)!important}
-#acc .acard.on::after,#acc .acard.ac-post::after{color:#fff}
+/* owner 2026-12-23: every row the same light colour – the open section only gets a thin blue edge; only Post a listing is red.
+   The icons keep their own colours (blue / red) */
+#acc .acard.on{background:#f5f7ff!important;box-shadow:inset 0 0 0 2px #c9d6fb!important}
+#acc .acard.on b{color:var(--ink)!important}#acc .acard.on small{color:var(--muted)!important;opacity:1!important}
+#acc .acard.on .aci{color:var(--ab)!important}
+#acc .acard:nth-child(even):not(.ac-post) .aci{color:var(--red)!important}
+#acc .acard.ac-post::after{color:#fff}
 #acc .acard.ac-post{background:var(--red)!important}
-#acc .ac-tgtile{background:#e6f4fb!important}
+#acc .ac-tgtile .aci{background:#fff!important}
 #acc .atr.ac-tiles{grid-template-columns:repeat(2,minmax(210px,250px));gap:10px}
 @media (max-width:720px){
   #acc .acards{grid-template-columns:1fr!important}
