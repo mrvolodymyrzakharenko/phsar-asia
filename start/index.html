@@ -518,7 +518,8 @@ function apply(cat){
   });
   var em=document.getElementById('phEmpty');
   if(!em&&first){em=document.createElement('p');em.id='phEmpty';em.className='ph-empty';first.before(em);}
-  if(em){em.hidden=total>0;em.textContent='No listings in this category yet.';}
+  /* only inside an opened category, and only once the real listings are on the page (owner, 2026-12-23: never on the homepage) */
+  if(em){em.hidden=total>0||!cat||!ready;em.textContent='No listings in this category yet.';}
   if(sel)sel.value=cat||'';
   var q=new URLSearchParams(location.search);if(cat)q.set('cat',cat);else q.delete('cat');if(sk)q.set('sub',sk);else q.delete('sub');
   var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
@@ -536,7 +537,9 @@ function home(){cur='';sub='';go(cur);}
 window.PHhome=home;
 /* entering / leaving a category: fade out → change → fade in (js/reveal.js PHSwap) */
 function go(cat){if(window.PHSwap)PHSwap(function(){apply(cat)});else apply(cat);}
-var cur=new URLSearchParams(location.search).get('cat')||'';
+var cur=new URLSearchParams(location.search).get('cat')||'',ready=false;
+/* js/live.js adds the real cards after this script – count and filter again then */
+window.PHlive=function(){ready=true;apply(cur);};
 cats.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
   if(a.dataset.cat==='jobs'||a.dataset.cat==='services')return;   /* Jobs (owner 2026-12-03) and Services (owner 2026-12-04) have their own pages (/jobs, /services) – the tile opens it */
   e.preventDefault();
@@ -575,11 +578,12 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 <script src="/js/listings.js?v=5"></script>
 <script src="/api/live"></script>
 <script src="/js/live.js?v=8"></script>
+<script>if(window.PHlive)PHlive();</script>
 <script src="/js/supabase.js?v=2"></script>
 <script src="/js/auth.js?v=2"></script>
 <script src="/js/saves.js?v=1"></script>
 <script src="/js/popup.js?v=25"></script>
-<script src="/js/search.js?v=9"></script>
+<script src="/js/search.js?v=10"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/map.js?v=23"></script>
 <script src="/js/picker.js?v=4"></script>

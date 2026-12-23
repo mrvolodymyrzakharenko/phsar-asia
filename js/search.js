@@ -91,7 +91,8 @@ function applyPage(scroll){var s=read(),srt=sel('sort').value;
   var t=s.q.trim(),n=count(s);
   bar.querySelector('.sp-bt').innerHTML=I.s+'<span>'+(n?'<b>'+nL(n)+'</b>':'<b>No listings found</b>')+(t?' for “'+esc(t)+'”':'')+(ACT.length?' · '+esc(ACT.map(function(a){return a.t}).join(', ')):'')+'</span>';
   bar.hidden=!on;
-  var em=document.getElementById('phEmpty');if(em&&on){em.hidden=shown>0;em.textContent='No listings match this search.';}
+  var em=document.getElementById('phEmpty');if(em){if(on){em.hidden=shown>0;em.textContent='No listings match this search.';em._q=1;}
+    else if(em._q){em._q=0;em.hidden=shown>0||!sel('cat').value;em.textContent='No listings in this category yet.';}}   /* search cleared: its note goes too */
   if(scroll&&on&&bar){var y=bar.getBoundingClientRect().top+scrollY-80;scrollTo({top:Math.max(0,y),behavior:'smooth'});}
   writeUrl();}
 /* every filter change fades the listings out and back in (js/reveal.js PHSwap) */

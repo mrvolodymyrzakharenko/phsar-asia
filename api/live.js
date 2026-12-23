@@ -8,23 +8,24 @@
 const SB_URL = 'https://uuzevmbfcxtvjuguiygy.supabase.co';
 const SB_KEY = 'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';
 
-function rpc(name, body, signal) {
+function rpc(name, body, signal, fail) {
   return fetch(SB_URL + '/rest/v1/rpc/' + name, {
     method: 'POST', signal,
     headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify(body || {})
-  }).then(r => (r.ok ? r.json() : [])).catch(() => []);
+  }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { fail(); return []; });
 }
 
 module.exports = async (req, res) => {
   const ac = new AbortController();
   const t = setTimeout(() => ac.abort(), 3000);
   let listings = [], sellers = [], ok = true;
+  const fail = () => { ok = false; };
   try {
-    const pages = await Promise.all([0, 100, 200].map(o => rpc('phsar_listings', { p_limit: 100, p_offset: o }, ac.signal)));
+    const pages = await Promise.all([0, 100, 200].map(o => rpc('phsar_listings', { p_limit: 100, p_offset: o }, ac.signal, fail)));
     const seen = {};
     pages.forEach(p => (Array.isArray(p) ? p : []).forEach(l => { if (l && l.id && !seen[l.id]) { seen[l.id] = 1; listings.push(l); } }));
-    sellers = await rpc('phsar_sellers', {}, ac.signal);
+    sellers = await rpc('phsar_sellers', {}, ac.signal, fail);
     if (!Array.isArray(sellers)) sellers = [];
   } catch (e) { ok = false; }
   clearTimeout(t);
