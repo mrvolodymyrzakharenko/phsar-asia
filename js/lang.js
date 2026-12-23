@@ -22,7 +22,9 @@ var KM={
 };
 var ATTRS=['placeholder','title'];  /* aria-labels stay English: the CSS uses them as selectors */
 /* Khmer is the default (owner, 2026-12-21); English only when the visitor picked it */
-var cur='km';try{cur=localStorage.getItem('phLang')==='en'?'en':'km';}catch(e){}
+/* owner 2026-12-23: every visit starts in Khmer – an English pick lasts only for this visit (sessionStorage); the old saved pick is dropped */
+try{localStorage.removeItem('phLang');}catch(e){}
+var cur='km';try{cur=sessionStorage.getItem('phLang')==='en'?'en':'km';}catch(e){}
 var root=document.documentElement,busy=false,box=null,lastFocus=null;
 if(cur==='km'){root.lang='km';root.classList.add('lg-km');}
 /* the full Khmer list: written into the page right here (same file every page, cached), so Khmer shows at first paint */
@@ -178,7 +180,7 @@ function setBtn(){
 }
 function set(code){
   if(code===cur){close();return;}
-  var was=cur;cur=code;try{localStorage.setItem('phLang',code);}catch(e){}
+  var was=cur;cur=code;try{sessionStorage.setItem('phLang',code);}catch(e){}
   root.lang=code;root.classList.toggle('lg-km',code==='km');
   location.reload();  /* a fresh load shows every text in the picked language (Khmer list + English for the page logic) */
 }
