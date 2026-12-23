@@ -266,3 +266,32 @@ html.ac-out .ac-hero{display:none!important}
 .ac-gate .btn span[lang=km]{font-family:'Noto Sans Khmer',sans-serif}
 /* "not exchangeable for cash" in Khmer under the $10 credit line (owner 2026-12-22) */
 .ac-gifthead small[lang=km]{font-family:'Noto Sans Khmer',sans-serif;font-size:13.5px;font-weight:700;color:#ffe14d;opacity:1}
+
+/* Account dashboard menu = the "What needs you now" rows (owner, 2026-12-23): one row per item – round icon, title + line,
+   › on the right, same size as the rows of "What needs you now"; only the box / icon colours differ.
+   Phones: one per row; tablet & PC: 3 per row (9 items = 3 full rows). Back to site / Sign out look the same. */
+#acc .acards{grid-template-columns:repeat(3,1fr)!important;gap:10px}
+#acc .acards .acard,#acc .ac-tiles .acard{display:flex!important;flex-direction:row;align-items:center;gap:12px;padding:12px 14px!important;border-radius:16px!important;
+  background:#f5f7ff;box-shadow:none;min-height:0;grid-column:auto!important}
+#acc .acards .acard:nth-child(even),#acc .ac-tiles .acard:nth-child(even){background:#fff1f3}
+#acc .acard .aci{width:34px!important;height:34px!important;margin:0!important;flex:none;background:#fff!important;grid-row:auto}
+#acc .acard>b,#acc .acard>small{display:block}
+#acc .acard{position:relative;padding-right:30px!important}
+#acc .acard>b{font-size:13px}
+#acc .acard::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;line-height:1}
+#acc .acard:hover{transform:none;filter:brightness(.98);box-shadow:none}
+/* title and line stacked next to the icon */
+#acc .acard{display:grid!important;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:0}
+#acc .acard .aci{grid-row:1 / span 2}
+#acc .acard>b,#acc .acard>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the section you are in and Post a listing keep their colour */
+#acc .acard.on{background:var(--ab)!important}
+#acc .acard.on::after,#acc .acard.ac-post::after{color:#fff}
+#acc .acard.ac-post{background:var(--red)!important}
+#acc .ac-tgtile{background:#e6f4fb!important}
+#acc .atr.ac-tiles{grid-template-columns:repeat(2,minmax(210px,250px));gap:10px}
+@media (max-width:720px){
+  #acc .acards{grid-template-columns:1fr!important}
+  #acc .atr.ac-tiles{grid-template-columns:1fr;width:100%}
+  #acc .acard>b,#acc .acard>small{white-space:normal}
+}
