@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Signing in… | PHSAR.ASIA</title>
+<link rel="icon" href="/logo.webp">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:#1f2937;background:#f7f8fb}
+.b{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:26px 28px;text-align:center;max-width:360px;margin:20px}
+.s{width:28px;height:28px;border:3px solid #e8edfb;border-top-color:#1b3a9e;border-radius:50%;margin:0 auto 12px;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}a{color:#1b3a9e;font-weight:600}</style>
+</head>
+<body>
+<div class="b" id="b"><div class="s"></div>Signing you in with Google…</div>
+<script src="/js/supabase.js"></script>
+<script>
+/* Google comes back here with #id_token=…&state=… (see js/auth.js google()). Supabase Auth swaps the ID token for the
+   normal PHSAR.ASIA session, saved where js/auth.js reads it ("phAuth"), then the visitor goes back to the page they came from. */
+(function(){
+  var DB=window.PH_DB,p=new URLSearchParams(location.hash.replace(/^#/,'')),box=document.getElementById('b'),saved=null;
+  history.replaceState(null,'',location.pathname);
+  try{saved=JSON.parse(sessionStorage.getItem('phGoogle')||localStorage.getItem('phGoogle')||'null');}catch(e){}
+  try{sessionStorage.removeItem('phGoogle');localStorage.removeItem('phGoogle');}catch(e){}
+  var to=(saved&&saved.back&&saved.back.indexOf(location.origin)===0)?saved.back:'/account';
+  function fail(m){box.innerHTML=(m||'Google sign-in did not work.')+'<br><br><a href="'+to+'">Back – try again</a>';}
+  if(p.get('error'))return fail(p.get('error')==='access_denied'?'Google sign-in was cancelled.':null);
+  var tok=p.get('id_token');
+  if(!tok||!saved||p.get('state')!==saved.state)return fail('This sign-in link has expired.');
+  var H={apikey:DB.key,'Content-Type':'application/json'};
+  fetch(DB.url+'/auth/v1/token?grant_type=id_token',{method:'POST',headers:H,body:JSON.stringify({provider:'google',id_token:tok,nonce:saved.nonce})})
+  .then(function(r){return r.json().then(function(d){if(!r.ok||!d.access_token)throw d;return d;});})
+  .then(function(d){
+    var s={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at?+d.expires_at:Math.floor(Date.now()/1000)+(+d.expires_in||3600),user:d.user||null};
+    localStorage.setItem('phAuth',JSON.stringify(s));
+    var u=d.user,fresh=u&&!(u.user_metadata&&u.user_metadata.signup_site)&&Date.now()-new Date(u.created_at).getTime()<15*60*1000;
+    var go=function(){location.replace(to);};
+    if(!fresh)return go();
+    H.Authorization='Bearer '+d.access_token;   /* brand-new Google account: mark it as a phsar.asia sign-up */
+    fetch(DB.url+'/auth/v1/user',{method:'PUT',headers:H,body:JSON.stringify({data:{signup_site:'phsar'}})})
+      .then(function(r){return r.json()}).then(function(nu){if(nu&&nu.id){s.user=nu;localStorage.setItem('phAuth',JSON.stringify(s));}}).catch(function(){}).then(go);
+  })
+  .catch(function(e){fail((e&&(e.msg||e.error_description||e.message))||null);});
+})();
+</script>
+</body>
+</html>

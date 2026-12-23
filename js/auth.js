@@ -62,6 +62,17 @@ window.addEventListener('storage',function(e){if(e.key!==LS)return;var n=load(),
 /* keep the token fresh while the page is open */
 setInterval(function(){if(sess&&(sess.expires_at||0)-120<Date.now()/1000)refresh(sess);},60000);
 function back(){return location.origin+location.pathname+location.search;}
+/* Google straight from phsar.asia (owner 2026-12-23: the Google window must not say "…supabase.co" but PHSAR.ASIA): Google
+   comes back to phsar.asia/auth/google/ with an ID token, Supabase Auth turns it into the normal session (grant_type=id_token).
+   Google then shows "to continue to phsar.asia". The Supabase redirect stays only as a fallback (old browser / missing crypto). */
+var GID='57742150292-hr6h6jpfa8u65008279fqt8jqpfj51v2.apps.googleusercontent.com';
+function google(){var r=new Uint8Array(24);crypto.getRandomValues(r);var raw=Array.from(r,function(b){return('0'+b.toString(16)).slice(-2)}).join('');
+  var st=raw.slice(0,16);
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)).then(function(h){
+    var hn=Array.from(new Uint8Array(h),function(b){return('0'+b.toString(16)).slice(-2)}).join('');
+    try{sessionStorage.setItem('phGoogle',JSON.stringify({nonce:raw,state:st,back:back()}));localStorage.setItem('phGoogle',JSON.stringify({nonce:raw,state:st,back:back(),t:Date.now()}));}catch(e){}
+    location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GID,redirect_uri:location.origin.replace('://www.','://')+'/auth/google/',
+      response_type:'id_token',scope:'openid email profile',nonce:hn,state:st,prompt:'select_account'}).toString();});}
 window.PH_AUTH={
   init:init,
   error:function(){return hashErr},
@@ -71,7 +82,7 @@ window.PH_AUTH={
   providers:function(){return api('settings',{headers:H()}).then(function(d){return d.external||{}}).catch(function(){return {email:true}});},
   emailLink:function(email){return api('otp?redirect_to='+encodeURIComponent(back()),{method:'POST',headers:H(),
     body:JSON.stringify({email:email,create_user:true,data:{signup_site:'phsar'}})});},
-  oauth:function(provider){location.href=URL+'/auth/v1/authorize?provider='+encodeURIComponent(provider)+'&redirect_to='+encodeURIComponent(back());},
+  oauth:function(provider){if(provider==='google'&&GID&&window.crypto&&crypto.subtle)return google();location.href=URL+'/auth/v1/authorize?provider='+encodeURIComponent(provider)+'&redirect_to='+encodeURIComponent(back());},
   update:function(data){return api('user',{method:'PUT',headers:H(sess.access_token),body:JSON.stringify({data:data})}).then(function(u){sess.user=u;save(sess);return u;});},
   /* Continue with Telegram. Call it straight from the click (it opens the Telegram tab). Resolves with the session. */
   telegram:function(){
