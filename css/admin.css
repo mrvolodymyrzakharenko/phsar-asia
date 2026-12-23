@@ -88,3 +88,7 @@ body.adm-mode .vh{position:absolute!important;width:1px;height:1px;margin:-1px;p
 .ad-tgs .ac-err{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0}
 .ad-tgs .ac-btns{margin-top:8px}
 @media (max-width:640px){.ad-tgf{grid-template-columns:1fr}}
+/* no-access card: everything centred, text wraps (owner 2026-12-23 phone screenshot: text ran off the card) */
+body.adm-mode .ac-auth{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:520px;margin:0 auto;box-sizing:border-box}
+body.adm-mode .ac-auth .ac-sub,body.adm-mode .ac-auth p{white-space:normal!important;overflow-wrap:anywhere;max-width:100%}
+body.adm-mode .ac-auth .ac-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}

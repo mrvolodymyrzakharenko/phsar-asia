@@ -324,3 +324,6 @@ html.ac-out .ac-hero{display:none!important}
 #acc .acards .acard>b,#acc .ac-tiles .acard>b,#acc .acard.ac-postrow>b{grid-column:2;grid-row:1;align-self:end}
 #acc .acards .acard>small,#acc .ac-tiles .acard>small,#acc .acard.ac-postrow>small{grid-column:2;grid-row:2;align-self:start}
 #acc .ac-tiles .acard{column-gap:10px}
+
+/* owner 2026-12-23: Admin panel row (only for admin emails) – like the Post for free row, in blue */
+#acc .acard.ac-postrow.ac-admrow{background:#032EA1!important}

@@ -49,8 +49,8 @@ function box(html){root.innerHTML='<div class="auth panel form ac-auth" data-rv>
 
 /* ---------- access ---------- */
 function viewNoKey(bad){
-  box('<div class="ad-lock">'+I.lock+'</div><h2>Admin</h2><p class="ac-sub">'+(bad?'This admin link is not valid.':'Open your admin link once on this device – after that /admin opens straight away.')+'</p>'+
-    '<div class="ac-btns ad-c"><a class="btn ghost" href="/start/">Back to site</a></div>');
+  box('<div class="ad-lock">'+I.lock+'</div><h2>Admin</h2><p class="ac-sub">'+(bad?'This admin link is not valid.':'Sign in on your account with your admin email, or open your admin link once on this device.')+'</p>'+
+    '<div class="ac-btns ad-c"><a class="btn ghost" href="/start/">Back to site</a><a class="btn red" href="/account">My account</a></div>');
 }
 
 /* ---------- layout ---------- */
@@ -258,7 +258,8 @@ function bindSeg(){
   root.querySelectorAll('[data-days]').forEach(function(b){b.onclick=function(){st.days=+b.dataset.days;loadVis().then(draw)}});
   root.querySelectorAll('[data-mins]').forEach(function(b){b.onclick=function(){st.mins=+b.dataset.mins;loadLive().then(draw)}});}
 function render(){
-  if(!KEY){viewNoKey();return;}
+  /* owner 2026-12-23: signed in on /account with an admin email (phsar.admins) → the panel opens without the key link too */
+  if(!KEY&&!(window.PH_AUTH&&PH_AUTH.user()&&!PH_AUTH.user().guest)){viewNoKey();return;}
   root.innerHTML='<div class="ac-load" data-rv="off"><span></span>Loading the dashboard…</div>';
   rpc('phsar_admin_check').then(function(ok){
     if(!ok){viewNoKey(true);return;}
@@ -266,5 +267,5 @@ function render(){
   }).catch(function(x){box('<h2>Admin</h2><p class="ac-err">The admin backend is not ready yet ('+esc(errMsg(x))+').</p>');});
 }
 addEventListener('popstate',function(){if(st.ov)draw();});
-render();
+if(window.PH_AUTH)PH_AUTH.init().then(render,render);else render();
 })();

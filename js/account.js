@@ -131,7 +131,18 @@ function dash(u,c){
   /* owner 2026-12-23: Back to site + Sign out in one row, right under them the red Post for free row (taken out of the menu) */
   {var pc=root.querySelector('.acards .ac-post'),top=root.querySelector('.atop');
    if(pc&&top){pc.classList.add('ac-postrow');var pb=pc.querySelector('b');if(pb)pb.textContent='Post for free';top.parentNode.insertBefore(pc,top.nextSibling);}}
+  /* owner 2026-12-23: signed in with an admin email (phsar.admins) → a blue "Admin panel" row under Post for free opens /admin */
+  if(!u.guest)admRow();
   bind(tab);reveal();
+}
+var ADM=null;
+function admRow(){
+  if(ADM===null){ADM=false;DB.rpc('phsar_admin_check',{p_key:null}).then(function(ok){ADM=!!ok;if(ADM)admRow();}).catch(function(){});return;}
+  if(!ADM||root.querySelector('.ac-admrow'))return;
+  var pc=root.querySelector('.ac-postrow')||root.querySelector('.atop');if(!pc)return;
+  var a=document.createElement('a');a.className='acard ac-postrow ac-admrow';a.href='/admin';
+  a.innerHTML='<span class="aci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><b>Admin panel</b><small>Visitors, listings, reports – PHSAR.ASIA admin</small>';
+  pc.parentNode.insertBefore(a,pc.nextSibling);
 }
 function panel(t,inner,extra){return '<section class="apanel" data-rv><div class="aph"><h3>'+t+'</h3>'+(extra||'')+'</div>'+inner+'</section>';}
 function empty(x){return '<div class="aempty">'+x+'</div>';}
