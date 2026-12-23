@@ -62,3 +62,9 @@
   html.lg-km .hs-bot:has(>.cv-btn)>:is(.hs-f,.hs-go){padding:0 4px;gap:4px}}
 @media (max-width:720px){.hs-bot:has(>.cv-btn)>:is(.hs-f,.hs-go) svg{flex:none}}
 @media (max-width:350px){html.lg-km .cv-btn>span{display:none}html.lg-km .hs-bot>.cv-btn{flex:none;width:41px}}
+
+/* three contact buttons (Telegram, WhatsApp, Call): equal icon buttons, labels only where the card is wide enough (owner, 2026-12-23) */
+.cv-ct.n3 button,.cv-ct.n3 .tg+button{flex:1 1 0!important;padding:0 6px!important}
+.cv-ct.n3 button span{display:inline!important}
+@container (max-width:330px){.cv-ct.n3 button span{display:none!important}}
+@media (min-width:721px){.cv-ct.n3 button span{display:none!important}}

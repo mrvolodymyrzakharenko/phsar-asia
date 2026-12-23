@@ -31,12 +31,13 @@ document.querySelectorAll('#newRow .card,#lpGrid .card').forEach(function(c){
   var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&BY[m[1]],cb=c.querySelector('.cb');if(!l||!cb)return;
   var sp=(l.specs||[]).filter(function(x){return x&&x[1]&&String(x[1]).length<=24;}).slice(0,4);
   if(sp.length){var d=el('div','cv-sp');sp.forEach(function(x){d.appendChild(el('span','',x[1]));});cb.insertBefore(d,cb.querySelector('.ph-seller'));}
-  /* owner 2026-12-23: WhatsApp and/or Telegram given → those buttons; the Call button only when neither is given */
+  /* owner 2026-12-23: every contact the advertiser gave gets its button – Telegram, WhatsApp, Call */
   var s=S[l.seller]||{},t=tgName(s.tg),p=digits(s.phone),w=digits(s.wa);if(p===OWN&&!w)w=p;if(!s.live||!t&&!w&&!p)return;
   var r=el('div','cv-ct'),b;
   if(t){b=btnIc('tg',TG,'Telegram');b.dataset.go='https://t.me/'+t;r.appendChild(b);}
   if(w){b=btnIc('wa',WAI,'WhatsApp');b.dataset.go='https://wa.me/'+w;r.appendChild(b);}
-  if(!t&&!w&&p){b=btnIc('call',CL,'Call');b.dataset.go='tel:+'+p;r.appendChild(b);}
+  if(p&&p!==OWN){b=btnIc('call',CL,'Call');b.dataset.go='tel:+'+p;r.appendChild(b);}   /* owner 2026-12-23: a phone number → Call too (never on his own number) */
+  if(r.children.length>2)r.classList.add('n3');
   cb.appendChild(r);});
 
 function toggle(){
