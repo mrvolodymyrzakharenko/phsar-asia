@@ -584,7 +584,7 @@ main#app .ph-hero .ph-sub{margin-bottom:-4px!important}
    the word buttons share what is left, so the row is always full width = centred. */
 .hdr-in>.ph-hslogan img.ph-hcart{display:none}
 @media (max-width:500px){
-  body .hdr .wrap.hdr-in{--hh:38px;--hg:3.6px;gap:var(--hg)!important;padding-left:2px!important;padding-right:2px!important}
+  body .hdr .wrap.hdr-in{--hh:38px;--hg:3.2px;gap:var(--hg)!important;padding-left:2px!important;padding-right:2px!important}
   body .hdr .hdr-in>.hdr-r{flex:1 1 0!important;min-width:0;margin:0!important;gap:var(--hg)!important}
   body .hdr .hdr-in>.ph-hslogan,body .hdr .hdr-r>.rb{align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 var(--hh)!important;
     width:var(--hh)!important;height:var(--hh)!important;min-width:0;margin:0!important;padding:0!important;border-radius:50%}
@@ -597,12 +597,12 @@ main#app .ph-hero .ph-sub{margin-bottom:-4px!important}
   body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap}
 }
 @media (max-width:405px){
-  body .hdr .wrap.hdr-in{--hg:2.7px}
+  body .hdr .wrap.hdr-in{--hg:2.4px}
   body .hdr .hdr-r>.lang-btn{padding-left:8px!important;padding-right:20px!important;background-position:right 6px center!important}
   body .hdr .hdr-r>.btn.red.hdr-post{padding-left:7px!important;padding-right:7px!important}
   body .hdr .hdr-r>.menu-btn{padding-left:6px!important;padding-right:6px!important}
 }
-@media (max-width:379px){body .hdr .wrap.hdr-in{--hh:34px;--hg:1.8px}}
+@media (max-width:379px){body .hdr .wrap.hdr-in{--hh:34px;--hg:1.6px}}
 @media (max-width:355px){
   body .hdr .hdr-r>.lang-btn{padding-left:5px!important;padding-right:17px!important;background-position:right 4px center!important}
   body .hdr .hdr-r>.btn.red.hdr-post{padding-left:4px!important;padding-right:4px!important}
