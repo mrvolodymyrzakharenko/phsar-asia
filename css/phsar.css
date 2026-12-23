@@ -579,22 +579,23 @@ main#app .ph-hero .ph-sub{margin-bottom:-4px!important}
 .hdr-in>.ph-hslogan span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .hdr-in>.ph-hslogan img.ph-hlg{width:auto;height:11px;flex:none;display:block;border-radius:0;box-shadow:none;background:none}   /* PHSAR.ASIA wordmark copied from the logo, without the basket (owner, 2026-12-21) */
 @media (max-width:899px){.hdr-in>.ph-hslogan{flex:none;padding-right:0}}
-/* Phones: the cart logo at the left end, the button row a touch further left (owner, 2026-12-23). The cart takes the room the
+/* Phones: the shopping-basket mark of the current round logo (not the old cart) at the left end, the button row a touch further left (owner, 2026-12-23). The cart takes the room the
    buttons leave (at most 37px wide); on narrower phones the buttons get slightly slimmer sides so it stays readable. */
 .hdr-in>.ph-hslogan img.ph-hcart{display:none}
 @media (max-width:500px){
-  .hdr .wrap.hdr-in{gap:0!important;padding-left:11px!important;padding-right:14px!important}
+  .hdr .wrap.hdr-in{gap:0!important;padding-left:11px!important;padding-right:18px!important}   /* the row ends in line with the cards below */
   .hdr-in>.ph-hslogan{display:flex;flex:1 1 0;min-width:0;margin:0}
   .hdr-in>.ph-hslogan img.ph-hlg{display:none}
-  .hdr-in>.ph-hslogan img.ph-hcart{display:block;width:100%;max-width:37px;height:29px;object-fit:contain;object-position:left center;border-radius:0;box-shadow:none;background:none}
+  .hdr-in>.ph-hslogan img.ph-hcart{display:block;width:100%;max-width:34px;height:31px;object-fit:contain;object-position:left center;border-radius:0;box-shadow:none;background:none}
   .hdr .hdr-in>.hdr-r{flex:0 0 auto!important;margin-left:3px!important}
 }
 @media (max-width:405px){
-  .hdr .wrap.hdr-in{padding-left:8px!important;padding-right:10px!important}
+  .hdr .wrap.hdr-in{padding-left:10px!important;padding-right:18px!important}
   .hdr .hdr-r .lang-btn{padding-left:8px!important;padding-right:20px!important;background-position:right 6px center!important}
   .hdr .hdr-r .btn.red.hdr-post{padding-left:7px!important;padding-right:7px!important}
   .hdr .hdr-r .menu-btn{width:52px!important;padding-left:4px!important;padding-right:4px!important}
 }
+@media (max-width:379px){.hdr .wrap.hdr-in{padding-left:8px!important;padding-right:12px!important}}
 
 /* Close – Back to main page = the bottom-bar Search tab turned upside down (owner, 2026-12-03): hangs from the header with no gap,
    only the bottom corners rounded, red with white text, same height / padding / font / icon as .bnav .bs (css/yh-styles.css).
