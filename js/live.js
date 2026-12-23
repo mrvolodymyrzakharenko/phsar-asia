@@ -61,7 +61,7 @@ D.listings.forEach(function(l,i){if(!l||!l.id||have[l.id])return;
   P[x.id]=p;});
 /* launch (owner, 2026-12-21): once 50 real listings are live, the preview (example) listings, their advertisers,
    map pins and cards disappear everywhere – only real ones are left */
-var REAL=D.listings.filter(function(l){return l&&l.id;}).length>=50;
+var REAL=true/* owner 2026-12-23: registration page off for now – only the real ads show; was: 50 real listings */||D.listings.filter(function(l){return l&&l.id;}).length>=50;
 if(REAL){
   for(var j=L.length-1;j>=0;j--)if(!L[j].live)L.splice(j,1);
   Object.keys(S).forEach(function(k){if(!S[k].live)delete S[k];});

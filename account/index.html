@@ -171,6 +171,7 @@ f();addEventListener('resize',f);addEventListener('load',f);})();</script>
    ph_member cookie: links work again and phsar.asia shows the portal homepage (api/home.js, middleware.js). Allowed always:
    the sign-in card (#acc), posting (/post), Terms and Privacy. */
 (function(d){
+  return;   /* owner 2026-12-23: registration page off for now – the links work for everyone (delete this line to bring the gate back) */
   function member(){return /(?:^|;\s*)ph_member=1/.test(d.cookie)}
   function ok(a){var h=a.getAttribute('href')||'';return a.closest('#acc')||/^\/(post|terms|privacy)(\/|\?|$)/.test(h);}
   function box(){if(d.querySelector('.ac-gate'))return;var signed=!!(window.PH_AUTH&&PH_AUTH.user());

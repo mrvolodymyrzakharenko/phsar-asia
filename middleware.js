@@ -10,6 +10,8 @@ export const config = { matcher: ['/start', '/start/'] };
 const SB_URL = 'https://uuzevmbfcxtvjuguiygy.supabase.co';
 const SB_KEY = 'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';
 const GOAL = 50;
+// owner 2026-12-23: registration page OFF for now – the portal runs as if launched (only the real ads show). Set to false to bring the registration page back.
+const OPEN = true;
 
 function toHome(u) { const q = new URLSearchParams(u.search); q.delete('preview'); const s = q.toString(); return u.origin + '/' + (s ? '?' + s : ''); }
 
@@ -24,8 +26,8 @@ export default async function middleware(request) {
       'Cache-Control': 'no-store' } });
   }
   const preview = /(?:^|;\s*)ph_(?:preview|member)=1/.test(request.headers.get('cookie') || '');   // ph_member (2026-12-22): signed up + posted an ad
-  let launched = false;
-  try {
+  let launched = OPEN;
+  if (!launched) try {
     const ac = new AbortController();
     const t = setTimeout(() => ac.abort(), 2000);
     const r = await fetch(SB_URL + '/rest/v1/rpc/phsar_ad_count', {

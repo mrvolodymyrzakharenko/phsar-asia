@@ -9,6 +9,8 @@ const path = require('path');
 const SB_URL = 'https://uuzevmbfcxtvjuguiygy.supabase.co';
 const SB_KEY = 'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';
 const GOAL = 50;
+// owner 2026-12-23: registration page OFF for now – the portal runs as if launched (only the real ads show). Set to false to bring the registration page back.
+const OPEN = true;
 // owner 2026-12-22: before launch, people go straight to the sign-in page (/account – sign in, $10 gift line, 0/50 counter);
 // link-preview robots (Facebook, Messenger, Telegram, WhatsApp…) still get the campaign page for its title/image.
 const BOT = /facebookexternalhit|facebot|meta-externalagent|twitterbot|telegrambot|whatsapp|linkedinbot|slackbot|discordbot|skypeuripreview|pinterest|googlebot|bingbot|applebot|vkshare|line-poker|viber|kakaotalk|embedly|quora link preview|redditbot|ia_archiver/i;
@@ -28,7 +30,7 @@ module.exports = async (req, res) => {
   } catch (e) { /* fall back to Coming Soon */ }
   clearTimeout(t);
   const member = /(?:^|;\s*)ph_member=1/.test(req.headers.cookie || '');   // owner 2026-12-22: signed up + posted an ad → sees the portal
-  const live = count >= GOAL || member;
+  const live = OPEN || count >= GOAL || member;
   if (!live && !BOT.test(req.headers['user-agent'] || '')) {
     const q = (req.url || '').indexOf('?');
     res.statusCode = 307;
@@ -42,6 +44,6 @@ module.exports = async (req, res) => {
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('X-Phsar-Home', live ? 'portal' : 'coming-soon');
-  res.setHeader('Cache-Control', (!live || member) ? 'no-store' : 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+  res.setHeader('Cache-Control', (!live || member || OPEN) ? 'no-store' : 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
   res.end(html);
 };
