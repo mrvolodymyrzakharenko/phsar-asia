@@ -20,11 +20,14 @@ function cut(t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.l
 // same rules as js/popup.js
 function digits(p) { p = String(p || '').replace(/[^\d+]/g, ''); if (!p) return ''; if (p[0] === '+') return p.slice(1); return p[0] === '0' ? '855' + p.slice(1) : p; }
 function tgName(t) { t = String(t || '').trim().replace(/^@/, '').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i, ''); return /^[A-Za-z]\w{3,31}$/.test(t) ? t : ''; }
+const CI = { tg: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg>',
+  wa: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.7 0 2.2 1 4.2 2.7 5.6l-.7 3.7 3.8-2c.9.3 1.8.4 2.7.4 4.7 0 8.5-3.4 8.5-7.7S16.7 3.5 12 3.5z"/></svg>',
+  call: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>' };
 function contact(s) {
   const t = tgName(s.tg), d = digits(s.phone); let h = '', n = 0;
-  if (!t && !d) return '<div class="pop-cbtn n1"><a class="tg" href="https://t.me/websupportasia" target="_blank" rel="noopener nofollow">Telegram</a></div>';
-  if (t) { h += `<a class="tg" href="https://t.me/${esc(t)}" target="_blank" rel="noopener nofollow">Telegram</a>`; n++; }
-  if (d) { h += `<a class="wa" href="https://wa.me/${d}" target="_blank" rel="noopener nofollow">WhatsApp</a><a class="call" href="tel:+${d}">Call</a>`; n += 2; }
+  if (!t && !d) return `<div class="pop-cbtn n1"><a class="tg" href="https://t.me/websupportasia" target="_blank" rel="noopener nofollow">${CI.tg}Telegram</a></div>`;
+  if (t) { h += `<a class="tg" href="https://t.me/${esc(t)}" target="_blank" rel="noopener nofollow">${CI.tg}Telegram</a>`; n++; }
+  if (d) { h += `<a class="wa" href="https://wa.me/${d}" target="_blank" rel="noopener nofollow">${CI.wa}WhatsApp</a><a class="call" href="tel:+${d}">${CI.call}Call</a>`; n += 2; }
   return `<div class="pop-cbtn n${n}">${h}</div>`;
 }
 const CHEV = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

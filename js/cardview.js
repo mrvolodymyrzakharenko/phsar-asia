@@ -1,6 +1,6 @@
 /* PHSAR.ASIA – 1 or 2 listing cards per row on phones (owner, 2026-12-23).
    A small button at the right end of the filter bar switches the listings between two cards side by side (default) and
-   one big card per row with a few details and the advertiser's own Telegram / Call buttons. The icon shows the view it
+   one big card per row with a few details. The advertiser's own Telegram / Call buttons are on the cards in every view. The icon shows the view it
    switches to. Remembered per browser (phCards; a line in <head> sets html.cv1 before the page is drawn, so nothing
    flashes). The card you were looking at stays where it was. Styles: css/cardview.css. */
 (function(){
@@ -20,6 +20,9 @@ label();
 var BY={},S=window.PH_SELLERS||{};(window.PH_LISTINGS||[]).forEach(function(l){BY[l.id]=l;});
 function tgName(t){t=String(t||'').trim().replace(/^@/,'').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i,'');return /^[A-Za-z]\w{3,31}$/.test(t)?t:'';}
 function digits(p){p=String(p||'').replace(/[^\d+]/g,'');return !p?'':p.charAt(0)==='+'?p.slice(1):p.charAt(0)==='0'?'855'+p.slice(1):p;}
+var TG='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg>',
+  CL='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+function btnIc(cls,ic,txt){var b=el('button',cls);b.type='button';b.setAttribute('aria-label',txt);b.innerHTML=ic;b.appendChild(el('span','',txt));return b;}
 function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 document.querySelectorAll('#newRow .card,#lpGrid .card').forEach(function(c){
   var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&BY[m[1]],cb=c.querySelector('.cb');if(!l||!cb)return;
@@ -27,8 +30,8 @@ document.querySelectorAll('#newRow .card,#lpGrid .card').forEach(function(c){
   if(sp.length){var d=el('div','cv-sp');sp.forEach(function(x){d.appendChild(el('span','',x[1]));});cb.insertBefore(d,cb.querySelector('.ph-seller'));}
   var s=S[l.seller]||{},t=tgName(s.tg),p=digits(s.phone);if(!s.live||!t&&!p)return;
   var r=el('div','cv-ct'),b;
-  if(t){b=el('button','tg','Telegram');b.type='button';b.dataset.go='https://t.me/'+t;r.appendChild(b);}
-  if(p){b=el('button','call','Call');b.type='button';b.dataset.go='tel:+'+p;r.appendChild(b);}
+  if(t){b=btnIc('tg',TG,'Telegram');b.dataset.go='https://t.me/'+t;r.appendChild(b);}
+  if(p){b=btnIc('call',CL,'Call');b.dataset.go='tel:+'+p;r.appendChild(b);}
   cb.appendChild(r);});
 
 function toggle(){

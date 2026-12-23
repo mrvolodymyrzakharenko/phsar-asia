@@ -1,7 +1,17 @@
 /* PHSAR.ASIA – 1 or 2 listing cards per row on phones (owner, 2026-12-23). js/cardview.js puts the button in the filter bar.
    html.cv1 = one big card per row; without it two cards per row. Both scroll down the page. PC & tablet: unchanged, no button. */
 .cv-btn{display:none}
-.cv-ct,.cv-sp{display:none}
+.cv-sp{display:none}
+/* the advertiser's own Telegram / Call buttons on every listing card – two per row, PC and tablet too (owner, 2026-12-23) */
+.cv-ct{container-type:inline-size;display:flex;gap:6px;margin-top:auto;padding-top:8px}
+.cv-ct button{flex:1 1 0;min-width:0;height:38px;padding:0 8px;border:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font:inherit;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;cursor:pointer;transition:filter .15s;-webkit-tap-highlight-color:transparent}
+.cv-ct .ic{flex:none;width:18px;height:18px;stroke:none}
+.cv-ct .tg{background:#0f78b8}
+.cv-ct .call{background:#1b3a9e}
+.cv-ct button:hover{filter:brightness(1.1)}
+.cv-ct button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+/* narrow card: next to Telegram, Call is a square phone button – no cut-off text */
+@container (max-width:230px){.cv-ct .tg+.call{flex:0 0 42px;padding:0}.cv-ct .tg+.call span{display:none}}
 @media (max-width:720px){
   .cv-btn{flex:none;display:grid;place-items:center;width:41px;height:41px;padding:0;border:0;border-radius:14px;background:#F1F3F8;color:#1b3a9e;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .cv-btn:active{background:#E6E9F1}
@@ -33,8 +43,7 @@
   html.cv1 :is(#newRow,#lpGrid) .card .ph-seller .av{width:22px;height:22px;font-size:11.5px}
   html.cv1 .cv-sp{display:flex;flex-wrap:wrap;gap:5px}
   .cv-sp span{padding:4px 9px;border-radius:9px;background:#F1F3F8;color:#33415c;font-size:12.5px;font-weight:600;line-height:1.3}
-  html.cv1 .cv-ct{display:flex;gap:8px;margin-top:4px}
-  .cv-ct button{flex:1 1 0;min-width:0;height:41px;border:0;border-radius:14px;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .cv-ct .tg{background:#1b3a9e}
-  .cv-ct .call{background:#E00025}
+  .cv-ct{padding-top:2px}
+  html.cv1 .cv-ct{gap:8px;padding-top:4px}
+  html.cv1 .cv-ct button{height:42px;border-radius:14px;font-size:14px}
 }

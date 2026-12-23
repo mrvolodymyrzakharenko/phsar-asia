@@ -353,3 +353,6 @@ html.pop-on{overflow:hidden}
 .pop-wstars button:active{transform:scale(.92)}
 .pop-wrv textarea{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE2EE;border-radius:12px;font:inherit;font-size:14.5px;color:#1b2a4a;resize:vertical;min-height:90px}
 .pop-wrv textarea:focus{outline:none;border-color:#1b3a9e}
+/* logos on the contact buttons (owner, 2026-12-23) */
+.pop-cbtn a{gap:7px}.pop-cbtn .ic{flex:none;width:18px;height:18px;stroke:none}
+@media (max-width:480px){.pop-cbtn.n3 a{gap:4px;font-size:12px}.pop-cbtn.n3 .ic{width:15px;height:15px}}
