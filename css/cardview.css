@@ -1,0 +1,40 @@
+/* PHSAR.ASIA – 1 or 2 listing cards per row on phones (owner, 2026-12-23). js/cardview.js puts the button in the filter bar.
+   html.cv1 = one big card per row; without it two cards per row. Both scroll down the page. PC & tablet: unchanged, no button. */
+.cv-btn{display:none}
+.cv-ct,.cv-sp{display:none}
+@media (max-width:720px){
+  .cv-btn{flex:none;display:grid;place-items:center;width:41px;height:41px;padding:0;border:0;border-radius:14px;background:#F1F3F8;color:#1b3a9e;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cv-btn:active{background:#E6E9F1}
+  .cv-btn svg{width:22px;height:22px;fill:currentColor!important;stroke:none!important}
+  /* the button shows the view it switches to */
+  .cv-btn .i2,html.cv1 .cv-btn .i1{display:none}
+  html.cv1 .cv-btn .i2{display:block}
+  .hs-bot>.cv-btn{order:2}
+  .hs-bot>.hs-chips{order:3}
+  /* categories without a search bar (Phones, Electronics, Fashion, Property): the button sits in the listings heading */
+  .bh>.cv-btn{display:none;width:36px;height:36px;margin-left:8px}
+  .bh:has(>.cv-btn)>.more{margin-left:auto}
+  .ph-hero:is(.ph-phones,.ph-electronics,.ph-fashion,.ph-property)~.block .bh>.cv-btn{display:grid}
+
+  /* the "Newest listings" row runs down the page instead of sideways */
+  main#app #newRow.row4.ph-scroll{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-columns:auto!important;overflow:visible;scroll-snap-type:none;padding:0;margin:0!important}
+  #newRow~.ph-sarr,.ph-srow>.ph-sarr{display:none}
+  #newRow>.ph-seeall{display:none}   /* "See all listings" is right under the grid */
+
+  html.cv1 main#app #newRow.row4.ph-scroll,html.cv1 main#app #lpGrid.row4.ph-row6{grid-template-columns:minmax(0,1fr)!important}
+  html.cv1 :is(#newRow,#lpGrid) .card .ph{aspect-ratio:4/3!important}
+  html.cv1 :is(#newRow,#lpGrid) .card .cb{padding:11px 12px 12px!important}
+  html.cv1 :is(#newRow,#lpGrid) .card .ct{font-size:16px!important;min-height:0;max-height:none}
+  html.cv1 :is(#newRow,#lpGrid) .card .loc{font-size:13px!important}
+  html.cv1 :is(#newRow,#lpGrid) .card .pov{font-size:18px!important;padding:5px 12px!important}
+  html.cv1 :is(#newRow,#lpGrid) .card .pov small{font-size:12px!important}
+  html.cv1 :is(#newRow,#lpGrid) .card .date{font-size:12px!important}
+  html.cv1 :is(#newRow,#lpGrid) .card .ph-seller{font-size:13px}
+  html.cv1 :is(#newRow,#lpGrid) .card .ph-seller .av{width:22px;height:22px;font-size:11.5px}
+  html.cv1 .cv-sp{display:flex;flex-wrap:wrap;gap:5px}
+  .cv-sp span{padding:4px 9px;border-radius:9px;background:#F1F3F8;color:#33415c;font-size:12.5px;font-weight:600;line-height:1.3}
+  html.cv1 .cv-ct{display:flex;gap:8px;margin-top:4px}
+  .cv-ct button{flex:1 1 0;min-width:0;height:41px;border:0;border-radius:14px;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cv-ct .tg{background:#1b3a9e}
+  .cv-ct .call{background:#E00025}
+}
