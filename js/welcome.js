@@ -1,7 +1,7 @@
 /* PHSAR.ASIA – welcome pop-up on the portal homepage (owner, 2026-12-23):
    when the page loads, everything behind dims and blurs and a box says: ads are free, register + post an ad → $10 credit
    for boosting (first 50 accounts, not exchangeable for cash). Khmer big, English small. Closes with ×, a tap outside or Esc.
-   Shown once per browser session; never to people who already signed up and posted an ad (ph_member cookie). */
+   Appears 2.5 s after the page has loaded (owner, 2026-12-23: "ne azonnal"). Shown once per browser session; never to people who already signed up and posted an ad (ph_member cookie). */
 (function(d){
   try{if(/(?:^|;\s*)ph_member=1/.test(d.cookie)||sessionStorage.getItem('phWelcome'))return;}catch(e){}
   var css='.phw{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:6%;background:rgba(15,23,42,.38);'+
@@ -46,5 +46,5 @@
     d.addEventListener('keydown',esc);
     d.body.appendChild(ov);ov.querySelector('.phw-go').focus({preventScroll:true});
   }
-  if(d.readyState==='complete')setTimeout(show,500);else addEventListener('load',function(){setTimeout(show,500)});
+  if(d.readyState==='complete')setTimeout(show,2500);else addEventListener('load',function(){setTimeout(show,2500)});
 })(document);
