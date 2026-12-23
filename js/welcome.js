@@ -3,7 +3,9 @@
    for boosting (first 50 accounts, not exchangeable for cash). Khmer big, English small. Closes with ×, a tap outside or Esc.
    Appears 2.5 s after the page has loaded (owner, 2026-12-23: "ne azonnal"). Shown once per browser session; never to people who already signed up and posted an ad (ph_member cookie). */
 (function(d){
-  try{if(/(?:^|;\s*)ph_member=1/.test(d.cookie)||sessionStorage.getItem('phWelcome'))return;}catch(e){}
+  /* phsar.asia/?popup=1 always shows it (owner preview / test) */
+  var force=/[?&]popup=1\b/.test(location.search);
+  try{if(!force&&(/(?:^|;\s*)ph_member=1/.test(d.cookie)||sessionStorage.getItem('phWelcome')))return;}catch(e){}
   var css='.phw{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:6%;background:rgba(15,23,42,.38);'+
     '-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:phwIn .45s ease-out both}'+
     '.phw.out{animation:phwOut .25s ease-in both}'+
@@ -46,5 +48,6 @@
     d.addEventListener('keydown',esc);
     d.body.appendChild(ov);ov.querySelector('.phw-go').focus({preventScroll:true});
   }
-  if(d.readyState==='complete')setTimeout(show,2500);else addEventListener('load',function(){setTimeout(show,2500)});
+  /* 2.5 s after the page is shown (not after every photo has loaded – slow phones would wait much longer) */
+  if(d.readyState!=='loading')setTimeout(show,2500);else d.addEventListener('DOMContentLoaded',function(){setTimeout(show,2500)});
 })(document);
