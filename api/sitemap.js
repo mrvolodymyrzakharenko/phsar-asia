@@ -1,0 +1,18 @@
+// PHSAR.ASIA → /sitemap.xml: the list Google reads – the main pages and the own page of every live listing
+// (owner, 2026-12-23). A new ad is in it within minutes, a sold or removed one drops out by itself.
+const { rpc, listingPath, SITE } = require('../lib/seo');
+const PAGES = ['/', '/shops', '/about', '/how-it-works', '/safety', '/support', '/partners', '/terms', '/privacy'];
+const x = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+
+module.exports = async (req, res) => {
+  let rows;
+  try { rows = await rpc('phsar_sitemap'); }
+  catch (e) { res.statusCode = 503; res.setHeader('Retry-After', '300'); res.setHeader('Cache-Control', 'no-store'); return res.end('Try again later'); }
+  const urls = PAGES.map(p => '<url><loc>' + SITE + p + '</loc></url>').concat(rows.map(l =>
+    '<url><loc>' + x(SITE + listingPath(l)) + '</loc><lastmod>' + new Date(l.created_at).toISOString() + '</lastmod>' +
+    (l.photo ? '<image:image><image:loc>' + x(l.photo) + '</image:loc></image:image>' : '') + '</url>'));
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
+  res.end('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + urls.join('\n') + '\n</urlset>\n');
+};

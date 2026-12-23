@@ -116,6 +116,18 @@
       "destination": "/api/tg"
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/listing",
+      "destination": "/api/listing"
+    },
+    {
+      "source": "/listing/:slug*",
+      "destination": "/api/listing"
+    },
+    {
       "source": "/",
       "destination": "/api/home"
     }
@@ -143,6 +155,9 @@
   "functions": {
     "api/home.js": {
       "includeFiles": "{start/index.html,coming-soon/index.html}"
+    },
+    "api/listing.js": {
+      "includeFiles": "about/index.html"
     }
   }
 }

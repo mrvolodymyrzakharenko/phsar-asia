@@ -302,7 +302,8 @@ function copy(u){var done=function(){toast('Link copied')};
 function pop(u){window.open(u,'_blank','noopener,noreferrer,width=640,height=640')}
 function onClick(e){
  var b=e.target.closest('[data-pop]');if(!b||!cur)return;
- var a=b.dataset.pop,u=url(cur),text=cur.title+' – '+cur.price+(cur.unit||'');
+ var a=b.dataset.pop,u=cur.live?location.origin+'/listing/?id='+encodeURIComponent(cur.id):url(cur),   /* 2026-12-23: a shared real listing opens its own page (api/listing.js) – own photo and title on Facebook/Telegram/Google */
+  text=cur.title+' – '+cur.price+(cur.unit||'');
  if(a==='close')close();
  else if(a==='open')open(b.dataset.id,'swap');
  else if(a==='rev'){var sc2=dlg.querySelector('.pop-scroll'),rv=dlg.querySelector('#popRev');if(rv)sc2.scrollTo({top:rv.offsetTop-20,behavior:'smooth'});}

@@ -41,6 +41,10 @@ module.exports = async (req, res) => {
   let html;
   try { html = file(live ? 'start/index.html' : 'coming-soon/index.html'); }
   catch (e) { html = file('coming-soon/index.html'); }
+  if (live) {   // 2026-12-23, SEO: the example cards never reach Google – js/live.js puts the real ones in
+    html = html.replace(/\s*<a class="card" href="\/listing\/\?id=ph-10\d\d"[\s\S]*?<\/a>/g, '')
+      .replace(/<section class="block">(?=\s*<div class="bh"><h2>Recommended for you)/, '<section class="block" style="display:none">');
+  }
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('X-Phsar-Home', live ? 'portal' : 'coming-soon');

@@ -1,0 +1,150 @@
+// PHSAR.ASIA → A LISTING'S OWN PAGE (owner, 2026-12-23: "a felugró ablak külön HTML tartalom legyen … a keresőből új lap").
+// On the site a card still opens the popup (js/popup.js). The same listing also has a real page of its own, written on the
+// server: /listing/<words>-<code>. Google, Facebook and Telegram read this one, and whoever comes from a search result or a
+// shared link lands on it. Old /listing/?id=<code> links are sent on to the right address.
+// Header, footer and bottom bar come from about/index.html, so they never differ from the other pages.
+const fs = require('fs');
+const path = require('path');
+const { rpc, listingPath, SITE } = require('../lib/seo');
+
+const KM = { Cars: 'រថយន្ត', Property: 'ផ្ទះ និងដី', Phones: 'ទូរស័ព្ទ', Electronics: 'អេឡិចត្រូនិច', Motorbikes: 'ម៉ូតូ', Jobs: 'ការងារ',
+  Services: 'សេវាកម្ម', Fashion: 'សម្លៀកបំពាក់', Furniture: 'គ្រឿងសង្ហារិម', Food: 'អាហារ' };
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const catUrl = c => (KM[c] ? '/' + c.toLowerCase() : '/more');
+function money(n, cur) { if (n == null || n === '') return 'Price on request'; n = Number(n);
+  return cur === 'KHR' ? '៛' + n.toLocaleString('en-US') : '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+function unit(l) { const u = String(l.unit || '').trim(); return !u || l.price == null ? '' : u[0] === '/' ? u : '/' + u.replace(/^per\s+/i, ''); }
+const web = u => /^https?:\/\//i.test(u || '');
+const day = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Phnom_Penh' });
+function cut(t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; }
+// same rules as js/popup.js
+function digits(p) { p = String(p || '').replace(/[^\d+]/g, ''); if (!p) return ''; if (p[0] === '+') return p.slice(1); return p[0] === '0' ? '855' + p.slice(1) : p; }
+function tgName(t) { t = String(t || '').trim().replace(/^@/, '').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i, ''); return /^[A-Za-z]\w{3,31}$/.test(t) ? t : ''; }
+function contact(s) {
+  const t = tgName(s.tg), d = digits(s.phone); let h = '', n = 0;
+  if (!t && !d) return '<div class="pop-cbtn n1"><a class="tg" href="https://t.me/websupportasia" target="_blank" rel="noopener nofollow">Telegram</a></div>';
+  if (t) { h += `<a class="tg" href="https://t.me/${esc(t)}" target="_blank" rel="noopener nofollow">Telegram</a>`; n++; }
+  if (d) { h += `<a class="wa" href="https://wa.me/${d}" target="_blank" rel="noopener nofollow">WhatsApp</a><a class="call" href="tel:+${d}">Call</a>`; n += 2; }
+  return `<div class="pop-cbtn n${n}">${h}</div>`;
+}
+const CHEV = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
+const box = p => `<div><small>${esc(p[0])}</small><b>${esc(p[1])}</b></div>`;
+
+function mini(m) {
+  const ph = (m.photos || []).filter(web)[0];
+  return `<a class="pop-mini" href="${esc(listingPath(m))}"><span class="im">${ph ? `<img src="${esc(ph)}" alt="${esc(m.title)}" loading="lazy">` : ''}<em>${esc(money(m.price, m.currency))}<small>${esc(unit(m))}</small></em></span><b>${esc(m.title)}</b><small>${esc([m.cat, m.area || m.city].filter(Boolean).join(' · '))}</small></a>`;
+}
+
+function body(d) {
+  const l = d.listing, s = l.seller, sold = l.status === 'sold', ph = (l.photos || []).filter(web), n = ph.length;
+  const specs = (Array.isArray(l.specs) ? l.specs : []).filter(p => Array.isArray(p) && p[1]), f = specs.slice(0, 3), rest = specs.slice(3);
+  const place = l.area || l.city || 'Cambodia';
+  const old = l.old_price != null && l.price != null && Number(l.old_price) > Number(l.price) ? `<s class="pop-old">${esc(money(l.old_price, l.currency))}</s> ` : '';
+  return `<main id="app"><div class="wrap">
+  <section class="hero ph-hero pt-hero ph-catsel ls-top">
+    <nav class="ph-cclose ph-ccb" aria-label="Breadcrumb"><span class="cc-bc"><a href="/">Home</a><i>/</i><a href="${catUrl(l.cat)}">${esc(l.cat)}</a><i>/</i><b data-notr>${esc(l.title)}</b></span><a class="ls-back" href="${catUrl(l.cat)}" aria-label="Back to ${esc(l.cat)}"><svg class="cc-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></nav>
+  </section>
+  <article class="ls" id="ls" data-id="${esc(l.id)}">
+    <div class="ls-gal">
+      <div class="ls-ph">${n ? `<img id="lsImg" src="${esc(ph[0])}" alt="${esc(l.title)} – ${esc(place)}" fetchpriority="high">` : ''}${n > 1 ? `<button type="button" class="pop-nav pop-prev" data-ls="-1" aria-label="Previous photo">${CHEV('M15 5l-7 7 7 7')}</button><button type="button" class="pop-nav pop-next" data-ls="1" aria-label="Next photo">${CHEV('M9 5l7 7-7 7')}</button>` : ''}</div>
+      ${n > 1 ? `<div class="ls-th">${ph.map((u, i) => `<a href="${esc(u)}" data-i="${i}"${i ? '' : ' aria-current="true"'}><img src="${esc(u)}" alt="${esc(l.title)} – photo ${i + 1}" loading="lazy"></a>`).join('')}</div>` : ''}
+    </div>
+    <div class="ls-info">
+      <div class="pop-tags">${sold ? '<span class="top">Sold</span>' : l.top ? '<span class="top">TOP</span>' : ''}<span>${esc(l.cat)}</span>${l.subcat ? `<span>${esc(l.subcat)}</span>` : ''}${s.verified ? '<span class="v">Verified seller</span>' : ''}</div>
+      <h1 class="pop-title" data-notr>${esc(l.title)}</h1>
+      <p class="ls-price">${old}<b>${esc(money(l.price, l.currency))}</b>${unit(l) ? ` <small>${esc(unit(l))}</small>` : ''}</p>
+      <p class="pop-loc">${PIN}<b>${esc(place)}</b><small>Posted ${esc(day(l.created_at))}</small></p>
+      ${f.length ? `<div class="pop-facts" style="grid-template-columns:repeat(${f.length},minmax(0,1fr))">${f.map(box).join('')}</div>` : ''}
+      ${l.desc ? `<h2 class="pop-h">Description</h2><p class="pop-desc" data-notr>${esc(l.desc)}</p>` : ''}
+      ${rest.length ? `<h2 class="pop-h">Details</h2><div class="pop-specs">${rest.map(box).join('')}</div>` : ''}
+      <div data-nosnippet><h2 class="pop-h">Seller</h2>
+      <div class="pop-sel"><div class="pop-av${web(s.logo) ? ' img' : ''}">${web(s.logo) ? `<img src="${esc(s.logo)}" alt="">` : esc(String(s.name || 'A').charAt(0))}</div><div><b data-notr>${esc(s.name)}</b><small><span>${esc(s.type)}</span> <span>· Member since</span> ${esc(d.since)}</small></div></div>
+      ${sold ? '' : contact(s)}</div>
+      <div class="ls-act"><button type="button" data-a="save" aria-pressed="false">Save</button><button type="button" data-a="share">Share</button><a href="/support?topic=report&amp;listing=${encodeURIComponent(SITE + listingPath(l))}" rel="nofollow">Report</a></div>
+      <div class="pop-safe" data-nosnippet><b>Stay safe</b><span>Meet in a public place, check the item and any papers, and never pay before you have seen it.</span></div>
+      <small class="pop-id">Listing no. ${esc(l.id.toUpperCase())}</small>
+    </div>
+  </article>
+  ${d.more && d.more.length ? `<section class="block ls-more"><div class="bh"><h2>More offers</h2><a class="more" href="/search">See all →</a></div><div class="pop-more">${d.more.map(mini).join('')}</div></section>` : ''}
+</div></main>`;
+}
+
+function jsonld(d, url) {
+  const l = d.listing, s = l.seller, ph = (l.photos || []).filter(web), out = [{
+    '@type': 'BreadcrumbList', itemListElement: [['PHSAR.ASIA', SITE + '/'], [l.cat, SITE + catUrl(l.cat)], [l.title, url]]
+      .map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b[0], item: b[1] })) }];
+  // job ads need fields we do not collect (JobPosting), so they only get the breadcrumb
+  if (l.cat !== 'Jobs' && l.price != null) {
+    const cond = String(((l.specs || []).find(p => p && p[0] === 'Condition') || [])[1] || '').toLowerCase();
+    const u = unit(l).slice(1), offer = { '@type': 'Offer', url, price: String(l.price), priceCurrency: l.currency || 'USD',
+      availability: 'https://schema.org/' + (l.status === 'sold' ? 'SoldOut' : 'InStock'),
+      seller: { '@type': s.type === 'Owner' ? 'Person' : 'Organization', name: s.name } };
+    if (cond) offer.itemCondition = 'https://schema.org/' + (cond === 'new' ? 'NewCondition' : 'UsedCondition');
+    if (u) offer.priceSpecification = { '@type': 'UnitPriceSpecification', price: String(l.price), priceCurrency: l.currency || 'USD', unitText: u };
+    const it = { '@type': l.cat === 'Services' ? 'Service' : 'Product', name: l.title, url, description: cut(l.desc || l.title, 500), offers: offer };
+    if (ph.length) it.image = ph;
+    if (l.brand && it['@type'] === 'Product') it.brand = { '@type': 'Brand', name: l.brand };
+    out.push(it);
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': out }).replace(/</g, '\\u003c');
+}
+
+function page(o) {
+  const cwd = process.cwd();
+  let h = fs.readFileSync(path.join(cwd, 'about/index.html'), 'utf8');
+  const put = (re, v) => { h = h.replace(re, () => v); };
+  put(/<title>[\s\S]*?<\/title>/, `<title>${esc(o.title)}</title>`);
+  put(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(o.desc)}">`);
+  put(/<link rel="canonical"[^>]*>\n?/, '');
+  put(/<meta name="robots"[^>]*>\n?/, '');
+  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=1">\n</head>');
+  put(/<main id="app">[\s\S]*<\/main>/, o.main);
+  put(' aria-current="page"', '');
+  // the popup and the example listings are not needed here; the saved list and sign-in are
+  put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, '');
+  put(/<script src="\/js\/popup\.js[^>]*><\/script>\n?/, '');
+  put(/<script src="\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>\n?/, '');
+  put('<script src="/js/track.js', '<script src="/js/auth.js?v=2"></script>\n<script src="/js/listing.js?v=1"></script>\n<script src="/js/saves.js?v=1"></script>\n<script src="/js/track.js');
+  return h;
+}
+
+function send(res, code, html, cache) {
+  res.statusCode = code;
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', cache);
+  res.end(html);
+}
+function gone(res, code) {
+  const t = code === 404 ? 'This listing is no longer available' : 'Please try again in a moment';
+  if (code === 503) res.setHeader('Retry-After', '120');
+  send(res, code, page({ title: t + ' | PHSAR.ASIA', desc: t, head: '<meta name="robots" content="noindex">\n',
+    main: `<main id="app"><div class="wrap"><section class="hero ph-hero pt-hero ph-catsel"><a class="ph-cclose" href="/" aria-label="Close – back to main page"><span>Close – Back to main page</span></a><h1 class="pg-h1">${t}</h1><div class="pt-hb"><a class="btn red" href="/search">See all listings →</a></div></section></div></main>` }),
+    code === 404 ? 'public, max-age=0, s-maxage=60' : 'no-store');
+}
+
+module.exports = async (req, res) => {
+  let raw = req.url || ''; try { raw = decodeURIComponent(raw); } catch (e) { /* keep as is */ }
+  const m = raw.match(/ph-[0-9a-f]{8}(?![0-9a-z-])/i);
+  if (!m) return gone(res, 404);
+  let d;
+  try { d = await rpc('phsar_listing_page', { p_code: m[0].toLowerCase() }); } catch (e) { return gone(res, 503); }
+  if (!d || !d.listing) return gone(res, 404);
+  const l = d.listing, p = listingPath(l), url = SITE + p, sold = l.status === 'sold';
+  // any other address of this listing (old ?id= link, changed title) → the one right address; utm/fbclid are kept
+  if (!raw.includes(p.slice('/listing/'.length))) {
+    const q = new URL(req.url, SITE).searchParams; ['id', 'slug'].forEach(k => q.delete(k)); const s = q.toString();
+    res.statusCode = 301; res.setHeader('Location', p + (s ? '?' + s : '')); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); return res.end();
+  }
+  const price = money(l.price, l.currency) + unit(l), place = [l.area, l.city].filter(Boolean).join(', ') || 'Cambodia';
+  const title = cut(l.title, 70) + (l.price != null && !l.title.includes(money(l.price, l.currency)) ? ' – ' + price : '') + ` | ${l.city || 'Cambodia'} | PHSAR.ASIA`;
+  const facts = [l.subcat].concat((l.specs || []).filter(Array.isArray).map(x => x[1])).filter(Boolean).slice(0, 4).join(' · ');
+  const desc = l.desc ? cut(l.desc, 155) : cut(`${l.title} – ${price}, ${place}. ${facts ? facts + '. ' : ''}${KM[l.cat] ? KM[l.cat] + ' ' : ''}PHSAR.ASIA – contact the seller directly.`, 160);
+  const img = (l.photos || []).filter(web)[0];
+  const head = (sold ? '<meta name="robots" content="noindex">\n' : '<meta name="robots" content="index,follow,max-image-preview:large">\n') +
+    `<link rel="canonical" href="${esc(url)}">\n<meta property="og:type" content="product">\n<meta property="og:site_name" content="PHSAR.ASIA">\n<meta property="og:url" content="${esc(url)}">\n` +
+    `<meta property="og:title" content="${esc(l.title + ' – ' + price)}">\n<meta property="og:description" content="${esc(desc)}">\n` +
+    (img ? `<meta property="og:image" content="${esc(img)}">\n<meta name="twitter:card" content="summary_large_image">\n` : '') +
+    `<script type="application/ld+json">${jsonld(d, url)}</script>\n`;
+  send(res, 200, page({ title, desc, head, main: body(d) }), 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+};

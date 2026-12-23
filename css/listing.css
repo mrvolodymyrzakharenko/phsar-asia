@@ -1,0 +1,31 @@
+/* PHSAR.ASIA – a listing's own page (api/listing.js; owner, 2026-12-23). The texts use the listing popup's classes
+   (css/popup.css); here is only the page layout. Every gap = the category-tile gap (--g). Photos are always shown whole. */
+.ls{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--g);align-items:start}
+.ls-gal{position:sticky;top:calc(84px + var(--g));min-width:0}
+.ls-ph{position:relative;height:min(620px,68vh);background:#EEF1F6;overflow:hidden;display:flex}
+.ls-ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ls-ph .pop-nav{width:48px;height:48px;margin-top:-24px}.ls-ph .pop-prev{left:14px}.ls-ph .pop-next{right:14px}
+.ls-th{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);margin-top:var(--g)}
+.ls-th a{aspect-ratio:4/3;background:#EEF1F6;border:2px solid transparent;display:block;overflow:hidden}
+.ls-th a[aria-current]{border-color:var(--red,#e3201b)}
+.ls-th img{width:100%;height:100%;object-fit:contain;display:block}
+.ls-info{min-width:0;background:#fff;border:1px solid var(--line,#E7EAF0);padding:22px 24px}
+.ls .ls-price{margin:0 0 14px;font-size:26px;line-height:1.3;color:var(--red,#e3201b)}.ls .ls-price b{font-size:inherit;font-weight:800}
+.ls-act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.ls-act button,.ls-act a{display:flex;align-items:center;justify-content:center;height:44px;padding:0 6px;border:1.5px solid #DCE2EE;border-radius:999px;background:#fff;color:#0b1d51;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.ls-act button:hover,.ls-act a:hover{border-color:#0b1d51}
+.ls-act [aria-pressed=true]{background:#FDECEC;border-color:var(--red,#e3201b);color:var(--red,#e3201b)}
+.ls-more{margin-top:calc(var(--g)*2)}
+.ls-more .pop-more{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g)}
+.ls-more .pop-mini{text-decoration:none}
+/* path button: a long title is shortened, never pushed out of the screen */
+main#app .ls-top .ph-cclose{max-width:100%!important;min-width:0;width:max-content;box-sizing:border-box}
+.ls-top .cc-bc{min-width:0;flex:1 1 auto}
+.ls-top .cc-bc a{flex:none}
+.ls-top .cc-bc b{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ls-top .ls-back{display:flex;flex:none;color:#fff}
+@media (max-width:1100px){.ls-more .pop-more{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.ls{grid-template-columns:minmax(0,1fr)}.ls-gal{position:static}.ls-ph{height:auto;aspect-ratio:4/3}.ls-info{padding:16px}
+ .ls-more .pop-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ls .ls-price small{font-size:16px;font-weight:700}
+.ls .pop-sel small span{display:inline}
