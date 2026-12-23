@@ -902,3 +902,9 @@ main#app .ph-sub .ps-l:not(.ps-ph):not(.tp-m):not(.tp)>img{width:100%!important;
   main#app .ph-cats>li{scroll-snap-align:start!important}
   main#app .ph-cats a,main#app .ph-cats a:hover{transform:none!important}
 }
+
+/* no dark line round the photo cards (owner 2026-12-23, "zaj csík"): the dark blurred backdrop bled through the rounded
+   corners and the top edge. When the photo fills its frame (.ph-fit, set in js/reveal.js) the backdrop is not drawn */
+.ph-cards .card .ph,.ph-cards .card .ph .pg,.sh-card .sh-cv:not(.sh-cv0),.jb-card .jb-ph{background:#e9eef5!important}
+.ph-cards .card .ph .pg .sl.ph-fit,.sh-card .sh-cv .sl.ph-fit,.jb-card .jb-ph.ph-fit{background:var(--bg) center/cover no-repeat!important}
+.ph-cards .card .ph .pg .sl.ph-fit::before,.sh-card .sh-cv .sl.ph-fit::before,.jb-card .jb-ph.ph-fit::before{display:none}

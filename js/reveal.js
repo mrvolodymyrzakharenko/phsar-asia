@@ -104,3 +104,19 @@ window.PHSwap=function(fn){
 };
 window.PHReveal={scan:scan};
 })();
+
+/* Card photos that fill their frame get .ph-fit: no dark blurred backdrop behind them, so no dark line at the card's
+   edge (owner, 2026-12-23). Photos with free space beside them keep the backdrop. */
+(function(){
+var Q='.card .ph .sl > img,.sh-cv .sl > img,.jb-ph > img',t;
+function fit(i){
+  var w=i.clientWidth,h=i.clientHeight,a=i.naturalWidth,b=i.naturalHeight;if(!w||!h||!a||!b)return;
+  var s=Math.min(w/a,h/b);
+  i.parentNode.classList.toggle('ph-fit',w-a*s<2&&h-b*s<2);
+}
+function all(){Array.prototype.forEach.call(document.querySelectorAll(Q),fit);}
+document.addEventListener('load',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.matches(Q))fit(i);},true);
+window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(all,150);});
+window.addEventListener('load',all);
+all();
+})();
