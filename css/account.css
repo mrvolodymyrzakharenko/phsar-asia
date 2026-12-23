@@ -314,3 +314,7 @@ html.ac-out .ac-hero{display:none!important}
 @media (max-width:720px){#acc .acards{grid-template-columns:1fr!important}}
 /* owner 2026-12-23: Back to site / Sign out stay side by side, their text wraps onto 2 lines instead of being cut off */
 #acc .ac-tiles .acard>b,#acc .ac-tiles .acard>small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3}
+/* owner 2026-12-23: Back to site / Sign out – title on one line, its line (Main page / See you soon) under it; no › so the title fits */
+#acc .ac-tiles .acard>b,#acc .ac-tiles .acard>small{white-space:nowrap!important;overflow:visible!important}
+#acc .ac-tiles .acard{padding-right:12px!important;column-gap:10px}
+#acc .ac-tiles .acard::after{content:none}
