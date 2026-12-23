@@ -5,7 +5,7 @@
 //   POST ?a=tick   (from the DB trigger / pg_cron) → channel posts, follower messages, price drops
 //   POST ?a=login  {code} → after the person pressed "Confirm" in the bot: one-time hash for Supabase Auth (verify type=magiclink)
 //   POST ?a=admin_status|admin_setup|admin_test {k, token?, channel?} → /admin Overview → Telegram bot (admin key checked in the DB)
-import { sql, cfg, dropCfg, isHook, isCron, saveBot, setHook, srvFetch, tgCall, tgFile, FN_URL } from "./srv.ts";
+import { sessionEmail, sql, cfg, dropCfg, isHook, isCron, saveBot, setHook, srvFetch, tgCall, tgFile, FN_URL } from "./srv.ts";
 import { KM } from "./km.ts";
 
 const SITE = "https://phsar.asia";
@@ -662,10 +662,14 @@ async function login(code: string) {
 }
 
 // ---------- admin ----------
-async function isAdmin(k: string) {
-  if (!k) return false;
-  const [r] = await sql`select phsar.is_admin(${k}) ok`;
-  return !!r?.ok;
+// admin = the admin key (old /admin?k= link) OR a signed-in admin account (owner 2026-12-23: the admin panel opens for a
+// signed-in admin – the Telegram bot card then sends the person's session instead of a key)
+async function isAdmin(k: string, req: Request) {
+  if (k) { const [r] = await sql`select phsar.is_admin(${k}) ok`; if (r?.ok) return true; }
+  const email = await sessionEmail(req);
+  if (!email) return false;
+  const [a] = await sql`select exists (select 1 from phsar.admins where email = lower(${email})) ok`;
+  return !!a?.ok;
 }
 async function adminStatus() {
   const c = await cfg(true);
@@ -722,7 +726,7 @@ Deno.serve(async (req) => {
     const b = req.method === "POST" ? await req.json().catch(() => ({})) : {};
     if (a === "login") return await login(b.code);
     if (a.startsWith("admin_")) {
-      if (!(await isAdmin(b.k))) return json({ ok: false, error: "not admin" }, 403);
+      if (!(await isAdmin(b.k, req))) return json({ ok: false, error: "not admin" }, 403);
       if (a === "admin_status") return json(await adminStatus());
       if (a === "admin_setup") return await adminSetup(b.token, b.channel);
       if (a === "admin_test") {

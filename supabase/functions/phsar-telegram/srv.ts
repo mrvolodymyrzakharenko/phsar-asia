@@ -5,6 +5,15 @@ const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 export const FN_URL = URL0 + "/functions/v1/phsar-telegram";
 export const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 3, idle_timeout: 20 });
 
+// e-mail of the signed-in person who called (Authorization: Bearer <their session>), or null
+export async function sessionEmail(req: Request): Promise<string | null> {
+  const h = req.headers.get("authorization") || "";
+  if (!/^Bearer\s+ey/.test(h)) return null;
+  const r = await fetch(URL0 + "/auth/v1/user", { headers: { apikey: KEY, Authorization: h } }).catch(() => null);
+  if (!r || !r.ok) return null;
+  const u = await r.json().catch(() => null);
+  return u?.email ? String(u.email) : null;
+}
 export function srvFetch(path: string, init: RequestInit & { headers?: Record<string, string> }) {
   return fetch(URL0 + path, { ...init, headers: { ...(init.headers || {}), apikey: KEY, Authorization: "Bearer " + KEY } });
 }

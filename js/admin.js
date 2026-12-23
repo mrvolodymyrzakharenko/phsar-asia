@@ -105,7 +105,10 @@ function secOverview(){
 /* ---------- Telegram bot (owner 2026-12-21: "be kell kötni minden ami a telegrammal megy") ----------
    Paste the token from @BotFather once: the edge function "phsar-telegram" checks it, sets the webhook, commands and description,
    and from then on posts every new listing to the channel and sends alerts. The token is kept only in the database. */
-function tgCall(a,b){b=b||{};b.k=KEY;return fetch(DB.url+'/functions/v1/phsar-telegram?a='+a,{method:'POST',headers:{'Content-Type':'application/json',apikey:DB.key},body:JSON.stringify(b)}).then(function(r){return r.json()});}
+/* 2026-12-23: the admin panel also opens for a signed-in admin account (no key) – then the bot service gets that session */
+function tgCall(a,b){b=b||{};if(KEY)b.k=KEY;var h={'Content-Type':'application/json',apikey:DB.key},se=window.PH_AUTH&&PH_AUTH.session&&PH_AUTH.session();
+  if(se&&se.access_token)h.Authorization='Bearer '+se.access_token;
+  return fetch(DB.url+'/functions/v1/phsar-telegram?a='+a,{method:'POST',headers:h,body:JSON.stringify(b)}).then(function(r){return r.json()});}
 function tgPanel(){var box=document.getElementById('adTg');if(!box)return;
   tgCall('admin_status').then(function(d){
     if(!d||d.ok===false)throw d;
