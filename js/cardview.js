@@ -11,7 +11,9 @@ function one(){return root.classList.contains('cv1');}
 function label(){var t=one()?'Show 2 listings per row':'Show 1 listing per row';
   document.querySelectorAll('.cv-btn').forEach(function(b){b.setAttribute('aria-label',t);});}
 function btn(p){if(!p||p.querySelector(':scope > .cv-btn'))return;
-  var b=document.createElement('button');b.type='button';b.className='cv-btn';b.innerHTML=ICON;p.appendChild(b);}
+  var b=document.createElement('button');b.type='button';b.className='cv-btn';
+  b.innerHTML=ICON+'<span>'+(root.classList.contains('lg-km')?'របៀបមើល':'View')+'</span>';   /* label (owner, 2026-12-23); own Khmer word: "way of viewing" */
+  p.appendChild(b);}
 document.querySelectorAll('#sbox .hs-bot,.ps-cf .hs-bot').forEach(btn);
 var nr=document.getElementById('newRow');if(nr&&nr.closest('.block'))btn(nr.closest('.block').querySelector('.bh'));
 label();

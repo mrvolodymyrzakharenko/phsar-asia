@@ -13,25 +13,26 @@
 /* narrow card: next to Telegram, Call is a square phone button – no cut-off text */
 @container (max-width:230px){.cv-ct .tg+.call{flex:0 0 42px;padding:0}.cv-ct .tg+.call span{display:none}}
 @media (max-width:720px){
-  .cv-btn{flex:none;display:grid;place-items:center;width:41px;height:41px;padding:0;border:0;border-radius:14px;background:#F1F3F8;color:#1b3a9e;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cv-btn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:41px;padding:0 8px;white-space:nowrap;font:inherit;font-size:13.5px;font-weight:600;border:0;border-radius:14px;background:#F1F3F8;color:#0b1d51;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .cv-btn:active{background:#E6E9F1}
-  .cv-btn svg{width:22px;height:22px;fill:currentColor!important;stroke:none!important}
+  .cv-btn svg{flex:none;width:20px;height:20px;color:#1b3a9e;fill:currentColor!important;stroke:none!important}
   /* the button shows the view it switches to */
   .cv-btn .i2,html.cv1 .cv-btn .i1{display:none}
   html.cv1 .cv-btn .i2{display:block}
   .hs-bot>.cv-btn{order:2}
+  .hs-bot:has(>.cv-btn)>:is(.hs-f,.hs-go){flex:1 1 0!important;min-width:0;padding:0 8px}
   .hs-bot>.hs-chips{order:3}
   /* categories without a search bar (Phones, Electronics, Fashion, Property): the button sits in the listings heading */
-  .bh>.cv-btn{display:none;width:36px;height:36px;margin-left:8px}
+  .bh>.cv-btn{display:none;flex:none;height:36px;padding:0 11px;margin-left:8px;font-size:12.5px}
   .bh:has(>.cv-btn)>.more{margin-left:auto}
-  .ph-hero:is(.ph-phones,.ph-electronics,.ph-fashion,.ph-property)~.block .bh>.cv-btn{display:grid}
+  .ph-hero:is(.ph-phones,.ph-electronics,.ph-fashion,.ph-property)~.block .bh>.cv-btn{display:flex}
 
   /* the "Newest listings" row runs down the page instead of sideways */
   main#app #newRow.row4.ph-scroll{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-columns:auto!important;overflow:visible;scroll-snap-type:none;padding:0;margin:0!important}
   #newRow~.ph-sarr,.ph-srow>.ph-sarr{display:none}
   #newRow>.ph-seeall{display:none}   /* "See all listings" is right under the grid */
 
-  html.cv1 main#app #newRow.row4.ph-scroll,html.cv1 main#app #lpGrid.row4.ph-row6{grid-template-columns:minmax(0,1fr)!important}
+  html.cv1 main#app #newRow.row4.ph-scroll,html.cv1 main#app #lpGrid.row4.ph-row6{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}   /* more room between the big cards (owner, 2026-12-23) */
   html.cv1 :is(#newRow,#lpGrid) .card .ph{aspect-ratio:4/3!important}
   html.cv1 :is(#newRow,#lpGrid) .card .cb{padding:11px 12px 12px!important}
   html.cv1 :is(#newRow,#lpGrid) .card .ct{font-size:16px!important;min-height:0;max-height:none}
@@ -47,3 +48,8 @@
   html.cv1 .cv-ct{gap:8px;padding-top:4px}
   html.cv1 .cv-ct button{height:42px;border-radius:14px;font-size:14px}
 }
+/* Khmer label is longer: a little smaller on narrow phones, icon only on the very narrow ones */
+@media (max-width:389px){html.lg-km .cv-btn{font-size:12px;padding:0 4px;gap:4px}html.lg-km .cv-btn svg{width:18px;height:18px}html.lg-km .bh>.cv-btn{padding:0 9px}html.lg-km .bh>.cv-btn>span{display:none}
+  html.lg-km .hs-bot:has(>.cv-btn)>:is(.hs-f,.hs-go){padding:0 4px;gap:4px}}
+@media (max-width:720px){.hs-bot:has(>.cv-btn)>:is(.hs-f,.hs-go) svg{flex:none}}
+@media (max-width:350px){html.lg-km .cv-btn>span{display:none}html.lg-km .hs-bot>.cv-btn{flex:none;width:41px}}
