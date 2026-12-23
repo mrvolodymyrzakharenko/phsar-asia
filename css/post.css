@@ -114,6 +114,7 @@
   .po-head h2{font-size:26px}
   .po-form .row,.po-price{grid-template-columns:1fr 1fr}
   .po-form .row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .po-form .row3.po-ct4{grid-template-columns:1fr 1fr}   /* Name · Phone / Telegram · WhatsApp – full rows */
   .po-form input:not([type=radio]):not([type=checkbox]):not([type=file]),.po-form select,.po-form textarea{border-radius:14px}
 }
 @media (min-width:960px){

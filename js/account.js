@@ -239,6 +239,7 @@ function secShop(u,c){
     '<label>Opening hours<input name="hours" maxlength="80" value="'+esc(s.hours||'')+'" placeholder="e.g. Mon–Sat 8:00–18:00"></label></div>'+
     '<div class="row"><label>Phone<input name="phone" inputmode="tel" maxlength="16" value="'+esc(s.phone||'')+'" placeholder="+85512345678"></label>'+
     '<label>Telegram<input name="tg" maxlength="40" value="'+esc(s.tg||'')+'" placeholder="@username"></label></div>'+
+    '<div class="row"><label>WhatsApp<input name="wa" inputmode="tel" maxlength="20" value="'+esc(s.wa||'')+'" placeholder="+85512345678"></label><span></span></div>'+
     '<label>About<textarea name="about" rows="4" maxlength="2000" placeholder="What you sell, delivery, warranty…">'+esc(s.about||'')+'</textarea></label>'+
     '<button class="btn blue">Save profile</button></form>'+
     '<div class="apanel ac-why" data-rv><h3>Why a shop profile?</h3><ul>'+
@@ -302,7 +303,7 @@ function bind(tab){
     Promise.resolve(fn(f)).then(function(msg){if(msg)toast(msg);return load(true)}).then(render).catch(function(x){if(b)b.disabled=false;toast((x&&x.message)||'Please check the fields and try again.',true)});};}
   form('acShop',function(f){var ph=f.phone.value.replace(/[\s()-]/g,'');
     return DB.rpc('phsar_save_my_seller',{p:{name:f.name.value.trim(),type:f.type.value,city:f.city.value||null,area:f.area.value.trim()||null,hours:f.hours.value.trim()||null,
-      phone:ph||null,tg:f.tg.value.trim().replace(/^@/,'')||null,about:f.about.value.trim()||null}}).then(function(r){if(!r.ok)throw {message:r.error==='login'?'Please sign in again.':'Please check the name and phone (+855…).'};return 'Profile saved';});});
+      phone:ph||null,tg:f.tg.value.trim().replace(/^@/,'')||null,wa:f.wa.value.replace(/[\s()-]/g,'')||'',about:f.about.value.trim()||null}}).then(function(r){if(!r.ok)throw {message:r.error==='login'?'Please sign in again.':'Please check the name and phone (+855…).'};return 'Profile saved';});});
   form('acAlerts',function(f){var k=[].map.call(f.querySelectorAll('input[name=k]:checked'),function(i){return i.value});
     var t=cache.tg||{};if(!t.linked)throw {message:'Connect Telegram first.'};
     return DB.rpc('phsar_save_alerts',{p_telegram:t.username||(cache.acc.alerts&&cache.acc.alerts.telegram)||'telegram',p_kinds:k.length?k:null}).then(function(r){if(!r.ok)throw {message:'Could not save – try again.'};return 'Telegram alerts saved';});});

@@ -37,9 +37,9 @@ var NOPH='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewB
 var hasLive={};D.listings.forEach(function(l){if(l&&l.seller)hasLive[l.seller.id]=1;});
 function addSeller(s,full){if(!s||!s.id)return;var o=S[s.id]||{};
   o.name=s.name||o.name||'Advertiser';o.type=s.type||o.type||'Owner';o.verified=!!s.verified;if(s.logo)o.logo=s.logo;o.live=true;
-  if(s.phone)o.phone=s.phone;if(s.tg)o.tg=String(s.tg).replace(/^@/,'');   /* the advertiser's own contact (owner, 2026-12-21) */
+  if(s.phone)o.phone=s.phone;if(s.tg)o.tg=String(s.tg).replace(/^@/,'');if(s.wa)o.wa=s.wa;   /* the advertiser's own contact (owner, 2026-12-21) */
   if(full){o.since=s.since?String(s.since):o.since||'';o.sold=s.sold||0;o.rating=s.reviews?(s.rating+' ('+s.reviews+')'):'New';
-    o.city=s.city||'';o.area=s.area||'';o.about=s.about||'';o.hours=s.hours||'';o.tg=s.tg?String(s.tg).replace(/^@/,''):'';o.phone=s.phone||'';}
+    o.city=s.city||'';o.area=s.area||'';o.about=s.about||'';o.hours=s.hours||'';o.tg=s.tg?String(s.tg).replace(/^@/,''):'';o.phone=s.phone||'';o.wa=s.wa||'';}
   S[s.id]=o;}
 (D.sellers||[]).forEach(function(s){if(s&&(s.type==='Shop'||s.type==='Agent'||hasLive[s.id]||s.listings>0))addSeller(s,true);});
 

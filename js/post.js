@@ -84,7 +84,7 @@ function view(l){
   l=l||{};var spec={};(l.specs||[]).forEach(function(p){spec[p[0]]=p[1]});
   var cat=l.cat||(ORDER.indexOf(qs().get('cat'))>=0?qs().get('cat'):(function(){var q=qs().get('cat');if(!q)return '';var m=ORDER.filter(function(c){return c.toLowerCase()===q.toLowerCase()})[0];return m||'';})());
   var last=store('phPostContact')||{};
-  var c=seller||{};var name=c.name||last.name||'',phone=c.phone||last.phone||'',tg=c.tg||last.tg||'';
+  var c=seller||{};var name=c.name||last.name||'',phone=c.phone||last.phone||'',tg=c.tg||last.tg||'',wa=c.wa||last.wa||'';
   var city=l.city||last.city||'Phnom Penh',area=l.area||last.area||'';
   photos=(l.photos||[]).map(function(p){return {url:/^https?:|^\//.test(p)?p:DB.photoUrl(p),saved:p}});
   pos=l.lat&&l.lng?[l.lat,l.lng]:null;
@@ -121,9 +121,11 @@ function view(l){
     '<div class="po-av" id="poAv"><label class="po-avc" aria-label="Add a selfie or logo"><input type="file" id="poAvF" accept="image/*" hidden><span id="poAvI"></span></label>'+
       '<div class="po-avt"><b>Selfie or logo</b><small>Optional – shown next to your name on your listing</small>'+
       '<div class="po-avb"><label class="btn ghost po-avadd" for="poAvF" id="poAvAdd">Add photo</label><button type="button" class="btn ghost po-avrm" id="poAvRm" hidden>Remove</button></div></div></div>'+
-    '<div class="row3"><label>Name *<input name="name" maxlength="80" autocomplete="name" required value="'+esc(name)+'"></label>'+
+    '<div class="row3 po-ct4"><label>Name *<input name="name" maxlength="80" autocomplete="name" required value="'+esc(name)+'"></label>'+
       '<label>Phone *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="012 345 678" value="'+esc(phone)+'"></label>'+
-      '<label>Telegram<input name="tg" maxlength="40" placeholder="@username" value="'+esc(tg?('@'+String(tg).replace(/^@/,'')):'')+'"></label></div>'+
+      '<label>Telegram<input name="tg" maxlength="40" placeholder="@username" value="'+esc(tg?('@'+String(tg).replace(/^@/,'')):'')+'"></label>'+
+      /* owner 2026-12-23: with WhatsApp or Telegram given, the cards show those two buttons – Call only when neither is given */
+      '<label>WhatsApp<input name="wa" type="tel" inputmode="tel" maxlength="20" placeholder="012 345 678" value="'+esc(wa)+'"></label></div>'+
     /* 8 more */
     '<details class="pmore"'+(pos?' open':'')+'><summary>More options</summary><div class="pmore-in">'+
       '<label>Pin the place on the map<small class="po-hint">Tap the map – buyers see it on Map View</small><div class="pick-map" id="poMap"></div></label>'+
@@ -255,7 +257,7 @@ function collect(){var f=form,sp=readSpec(),cat=f.cat.value,sub=f.subcat.value,b
   var od=f.sale.checked?Number(f.old.value):NaN,np=pr===''?null:Number(pr);
   return {p:{title:title.slice(0,140),price:np,old_price:np!=null&&od>np?od:null,currency:cur,unit:unitOn&&f.unit.value?f.unit.value:null,cat:cat,subcat:sub||null,brand:brand&&brand!=='Other'?brand:null,
     city:f.city.value,area:(f.area.value||'').trim()||null,lat:pos?pos[0]:null,lng:pos?pos[1]:null,desc:f.desc.value.trim()||null,specs:specs},
-    contact:{name:f.name.value.trim(),phone:phoneNorm(f.phone.value),tg:f.tg.value.trim().replace(/^@/,'')}};}
+    contact:{name:f.name.value.trim(),phone:phoneNorm(f.phone.value),tg:f.tg.value.trim().replace(/^@/,''),wa:f.wa.value.trim()?phoneNorm(f.wa.value):''}};}
 function check(){var f=form,bad=null;
   function mark(el,ok){var l=el.closest('label')||el;l.classList.toggle('po-bad',!ok);if(!ok&&!bad)bad=l;}
   mark(f.cat,!!f.cat.value);mark(f.city,!!f.city.value);mark(f.name,f.name.value.trim().length>=2);
@@ -266,7 +268,7 @@ function check(){var f=form,bad=null;
   return true;}
 function busy(on,txt){[].forEach.call(document.querySelectorAll('[data-pub]'),function(b){b.disabled=on;b.textContent=on?txt:(editId?'Save changes':'Publish – free');});}
 function submit(e){e.preventDefault();if(!check())return;var d=collect();
-  store('phPostContact',{name:d.contact.name,phone:d.contact.phone,tg:d.contact.tg,city:d.p.city,area:d.p.area});
+  store('phPostContact',{name:d.contact.name,phone:d.contact.phone,tg:d.contact.tg,wa:d.contact.wa,city:d.p.city,area:d.p.area});
   if(!A.user()){busy(true,'Saving…');
     draftSet({d:d,photos:photos.map(function(p){return p.blob?{blob:p.blob}:{saved:p.saved}}),av:av?(av.blob?{blob:av.blob}:{saved:av.saved}):null,at:Date.now()}).catch(function(){}).then(function(){busy(false);signIn();});return;}
   publish(d);}
@@ -276,11 +278,11 @@ function publish(d){
     return upload(ph.blob).then(function(u){ph.saved=u;delete ph.blob;arr.push(u);done++;busy(true,'Uploading photos '+done+'/'+n+'…');return arr;});});},Promise.resolve([]));
   ups=ups.then(function(urls){if(!av||!av.blob)return urls;return upload(av.blob).then(function(u){av={saved:u,url:u};return urls;});});
   ups.then(function(urls){busy(true,'Publishing…');d.p.photos=urls;var logo=av?av.saved:null;
-    var c=d.contact,same=seller&&seller.name===c.name&&(seller.phone||'')===c.phone&&(seller.tg||'')===c.tg&&(seller.logo||null)===logo;
-    var sv=same?Promise.resolve({ok:true}):DB.rpc('phsar_save_my_seller',{p:{name:c.name,type:(seller&&seller.type)||'Owner',phone:c.phone,tg:c.tg||null,
+    var c=d.contact,same=seller&&seller.name===c.name&&(seller.phone||'')===c.phone&&(seller.tg||'')===c.tg&&(seller.wa||'')===c.wa&&(seller.logo||null)===logo;
+    var sv=same?Promise.resolve({ok:true}):DB.rpc('phsar_save_my_seller',{p:{name:c.name,type:(seller&&seller.type)||'Owner',phone:c.phone,tg:c.tg||null,wa:c.wa||'',
       city:(seller&&seller.city)||d.p.city,area:(seller&&seller.area)||d.p.area,about:seller&&seller.about||null,hours:seller&&seller.hours||null,logo:logo}});
     return sv.then(function(r){if(!r.ok)throw {message:r.error==='login'?'Please sign in again.':'Please check your name and phone number.'};
-      seller=Object.assign({},seller||{},{name:c.name,phone:c.phone,tg:c.tg,logo:logo});
+      seller=Object.assign({},seller||{},{name:c.name,phone:c.phone,tg:c.tg,wa:c.wa,logo:logo});
       if(editId)d.p.id=editId;return DB.rpc('phsar_save_listing',{p:d.p});});})
   .then(function(r){if(!r||!r.ok)throw {message:r&&r.error==='no_seller'?'Please add your name and phone.':r&&r.error==='limit'?'You can post up to 10 ads in 24 hours – verified sellers up to 50. Please try again later.':'Please check the fields and try again.'};
     draftSet(null).catch(function(){});done_(r.id);})
@@ -326,7 +328,7 @@ function start(){
       var l=Object.assign({},d.d.p);view(l);
       photos=(d.photos||[]).map(function(p){return p.blob?{blob:p.blob,url:URL.createObjectURL(p.blob)}:{saved:p.saved,url:p.saved}});drawThumbs();
       if(d.av)av=d.av.blob?{blob:d.av.blob,url:URL.createObjectURL(d.av.blob)}:{saved:d.av.saved,url:d.av.saved};drawAv();
-      form.name.value=d.d.contact.name;form.phone.value=d.d.contact.phone;form.tg.value=d.d.contact.tg?'@'+d.d.contact.tg:'';
+      form.name.value=d.d.contact.name;form.phone.value=d.d.contact.phone;form.tg.value=d.d.contact.tg?'@'+d.d.contact.tg:'';if(form.wa)form.wa.value=d.d.contact.wa||'';
       if(u){toast('Signed in – publishing your listing…');publish(collect());}});}
     view();
     if(qs().get('via')==='telegram'){location.replace('/tg?start=post');return;}
