@@ -579,35 +579,28 @@ main#app .ph-hero .ph-sub{margin-bottom:-4px!important}
 .hdr-in>.ph-hslogan span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .hdr-in>.ph-hslogan img.ph-hlg{width:auto;height:11px;flex:none;display:block;border-radius:0;box-shadow:none;background:none}   /* PHSAR.ASIA wordmark copied from the logo, without the basket (owner, 2026-12-21) */
 @media (max-width:899px){.hdr-in>.ph-hslogan{flex:none;padding-right:0}}
-/* Phones: one even row of buttons (owner, 2026-12-23): the shopping-basket mark sits in a round button of its own, every button
-   is equally tall (--hh), the row ends 2px from both screen edges and the gap between any two buttons is the same (--hg);
-   the word buttons share what is left, so the row is always full width = centred. */
+/* Phones: one even row of buttons (owner, 2026-12-23): basket | language | currency | account | Post | Menu – no Telegram button here
+   (it is in the bottom bar). Every button is equally tall (--hh), the row ends 2px from both screen edges, the gap between any two
+   buttons is the same (--hg), and the free width is shared out equally: every button gets the same extra. */
 .hdr-in>.ph-hslogan img.ph-hcart{display:none}
 @media (max-width:500px){
   body .hdr .wrap.hdr-in{--hh:38px;--hg:3.2px;gap:var(--hg)!important;padding-left:2px!important;padding-right:2px!important}
-  body .hdr .hdr-in>.hdr-r{flex:1 1 0!important;min-width:0;margin:0!important;gap:var(--hg)!important}
-  body .hdr .hdr-in>.ph-hslogan,body .hdr .hdr-r>.rb{align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 var(--hh)!important;
-    width:var(--hh)!important;height:var(--hh)!important;min-width:0;margin:0!important;padding:0!important;border-radius:50%}
+  body .hdr .hdr-in>.hdr-r{display:contents!important}
+  body .hdr .hdr-r>.rb-tg{display:none!important}
+  body .hdr .hdr-in>.ph-hslogan,body .hdr .hdr-r>.rb,body .hdr .hdr-r>.lang-btn,body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{
+    align-items:center;justify-content:center;box-sizing:border-box;flex:1 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+    height:var(--hh)!important;min-height:0!important;margin:0!important;padding-top:0!important;padding-bottom:0!important;white-space:nowrap}
+  body .hdr .hdr-in>.ph-hslogan,body .hdr .hdr-r>.rb{flex-basis:var(--hh)!important;padding:0!important;border-radius:99px!important}
   body .hdr .hdr-in>.ph-hslogan{display:flex;border:1px solid var(--line);background:#fff;overflow:visible}
   .hdr-in>.ph-hslogan img.ph-hlg{display:none}
   .hdr-in>.ph-hslogan img.ph-hcart{display:block;width:24px;height:22px;object-fit:contain;border-radius:0;box-shadow:none;background:none}
-  body .hdr .hdr-r>.lang-btn,body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{box-sizing:border-box;flex:1 0 auto!important;width:auto!important;
-    height:var(--hh)!important;min-height:0!important;margin:0!important;padding-top:0!important;padding-bottom:0!important}
-  body .hdr .hdr-r>.lang-btn{flex-grow:0!important}
-  body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap}
+  body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{display:inline-flex!important;padding-left:8px!important;padding-right:8px!important}
+  /* the little arrow stays right next to the code, both centred in the button */
+  body .hdr .hdr-r>.lang-btn{display:inline-flex;gap:5px;padding-left:8px!important;padding-right:8px!important;background-image:none!important}
+  body .hdr .hdr-r>.lang-btn::after{content:"";flex:none;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/12px no-repeat}
 }
-@media (max-width:405px){
-  body .hdr .wrap.hdr-in{--hg:2.4px}
-  body .hdr .hdr-r>.lang-btn{padding-left:8px!important;padding-right:20px!important;background-position:right 6px center!important}
-  body .hdr .hdr-r>.btn.red.hdr-post{padding-left:7px!important;padding-right:7px!important}
-  body .hdr .hdr-r>.menu-btn{padding-left:6px!important;padding-right:6px!important}
-}
+@media (max-width:405px){body .hdr .wrap.hdr-in{--hg:2.4px}}
 @media (max-width:379px){body .hdr .wrap.hdr-in{--hh:34px;--hg:1.6px}}
-@media (max-width:355px){
-  body .hdr .hdr-r>.lang-btn{padding-left:5px!important;padding-right:17px!important;background-position:right 4px center!important}
-  body .hdr .hdr-r>.btn.red.hdr-post{padding-left:4px!important;padding-right:4px!important}
-  body .hdr .hdr-r>.menu-btn{padding-left:3px!important;padding-right:3px!important}
-}
 /* no pulsing ring around Post in the phone header: it made the button look taller than the others */
 @media (max-width:500px){.hdr .hdr-post::before{animation:none!important;opacity:0!important}}
 
