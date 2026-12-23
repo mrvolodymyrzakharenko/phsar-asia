@@ -96,7 +96,7 @@ function card(x){var s=S[x.seller]||{name:'Advertiser',type:'Owner'},ph=x.photos
     '<div class="pov">'+esc(x.price)+'<small>'+esc(x.unit)+'</small></div></div>'+
     '<div class="cb"><h3 class="ct">'+esc(x.title)+'</h3><div class="loc"><b>●</b> '+esc(x.cat)+(x.area?' · '+esc(x.area):'')+'</div>'+
     '<div class="ph-seller'+(s.verified?' v':'')+'"><span class="av">'+esc(s.name.charAt(0))+'</span><span class="nm">'+esc(s.name)+'</span>'+
-    (s.verified?'<span class="vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'<span class="ty">'+esc(s.type)+'</span>')+'</div></div>';
+    '<span class="ty">'+esc(s.type||'Owner')+'</span>'+(s.verified?'<span class="vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</div></div>';
   return a;}
 function put(row){if(!row)return;var f=document.createDocumentFragment();add.forEach(function(x){f.appendChild(card(x));});row.insertBefore(f,row.firstChild);}
 put(document.getElementById('newRow'));   /* /start: Newest listings */

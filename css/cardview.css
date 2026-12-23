@@ -68,3 +68,10 @@
 .cv-ct.n3 button span{display:inline!important}
 @container (max-width:330px){.cv-ct.n3 button span{display:none!important}}
 @media (min-width:721px){.cv-ct.n3 button span{display:none!important}}
+
+/* seller block (owner, 2026-12-23): the name has a line of its own, under it Owner / Shop / … with Verified next to it – the white part of the card is longer, the photo unchanged */
+.card .ph-seller{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.card .ph-seller .nm{flex:1 1 calc(100% - 30px);line-height:1.5}
+.card .ph-seller .ty{line-height:1.5;white-space:nowrap}
+.card .ph-seller .vb{flex:1 1 0;min-width:0;line-height:1.5;white-space:nowrap}
+.card .ph-seller .vb>span{display:inline;min-width:0;overflow:hidden;text-overflow:ellipsis}

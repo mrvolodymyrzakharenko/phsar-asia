@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/css/reveal.css?v=12">
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/cardview.css?v=7">
+<link rel="stylesheet" href="/css/cardview.css?v=8">
 <script>try{if(localStorage.getItem('phCards')==='1')document.documentElement.classList.add('cv1')}catch(e){}</script>
 </head>
 <body>
@@ -453,7 +453,7 @@ document.querySelectorAll('.card[data-seller]').forEach(function(c){
   c.classList.toggle('is-verified',!!s.verified);
   var row=document.createElement('div');row.className='ph-seller'+(s.verified?' v':'');
   row.innerHTML='<span class="av">'+esc(s.name.charAt(0))+'</span><span class="nm">'+esc(s.name)+'</span>'+
-    (s.verified?'<span class="vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'<span class="ty">'+esc(s.type)+'</span>');
+    '<span class="ty">'+esc(s.type||'Owner')+'</span>'+(s.verified?'<span class="vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'');
   cb.appendChild(row);
   /* also on the photo, next to TOP, so it is visible at a glance */
   if(s.verified){var t=c.querySelector('.tags');if(t)t.insertAdjacentHTML('beforeend','<span class="tag ph-vtag" title="Verified advertiser">'+BADGE+'<span>Verified</span></span>');}
@@ -577,7 +577,7 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 </script>
 <script src="/js/listings.js?v=5"></script>
 <script src="/api/live"></script>
-<script src="/js/live.js?v=8"></script>
+<script src="/js/live.js?v=9"></script>
 <script>if(window.PHlive)PHlive();</script>
 <script src="/js/supabase.js?v=2"></script>
 <script src="/js/auth.js?v=2"></script>
