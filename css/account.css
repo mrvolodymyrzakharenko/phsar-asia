@@ -325,5 +325,6 @@ html.ac-out .ac-hero{display:none!important}
 #acc .acards .acard>small,#acc .ac-tiles .acard>small,#acc .acard.ac-postrow>small{grid-column:2;grid-row:2;align-self:start}
 #acc .ac-tiles .acard{column-gap:10px}
 
-/* owner 2026-12-23: Admin panel row (only for admin emails) – like the Post for free row, in blue */
-#acc .acard.ac-postrow.ac-admrow{background:#032EA1!important}
+/* owner 2026-12-23: Admin panel row (only for admin emails) – same white look as every other menu row (no coloured button) */
+#acc .acard.ac-postrow.ac-admrow{background:#fff!important;box-shadow:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.07)!important}
+#acc .acard.ac-admrow .aci{color:#032EA1!important}
