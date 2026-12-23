@@ -145,16 +145,22 @@ function pick(id,scroll,pan){
    listing's cards (ph-qhide / ph-chide / ph-shide / ph-hide). A pin is shown only if that listing has a card that is not
    hidden, so the map can never disagree with the list. */
 var HIDE=['ph-qhide','ph-chide','ph-shide','ph-hide'];
-function passes(id){var cs=document.querySelectorAll('main .ph-cards .card[href*="id='+id+'"]');if(!cs.length)return true;
+function passes(id,hide){hide=hide||HIDE;var cs=document.querySelectorAll('main .ph-cards .card[href*="id='+id+'"]');if(!cs.length)return true;
   return [].some.call(cs,function(c){var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/);
-    return m&&m[1]===id&&!HIDE.some(function(h){return c.classList.contains(h)});});}
+    return m&&m[1]===id&&!hide.some(function(h){return c.classList.contains(h)});});}
+/* never an empty map only because the open category / brand has no listing yet (owner, 2026-12-23): then the whole category is
+   shown, and if that is empty too, all listings (chip "All"). Search words and filters (ph-qhide / ph-hide) always stay in force. */
+var SEARCH=['ph-qhide','ph-hide'];
+function any(cat,hide){return Object.keys(M).some(function(id){return (!cat||M[id].l.cat.toLowerCase()===cat)&&passes(id,hide);});}
 function filter(cat){
-  active=cat=(cat||'').toLowerCase();var shown=[];
+  cat=(cat||'').toLowerCase();var shown=[],hide=HIDE;
+  if(!any(cat,hide)){hide=SEARCH;if(!any(cat,hide)&&any('',hide))cat='';}
+  active=cat;
   sec.querySelectorAll('.mv-chip').forEach(function(b){b.classList.toggle('on',b.dataset.mvcat===cat)});
-  Object.keys(M).forEach(function(id){var m=M[id],ok=(!cat||m.l.cat.toLowerCase()===cat)&&passes(id);
+  Object.keys(M).forEach(function(id){var m=M[id],ok=(!cat||m.l.cat.toLowerCase()===cat)&&passes(id,hide);
     m.card.hidden=!ok;if(ok){if(!map.hasLayer(m.mk))m.mk.addTo(map);shown.push(m.mk.getLatLng())}else if(map.hasLayer(m.mk))map.removeLayer(m.mk);});
   document.getElementById('mvN').textContent=shown.length+(shown.length===1?' listing':' listings')+' in Phnom Penh';
-  document.getElementById('mvEmpty').hidden=shown.length>0;strip.hidden=!shown.length;
+  var em=document.getElementById('mvEmpty');em.hidden=shown.length>0;if(!shown.length&&LIST.length)em.textContent='No listings match this search.';strip.hidden=!shown.length;
   if(shown.length)map.fitBounds(L.latLngBounds(shown),{paddingTopLeft:[50,70],paddingBottomRight:[60,strip.offsetHeight+40],maxZoom:15,animate:false});
   if(sel&&M[sel]&&M[sel].card.hidden){M[sel].card.classList.remove('on');sel=null}
   strip.scrollLeft=0;aEdges();
