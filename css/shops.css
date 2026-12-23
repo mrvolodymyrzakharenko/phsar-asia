@@ -116,6 +116,7 @@ html.shw-lock{overflow:hidden}
 .shw-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:0;border-radius:14px;background:#fff;color:#0b1d51;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.08)}
 .shw-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .shw-btn.tg{background:#229ed9;color:#fff}
+.shw-btn.wa{background:#128c4a;color:#fff}
 .shw-btn.call{background:var(--red);color:#fff}
 .shw-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 22px 0}
 .shw-stats>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px;border-radius:18px;background:#fff;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,.05)}

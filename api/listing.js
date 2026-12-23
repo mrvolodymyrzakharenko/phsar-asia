@@ -27,7 +27,8 @@ function contact(s) {
   const t = tgName(s.tg), d = digits(s.phone); let h = '', n = 0;
   if (!t && !d) return `<div class="pop-cbtn n1"><a class="tg" href="https://t.me/websupportasia" target="_blank" rel="noopener nofollow">${CI.tg}Telegram</a></div>`;
   if (t) { h += `<a class="tg" href="https://t.me/${esc(t)}" target="_blank" rel="noopener nofollow">${CI.tg}Telegram</a>`; n++; }
-  if (d) { h += `<a class="wa" href="https://wa.me/${d}" target="_blank" rel="noopener nofollow">${CI.wa}WhatsApp</a><a class="call" href="tel:+${d}">${CI.call}Call</a>`; n += 2; }
+  if (d) { h += `<a class="wa" href="https://wa.me/${d}" target="_blank" rel="noopener nofollow">${CI.wa}WhatsApp</a>`; n++;
+    if (d !== '855963068590') { h += `<a class="call" href="tel:+${d}">${CI.call}Call</a>`; n++; } }   /* owner, 2026-12-23: nobody calls him – his own number gets WhatsApp instead of Call */
   return `<div class="pop-cbtn n${n}">${h}</div>`;
 }
 const CHEV = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

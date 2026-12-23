@@ -8,10 +8,19 @@
 .cv-ct .ic{flex:none;width:18px;height:18px;stroke:none}
 .cv-ct .tg{background:#0f78b8}
 .cv-ct .call{background:#1b3a9e}
+.cv-ct .wa{background:#128c4a}
 .cv-ct button:hover{filter:brightness(1.1)}
 .cv-ct button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 /* narrow card: next to Telegram, Call is a square phone button – no cut-off text */
-@container (max-width:230px){.cv-ct .tg+.call{flex:0 0 42px;padding:0}.cv-ct .tg+.call span{display:none}}
+@container (max-width:230px){.cv-ct .tg+button{flex:0 0 42px;padding:0}.cv-ct .tg+button span{display:none}}
+/* PC & tablet: quiet white buttons with a soft shadow, only the icons are coloured (owner, 2026-12-23) */
+@media (min-width:721px){
+  .cv-ct{container-type:normal;padding-top:6px}
+  .cv-ct button{height:34px;background:#fff!important;color:#33415c;font-size:12.5px;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08),0 3px 10px rgba(15,23,42,.10);transition:box-shadow .15s}
+  .cv-ct button:hover{filter:none;box-shadow:0 2px 4px rgba(15,23,42,.10),0 6px 16px rgba(15,23,42,.16)}
+  .cv-ct .tg+button{flex:0 0 42px;padding:0}.cv-ct .tg+button span{display:none}
+  .cv-ct .tg .ic{color:#229ed9}.cv-ct .wa .ic{color:#25d366}.cv-ct .call .ic{color:#1b3a9e}
+}
 @media (max-width:720px){
   .cv-btn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:41px;padding:0 8px;white-space:nowrap;font:inherit;font-size:13.5px;font-weight:600;border:0;border-radius:14px;background:#F1F3F8;color:#0b1d51;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .cv-btn:active{background:#E6E9F1}

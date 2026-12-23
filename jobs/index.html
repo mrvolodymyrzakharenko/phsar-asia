@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/css/reveal.css?v=12">
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/jobs.css?v=24">
+<link rel="stylesheet" href="/css/jobs.css?v=25">
 </head>
 <body>
 <header class="hdr">
@@ -250,7 +250,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,
 <script src="/js/listings.js?v=5"></script>
 <script src="/api/live"></script>
 <script src="/js/live.js?v=7"></script>
-<script src="/js/popup.js?v=24"></script>
+<script src="/js/popup.js?v=25"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/picker.js?v=4"></script>
 <script src="/js/lang.js?v=7"></script>
@@ -267,7 +267,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function f(){var x=[].filter.call(r.children,function(e){return e.offsetParent})[0];if(x){var v=Math.round(x.getBoundingClientRect().left-h.getBoundingClientRect().left)+'px';h.style.setProperty('--hfade',v);try{sessionStorage.setItem('ph-hfade-'+innerWidth,v)}catch(e){}}}
 f();addEventListener('resize',f);addEventListener('load',f);})();</script>
 <script src="/js/crumbs.js?v=1"></script>
-<script src="/js/jobs.js?v=28"></script>
+<script src="/js/jobs.js?v=29"></script>
 <script src="/js/rowpeek.js?v=3"></script>
 <script src="/js/track.js?v=2" defer></script>
 </body>

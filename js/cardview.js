@@ -1,6 +1,6 @@
 /* PHSAR.ASIA – 1 or 2 listing cards per row on phones (owner, 2026-12-23).
    A small button at the right end of the filter bar switches the listings between two cards side by side (default) and
-   one big card per row with a few details. The advertiser's own Telegram / Call buttons are on the cards in every view. The icon shows the view it
+   one big card per row with a few details. The advertiser's own Telegram / Call (the owner: Telegram / WhatsApp) buttons are on the cards in every view. The icon shows the view it
    switches to. Remembered per browser (phCards; a line in <head> sets html.cv1 before the page is drawn, so nothing
    flashes). The card you were looking at stays where it was. Styles: css/cardview.css. */
 (function(){
@@ -24,6 +24,7 @@ function tgName(t){t=String(t||'').trim().replace(/^@/,'').replace(/^(https?:\/\
 function digits(p){p=String(p||'').replace(/[^\d+]/g,'');return !p?'':p.charAt(0)==='+'?p.slice(1):p.charAt(0)==='0'?'855'+p.slice(1):p;}
 var TG='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg>',
   CL='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+var WAI='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.7 16.9L2.3 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>',OWN='855963068590';   /* owner, 2026-12-23: nobody calls him – his own number gets WhatsApp instead of Call */
 function btnIc(cls,ic,txt){var b=el('button',cls);b.type='button';b.setAttribute('aria-label',txt);b.innerHTML=ic;b.appendChild(el('span','',txt));return b;}
 function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 document.querySelectorAll('#newRow .card,#lpGrid .card').forEach(function(c){
@@ -33,7 +34,8 @@ document.querySelectorAll('#newRow .card,#lpGrid .card').forEach(function(c){
   var s=S[l.seller]||{},t=tgName(s.tg),p=digits(s.phone);if(!s.live||!t&&!p)return;
   var r=el('div','cv-ct'),b;
   if(t){b=btnIc('tg',TG,'Telegram');b.dataset.go='https://t.me/'+t;r.appendChild(b);}
-  if(p){b=btnIc('call',CL,'Call');b.dataset.go='tel:+'+p;r.appendChild(b);}
+  if(p===OWN){b=btnIc('wa',WAI,'WhatsApp');b.dataset.go='https://wa.me/'+p;r.appendChild(b);}
+  else if(p){b=btnIc('call',CL,'Call');b.dataset.go='tel:+'+p;r.appendChild(b);}
   cb.appendChild(r);});
 
 function toggle(){
@@ -49,5 +51,5 @@ function toggle(){
 addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cv-btn,.cv-ct button');if(!t)return;
   e.preventDefault();e.stopImmediatePropagation();
   if(t.classList.contains('cv-btn'))return toggle();
-  if(t.classList.contains('tg'))window.open(t.dataset.go,'_blank','noopener');else location.href=t.dataset.go;},true);
+  if(!t.classList.contains('call'))window.open(t.dataset.go,'_blank','noopener');else location.href=t.dataset.go;},true);
 })();
