@@ -68,6 +68,9 @@ if(REAL){
   var liveIds={};add.forEach(function(x){liveIds[x.id]=1;});
   Object.keys(P).forEach(function(k){if(!liveIds[k])delete P[k];});
   document.querySelectorAll('#newRow .card:not([data-live]),#lpGrid .card:not([data-live])').forEach(function(c){c.remove();});
+  /* owner 2026-12-23: every other example card too (e.g. 'Recommended for you'); a block left with no card is hidden */
+  document.querySelectorAll('a.card[href*="/listing/?id="]:not([data-live])').forEach(function(c){var box=c.parentNode;c.remove();
+    if(box&&!box.querySelector('.card')&&box.id!=='newRow'&&box.id!=='lpGrid'){var sec=box.closest('section');if(sec&&!sec.querySelector('#newRow,#lpGrid'))sec.style.display='none';}});
   document.documentElement.classList.add('ph-real');
 }
 if(!add.length)return;
