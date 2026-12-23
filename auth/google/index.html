@@ -28,7 +28,13 @@
   var tok=p.get('id_token');
   if(!tok||!saved||p.get('state')!==saved.state)return fail('This sign-in link has expired.');
   var H={apikey:DB.key,'Content-Type':'application/json'};
-  fetch(DB.url+'/auth/v1/token?grant_type=id_token',{method:'POST',headers:H,body:JSON.stringify({provider:'google',id_token:tok,nonce:saved.nonce})})
+  /* 2026-12-23 ("megint keveredés van"): tell the database first that this Google e-mail signs up on phsar.asia, so a new
+     account is marked as ours at once and the Study portal's bot does not report it */
+  var em='';try{em=JSON.parse(decodeURIComponent(escape(atob(tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))))).email||'';}catch(e){}
+  var pre=em?Promise.race([fetch(DB.url+'/rest/v1/rpc/phsar_google_pending',{method:'POST',headers:H,body:JSON.stringify({p_email:em})}).catch(function(){}),
+    new Promise(function(r){setTimeout(r,2500)})]):Promise.resolve();
+  pre.then(function(){return fetch(DB.url+'/auth/v1/token?grant_type=id_token',{method:'POST',headers:H,body:JSON.stringify({provider:'google',id_token:tok,nonce:saved.nonce})})
+  ;})
   .then(function(r){return r.json().then(function(d){if(!r.ok||!d.access_token)throw d;return d;});})
   .then(function(d){
     var s={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at?+d.expires_at:Math.floor(Date.now()/1000)+(+d.expires_in||3600),user:d.user||null};
