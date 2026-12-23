@@ -312,3 +312,5 @@ html.ac-out .ac-hero{display:none!important}
 /* the menu now has 8 rows: 4 per row on PC & tablet = 2 full rows, one per row on phones */
 #acc .acards{grid-template-columns:repeat(4,1fr)!important}
 @media (max-width:720px){#acc .acards{grid-template-columns:1fr!important}}
+/* owner 2026-12-23: Back to site / Sign out stay side by side, their text wraps onto 2 lines instead of being cut off */
+#acc .ac-tiles .acard>b,#acc .ac-tiles .acard>small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3}
