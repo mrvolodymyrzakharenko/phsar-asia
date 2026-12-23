@@ -299,3 +299,9 @@ html.ac-out .ac-hero{display:none!important}
   #acc .atr.ac-tiles{grid-template-columns:1fr;width:100%}
   #acc .acard>b,#acc .acard>small{white-space:normal}
 }
+/* owner 2026-12-23: menu rows a bit whiter, easier to read (Post a listing stays red) */
+#acc .acards .acard:not(.ac-post),#acc .ac-tiles .acard{background:#fff!important;box-shadow:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.07)!important}
+#acc .acards .acard.on{box-shadow:inset 0 0 0 2px #c9d6fb,0 4px 14px rgba(15,23,42,.07)!important}
+#acc .acard:not(.ac-post) b{color:#0b1d51!important}
+#acc .acard:not(.ac-post) small{color:#4a5878!important;opacity:1!important}
+#acc .acard:not(.ac-post) .aci{background:#f1f4fd!important}
