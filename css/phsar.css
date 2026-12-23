@@ -580,11 +580,11 @@ main#app .ph-hero .ph-sub{margin-bottom:-4px!important}
 .hdr-in>.ph-hslogan img.ph-hlg{width:auto;height:11px;flex:none;display:block;border-radius:0;box-shadow:none;background:none}   /* PHSAR.ASIA wordmark copied from the logo, without the basket (owner, 2026-12-21) */
 @media (max-width:899px){.hdr-in>.ph-hslogan{flex:none;padding-right:0}}
 /* Phones: one even row of buttons (owner, 2026-12-23): basket | language | currency | account | Post | Menu – no Telegram button here
-   (it is in the bottom bar). Every button is equally tall (--hh, 5% smaller than before) and only as wide as its content; the free width
+   (it is in the bottom bar). Every button is equally tall (--hh) and only as wide as its content; the free width
    goes between them: the space left of the basket, between any two buttons and right of Menu is all the same. */
 .hdr-in>.ph-hslogan img.ph-hcart{display:none}
 @media (max-width:500px){
-  body .hdr .wrap.hdr-in{--hh:36px;gap:0!important;padding-left:0!important;padding-right:0!important;justify-content:space-evenly!important}
+  body .hdr .wrap.hdr-in{--hh:38px;gap:0!important;padding-left:0!important;padding-right:0!important;justify-content:space-evenly!important}
   body .hdr .hdr-in>.hdr-r{display:contents!important}
   body .hdr .hdr-r>.rb-tg{display:none!important}
   body .hdr .hdr-in>.ph-hslogan,body .hdr .hdr-r>.rb,body .hdr .hdr-r>.lang-btn,body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{
@@ -593,13 +593,13 @@ main#app .ph-hero .ph-sub{margin-bottom:-4px!important}
   body .hdr .hdr-in>.ph-hslogan,body .hdr .hdr-r>.rb{flex-basis:var(--hh)!important;padding:0!important;border-radius:99px!important}
   body .hdr .hdr-in>.ph-hslogan{display:flex;border:1px solid var(--line);background:#fff;overflow:visible}
   .hdr-in>.ph-hslogan img.ph-hlg{display:none}
-  .hdr-in>.ph-hslogan img.ph-hcart{display:block;width:23px;height:21px;object-fit:contain;border-radius:0;box-shadow:none;background:none}
-  body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{display:inline-flex!important;padding-left:14px!important;padding-right:14px!important}
+  .hdr-in>.ph-hslogan img.ph-hcart{display:block;width:24px;height:22px;object-fit:contain;border-radius:0;box-shadow:none;background:none}
+  body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{display:inline-flex!important;padding-left:16px!important;padding-right:16px!important}
   /* the little arrow stays right next to the code, both centred in the button */
-  body .hdr .hdr-r>.lang-btn{display:inline-flex;gap:4px;padding-left:7px!important;padding-right:6px!important;background-image:none!important}
+  body .hdr .hdr-r>.lang-btn{display:inline-flex;gap:4px;padding-left:8.5px!important;padding-right:7.5px!important;background-image:none!important}
   body .hdr .hdr-r>.lang-btn::after{content:"";flex:none;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/12px no-repeat}
 }
-@media (max-width:379px){body .hdr .wrap.hdr-in{--hh:34px}body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{padding-left:10px!important;padding-right:10px!important}}
+@media (max-width:379px){body .hdr .wrap.hdr-in{--hh:36px}body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{padding-left:11.5px!important;padding-right:11.5px!important}}
 /* phone header buttons: no outline, the same soft shadow behind every one, Post included (owner, 2026-12-23) */
 @media (max-width:500px){
   body .hdr .hdr-in>.ph-hslogan,body .hdr .hdr-r>.rb,body .hdr .hdr-r>.lang-btn,body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{
