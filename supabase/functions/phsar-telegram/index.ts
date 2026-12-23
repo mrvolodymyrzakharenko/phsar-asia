@@ -564,8 +564,12 @@ async function onCallback(q: any) {
 async function tick() {
   const c = await cfg(true);
   if (!c.t) return { ok: false, error: "no bot" };
-  const jobs = await sql`update phsar.tg_outbox set tries = tries + 1 where id in (
-      select id from phsar.tg_outbox where done_at is null and tries < 5 order by id limit 15 for update skip locked) returning *`;
+  // 2026-12-23 fix (owner: "tg-ben többszörösen szerepel a hirdetés"): several ticks run at once when many listings are
+  // inserted together – a job is now leased for 3 minutes (claimed_at), so no other tick takes it while it is being sent.
+  const jobs = await sql`update phsar.tg_outbox set tries = tries + 1, claimed_at = now() where id in (
+      select id from phsar.tg_outbox where done_at is null and tries < 5
+        and (claimed_at is null or claimed_at < now() - interval '3 minutes')
+      order by id limit 15 for update skip locked) returning *`;
   let done = 0;
   for (const j of jobs) {
     try {
@@ -600,10 +604,12 @@ async function tick() {
       const l = await getListing({ id: j.listing_id });
       if (!l || l.status !== "active") { await sql`update phsar.tg_outbox set done_at = now(), error = 'not active' where id = ${j.id}`; continue; }
       if (j.kind === "new_listing") {
-        if (!l.tg_posted_at) {
+        // claim the listing first (atomic) – a listing can go to the channel only once, whatever runs in parallel
+        const [mine] = await sql`update phsar.listings set tg_posted_at = now() where id = ${l.id} and tg_posted_at is null returning id`;
+        if (mine) {
           const r = await sendListing(c.channel, l);
-          if (r.ok) await sql`update phsar.listings set tg_posted_at = now(), tg_message_id = ${r.result.message_id} where id = ${l.id}`;
-          else if (j.tries < 5) throw new Error("channel: " + (r.description || "failed"));
+          if (r.ok) await sql`update phsar.listings set tg_message_id = ${r.result.message_id} where id = ${l.id}`;
+          else { await sql`update phsar.listings set tg_posted_at = null where id = ${l.id}`; if (j.tries < 5) throw new Error("channel: " + (r.description || "failed")); }
           const fol = await sql`select tg_id from phsar.tg_users where notify and not blocked and ${l.category} = any(follows)
             and (user_id is distinct from ${l.owner}) limit 2000`;
           for (const f of fol) await dm(f.tg_id, () => sendListing(f.tg_id, l, `🆕 <b>ថ្មីក្នុង${km(l.category)} · New in ${esc(l.category)}</b>`));
@@ -626,7 +632,7 @@ async function tick() {
       await sql`update phsar.tg_outbox set done_at = now(), error = null where id = ${j.id}`;
       done++;
     } catch (e) {
-      await sql`update phsar.tg_outbox set error = ${String((e as Error).message || e).slice(0, 300)} where id = ${j.id}`;
+      await sql`update phsar.tg_outbox set error = ${String((e as Error).message || e).slice(0, 300)}, claimed_at = null where id = ${j.id}`;
     }
   }
   return { ok: true, done, jobs: jobs.length };
