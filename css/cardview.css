@@ -77,3 +77,10 @@
 .card .ph-seller .vb>span{display:inline;min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* a boosted (TOP) ad comes first while a category is open; the homepage row itself is newest first (owner, 2026-12-24) */
 #newRow.ph-incat>.card:has(.tag.top){order:-1}
+/* phone cards (owner, 2026-12-24): "Price on request" is as small as the date label; the Verified mark is the same circle as the heart, on the same line */
+@media (max-width:720px){
+  html.cv1 :is(#newRow,#lpGrid) .card .pov.por{font-size:12px!important;font-weight:600;letter-spacing:0;padding:4px 9px!important}
+  .ph-cards .card .tags{top:6.25px!important;right:38px!important;align-items:center}
+  .ph-cards .card .tag.ph-vtag{box-sizing:border-box;width:26px;height:26px;padding:0;justify-content:center;background:rgba(255,255,255,.96);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .ph-cards .card .tag.ph-vtag svg{width:16px;height:16px}
+}
