@@ -36,12 +36,16 @@ async function graph(path, form, token) {
   return d;
 }
 // The page's own token. Works whether Vercel holds the page token or the owner's personal one (which cannot post by itself).
+let own = { at: 0, t: null };   // kept 10 minutes, a refusal 30 seconds
 async function pageToken(page, token) {
+  if (Date.now() - own.at < (own.t ? 600000 : 30000)) { if (own.t) return own.t; throw new Error('facebook token: still refused'); }
+  own = { at: Date.now(), t: null };
   const r = await fetch(GRAPH + page + '?fields=access_token', { headers: { Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(10000) });
   const d = await r.json();
   if (d.error) throw new Error('facebook token ' + d.error.code + ': ' + String(d.error.message).slice(0, 200));
   if (!d.access_token) throw new Error('facebook token: no page access');
-  return d.access_token;
+  own.t = d.access_token;
+  return own.t;
 }
 async function upload(url, page, token) {
   const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
@@ -61,14 +65,15 @@ module.exports = async (req, res) => {
   if (!/^[0-9a-f-]{36}$/.test(token)) return res.status(400).json({ ok: false });
   const page = String(process.env.FACEBOOK_PAGE_ID || '').trim(), key = String(process.env.FACEBOOK_PAGE_TOKEN || '').trim();
   if (!/^\d+$/.test(page) || !key) return res.status(503).json({ ok: false, error: 'not connected' });   // not claimed: it waits
-  let job;
+  let tok, job;
+  // a wrong key in Vercel is not the listing's fault: it waits, no try is used up
+  try { tok = await pageToken(page, key); } catch (e) { console.error('fbpost', e.message); return res.status(503).json({ ok: false, error: 'page token' }); }
   try { job = await rpc('phsar_fb_job', { p_token: token }); } catch (e) { console.error('fbpost', e.message); return res.status(500).json({ ok: false }); }
   if (!job) return res.status(404).json({ ok: false });
 
   let id = null, error = null, retry = true;
   try {
-    const own = await pageToken(page, key);
-    const up = await Promise.allSettled((job.photos || []).slice(0, MAX_PHOTOS).map(u => upload(u, page, own)));
+    const up = await Promise.allSettled((job.photos || []).slice(0, MAX_PHOTOS).map(u => upload(u, page, tok)));
     const media = up.filter(x => x.status === 'fulfilled').map(x => x.value);
     const bad = up.find(x => x.status === 'rejected');
     if (bad && !media.length) throw bad.reason;
@@ -77,7 +82,7 @@ module.exports = async (req, res) => {
     if (media.length) media.forEach((m, i) => f.append(`attached_media[${i}]`, JSON.stringify({ media_fbid: m })));
     else f.append('link', SITE + listingPath(job.listing));
     // no clear answer from Facebook = it may be out already: better no second try than the same ad twice
-    try { id = (await graph(page + '/feed', f, own)).id; } catch (e) { retry = !!e.refused; throw e; }
+    try { id = (await graph(page + '/feed', f, tok)).id; } catch (e) { retry = !!e.refused; throw e; }
   } catch (e) { error = e.message; console.error('fbpost', error); }
 
   for (let i = 0; i < 3; i++) {
