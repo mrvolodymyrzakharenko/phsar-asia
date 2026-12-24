@@ -163,6 +163,9 @@
     "api/qrcheck.js": {
       "maxDuration": 60
     },
+    "api/fbpost.js": {
+      "maxDuration": 60
+    },
     "api/listing.js": {
       "includeFiles": "about/index.html"
     }
