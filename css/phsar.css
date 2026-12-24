@@ -600,10 +600,15 @@ main#app .ph-hero .ph-sub{margin-bottom:-4px!important}
   body .hdr .hdr-r>.lang-btn::after{content:"";flex:none;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/12px no-repeat}
 }
 @media (max-width:379px){body .hdr .wrap.hdr-in{--hh:36px}body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{padding-left:11.5px!important;padding-right:11.5px!important}}
-/* phone header buttons: no outline, the same soft shadow behind every one, Post included (owner, 2026-12-23) */
+/* phone header like the bottom bar (owner, 2026-12-24): one soft reddish strip, the icons and words sit straight on it – no button
+   shapes, outlines or shadows; Post is only red text. 6px side padding everywhere = tap room; the spaces stay equal. */
 @media (max-width:500px){
+  body .hdr{background:#fdeaea!important}
+  body .hdr::before{display:none!important}   /* no faint carts behind the icons */
+  body .hdr .wrap.hdr-in{padding-left:6px!important;padding-right:6px!important}
   body .hdr .hdr-in>.ph-hslogan,body .hdr .hdr-r>.rb,body .hdr .hdr-r>.lang-btn,body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{
-    border-color:transparent!important;box-shadow:0 3px 10px rgba(15,36,112,.18)!important}
+    flex-basis:auto!important;background:none!important;border:0!important;box-shadow:none!important;padding-left:6px!important;padding-right:6px!important}
+  body .hdr .hdr-r>.btn.red.hdr-post{color:var(--red)!important}
 }
 /* no pulsing ring around Post in the phone header: it made the button look taller than the others */
 @media (max-width:500px){.hdr .hdr-post::before{animation:none!important;opacity:0!important}}
