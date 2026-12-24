@@ -74,6 +74,14 @@ function upload(blob){var u=A.user(),s=A.session();if(!u||!s)return Promise.reje
   return fetch(DB.url+'/storage/v1/object/phsar-photos/'+path,{method:'POST',headers:{apikey:DB.key,Authorization:'Bearer '+s.access_token,'Content-Type':blob.type,'cache-control':'31536000','x-upsert':'false'},body:blob})
     .then(function(r){if(!r.ok)return r.text().then(function(t){throw {message:'Photo upload failed'+(t?' – '+t.slice(0,80):'')}});return DB.photoUrl(path);});}
 
+/* ---------- bank QR codes are not ads (owner, 2026-12-24): js/qrguard.js finds them, the photo is not added ---------- */
+function isPay(f){return window.PH_QR?PH_QR.isPay(f):Promise.resolve(false);}
+function qrBox(){var m=document.createElement('div');m.className='po-modal po-ctm';
+  m.innerHTML='<div class="po-mback"></div><div class="po-ctbox po-qr" role="alertdialog" aria-modal="true" aria-label="Bank QR codes are not allowed"><b>មិនអាចដាក់ QR កូដធនាគារបានទេ</b><p>សូមដាក់រូបថតទំនិញ ឬសេវាកម្មដែលអ្នកលក់។</p><b>Bank QR codes are not allowed</b><p>Please add photos of the product or service you sell.</p><button type="button" class="btn">OK</button></div>';
+  document.body.appendChild(m);document.documentElement.classList.add('po-lock');requestAnimationFrame(function(){m.classList.add('on')});
+  function close(){m.classList.remove('on');document.documentElement.classList.remove('po-lock');setTimeout(function(){m.remove()},200);}
+  m.querySelector('.po-mback').onclick=close;var b=m.querySelector('.btn');b.onclick=close;b.focus();}
+
 /* ---------- state ---------- */
 var editId=qs().get('edit'),photos=[],av=null,pos=null,map=null,mk=null,seller=null,form=null;
 
@@ -151,7 +159,7 @@ function view(l){
   form.addEventListener('change',function(e){if(e.target.name==='deal')dyn(readSpec(),{brand:(form.brand||{}).value});});
   drawThumbs();drawAv();catBtn();document.getElementById('poCatB').onclick=function(e){e.preventDefault();catBox();};
   document.getElementById('poAvF').onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;
-    shrink(f,480).then(function(b){if(!b)throw 0;av={blob:b,url:URL.createObjectURL(b)};drawAv();}).catch(function(){toast('Could not read '+f.name,true)}).then(function(){try{e.target.value=''}catch(x){}});};
+    isPay(f).then(function(q){if(q){qrBox();return;}return shrink(f,480).then(function(b){if(!b)throw 0;av={blob:b,url:URL.createObjectURL(b)};drawAv();});}).catch(function(){toast('Could not read '+f.name,true)}).then(function(){try{e.target.value=''}catch(x){}});};
   document.getElementById('poAvRm').onclick=function(){av=null;drawAv();};
   document.getElementById('poFiles').onchange=addFiles;
   var ph=document.getElementById('poPh');
@@ -198,10 +206,10 @@ function drawThumbs(){var t=document.getElementById('poThumbs'),add=document.get
   add.classList.toggle('mini',photos.length>0);add.querySelector('small').textContent=photos.length?photos.length+' / '+MAXP+' photos':'Up to '+MAXP+' · first one is the cover';
   document.getElementById('poFiles').disabled=photos.length>=MAXP;add.classList.toggle('full',photos.length>=MAXP);live();}
 function addFiles(e){var fs=[].slice.call(e.target.files||[]),room=MAXP-photos.length;if(fs.length>room)toast('Up to '+MAXP+' photos');fs=fs.slice(0,room);
-  var add=document.getElementById('poAdd');add.classList.add('busy');
+  var add=document.getElementById('poAdd'),qr=0;add.classList.add('busy');
   fs.reduce(function(p,f){return p.then(function(){if(!/^image\//.test(f.type)&&!/\.(heic|heif)$/i.test(f.name))return;
-    return shrink(f).then(function(b){if(!b)throw 0;photos.push({blob:b,url:URL.createObjectURL(b)});drawThumbs();}).catch(function(){toast('Could not read '+f.name,true)});});},Promise.resolve())
-   .then(function(){add.classList.remove('busy');try{e.target.value=''}catch(x){}});}
+    return shrink(f).then(function(b){if(!b)throw 0;return isPay(b).then(function(q){if(q){qr++;return;}photos.push({blob:b,url:URL.createObjectURL(b)});drawThumbs();});}).catch(function(){toast('Could not read '+f.name,true)});});},Promise.resolve())
+   .then(function(){add.classList.remove('busy');if(qr)qrBox();try{e.target.value=''}catch(x){}});}
 
 function initMap(){if(map||!window.L)return;var el=document.getElementById('poMap');if(!el)return;
   map=L.map(el,{scrollWheelZoom:false}).setView(pos||CENTRE[form.city.value]||CENTRE['Phnom Penh'],pos?16:12);

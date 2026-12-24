@@ -160,6 +160,9 @@
     "api/home.js": {
       "includeFiles": "{start/index.html,coming-soon/index.html}"
     },
+    "api/qrcheck.js": {
+      "maxDuration": 60
+    },
     "api/listing.js": {
       "includeFiles": "about/index.html"
     }
