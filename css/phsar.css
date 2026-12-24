@@ -593,7 +593,7 @@ main#app .ph-hero .ph-sub{margin-bottom:-4px!important}
   body .hdr .hdr-in>.ph-hslogan,body .hdr .hdr-r>.rb{flex-basis:var(--hh)!important;padding:0!important;border-radius:99px!important}
   body .hdr .hdr-in>.ph-hslogan{display:flex;border:1px solid var(--line);background:#fff;overflow:visible}
   .hdr-in>.ph-hslogan img.ph-hlg{display:none}
-  .hdr-in>.ph-hslogan img.ph-hcart{display:block;width:24px;height:22px;object-fit:contain;border-radius:0;box-shadow:none;background:none}
+  .hdr-in>.ph-hslogan img.ph-hcart{display:block;width:21.6px;height:19.8px;object-fit:contain;border-radius:0;box-shadow:none;background:none}
   body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{display:inline-flex!important;padding-left:16px!important;padding-right:16px!important}
   /* the little arrow stays right next to the code, both centred in the button */
   body .hdr .hdr-r>.lang-btn{display:inline-flex;gap:4px;padding-left:8.5px!important;padding-right:7.5px!important;background-image:none!important}
