@@ -98,7 +98,9 @@ function card(x){var s=S[x.seller]||{name:'Advertiser',type:'Owner'},ph=x.photos
     '<div class="ph-seller'+(s.verified?' v':'')+'"><span class="av">'+esc(s.name.charAt(0))+'</span><span class="nm">'+esc(s.name)+'</span>'+
     '<span class="ty">'+esc(s.type||'Owner')+'</span>'+(s.verified?'<span class="vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</div></div>';
   return a;}
-function put(row){if(!row)return;var f=document.createDocumentFragment();add.forEach(function(x){f.appendChild(card(x));});row.insertBefore(f,row.firstChild);}
-put(document.getElementById('newRow'));   /* /start: Newest listings */
-put(document.getElementById('lpGrid'));   /* /search: All listings */
+function put(row,list){if(!row)return;var f=document.createDocumentFragment();list.forEach(function(x){f.appendChild(card(x));});row.insertBefore(f,row.firstChild);}
+/* /start "Newest listings": strictly newest first, a boosted ad too (owner, 2026-12-24: "aki utoljára feltölti, az van elöl").
+   Boosted ads still come first in their category (css/cardview.css .ph-incat) and in search. */
+put(document.getElementById('newRow'),add.slice().sort(function(a,b){return new Date(b.created)-new Date(a.created)}));
+put(document.getElementById('lpGrid'),add);   /* /search: All listings */
 })();

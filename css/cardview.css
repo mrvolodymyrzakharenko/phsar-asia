@@ -75,3 +75,5 @@
 .card .ph-seller .ty{line-height:1.5;white-space:nowrap}
 .card .ph-seller .vb{flex:1 1 0;min-width:0;line-height:1.5;white-space:nowrap}
 .card .ph-seller .vb>span{display:inline;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* a boosted (TOP) ad comes first while a category is open; the homepage row itself is newest first (owner, 2026-12-24) */
+#newRow.ph-incat>.card:has(.tag.top){order:-1}

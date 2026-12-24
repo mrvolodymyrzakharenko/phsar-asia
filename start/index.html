@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/css/reveal.css?v=12">
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/cardview.css?v=8">
+<link rel="stylesheet" href="/css/cardview.css?v=9">
 <script>try{if(localStorage.getItem('phCards')==='1')document.documentElement.classList.add('cv1')}catch(e){}</script>
 </head>
 <body>
@@ -510,7 +510,7 @@ function apply(cat){
   /* a row with no match for the chosen category is hidden completely (owner, 2026-11-30: no empty
      "No listings" box wasting space); only if every row is empty does one short note appear */
   var total=0,first=null;
-  document.querySelectorAll('.ph-cards').forEach(function(row){
+  document.querySelectorAll('.ph-cards').forEach(function(row){row.classList.toggle('ph-incat',!!cat);
     var n=0;row.querySelectorAll('.card').forEach(function(c){var hide=(!!cat&&c.dataset.cat!==cat)||(!!sk&&c.dataset.sub!==sk);c.classList.toggle('ph-chide',hide);if(!hide&&!c.classList.contains('ph-hide'))n++;});
     var blk=row.closest('.block');if(blk){blk.hidden=n===0;if(!first)first=blk;}
     total+=n;
@@ -577,7 +577,7 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 </script>
 <script src="/js/listings.js?v=5"></script>
 <script src="/api/live"></script>
-<script src="/js/live.js?v=9"></script>
+<script src="/js/live.js?v=10"></script>
 <script>if(window.PHlive)PHlive();</script>
 <script src="/js/supabase.js?v=2"></script>
 <script src="/js/auth.js?v=2"></script>
