@@ -609,6 +609,10 @@ main#app .ph-hero .ph-sub{margin-bottom:-4px!important}
   body .hdr .hdr-in>.ph-hslogan,body .hdr .hdr-r>.rb,body .hdr .hdr-r>.lang-btn,body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn{
     flex-basis:auto!important;background:none!important;border:0!important;box-shadow:none!important;padding-left:6px!important;padding-right:6px!important}
   body .hdr .hdr-r>.btn.red.hdr-post{color:var(--red)!important}
+  /* 10% lower strip (61 -> 55px, owner 2026-12-24); everything exactly on its vertical middle, all words on one line of text */
+  body .hdr{border-bottom:0!important}
+  body .hdr .wrap.hdr-in{height:55px!important;min-height:0!important;align-items:center!important}
+  body .hdr .hdr-r>.lang-btn,body .hdr .hdr-r>.lang-btn *,body .hdr .hdr-r>.btn.red.hdr-post,body .hdr .hdr-r>.menu-btn,body .hdr .hdr-r>.menu-btn *{line-height:20px!important}
 }
 /* no pulsing ring around Post in the phone header: it made the button look taller than the others */
 @media (max-width:500px){.hdr .hdr-post::before{animation:none!important;opacity:0!important}}
