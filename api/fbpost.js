@@ -3,21 +3,26 @@
 // Text and photos come from the database, never from the request. Vercel env: FACEBOOK_PAGE_ID, FACEBOOK_PAGE_TOKEN.
 const sharp = require('sharp');
 const { rpc, listingPath, SITE } = require('../lib/seo');
+const KM = require('../lib/km');
 const GRAPH = 'https://graph.facebook.com/v27.0/';
 const MAX_PHOTOS = 4;
 
 function money(n, cur) {
-  if (n == null || n === '') return 'តម្លៃអាចចរចា · Price on request';
+  if (n == null || n === '') return 'សួរអ្នកលក់ · Price on request';
   n = Number(n);
   return cur === 'KHR' ? '៛' + n.toLocaleString('en-US') : '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 function text(l) {
   const u = String(l.unit || '').trim(), unit = !u || l.price == null ? '' : u[0] === '/' ? u : '/' + u.replace(/^per\s+/i, '');
-  const place = [l.area, l.city].filter(Boolean).join(', ');
+  const both = t => (KM[t] ? KM[t] + ' · ' + t : t);   // Khmer + English, like the Telegram channel
+  const place = [l.area, l.city && both(l.city)].filter(Boolean).join(', ');
+  const tags = [...new Set([l.cat, l.subcat].filter(Boolean).flatMap(t => [KM[t] && '#' + KM[t].replace(/\s+/g, ''), '#' + t.replace(/[^A-Za-z0-9]/g, '')]))]
+    .filter(t => t && t.length > 1).join(' ');
   let d = String(l.desc || '').trim();
   if (d.length > 400) d = d.slice(0, 397).replace(/\s+\S*$/, '') + '…';
-  return `🛒 ${l.title}\n💰 ${money(l.price, l.currency)}${unit}` + (place ? `\n📍 ${place}` : '') + (d ? `\n\n${d}` : '') +
-    `\n\n👉 មើលលម្អិត · See the ad:\n${SITE}${listingPath(l)}`;
+  return `🛒 ${l.title}` + (l.cat ? `\n📂 ប្រភេទ · Category: ${both(l.cat)}` : '') + `\n💰 តម្លៃ · Price: ${money(l.price, l.currency)}${unit}` +
+    (place ? `\n📍 ទីតាំង · Location: ${place}` : '') + (d ? `\n\n${d}` : '') +
+    `\n\n👉 មើលលម្អិត និងទាក់ទងអ្នកលក់៖\n👉 See details and contact the seller:\n${SITE}${listingPath(l)}` + (tags ? `\n\n${tags}` : '');
 }
 async function graph(path, form, token) {
   form.append('access_token', token);
@@ -29,6 +34,14 @@ async function graph(path, form, token) {
     throw e;
   }
   return d;
+}
+// The page's own token. Works whether Vercel holds the page token or the owner's personal one (which cannot post by itself).
+async function pageToken(page, token) {
+  const r = await fetch(GRAPH + page + '?fields=access_token', { headers: { Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(10000) });
+  const d = await r.json();
+  if (d.error) throw new Error('facebook token ' + d.error.code + ': ' + String(d.error.message).slice(0, 200));
+  if (!d.access_token) throw new Error('facebook token: no page access');
+  return d.access_token;
 }
 async function upload(url, page, token) {
   const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
@@ -54,7 +67,8 @@ module.exports = async (req, res) => {
 
   let id = null, error = null, retry = true;
   try {
-    const up = await Promise.allSettled((job.photos || []).slice(0, MAX_PHOTOS).map(u => upload(u, page, key)));
+    const own = await pageToken(page, key);
+    const up = await Promise.allSettled((job.photos || []).slice(0, MAX_PHOTOS).map(u => upload(u, page, own)));
     const media = up.filter(x => x.status === 'fulfilled').map(x => x.value);
     const bad = up.find(x => x.status === 'rejected');
     if (bad && !media.length) throw bad.reason;
@@ -63,7 +77,7 @@ module.exports = async (req, res) => {
     if (media.length) media.forEach((m, i) => f.append(`attached_media[${i}]`, JSON.stringify({ media_fbid: m })));
     else f.append('link', SITE + listingPath(job.listing));
     // no clear answer from Facebook = it may be out already: better no second try than the same ad twice
-    try { id = (await graph(page + '/feed', f, key)).id; } catch (e) { retry = !!e.refused; throw e; }
+    try { id = (await graph(page + '/feed', f, own)).id; } catch (e) { retry = !!e.refused; throw e; }
   } catch (e) { error = e.message; console.error('fbpost', error); }
 
   for (let i = 0; i < 3; i++) {
