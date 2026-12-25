@@ -121,3 +121,9 @@ main#app .wrap:has(> .lsc){max-width:1680px}
  .lsc-side .lsc-selr>.pop-h{grid-column:1/-1}
  .lsc-side .lsc-selr .pop-stat{margin-top:0}
 }
+/* no scrolling effect at all (owner, 2026-12-25: "nem akarok görgetős tartalmat"): the photo does not stick while the
+   page moves – it is exactly as tall as the info box beside it, and the two end together */
+@media (min-width:761px){
+ .lsc-top{align-items:stretch}
+ .lsc .lsc-gal{position:relative;top:auto;height:auto;min-height:min(560px,calc(100vh - 170px))}
+}
