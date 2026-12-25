@@ -93,3 +93,5 @@
 }
 /* very narrow phones: no room for the word – two equal icon buttons */
 @media (max-width:720px){@container (max-width:134px){.cv-ct:not(.n3) .wa:has(+.call) span{display:none}.cv-ct:not(.n3) .wa+.call{flex:1 1 0}}}
+/* a photo still on its way shows the plain light box, not its alt text or a broken-picture icon (owner, 2026-12-25) */
+.ph-cards .card[data-live] .pg img{color:transparent}

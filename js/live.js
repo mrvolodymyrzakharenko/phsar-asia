@@ -87,7 +87,7 @@ function card(x){var s=S[x.seller]||{name:'Advertiser',type:'Owner'},ph=x.photos
   var a=document.createElement('a');a.className='card'+(s.verified?' is-verified':'');a.href='/listing/?id='+encodeURIComponent(x.id);
   a.dataset.seller=x.seller;a.dataset.live='1';a.dataset.cat=String(x.cat).toLowerCase();   /* /start sets data-cat on its own cards before this script runs */
   if(x.cat==='More'&&SUB[x.subcat])a.dataset.sub=SUB[x.subcat];
-  a.innerHTML='<div class="ph"><div class="pg">'+ph.map(function(u,k){return '<span class="sl" style="--bg:url(\''+esc(u)+'\')"><img src="'+esc(u)+'" alt="'+esc(x.title)+(k?' – photo '+(k+1):'')+'" loading="lazy" decoding="async"></span>'}).join('')+'</div>'+
+  a.innerHTML='<div class="ph"><div class="pg">'+ph.map(function(u,k){return '<span class="sl"><img '+(k?'data-src':'src')+'="'+esc(u)+'" alt="'+esc(x.title)+(k?' – photo '+(k+1):'')+'" loading="lazy" decoding="async"></span>'}).join('')+'</div>'+
     (n>1?'<button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots">'+dots+'</span>':'')+
     '<span class="pcnt">'+CAM+n+'</span>'+
     '<span class="date">'+esc(x.date)+'</span>'+
@@ -98,7 +98,24 @@ function card(x){var s=S[x.seller]||{name:'Advertiser',type:'Owner'},ph=x.photos
     '<div class="ph-seller'+(s.verified?' v':'')+'"><span class="av">'+esc(s.name.charAt(0))+'</span><span class="nm">'+esc(s.name)+'</span>'+
     '<span class="ty">'+esc(s.type||'Owner')+'</span>'+(s.verified?'<span class="vb" title="Verified advertiser – identity and phone checked by PHSAR.ASIA">'+BADGE+'<span>Verified</span></span>':'')+'</div></div>';
   return a;}
-function put(row,list){if(!row)return;var f=document.createDocumentFragment();list.forEach(function(x){f.appendChild(card(x));});row.insertBefore(f,row.firstChild);}
+function put(row,list){if(!row)return;var f=document.createDocumentFragment();list.forEach(function(x){var c=card(x);if(seen)seen.observe(c);f.appendChild(c);});row.insertBefore(f,row.firstChild);}
+/* card photos (owner, 2026-12-25: "az előnézeti képek nem mindig jelennek meg"): a card first loads only its cover photo – before,
+   every photo of every ad was downloaded at once and the covers had to wait. The next photo loads when the card is in view and
+   its cover is there, the others while swiping. The blurred backdrop reuses the loaded photo. A photo that fails is tried again. */
+function isPh(i){return i&&i.tagName==='IMG'&&i.parentNode&&i.parentNode.className.indexOf('sl')===0&&i.closest('.card[data-live]');}
+function want(sl){var i=sl&&sl.querySelector('img[data-src]');if(i){i.loading='eager';i.src=i.dataset.src;i.removeAttribute('data-src');}}
+function near(g){var c=g.children,k=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));want(c[k]);want(c[k+1]);want(c[k-1]);}
+function ready(c){var g=c.querySelector('.pg'),i=g&&g.querySelector('img');if(g&&c._see&&i.complete&&i.naturalWidth)near(g);}
+var seen='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target._see=e.isIntersecting;if(e.isIntersecting)ready(e.target);});}):null;
+document.addEventListener('load',function(e){var i=e.target;if(!isPh(i))return;
+  i.parentNode.style.setProperty('--bg','url("'+(i.currentSrc||i.src).replace(/"/g,'%22')+'")');
+  var c=i.closest('.card');if(!seen)c._see=true;ready(c);},true);
+function again(i){clearTimeout(i._rt);if(!i.isConnected||(i.complete&&i.naturalWidth))return;
+  var u=i._u||(i._u=i.getAttribute('src'));i.loading='eager';i.src=u+(u.indexOf('?')<0?'?':'&')+'r='+i._n;}
+document.addEventListener('error',function(e){var i=e.target;if(!isPh(i)||i.src.indexOf('data:')===0)return;
+  i._n=(i._n||0)+1;i._bad=true;if(i._n<=4)i._rt=setTimeout(function(){again(i);},[1000,3000,8000,20000][i._n-1]);},true);
+addEventListener('online',function(){document.querySelectorAll('.card[data-live] .sl > img').forEach(function(i){if(i._bad&&!i.naturalWidth){i._n=1;again(i);}});});
+document.addEventListener('scroll',function(e){var g=e.target;if(g.classList&&g.classList.contains('pg')&&g.closest('.card[data-live]'))near(g);},true);
 /* /start "Newest listings": strictly newest first, a boosted ad too (owner, 2026-12-24: "aki utoljára feltölti, az van elöl").
    Boosted ads still come first in their category (css/cardview.css .ph-incat) and in search. */
 put(document.getElementById('newRow'),add.slice().sort(function(a,b){return new Date(b.created)-new Date(a.created)}));
