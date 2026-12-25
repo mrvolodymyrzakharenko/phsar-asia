@@ -112,7 +112,7 @@ main#app .ls-top .ph-cclose{max-width:100%!important;min-width:0;width:max-conte
 }
 @media (prefers-reduced-motion:reduce){.lsc .ls-ph img.fade{animation:none}}
 /* wider page (owner, 2026-12-25: "tudunk rajta szélesíteni?") so the info box fits beside the photo's height */
-main#app .wrap:has(> .lsc){max-width:1680px}
+/* back to the normal page width (owner, 2026-12-25: "össze kéne húzni olyanra amilyen volt") */
 @media (min-width:1101px){.lsc-top,.lsc-foot{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
  .lsc-side .pop-specs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1101px){
