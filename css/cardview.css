@@ -115,3 +115,5 @@
   html.cp4 :is(#newRow,#lpGrid,.ph-brow) .card .ct{font-size:14.5px}
   html.cp4 :is(#newRow,#lpGrid,.ph-brow) .card .loc{font-size:12.5px}
 }
+/* PC & tablet: "Price on request" is wide and covered the photo dots – it sits above them; normal prices stay where they are (owner, 2026-12-25) */
+@media (min-width:721px){.ph-cards .card .ph:has(.pdots) .pov.por{bottom:28px!important}}
