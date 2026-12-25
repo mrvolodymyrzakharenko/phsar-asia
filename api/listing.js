@@ -16,6 +16,8 @@ function money(n, cur) { if (n == null || n === '') return 'Price on request'; n
 function unit(l) { const u = String(l.unit || '').trim(); return !u || l.price == null ? '' : u[0] === '/' ? u : '/' + u.replace(/^per\s+/i, ''); }
 const web = u => /^https?:\/\//i.test(u || '');
 const day = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Phnom_Penh' });
+// "Hotline:\n076…" → "Hotline: 076…" on one line; no empty lines (owner, 2026-12-25: hely megtakarítás)
+const tidy = t => String(t || '').replace(/\r/g, '').replace(/:[ \t]*\n\s*/g, ': ').replace(/\n\s*\n+/g, '\n').trim();
 function cut(t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; }
 // same rules as js/popup.js
 function digits(p) { p = String(p || '').replace(/[^\d+]/g, ''); if (!p) return ''; if (p[0] === '+') return p.slice(1); return p[0] === '0' ? '855' + p.slice(1) : p; }
@@ -79,12 +81,11 @@ function body(d) {
         <button type="button" data-a="share" aria-label="Share" title="Share">${I.share}</button><button type="button" data-a="stg" aria-label="Share on Telegram" title="Telegram">${I.tg}</button><button type="button" data-a="sfb" aria-label="Share on Facebook" title="Facebook">${I.fb}</button><button type="button" data-a="swa" aria-label="Share on WhatsApp" title="WhatsApp">${I.wa}</button><button type="button" data-a="copy" aria-label="Copy link" title="Copy link">${I.copy}</button><button type="button" data-a="save" aria-pressed="false" aria-label="Save listing" title="Save">${I.heart}</button><a href="/support?topic=report&amp;listing=${encodeURIComponent(SITE + listingPath(l))}" rel="nofollow" aria-label="Report listing" title="Report">${I.flag}</a>
         <span class="lsc-stats" aria-label="Listing stats"><span title="Views">${I.eye}<b>${Number(l.views || 0)}</b></span><span title="Saved">${I.heart}<b>${Number(d.saves || 0)}</b></span></span>
       </div>
-      <div class="pop-tags">${sold ? '<span class="top">Sold</span>' : l.top ? '<span class="top">TOP</span>' : ''}<span>${esc(l.cat)}</span>${l.subcat ? `<span>${esc(l.subcat)}</span>` : ''}${s.verified ? '<span class="v">Verified seller</span>' : ''}${cond ? `<span class="cond">Condition: <b>${esc(cond)}</b></span>` : ''}</div>
+      <div class="pop-tags">${sold ? '<span class="top">Sold</span>' : l.top ? '<span class="top">TOP</span>' : ''}<span>${esc(l.cat)}</span>${l.subcat ? `<span>${esc(l.subcat)}</span>` : ''}${s.verified ? '<span class="v">Verified seller</span>' : ''}${specs.map(p => `<span class="cond">${esc(p[0])}: <b>${esc(p[1])}</b></span>`).join('')}</div>
       <h1 class="pop-title lsc-title" data-notr>${esc(l.title)}</h1>
       <p class="pop-loc">${PIN}<b>${esc(place)}</b><small>Posted ${esc(day(l.created_at))}</small></p>
       ${sold ? '' : contact(s)}
-      ${l.desc ? `<section class="lsc-sec lsc-desc"><h2 class="pop-h">Description</h2><p class="pop-desc" data-notr>${esc(l.desc)}</p></section>` : ''}
-      ${other.length ? `<section class="lsc-sec lsc-det"><h2 class="pop-h">Details</h2><div class="pop-specs">${other.map(box).join('')}</div></section>` : ''}
+      ${l.desc ? `<section class="lsc-sec lsc-desc"><h2 class="pop-h">Description</h2><p class="pop-desc lsc-dtxt" data-notr>${esc(tidy(l.desc))}</p></section>` : ''}
       <section class="lsc-sec lsc-selr" data-nosnippet id="lsSel"><h2 class="pop-h">Seller</h2>
       <div class="pop-sel"><div class="pop-av${web(s.logo) ? ' img' : ''}">${web(s.logo) ? `<img src="${esc(s.logo)}" alt="">` : esc(String(s.name || 'A').charAt(0))}</div><div><b data-notr>${esc(s.name)}</b>${s.verified ? `<span class="vb">${I.badge}Verified</span>` : ''}<small><span>${esc(s.type)}</span> <span>· Member since</span> ${esc(d.since)}</small></div></div>
       <div class="pop-stat"><div><b>${Number(d.sold || 0).toLocaleString('en-US')}</b><small>${Number(d.sold || 0) === 1 ? 'item sold' : 'items sold'}</small></div><div><b>${Number(d.active || 0)}</b><small>active listings</small></div><button type="button" data-a="rev"><b class="lsRavg">–</b><small class="lsRn">no reviews yet</small></button></div></section>
@@ -129,7 +130,7 @@ function page(o) {
   put(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(o.desc)}">`);
   put(/<link rel="canonical"[^>]*>\n?/, '');
   put(/<meta name="robots"[^>]*>\n?/, '');
-  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=11">\n</head>');
+  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=12">\n</head>');
   put(/<main id="app">[\s\S]*<\/main>/, o.main);
   put(' aria-current="page"', '');
   // the popup and the example listings are not needed here; the saved list and sign-in are
