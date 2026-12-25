@@ -1,5 +1,5 @@
 /* PHSAR.ASIA – 1 or 2 listing cards per row on phones (owner, 2026-12-23). js/cardview.js puts the button in the filter bar.
-   html.cv1 = one big card per row; without it two cards per row. Both scroll down the page. PC & tablet: unchanged, no button. */
+   html.cv1 = one big card per row; without it two cards per row. Both scroll down the page. PC: the 6 | 5 | 4 switch at the end of this file. Tablet: unchanged, no button. */
 .cv-btn{display:none}
 .cv-sp{display:none}
 /* the advertiser's own Telegram / Call buttons on every listing card – two per row, PC and tablet too (owner, 2026-12-23) */
@@ -95,3 +95,18 @@
 @media (max-width:720px){@container (max-width:134px){.cv-ct:not(.n3) .wa:has(+.call) span{display:none}.cv-ct:not(.n3) .wa+.call{flex:1 1 0}}}
 /* a photo still on its way shows the plain light box, not its alt text or a broken-picture icon (owner, 2026-12-25) */
 .ph-cards .card[data-live] .pg img{color:transparent}
+/* PC: 6 (default), 5 or 4 cards per row – switch in the listings heading (owner, 2026-12-25). The negative margin keeps the heading as low as it was. */
+.cv-pc{display:none}
+@media (min-width:1101px){
+  .cv-pc{display:flex;gap:2px;margin:-7px 0 -7px auto;padding:3px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.08),0 3px 10px rgba(15,23,42,.10)}
+  .cv-pc button{width:32px;height:26px;padding:0;border:0;border-radius:9px;background:none;color:#33415c;font:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer;transition:background .15s}
+  .cv-pc button:hover{background:#F1F3F8}
+  .cv-pc button[aria-pressed=true]{background:#1b3a9e;color:#fff}
+  .cv-pc button:focus-visible{outline:3px solid #ffd166;outline-offset:1px}
+  html.cp5 main#app #newRow.row4.ph-scroll{grid-auto-columns:calc((100% - 4*14px)/5)}
+  html.cp4 main#app #newRow.row4.ph-scroll{grid-auto-columns:calc((100% - 3*14px)/4)}
+  html.cp5 main#app #lpGrid.row4.ph-row6{grid-template-columns:repeat(5,minmax(0,1fr))}
+  html.cp4 main#app #lpGrid.row4.ph-row6{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.cp4 :is(#newRow,#lpGrid) .card .ct{font-size:14.5px}
+  html.cp4 :is(#newRow,#lpGrid) .card .loc{font-size:12.5px}
+}

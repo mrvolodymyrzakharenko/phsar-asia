@@ -49,9 +49,28 @@ function toggle(){
     document.querySelectorAll('.ph-cards .pg').forEach(function(g){g.scrollLeft=0;});
     dispatchEvent(new Event('resize'));}
   if(window.PHSwap)PHSwap(go);else go();}
+/* PC (from 1101px): 6 (default), 5 or 4 cards per row – a small 6 | 5 | 4 switch in the listings heading (owner, 2026-12-25).
+   Remembered per browser (phCardsPc); the line in <head> sets html.cp5 / html.cp4 before the page is drawn. */
+var KM=root.classList.contains('lg-km'),lp=document.getElementById('lpGrid');
+function cols(){return root.classList.contains('cp4')?4:root.classList.contains('cp5')?5:6;}
+function mark(){document.querySelectorAll('.cv-pc button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===cols()));});}
+[nr,lp].forEach(function(g){var h=g&&g.closest('.block')&&g.closest('.block').querySelector('.bh');if(!h)return;
+  var w=el('div','cv-pc');w.setAttribute('role','group');w.setAttribute('aria-label',KM?'ចំនួនការផ្សាយក្នុងមួយជួរ':'Listings per row');
+  [6,5,4].forEach(function(n){var b=el('button','',String(n)),t=KM?n+' ក្នុងមួយជួរ':n+' per row';b.type='button';b.dataset.n=n;b.title=t;b.setAttribute('aria-label',t);w.appendChild(b);});
+  h.insertBefore(w,h.querySelector('.more,.sh-count'));});
+mark();
+function setCols(n){if(n===cols())return;
+  function step(){var c=nr&&nr.querySelector('.card:not(.ph-chide)');return c?c.getBoundingClientRect().width+(parseFloat(getComputedStyle(nr).columnGap)||0):0;}
+  function go(){var s=step(),i=s?Math.round(nr.scrollLeft/s):0;
+    root.classList.toggle('cp5',n===5);root.classList.toggle('cp4',n===4);try{localStorage.setItem('phCardsPc',n);}catch(e){}mark();
+    if(s)nr.scrollTo({left:i*step(),behavior:'instant'});   /* the first card on screen stays the first */
+    document.querySelectorAll('.ph-cards .pg').forEach(function(g){g.scrollLeft=0;});
+    dispatchEvent(new Event('resize'));}
+  if(window.PHSwap)PHSwap(go);else go();}
 /* window + capture: runs before the card's own click (the listing popup) */
-addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cv-btn,.cv-ct button');if(!t)return;
+addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cv-btn,.cv-ct button,.cv-pc button');if(!t)return;
   e.preventDefault();e.stopImmediatePropagation();
   if(t.classList.contains('cv-btn'))return toggle();
+  if(t.dataset.n)return setCols(+t.dataset.n);
   if(!t.classList.contains('call'))window.open(t.dataset.go,'_blank','noopener');else location.href=t.dataset.go;},true);
 })();
