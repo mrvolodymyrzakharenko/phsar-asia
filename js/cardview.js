@@ -26,11 +26,22 @@ var TG='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   CL='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
 var WAI='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.7 16.9L2.3 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>',OWN='855963068590';   /* owner, 2026-12-23: nobody calls him – his own number gets WhatsApp instead of Call */
 function btnIc(cls,ic,txt){var b=el('button',cls);b.type='button';b.setAttribute('aria-label',txt);b.innerHTML=ic;b.appendChild(el('span','',txt));return b;}
+/* short text for the card: no emoji or bullets, no unfilled "[ ]" lines, no phone numbers or links (the contact buttons are right below), not the title again */
+function brief(d,t){var n=function(x){return x.toLowerCase().replace(/[\s\u200b.,!:–-]+/g,'');},T=n(String(t||''));
+  return String(d||'').split(/\n+/).map(function(x){return x.replace(/[\u2190-\u2bff\ufe0f\u200d]|[\ud83c-\ud83e][\udc00-\udfff]/g,'').replace(/^[\s•*·–-]+/,'').replace(/\s+/g,' ').trim();})
+    .filter(function(x){return x.length>2&&!/\[.*\]/.test(x)&&!/https?:|www\.|t\.me\//i.test(x)&&!/\d[\d\s().-]{7,}\d/.test(x)&&!/^(hotline|telegram|whatsapp|tel|phone|website)\s*:?$/i.test(x)&&n(x)!==T;})
+    .join(' ').slice(0,220);}
 function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 document.querySelectorAll('#newRow .card,#lpGrid .card,.ph-brow .card').forEach(function(c){
   var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&BY[m[1]],cb=c.querySelector('.cb');if(!l||!cb)return;
   var sp=(l.specs||[]).filter(function(x){return x&&x[1]&&String(x[1]).length<=24;}).slice(0,4);
   if(sp.length){var d=el('div','cv-sp');sp.forEach(function(x){d.appendChild(el('span','',x[1]));});cb.insertBefore(d,cb.querySelector('.ph-seller'));}
+  /* phone, one card per row (owner, 2026-12-25, "A"): the price, the condition etc. in the category line and two lines of the
+     advertiser's own text – css/cardview.css shows them only there */
+  var lo=cb.querySelector('.loc'),h=cb.querySelector('.ct');
+  if(lo&&h){var pr=el('div','cv-pr');pr.appendChild(el('b','',l.price));if(l.unit)pr.appendChild(el('small','',l.unit));cb.insertBefore(pr,lo);
+    sp.filter(function(x){return !/^[\d.,]+$/.test(x[1])||/^(19|20)\d\d$/.test(x[1]);}).slice(0,3).forEach(function(x){lo.appendChild(el('span','cv-in',x[1]));});
+    var tx=brief(l.desc,l.title);if(tx){var de=el('div','cv-ds',tx);de.setAttribute('data-notr','');cb.insertBefore(de,cb.querySelector('.ph-seller'));}}
   /* owner 2026-12-23: every contact the advertiser gave gets its button – Telegram, WhatsApp, Call */
   var s=S[l.seller]||{},t=tgName(s.tg),p=digits(s.phone),w=digits(s.wa);if(p===OWN&&!w)w=p;if(!s.live||!t&&!w&&!p)return;
   var r=el('div','cv-ct'),b;
