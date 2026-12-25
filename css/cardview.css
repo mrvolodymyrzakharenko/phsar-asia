@@ -138,6 +138,15 @@
   html:not(.cv1) .ph-cards .card .tags:has(.tag.top){left:7px;justify-content:flex-end;pointer-events:none}
   html:not(.cv1) .ph-cards .card .tags .tag.top{position:absolute;left:0;top:27.75px}
 }
-/* trial (owner, 2026-12-25): no white box around the price – yellow price straight on the photo, a dark shadow keeps it readable on light photos. To undo: delete these two lines */
-.card .ph .pov,.card .ph .pov small{color:#ffd21f!important}
+/* no white box around the price (owner, 2026-12-25): white price straight on the photo, a dark shadow keeps it readable on light photos */
+.card .ph .pov,.card .ph .pov small{color:#fff!important}
 .card .ph .pov{background:none!important;font-weight:800!important;text-shadow:0 0 2px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9),0 0 9px rgba(0,0,0,.65)}
+/* phones: the number of photos too, bottom right, on the same line as the price (owner, 2026-12-25) */
+@media (max-width:720px){
+  .ph-cards .card .ph .pcnt{display:inline-flex;right:7px;bottom:6.4px;height:24px;box-sizing:border-box;padding:0 7px;line-height:1;z-index:4}
+  html:not(.cv1) .ph-cards .card .ph .pcnt{padding:0 6px;font-size:10.5px}
+  html:not(.cv1) .ph-cards .card .ph .pov{padding-left:2px!important;padding-right:0!important}
+  html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph .pcnt{right:8px;bottom:13.5px;font-size:12px}
+  html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph:has(.pov.por) .pcnt{bottom:8px}
+}
+@media (max-width:340px){html:not(.cv1) .ph-cards .card .ph .pcnt svg{display:none}}
