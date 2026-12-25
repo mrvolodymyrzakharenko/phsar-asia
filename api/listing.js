@@ -138,7 +138,7 @@ function page(o) {
   put(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(o.desc)}">`);
   put(/<link rel="canonical"[^>]*>\n?/, '');
   put(/<meta name="robots"[^>]*>\n?/, '');
-  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=16">\n</head>');
+  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=17">\n</head>');
   put(/<main id="app">[\s\S]*<\/main>/, o.main);
   put(' aria-current="page"', '');
   // the popup and the example listings are not needed here; the saved list and sign-in are

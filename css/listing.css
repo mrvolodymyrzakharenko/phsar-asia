@@ -190,3 +190,8 @@ html.lsp-leave body{opacity:.35;transition:opacity .15s}
 @media (max-width:900px){html.pop-page .pop-scroll>.lsp-tools{margin:-22px -18px 16px;padding:6px 58px 6px 8px;justify-content:space-between}html.pop-page .lsp-tools .lsp-x{right:8px;width:40px;height:40px;margin-top:-20px}}
 @media (max-width:600px){html.pop-page .pop-scroll>.lsp-tools{margin-top:-16px}}
 @media (max-width:900px){html.pop-page .lsp-tools button{width:38px}}
+/* page: the price in the bottom bar is a pill like the buttons beside it (owner, 2026-12-25) */
+html.pop-page .pop-bar>div:first-child{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:#FDECEC;border:1.5px solid #F6D5D3;min-width:0;flex:0 1 auto}
+html.pop-page .pop-bar>div:first-child small{font-size:10px;letter-spacing:.12em}
+html.pop-page .pop-bar .pr{margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){html.pop-page .pop-bar>div:first-child{height:40px;padding:0 12px}html.pop-page .pop-bar>div:first-child small{display:none}html.pop-page .pop-bar .pr{font-size:14.5px}}
