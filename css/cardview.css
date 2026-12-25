@@ -148,3 +148,6 @@
 /* narrow phones, two per row: "Price on request" and prices like $125,000/month need the room – the counter shows its number without the camera */
 @media (max-width:384px){html:not(.cv1) .ph-cards .card .ph:has(.pov.por,.pov small:not(:empty)) .pcnt svg{display:none}}
 @media (max-width:340px){html:not(.cv1) .ph-cards .card .ph .pov{max-width:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis}html:not(.cv1) .ph-cards .card .ph{--pr:10.5px;--pp:5px}html:not(.cv1) .ph-cards .card .ph .pcnt svg{display:none}}
+/* the price badge is white with black letters – easier to read; same size, height and line as the dark photo counter (owner, 2026-12-25) */
+.ph-cards .card .ph .pov,html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph :is(.pov,.pov.por){background:rgba(255,255,255,.95)!important;color:#111!important}
+.ph-cards .card .ph .pov small,html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov small{color:#111!important}
