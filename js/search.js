@@ -29,7 +29,8 @@ function sel(n){return panel.querySelector('select[name="'+n+'"]')}
 function chips(){return [].slice.call(panel.querySelectorAll('.ph-pchips .chip'))}
 function chipName(c){return c.textContent.trim()}
 function days(d){d=norm(d);if(d==='today')return 0;if(d==='yesterday')return 1;var m=d.match(/(\d+)\s*day/);if(m)return +m[1];m=d.match(/(\d+)\s*week/);if(m)return 7*m[1];return 999;}
-function city(l){var a=norm(l.area);return PP.test(a)?'phnom penh':a;}
+function cityOf(l){if(l.city)return norm(l.city);   /* real listings carry their city (owner, 2026-12-25: footer city links) */
+  var a=norm(l.area);return PP.test(a)?'phnom penh':a;}
 function cond(l){var c=(l.specs||[]).filter(function(s){return /condition/i.test(s[0])})[0],t=c?c[1]:l.title;
   return /\bnew\b/i.test(t)&&!/like new/i.test(t)?'new':'used';}
 
@@ -43,7 +44,7 @@ function read(o){o=o||{};
     owner:!!on['from owner'],verified:!!on['verified sellers'],photos:!!on['with photos'],nego:!!on['negotiable'],deliv:!!on['delivery']};}
 function match(l,s,withCat){var se=SE[l.seller]||{},h=norm(l.title+' '+l.desc+' '+l.cat+' '+l.area+' '+(se.name||'')),p=num(l.price);
   if(withCat&&s.cat&&norm(l.cat)!==s.cat)return false;
-  if(s.city&&s.city!=='all'&&city(l)!==s.city)return false;
+  if(s.city&&s.city!=='all'&&cityOf(l)!==s.city)return false;
   if(p<s.lo||p>s.hi)return false;
   if(s.cond&&cond(l)!==s.cond)return false;
   if(s.by&&norm(se.type)!==s.by)return false;

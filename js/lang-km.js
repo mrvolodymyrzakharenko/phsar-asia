@@ -2230,5 +2230,8 @@ window.PH_KM={"\" on PHSAR.ASIA.":"\" នៅលើ PHSAR.ASIA។",
 "3 photos added":"បានបន្ថែម ៣ រូប",
 "Title and price saved":"បានរក្សាទុកហើយ",
 "Just one message":"ត្រឹមតែសារមួយ",
-"Publish":"ផ្សាយ"
+"Publish":"ផ្សាយ",
+"Browse by city":"មើលតាមទីក្រុង",
+"Browse by category":"មើលតាមប្រភេទ",
+"Other items":"ទំនិញផ្សេងៗ"
 };

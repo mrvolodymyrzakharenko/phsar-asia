@@ -29,7 +29,7 @@ var root=document.documentElement,busy=false,box=null,lastFocus=null;
 if(cur==='km'){root.lang='km';root.classList.add('lg-km');}
 /* the full Khmer list: written into the page right here (same file every page, cached), so Khmer shows at first paint */
 if(cur==='km'&&!window.PH_KM){
-  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=11');
+  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=12');
   if(document.readyState==='loading')document.write('<script src="'+src+'"><\/script>');
   else{var sc=document.createElement('script');sc.src=src;sc.onload=function(){merge();if(cur==='km')apply('km');};document.head.appendChild(sc);}
 }
@@ -92,6 +92,9 @@ var PAT=[
  [/^Show (\d[\d,.]*) (motorbikes?)$/,function(m){return 'បង្ហាញ '+m[1]+' ម៉ូតូ';}],
  [/^Show (\d[\d,.]*) (sellers?|shops?)$/,function(m){return 'បង្ហាញ '+m[1]+' ហាង';}],
  [/^(\d[\d,.]*) ?\/ ?(\d+)$/,null],
+ /* footer links: "Cars in Phnom Penh" (owner, 2026-12-25) */
+ [/^(.+) in Cambodia$/,function(m){var x=look(m[1]);return x?x+'ទូទាំងកម្ពុជា':null;}],
+ [/^(.+) in (Phnom Penh|Siem Reap|Sihanoukville|Battambang|Kampot|Kep|Kampong Cham|Poipet|Bavet|Koh Kong|Takeo)$/,function(m){var x=look(m[1]),c=look(m[2]);return x&&c?x+'នៅ'+c:null;}],
  [/^All (.+)$/,function(m){var x=look(m[1]);if(x)return x+'ទាំងអស់';if(/^[A-Z0-9]/.test(m[1]))return m[1]+' ទាំងអស់';return null;}],
  [/^More (.+)$/,function(m){var x=look(m[1].charAt(0).toUpperCase()+m[1].slice(1));return x?x+'ផ្សេងទៀត':null;}],
  [/^Back to (.+)$/,function(m){var x=look(m[1])||look(m[1].charAt(0).toUpperCase()+m[1].slice(1));return x?'ត្រឡប់ទៅ'+x:null;}]
