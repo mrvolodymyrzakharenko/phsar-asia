@@ -29,7 +29,7 @@ var root=document.documentElement,busy=false,box=null,lastFocus=null;
 if(cur==='km'){root.lang='km';root.classList.add('lg-km');}
 /* the full Khmer list: written into the page right here (same file every page, cached), so Khmer shows at first paint */
 if(cur==='km'&&!window.PH_KM){
-  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=12');
+  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=13');
   if(document.readyState==='loading')document.write('<script src="'+src+'"><\/script>');
   else{var sc=document.createElement('script');sc.src=src;sc.onload=function(){merge();if(cur==='km')apply('km');};document.head.appendChild(sc);}
 }
@@ -166,7 +166,9 @@ function walk(node,to){
 }
 var TITLE=null;
 function doTitle(){var t=document.title;if(!t)return;var r=tr(t);if(r===null){var i=t.lastIndexOf(' | ');if(i>0){var a=tr(t.slice(0,i));if(a!==null)r=a+t.slice(i);}}if(r!==null&&r!==t)document.title=r;}
-function apply(to){merge();busy=true;walk(document.body,to);doTitle();busy=false;}
+/* Khmer visitors go to the Khmer address of the Buy / Rent / Sell pages */
+function kmLinks(){[].forEach.call(document.querySelectorAll('.yft a'),function(a){var h=a.getAttribute('href')||'';if(/^\/(buy|rent|sell)(\/|$)|^\/(jobs|services)\/[a-z]/.test(h))a.setAttribute('href','/km'+h);});}
+function apply(to){merge();busy=true;kmLinks();walk(document.body,to);doTitle();busy=false;}
 var mo=new MutationObserver(function(ms){
   if(busy||cur!=='km')return;busy=true;
   ms.forEach(function(m){
@@ -185,6 +187,8 @@ function set(code){
   if(code===cur){close();return;}
   var was=cur;cur=code;try{sessionStorage.setItem('phLang',code);}catch(e){}
   root.lang=code;root.classList.toggle('lg-km',code==='km');
+  var alt=document.querySelector('link[rel="alternate"][hreflang="'+code+'"]');   /* Buy / Rent / Sell pages have an address of their own in each language (owner, 2026-12-25) */
+  if(alt){location.href=new URL(alt.href).pathname;return;}
   location.reload();  /* a fresh load shows every text in the picked language (Khmer list + English for the page logic) */
 }
 function build(){

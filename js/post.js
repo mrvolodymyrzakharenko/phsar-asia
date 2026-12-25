@@ -93,7 +93,7 @@ function view(l){
   var cat=l.cat||(ORDER.indexOf(qs().get('cat'))>=0?qs().get('cat'):(function(){var q=qs().get('cat');if(!q)return '';var m=ORDER.filter(function(c){return c.toLowerCase()===q.toLowerCase()})[0];return m||'';})());
   var last=store('phPostContact')||{};
   var c=seller||{};var name=c.name||last.name||'',phone=c.phone||last.phone||'',tg=c.tg||last.tg||'',wa=c.wa||last.wa||'';
-  var city=l.city||last.city||'Phnom Penh',area=l.area||last.area||'';
+  var qc=qs().get('city'),city=l.city||(CITIES.indexOf(qc)>=0?qc:'')||last.city||'Phnom Penh',area=l.area||last.area||'';
   photos=(l.photos||[]).map(function(p){return {url:/^https?:|^\//.test(p)?p:DB.photoUrl(p),saved:p}});
   pos=l.lat&&l.lng?[l.lat,l.lng]:null;
   if(!av&&c.logo)av={saved:c.logo,url:c.logo};

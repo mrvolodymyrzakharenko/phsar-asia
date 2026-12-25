@@ -1,0 +1,17 @@
+/* PHSAR.ASIA – Buy / Rent / Sell pages (api/deal.js). Owner, 2026-12-25. Every gap = the category-tile gap (--g). */
+.dl-seg{display:flex;gap:4px;width:max-content;max-width:100%;margin:var(--g) auto 0;padding:4px;border-radius:99px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.dl-seg a{min-width:92px;padding:9px 18px;border-radius:99px;text-align:center;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:-.02em;color:#334155;box-sizing:border-box}
+.dl-seg a:hover{color:var(--blue)}
+.dl-seg a[aria-current]{background:#FDE4E7;color:#E00025}
+.dl .pt-hb .btn{text-decoration:none}
+.dl-none{margin:var(--g) 0 0;padding:26px 18px;border-radius:20px;background:#fff;border:1px solid var(--line);text-align:center}
+.dl-none b{font-size:17px;color:var(--blue-d)}.dl-none p{margin:4px 0 14px;font-size:14px;line-height:1.5;color:#4a5878}
+.dl-sec{margin-top:var(--g);padding:14px 16px 16px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.dl-sec h2{margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:-.02em;color:var(--blue-d)}
+.dl-pills{display:flex;flex-wrap:wrap;gap:6px}   /* pills stretch, so every row is full */
+.dl-pills a{flex:1 1 auto;padding:8px 13px;border-radius:99px;background:#F4F6FB;text-align:center;text-decoration:none;font-size:13px;font-weight:500;line-height:1.35;color:#334155;transition:background .2s,color .2s}
+.dl-pills a:hover{background:#E8EDFB;color:var(--blue)}
+.dl-pills a[aria-current]{background:#FDE4E7;color:#E00025;font-weight:600}
+.dl .pt-sec{margin-top:var(--g)}
+@media (max-width:720px){.dl-seg{display:flex;width:auto}.dl-seg a{flex:1 1 0;min-width:0;padding:9px 6px}.dl-sec{padding:12px}.dl-pills a{padding:8px 11px}}
+.dl .hero.pt-hero .pg-h1{max-width:none!important;margin-left:auto;margin-right:auto;text-align:center}

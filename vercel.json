@@ -132,6 +132,26 @@
       "destination": "/api/listing"
     },
     {
+      "source": "/(buy|rent|sell)",
+      "destination": "/api/deal"
+    },
+    {
+      "source": "/(buy|rent|sell)/(.*)",
+      "destination": "/api/deal"
+    },
+    {
+      "source": "/km/(.*)",
+      "destination": "/api/deal"
+    },
+    {
+      "source": "/jobs/(.+)",
+      "destination": "/api/deal"
+    },
+    {
+      "source": "/services/(.+)",
+      "destination": "/api/deal"
+    },
+    {
       "source": "/",
       "destination": "/api/home"
     }
@@ -168,6 +188,9 @@
     },
     "api/listing.js": {
       "includeFiles": "about/index.html"
+    },
+    "api/deal.js": {
+      "includeFiles": "search/index.html"
     }
   }
 }
