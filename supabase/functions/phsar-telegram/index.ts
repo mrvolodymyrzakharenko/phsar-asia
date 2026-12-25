@@ -604,6 +604,20 @@ async function tick() {
         await sql`update phsar.tg_outbox set done_at = now(), error = null where id = ${j.id}`;
         done++; continue;
       }
+      // delete (owner 2026-12-25, a listing with someone's ID card): a deleted listing's channel post and its photos go too
+      if (j.kind === "delete") {
+        for (const m of (Array.isArray(j.payload?.msgs) ? j.payload.msgs : [])) {
+          const r = await tg("deleteMessage", { chat_id: c.channel, message_id: Number(m) });
+          if (!r.ok && !/not found|can't be deleted|MESSAGE_ID_INVALID/i.test(r.description || "")) throw new Error("delete: " + (r.description || "failed"));
+        }
+        const ph = (Array.isArray(j.payload?.photos) ? j.payload.photos : []).filter((x: unknown) => typeof x === "string" && x);
+        if (ph.length) {
+          const r = await srvFetch("/storage/v1/object/phsar-photos", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prefixes: ph }) });
+          if (!r.ok) throw new Error("photos: " + r.status + " " + (await r.text()).slice(0, 200));
+        }
+        await sql`update phsar.tg_outbox set done_at = now(), error = null where id = ${j.id}`;
+        done++; continue;
+      }
       const l = await getListing({ id: j.listing_id });
       // rewrite a post already in the channel
       if (j.kind === "refresh") {
