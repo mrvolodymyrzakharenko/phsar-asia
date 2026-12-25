@@ -136,6 +136,7 @@ function page(o) {
   const put = (re, v) => { h = h.replace(re, () => v); };
   put(/<title>[\s\S]*?<\/title>/, `<title>${esc(o.title)}</title>`);
   put(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(o.desc)}">`);
+  h = h.replace(/<meta (?:property="og:|name="twitter:)[^>]*>\n?/g, '');   // the listing has its own preview tags (o.head)
   put(/<link rel="canonical"[^>]*>\n?/, '');
   put(/<meta name="robots"[^>]*>\n?/, '');
   put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=17">\n</head>');
@@ -188,7 +189,7 @@ module.exports = async (req, res) => {
   const head = (sold ? '<meta name="robots" content="noindex">\n' : '<meta name="robots" content="index,follow,max-image-preview:large">\n') +
     `<link rel="canonical" href="${esc(url)}">\n<meta property="og:type" content="product">\n<meta property="og:site_name" content="PHSAR.ASIA">\n<meta property="og:url" content="${esc(url)}">\n` +
     `<meta property="og:title" content="${esc(l.title + ' – ' + price)}">\n<meta property="og:description" content="${esc(desc)}">\n` +
-    (img ? `<meta property="og:image" content="${esc(img)}">\n<meta name="twitter:card" content="summary_large_image">\n` : '') +
+    (img ? `<meta property="og:image" content="${esc(img)}">\n<meta name="twitter:card" content="summary_large_image">\n` : '<meta property="og:image" content="https://phsar.asia/img/og-basket.jpg">\n') +
     `<script type="application/ld+json">${jsonld(d, url)}</script>\n`;
   const live = JSON.stringify({ listings: [l].concat((d.more || []).filter(m => m && m.id && m.status !== 'sold')),
     sellers: [Object.assign({}, l.seller, { since: d.since, sold: d.sold || 0, listings: d.active || 1 })] }).replace(/</g, '\\u003c');
