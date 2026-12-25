@@ -31,6 +31,16 @@ function contact(s) {
     if (d !== '855963068590') { h += `<a class="call" href="tel:+${d}">${CI.call}Call</a>`; n++; } }   /* owner, 2026-12-23: nobody calls him – his own number gets WhatsApp instead of Call */
   return `<div class="pop-cbtn n${n}">${h}</div>`;
 }
+const I = {
+  share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>',
+  tg: '<svg viewBox="0 0 24 24"><path d="M21 3.5L2.8 10.6l6.4 2.3L19 6.4l-7.6 8 .2 5.8 3.3-3.6 4 3z" stroke-linejoin="round"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" class="fill"><path d="M13.5 21v-7.6H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5V21z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" class="fill"><path d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.7 0 2.2 1 4.2 2.7 5.6l-.7 3.7 3.8-2c.9.3 1.8.4 2.7.4 4.7 0 8.5-3.4 8.5-7.7S16.7 3.5 12 3.5z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke-linejoin="round"/></svg>',
+  flag: '<svg viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h11l-2.2 4 2.2 4h-11" stroke-linejoin="round"/></svg>',
+  eye: '<svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8"/></svg>',
+  badge: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .2z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
 const CHEV = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
 const box = p => `<div><small>${esc(p[0])}</small><b>${esc(p[1])}</b></div>`;
@@ -66,16 +76,23 @@ function body(d) {
       ${l.desc ? `<h2 class="pop-h">Description</h2><p class="pop-desc" data-notr>${esc(l.desc)}</p>` : ''}
       ${rest.length ? `<h2 class="pop-h">Details</h2><div class="pop-specs">${rest.map(box).join('')}</div>` : ''}
       <div data-nosnippet id="lsSel"><h2 class="pop-h">Seller</h2>
-      <div class="pop-sel"><div class="pop-av${web(s.logo) ? ' img' : ''}">${web(s.logo) ? `<img src="${esc(s.logo)}" alt="">` : esc(String(s.name || 'A').charAt(0))}</div><div><b data-notr>${esc(s.name)}</b><small><span>${esc(s.type)}</span> <span>· Member since</span> ${esc(d.since)}</small></div></div>
+      <div class="pop-sel"><div class="pop-av${web(s.logo) ? ' img' : ''}">${web(s.logo) ? `<img src="${esc(s.logo)}" alt="">` : esc(String(s.name || 'A').charAt(0))}</div><div><b data-notr>${esc(s.name)}</b>${s.verified ? `<span class="vb">${I.badge}Verified</span>` : ''}<small><span>${esc(s.type)}</span> <span>· Member since</span> ${esc(d.since)}</small></div></div>
+      <div class="pop-stat"><div><b>${Number(d.sold || 0).toLocaleString('en-US')}</b><small>${Number(d.sold || 0) === 1 ? 'item sold' : 'items sold'}</small></div><div><b>${Number(d.active || 0)}</b><small>active listings</small></div><button type="button" data-a="rev"><b class="lsRavg">–</b><small class="lsRn">no reviews yet</small></button></div>
       ${sold ? '' : contact(s)}</div>
-      <div class="ls-act"><button type="button" data-a="save" aria-pressed="false">Save</button><button type="button" data-a="share">Share</button><a href="/support?topic=report&amp;listing=${encodeURIComponent(SITE + listingPath(l))}" rel="nofollow">Report</a></div>
+      <div data-nosnippet><h2 class="pop-h" id="lsRev">Reviews</h2><div class="pop-rlive" data-seller="${esc(s.id || '')}"><p class="pop-norev">Loading reviews…</p></div></div>
       <div class="pop-safe" data-nosnippet><b>Stay safe</b><span>Meet in a public place, check the item and any papers, and never pay before you have seen it.</span></div>
       <small class="pop-id">Listing no. ${esc(l.id.toUpperCase())}</small>
       </div>
       <div class="pop-bar lsc-bar"><div><small>Price</small><b class="pr">${old}${esc(money(l.price, l.currency))}${unit(l) ? `<small class="u">${esc(unit(l))}</small>` : ''}</b></div>
         <div class="pop-acts">${!sold && tgName(s.tg) ? `<a class="pop-tgo" href="https://t.me/${esc(tgName(s.tg))}" target="_blank" rel="noopener nofollow">${CI.tg}<span>Telegram</span></a>` : ''}${sold ? '' : '<a class="pop-contact" href="#lsSel" data-a="contact">Contact seller</a>'}</div></div>
+      <div class="pop-tools lsc-tools" role="group" aria-label="Share">
+        <button type="button" data-a="share" aria-label="Share">${I.share}</button><button type="button" data-a="stg" aria-label="Share on Telegram">${I.tg}</button><button type="button" data-a="sfb" aria-label="Share on Facebook">${I.fb}</button><button type="button" data-a="swa" aria-label="Share on WhatsApp">${I.wa}</button><button type="button" data-a="copy" aria-label="Copy link">${I.copy}</button><button type="button" data-a="save" aria-pressed="false" aria-label="Save listing">${I.heart}</button><a href="/support?topic=report&amp;listing=${encodeURIComponent(SITE + listingPath(l))}" rel="nofollow" aria-label="Report listing">${I.flag}</a>
+      </div>
+      <div class="pop-stats lsc-stats" aria-label="Listing stats"><span title="Views">${I.eye}<b>${Number(l.views || 0)}</b></span><span title="Saved">${I.heart}<b>${Number(d.saves || 0)}</b></span></div>
+      <p class="pop-toast" role="status" aria-live="polite"></p>
     </div>
   </article>
+  <div class="pop-rep pop-wrv lsc-wrv" hidden><div class="pop-repbox" role="dialog" aria-modal="true" aria-labelledby="lsWrT"><h3 id="lsWrT">Rate this seller</h3><div class="pop-wstars" role="group" aria-label="Rating">${[1, 2, 3, 4, 5].map(v => `<button type="button" data-v="${v}" aria-label="${v} star${v > 1 ? 's' : ''}">★</button>`).join('')}</div><textarea maxlength="1000" rows="4" placeholder="How was it? (optional)"></textarea><div class="pop-repbtn"><button type="button" data-w="x">Cancel</button><button type="button" class="send" data-w="send">Send review</button></div></div></div>
   ${d.more && d.more.length ? `<section class="block ls-more"><div class="bh"><h2>More offers</h2><a class="more" href="/search">See all →</a></div><div class="pop-more">${d.more.map(mini).join('')}</div></section>` : ''}
 </div></main>`;
 }
@@ -108,14 +125,14 @@ function page(o) {
   put(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(o.desc)}">`);
   put(/<link rel="canonical"[^>]*>\n?/, '');
   put(/<meta name="robots"[^>]*>\n?/, '');
-  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=2">\n</head>');
+  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=3">\n</head>');
   put(/<main id="app">[\s\S]*<\/main>/, o.main);
   put(' aria-current="page"', '');
   // the popup and the example listings are not needed here; the saved list and sign-in are
   put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, '');
   put(/<script src="\/js\/popup\.js[^>]*><\/script>\n?/, '');
   put(/<script src="\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>\n?/, '');
-  put('<script src="/js/track.js', '<script src="/js/auth.js?v=2"></script>\n<script src="/js/listing.js?v=2"></script>\n<script src="/js/saves.js?v=1"></script>\n<script src="/js/track.js');
+  put('<script src="/js/track.js', '<script src="/js/auth.js?v=2"></script>\n<script src="/js/listing.js?v=3"></script>\n<script src="/js/saves.js?v=1"></script>\n<script src="/js/track.js');
   return h;
 }
 

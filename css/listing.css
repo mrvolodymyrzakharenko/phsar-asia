@@ -32,7 +32,7 @@ main#app .ls-top .ph-cclose{max-width:100%!important;min-width:0;width:max-conte
 
 /* ===== The page looks like the listing popup card (owner, 2026-12-25: "hasonlítson a kártyához ami kinyílik") =====
    Dark photo side with the blurred photo behind it, white info side, price bar at the bottom, round corners. */
-.lsc{display:flex;gap:0;height:min(860px,calc(100vh - 200px));min-height:560px;border-radius:36px;overflow:hidden;background:#111;box-shadow:0 30px 90px rgba(15,23,42,.30),0 4px 14px rgba(15,23,42,.10);align-items:stretch}
+.lsc{display:flex;gap:0;height:min(860px,calc(100vh - 200px));min-height:560px;border-radius:0;overflow:hidden;background:#111;box-shadow:0 30px 90px rgba(15,23,42,.30),0 4px 14px rgba(15,23,42,.10);align-items:stretch}
 .lsc .lsc-gal{position:relative;top:auto;flex:1 1 auto;min-width:0;overflow:hidden;background:#2a2a2a;display:block}
 .lsc-blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(34px) brightness(.6);transform:scale(1.1);transition:background-image .4s}
 .lsc .ls-ph{position:absolute;inset:0;height:auto;background:none;display:block}
@@ -54,15 +54,36 @@ main#app .ls-top .ph-cclose{max-width:100%!important;min-width:0;width:max-conte
 @keyframes lschi{0%,100%{box-shadow:none}25%{box-shadow:0 0 0 3px var(--red,#e3201b)}}
 @media (max-width:1200px){.lsc-side{flex-basis:470px}.lsc .lsc-scroll{padding:32px 30px 22px}}
 @media (max-width:900px){
- .lsc{flex-direction:column;height:auto;min-height:0;border-radius:26px;overflow:clip}
+ .lsc{flex-direction:column;height:auto;min-height:0;border-radius:0;overflow:clip}
  .lsc .lsc-gal{flex:none;height:56vh;height:56svh;max-height:520px}
  .lsc .ls-ph img{top:14px;bottom:44px;left:14px;right:14px;width:calc(100% - 28px);height:calc(100% - 58px)}
  .lsc .pop-date{left:14px;top:14px;padding:6px 13px;font-size:12px}
  .lsc .ls-th{bottom:40px}
- .lsc-side{flex:none;border-radius:26px 26px 0 0;margin-top:-26px;box-shadow:0 -8px 24px rgba(15,23,42,.10);z-index:3}
+ .lsc-side{flex:none;border-radius:0;margin-top:0;box-shadow:0 -8px 24px rgba(15,23,42,.10);z-index:3}
  .lsc .lsc-scroll{overflow:visible;padding:22px 18px 18px}
  .lsc .ls-ph{aspect-ratio:auto;height:auto}
- .lsc .lsc-bar{order:-1;border-radius:26px 26px 0 0;padding:16px 16px 14px;box-shadow:none;border-bottom:1px solid #E7EAF0}
+ .lsc .lsc-bar{order:-1;border-radius:0;padding:16px 16px 14px;box-shadow:none;border-bottom:1px solid #E7EAF0}
  .lsc .lsc-scroll{padding-top:18px}
 }
 @media (prefers-reduced-motion:reduce){.lsc .ls-ph img.fade{animation:none}}
+
+/* square card (owner, 2026-12-25: "Kártya legyen 4 szög, ne kerekített") + the popup's share / save / report tools, stats and reviews */
+.lsc .lsc-scroll{padding-right:96px}
+.lsc .lsc-tools{position:absolute;top:28px;right:20px;border-radius:30px}
+.lsc .lsc-tools a{width:46px;height:46px;border-radius:50%;color:#1b2a4a;display:flex;align-items:center;justify-content:center}
+.lsc .lsc-tools a:hover{background:#ECF1FF;color:var(--blue,#1b3a9e)}
+.lsc .lsc-tools a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lsc .lsc-stats{display:flex!important;flex-direction:column;gap:12px;position:absolute;right:20px;top:520px;width:56px;align-items:center;padding:12px 0;border-radius:30px;background:#F6F8FC}
+.lsc .lsc-stats svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9}
+.lsc .pop-toast.show{z-index:6}
+.lsc-wrv{position:fixed;z-index:3000}
+.lsc .pop-stat button b{color:#b26a00}
+@media (max-height:899px) and (min-width:901px){.lsc .lsc-stats{display:none!important}}
+@media (max-width:1200px){.lsc .lsc-scroll{padding-right:88px}}
+@media (max-width:900px){
+ .lsc .lsc-scroll{padding-right:18px}
+ .lsc .lsc-tools{position:static;order:-1;flex-direction:row;justify-content:space-around;gap:0;padding:6px 8px;border-radius:0;box-shadow:none;border-bottom:1px solid #E7EAF0;background:#fff}
+ .lsc .lsc-tools button,.lsc .lsc-tools a{width:40px;height:40px}
+ .lsc .lsc-stats{display:none!important}
+ .lsc .pop-toast{position:fixed;bottom:110px}
+}
