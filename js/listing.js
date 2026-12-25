@@ -19,8 +19,7 @@ box.addEventListener('touchend',function(e){if(x0==null)return;var d=e.changedTo
 var sv=ls.querySelector('[data-a=save]');
 function paint(){if(window.PH_SAVES&&sv)sv.setAttribute('aria-pressed',PH_SAVES.has(id))}
 addEventListener('ph-saves',paint);addEventListener('load',paint);
-function jump(el){if(!el)return;if(matchMedia('(min-width:901px)').matches){var sc=ls.querySelector('.lsc-scroll');sc.scrollTo({top:el.offsetTop-sc.offsetTop-20,behavior:'smooth'});}
-  else el.scrollIntoView({behavior:'smooth',block:'center'});}
+function jump(el){if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
 function copy(){var u=url();if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast('Link copied')},function(){prompt('',u)});else prompt('',u);}
 function share(w){var u=encodeURIComponent(url()),t=encodeURIComponent(document.querySelector('h1').textContent);
   var to={stg:'https://t.me/share/url?url='+u+'&text='+t,sfb:'https://www.facebook.com/sharer/sharer.php?u='+u,swa:'https://wa.me/?text='+t+'%20'+u}[w];
