@@ -41,13 +41,14 @@ main#app .ls-top .ph-cclose{max-width:100%!important;min-width:0;width:max-conte
 .lsc .ls-ph img{position:absolute;top:clamp(12px,4%,30px);bottom:clamp(60px,10%,76px);left:clamp(14px,6%,70px);right:clamp(14px,6%,70px);width:calc(100% - 2*clamp(14px,6%,70px));height:calc(100% - clamp(12px,4%,30px) - clamp(60px,10%,76px));object-fit:contain;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}
 .lsc .ls-ph img.fade{animation:popfade .4s ease both}
 .lsc .pop-date,.lsc .pop-nav{z-index:2}
-.lsc .ls-th{display:flex;position:absolute;right:24px;bottom:30px;justify-content:flex-end;gap:7px;margin:0;z-index:2}
+.lsc .ls-th{display:flex;position:absolute;left:0;right:0;bottom:30px;justify-content:center;gap:7px;margin:0;z-index:2}
 .lsc .ls-th a{width:8px;height:8px;aspect-ratio:auto;border:0;border-radius:99px;background:rgba(255,255,255,.55);transition:width .25s,background .25s}
 .lsc .ls-th a[aria-current]{width:34px;background:#fff;border:0}
-.lsc-pbadge{position:absolute;left:24px;bottom:24px;z-index:2;display:inline-flex;align-items:baseline;gap:5px;padding:6px 12px;background:var(--red,#e3201b);color:#fff;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.lsc-pbadge b{font-size:17px;line-height:1.2}
-.lsc-pbadge small{font-size:12px;font-weight:700}
-.lsc-pbadge .pop-old{color:rgba(255,255,255,.75);font-size:14px;font-weight:600}
+.lsc-pbadge{position:absolute;left:24px;bottom:22px;z-index:2;display:inline-flex;align-items:baseline;gap:4px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.95);color:#111;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lsc-pbadge b{font-size:18px;line-height:1.2;letter-spacing:-.02em}
+.lsc-pbadge small{font-size:12px;font-weight:700;color:#111}
+.lsc-pbadge .pop-old{opacity:.75;font-weight:600;font-size:.78em;color:#111}
+.lsc-pbadge.por{padding:4px 10px}.lsc-pbadge.por b{font-size:12.5px;font-weight:600;letter-spacing:0}
 .lsc-side{position:relative;min-width:0;padding:26px 30px 26px 30px;background:#fff}
 .lsc-side .lsc-title{font-size:clamp(18px,1.35vw,22px);line-height:1.3;margin:0 0 10px}
 .lsc-side .pop-tags .cond{background:#F1F3F7;color:#1b2a4a;font-weight:600}.lsc-side .pop-tags .cond b{font-weight:800}
@@ -57,9 +58,12 @@ main#app .ls-top .ph-cclose{max-width:100%!important;min-width:0;width:max-conte
 /* the popup's share bar: a white column at the box's top right; text flows beside it, and what comes after it
    (e.g. the seller) uses the box's whole width. Every icon in the same 44 px step. Phone: a row above the photo. */
 .lsc-tools{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 5px;border-radius:30px;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.13)}
-.lsc-td{float:right;margin:-4px -12px 16px 22px;position:relative;z-index:2}
+.lsc-td{flex-direction:row;justify-content:flex-start;margin:-6px -8px 16px;padding:4px;border-radius:0;box-shadow:none;border-bottom:1px solid #E7EAF0}
+.lsc-td .lsc-stats{display:flex;margin-left:auto;gap:4px}
+.lsc-td .lsc-stats>span{flex-direction:row;width:auto;padding:0 8px;gap:5px}
+.lsc-td .lsc-stats b{font-size:13px}
 .lsc-tm{display:none}
-.lsc-tools>button,.lsc-tools>a{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;color:#1b2a4a;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lsc-tools>button,.lsc-tools>a{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:transparent;color:#1b2a4a;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .lsc-tools>button:hover,.lsc-tools>a:hover{background:#ECF1FF;color:var(--blue,#1b3a9e)}
 .lsc-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .lsc-tools svg.fill{fill:currentColor;stroke:none}
@@ -97,8 +101,8 @@ main#app .ls-top .ph-cclose{max-width:100%!important;min-width:0;width:max-conte
  .lsc .lsc-gal{position:relative;top:auto;height:52vh;height:52svh;max-height:500px;min-height:300px}
  .lsc .ls-ph img{top:12px;bottom:58px;left:14px;right:14px;width:calc(100% - 28px);height:calc(100% - 70px)}
  .lsc .pop-date{left:14px;top:14px;padding:6px 13px;font-size:12px}
- .lsc .ls-th{right:16px;bottom:22px}
- .lsc-pbadge{left:14px;bottom:14px;padding:5px 11px}.lsc-pbadge b{font-size:15px}
+ .lsc .ls-th{bottom:54px}
+ .lsc-pbadge{left:14px;bottom:14px}.lsc-pbadge b{font-size:16px}
  .lsc-side{padding:18px 16px 18px}
  .lsc-side .pop-cbtn{gap:6px}.lsc-side .pop-cbtn a{height:38px;font-size:12.5px;padding:0 4px}
  .lsc-side .lsc-sec{margin-top:18px;padding-top:18px}

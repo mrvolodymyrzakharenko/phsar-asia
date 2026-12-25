@@ -70,7 +70,7 @@ function body(d) {
       ${n ? `<div class="lsc-blur" id="lsBlur" style="background-image:url('${esc(ph[0])}')"></div>` : ''}
       <div class="ls-ph">${n ? `<img id="lsImg" src="${esc(ph[0])}" alt="${esc(l.title)} – ${esc(place)}" fetchpriority="high">` : ''}</div>
       <span class="pop-date">${esc(day(l.created_at))}</span>
-      <span class="lsc-pbadge">${old}<b>${esc(money(l.price, l.currency))}</b>${unit(l) ? `<small>${esc(unit(l))}</small>` : ''}</span>
+      <span class="lsc-pbadge${l.price == null ? ' por' : ''}">${old}<b>${esc(money(l.price, l.currency))}</b>${unit(l) ? `<small>${esc(unit(l))}</small>` : ''}</span>
       ${n > 1 ? `<button type="button" class="pop-nav pop-prev" data-ls="-1" aria-label="Previous photo">${CHEV('M15 5l-7 7 7 7')}</button><button type="button" class="pop-nav pop-next" data-ls="1" aria-label="Next photo">${CHEV('M9 5l7 7-7 7')}</button>
       <div class="pop-dots ls-th">${ph.map((u, i) => `<a href="${esc(u)}" data-i="${i}" data-alt="${esc(l.title)} – photo ${i + 1}" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</div>` : ''}
     </div>
@@ -129,7 +129,7 @@ function page(o) {
   put(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(o.desc)}">`);
   put(/<link rel="canonical"[^>]*>\n?/, '');
   put(/<meta name="robots"[^>]*>\n?/, '');
-  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=8">\n</head>');
+  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=9">\n</head>');
   put(/<main id="app">[\s\S]*<\/main>/, o.main);
   put(' aria-current="page"', '');
   // the popup and the example listings are not needed here; the saved list and sign-in are
