@@ -62,6 +62,16 @@
       "permanent": false
     },
     {
+      "source": "/search",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/search/(.*)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/saved",
       "destination": "/account?tab=saved",
       "permanent": false

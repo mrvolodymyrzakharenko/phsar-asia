@@ -106,7 +106,7 @@ function body(d) {
    <p class="pop-toast" role="status" aria-live="polite"></p>
   </article>
   <div class="pop-rep pop-wrv lsc-wrv" hidden><div class="pop-repbox" role="dialog" aria-modal="true" aria-labelledby="lsWrT"><h3 id="lsWrT">Rate this seller</h3><div class="pop-wstars" role="group" aria-label="Rating">${[1, 2, 3, 4, 5].map(v => `<button type="button" data-v="${v}" aria-label="${v} star${v > 1 ? 's' : ''}">★</button>`).join('')}</div><textarea maxlength="1000" rows="4" placeholder="How was it? (optional)"></textarea><div class="pop-repbtn"><button type="button" data-w="x">Cancel</button><button type="button" class="send" data-w="send">Send review</button></div></div></div>
-  ${d.more && d.more.length ? `<section class="block ls-more"><div class="bh"><h2>More offers</h2><a class="more" href="/search">See all →</a></div><div class="pop-more">${d.more.map(mini).join('')}</div></section>` : ''}
+  ${d.more && d.more.length ? `<section class="block ls-more"><div class="bh"><h2>More offers</h2><a class="more" href="/">See all →</a></div><div class="pop-more">${d.more.map(mini).join('')}</div></section>` : ''}
 </div></main>`;
 }
 
@@ -164,7 +164,7 @@ function gone(res, code) {
   const t = code === 404 ? 'This listing is no longer available' : 'Please try again in a moment';
   if (code === 503) res.setHeader('Retry-After', '120');
   send(res, code, page({ title: t + ' | PHSAR.ASIA', desc: t, head: '<meta name="robots" content="noindex">\n',
-    main: `<main id="app"><div class="wrap"><section class="hero ph-hero pt-hero ph-catsel"><a class="ph-cclose" href="/" aria-label="Close – back to main page"><span>Close – Back to main page</span></a><h1 class="pg-h1">${t}</h1><div class="pt-hb"><a class="btn red" href="/search">See all listings →</a></div></section></div></main>` }),
+    main: `<main id="app"><div class="wrap"><section class="hero ph-hero pt-hero ph-catsel"><a class="ph-cclose" href="/" aria-label="Close – back to main page"><span>Close – Back to main page</span></a><h1 class="pg-h1">${t}</h1><div class="pt-hb"><a class="btn red" href="/">See all listings →</a></div></section></div></main>` }),
     code === 404 ? 'public, max-age=0, s-maxage=60' : 'no-store');
 }
 

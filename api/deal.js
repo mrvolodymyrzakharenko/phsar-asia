@@ -52,7 +52,7 @@ function main(p, k, list) {
   const href = d => { const q = { deal: d, cat: p.cat, item: d === 'sell' || (d === 'rent' && p.item && p.item.norent) ? undefined : p.item, city: p.city }; return own && d === 'buy' && !p.city && !p.item ? '/' + p.cat : url(q, k); };
   const seg = tabs.length > 1 ? `<nav class="dl-seg" aria-label="Buy, rent or sell">${tabs.map(([d, n]) => `<a href="${esc(href(d))}"${d === p.deal ? ' aria-current="page"' : ''}>${t(n)}</a>`).join('')}</nav>` : '';
   const pq = '/post' + (c ? '?cat=' + c.c : '') + (p.city ? (c ? '&' : '?') + 'city=' + encodeURIComponent(p.city.en) : '');
-  const sq = '/search' + (p.cat || p.city ? '?' : '') + [p.cat && 'cat=' + p.cat, p.city && 'city=' + encodeURIComponent(p.city.en)].filter(Boolean).join('&');
+  const sq = '/' + (p.cat || p.city ? '?' : '') + [p.cat && 'cat=' + p.cat, p.city && 'city=' + encodeURIComponent(p.city.en)].filter(Boolean).join('&');
   const show = sell ? list.slice(0, 6) : list.slice(0, 60);
   const grid = show.length ? `<section class="block ph-first lp-list" aria-labelledby="dlH"><div class="bh"><h2 id="dlH">${sell ? t('now') : esc(what(p)[k])}</h2></div><div class="row4 ph-cards ph-row6 lp-grid" id="lpGrid">${show.map(l => card(l, k)).join('')}</div></section>`
     : sell ? '' : `<section class="dl-none"><b>${t('none')}</b><p>${t('first')}</p><a class="btn red" href="${esc(pq)}">${t('post')}</a></section>`;
@@ -110,7 +110,7 @@ module.exports = async (req, res) => {
   ['0', '1'].forEach(x => q0.delete(x)); const qs = q0.toString() ? '?' + q0 : '';
   if (!m) {
     let h = fs.readFileSync(path.join(process.cwd(), 'search/index.html'), 'utf8');
-    h = h.replace(/<main id="app">[\s\S]*<\/main>/, '<main id="app"><div class="wrap"><section class="hero ph-hero pt-hero ph-catsel"><h1 class="pg-h1">Page not found</h1><div class="pt-hb"><a class="btn red" href="/search">See all listings →</a></div></section></div></main>');
+    h = h.replace(/<main id="app">[\s\S]*<\/main>/, '<main id="app"><div class="wrap"><section class="hero ph-hero pt-hero ph-catsel"><h1 class="pg-h1">Page not found</h1><div class="pt-hb"><a class="btn red" href="/">See all listings →</a></div></section></div></main>');
     return out(res, 404, h, 'public, max-age=0, s-maxage=60');
   }
   const right = m.to || url(m.p, m.km);

@@ -106,10 +106,20 @@ main#app .bh .bh-r{margin:0 0 0 auto;font-size:inherit}
   main#app .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow.row4.ph-scroll:not(.ph-incat,:has(>.card[style*="order"])){--n:6;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;overflow:visible;scroll-snap-type:none}
   html.cp5 main#app .wrap #newRow.row4.ph-scroll:not(.ph-incat,:has(>.card[style*="order"])){--n:5!important}
   html.cp4 main#app .wrap #newRow.row4.ph-scroll:not(.ph-incat,:has(>.card[style*="order"])){--n:4!important}
-  .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow:not(.ph-incat,:has(>.card[style*="order"]))>:is(.ph-seeall,:nth-child(n+13)),
-  html.cp5 .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow:not(.ph-incat,:has(>.card[style*="order"]))>:nth-child(n+11),
-  html.cp4 .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow:not(.ph-incat,:has(>.card[style*="order"]))>:nth-child(n+9){display:none}
+  .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow:not(.ph-all,.ph-incat,:has(>.card[style*="order"]))>:is(.ph-seeall,:nth-child(n+13)),
+  html.cp5 .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow:not(.ph-all,.ph-incat,:has(>.card[style*="order"]))>:nth-child(n+11),
+  html.cp4 .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow:not(.ph-all,.ph-incat,:has(>.card[style*="order"]))>:nth-child(n+9){display:none}
   .wrap:not(:has(>.sp-bar:not([hidden]))) .ph-srow:has(>#newRow:not(.ph-incat,:has(>.card[style*="order"])))>.ph-sarr{display:none}
+}
+/* "See all" on the homepage: every listing in full rows, right there (owner, 2026-12-25: the homepage is the only "all listings" page) */
+@media (min-width:721px){
+  main#app .wrap #newRow#newRow.row4.ph-scroll.ph-all{--n:3!important;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;overflow:visible;scroll-snap-type:none}
+  #newRow.ph-all>.ph-seeall,.ph-srow:has(>#newRow.ph-all)>.ph-sarr{display:none}
+}
+@media (min-width:1101px){
+  main#app .wrap #newRow#newRow.row4.ph-scroll.ph-all{--n:6!important}
+  html.cp5 main#app .wrap #newRow#newRow.row4.ph-scroll.ph-all{--n:5!important}
+  html.cp4 main#app .wrap #newRow#newRow.row4.ph-scroll.ph-all{--n:4!important}
 }
 /* services + Telegram steps: titles exactly as big as the red links (View →, Subscribe →), nothing bigger; the text under them one size smaller (owner, 2026-12-25) */
 .ph-svc .st b,.ph-tgch b{font-size:14px}

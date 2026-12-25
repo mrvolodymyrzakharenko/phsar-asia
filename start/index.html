@@ -35,7 +35,7 @@
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
 <link rel="stylesheet" href="/css/cardview.css?v=28">
-<link rel="stylesheet" href="/css/bands.css?v=6">
+<link rel="stylesheet" href="/css/bands.css?v=7">
 <script>try{if(localStorage.getItem('phCards')==='1')document.documentElement.classList.add('cv1');var pc=localStorage.getItem('phCardsPc');if(pc==='5'||pc==='4')document.documentElement.classList.add('cp'+pc)}catch(e){}</script>
 </head>
 <body>
@@ -60,7 +60,7 @@
   </div>
   <nav class="drawer" id="drawer" hidden>
     <button type="button" class="dr-close" id="drClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close menu</span></button>
-    <a href="/search">Listings</a>
+    <a href="/">Listings</a>
     <a href="/start/?view=map">Map</a>
     <a href="/cars">Cars</a>
     <a href="/property">Property</a>
@@ -108,7 +108,7 @@
     <!-- Hero search (owner, 2026-12-02): one big input (no City field next to it – owner, 18:17; City is in Filters); under it Filters (all other filters in the
          centred box) and Search. Active filters show as small chips with ×. The round Search button in the bottom bar uses the
          same search (js/search.js). -->
-    <form class="hs" id="sbox" action="/search" role="search">
+    <form class="hs" id="sbox" action="/" role="search">
       <div class="hs-top">
         <label class="hs-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" name="q" id="hsQ" placeholder="What are you looking for?" autocomplete="off" enterkeyhint="search" aria-label="Search"><button type="button" class="hs-clr" hidden aria-label="Clear text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
       </div>
@@ -141,7 +141,7 @@
   </section>
 
   <section class="block ph-first">
-    <div class="bh"><h2>Newest listings</h2><a class="more" href="/search?sort=new">See all →</a></div>
+    <div class="bh"><h2>Newest listings</h2><a class="more" href="/" data-all>See all →</a></div>
     <div class="ph-srow">
       <button type="button" class="ph-sarr ph-sprev" data-sarr="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="row4 ph-cards ph-scroll" id="newRow">
@@ -255,18 +255,18 @@
         <h3 class="ct">Classic scooter, fresh paint, papers ready</h3>
         <div class="loc"><b>●</b> Motorbikes · Kep</div>
       </div></a>
-      <a class="ph-seeall" href="/search?sort=new" aria-label="See all newest listings">
+      <a class="ph-seeall" href="/" data-all aria-label="See all newest listings">
         <span class="sa-stack"><img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=300&h=300&q=60" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=300&h=300&q=60" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?auto=format&fit=crop&w=300&h=300&q=60" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=300&h=300&q=60" alt="" loading="lazy"></span>
         <span class="sa-t">See all</span>
       </a>
       </div>
       <button type="button" class="ph-sarr ph-snext" data-sarr="1" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <div class="ph-more"><a class="btn ghost" href="/search">See all listings →</a></div>
+    <div class="ph-more"><a class="btn ghost" href="/" data-all>See all listings →</a></div>
   </section>
 
   <section class="block">
-    <div class="bh"><h2>Recommended for you</h2><a class="more" href="/search?sort=new">See all →</a></div>
+    <div class="bh"><h2>Recommended for you</h2><a class="more" href="/" data-all>See all →</a></div>
     <div class="row4 ph-cards ph-row6">
     <a class="card" href="/listing/?id=ph-1001" data-seller="s-autopp">
       <div class="ph"><div class="pg"><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1616612357450-95b84d42f21a?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1616612357450-95b84d42f21a?auto=format&fit=max&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1610205296858-54032f054586?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1610205296858-54032f054586?auto=format&fit=max&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option – photo 2" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=max&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option – photo 3" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=max&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option – photo 4" loading="lazy" decoding="async"></span><span class="sl" style="--bg:url('https://images.unsplash.com/photo-1625231334168-35067f8853ed?auto=format&fit=max&w=60&q=40')"><img src="https://images.unsplash.com/photo-1625231334168-35067f8853ed?auto=format&fit=max&w=800&q=70" alt="Ford Mustang 2019, low mileage, full option – photo 5" loading="lazy" decoding="async"></span></div><button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="pcnt"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>5</span>
@@ -343,7 +343,7 @@
   <section class="block ph-band ph-bsvc">
     <div class="bh"><h2>PHSAR.ASIA services</h2><h2 class="bh-r">Accounts &amp; dashboards</h2></div>
     <div class="ph-svcs">
-      <a class="ph-svc" href="/search?sort=new" id="phSvcNew" data-rv><div class="sa sa-new" aria-hidden="true"></div><div class="st"><b>Just posted</b><span>New listings every day</span><em>View →</em></div></a>
+      <a class="ph-svc" href="/" data-all id="phSvcNew" data-rv><div class="sa sa-new" aria-hidden="true"></div><div class="st"><b>Just posted</b><span>New listings every day</span><em>View →</em></div></a>
       <a class="ph-svc" href="/shops" data-rv><div class="sa " aria-hidden="true"><div class="pl"><span>Identity</span></div><div class="pl"><span>Phone number</span></div><div class="pl"><span>Verified badge</span></div></div><div class="st"><b>Verified sellers</b><span>Checked by our team</span><em>See shops →</em></div></a>
       <a class="ph-svc" href="/tg?start=alerts" data-rv><div class="sa sa-tg" aria-hidden="true"><span class="ph-tgi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg></span><div class="bub"><b>New: iPhone 15</b>Toul Kork · $850</div></div><div class="st"><b>Telegram alerts</b><span>New listings on Telegram</span><em>Subscribe →</em></div></a>
       <a class="ph-svc" href="/support" data-rv><div class="sa " aria-hidden="true"><div class="bub me">How do I buy safely?</div><div class="bub">Happy to help!</div></div><div class="st"><b>Help</b><span>FAQ and support</span><em>Ask →</em></div></a>
@@ -376,8 +376,8 @@
       <p>Cambodia's online marketplace – cars, property, phones, electronics, motorbikes, jobs, services and more. Posting is free.</p>
       <ul class="yft-c"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 3.8 2 2 0 0 1 3.6 1.6h2.9a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.4a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><a href="tel:+855963068590">+855 96 306 8590</a></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:info@phsar.asia">info@phsar.asia</a></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Phnom Penh, Cambodia</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>We reply every day, usually within an hour</span></li></ul>
     </div>
-    <div><h4>Categories</h4><ul><li><a href="/phones">Phones</a></li><li><a href="/motorbikes">Motorbikes</a></li><li><a href="/cars">Cars</a></li><li><a href="/property">Property</a></li><li><a href="/electronics">Electronics</a></li><li><a href="/fashion">Fashion</a></li><li><a href="/furniture">Furniture</a></li><li><a href="/search">All listings</a></li></ul></div>
-    <div><h4>More categories</h4><ul><li><a href="/jobs">Jobs</a></li><li><a href="/services">Services</a></li><li><a href="/food">Food</a></li><li><a href="/more?sub=beauty">Beauty &amp; Health</a></li><li><a href="/more?sub=kids">Baby &amp; Kids</a></li><li><a href="/more?sub=pets">Pets</a></li><li><a href="/more">Other</a></li><li><a href="/search?sort=new">Newest listings</a></li></ul></div>
+    <div><h4>Categories</h4><ul><li><a href="/phones">Phones</a></li><li><a href="/motorbikes">Motorbikes</a></li><li><a href="/cars">Cars</a></li><li><a href="/property">Property</a></li><li><a href="/electronics">Electronics</a></li><li><a href="/fashion">Fashion</a></li><li><a href="/furniture">Furniture</a></li><li><a href="/">All listings</a></li></ul></div>
+    <div><h4>More categories</h4><ul><li><a href="/jobs">Jobs</a></li><li><a href="/services">Services</a></li><li><a href="/food">Food</a></li><li><a href="/more?sub=beauty">Beauty &amp; Health</a></li><li><a href="/more?sub=kids">Baby &amp; Kids</a></li><li><a href="/more?sub=pets">Pets</a></li><li><a href="/more">Other</a></li><li><a href="/">Newest listings</a></li></ul></div>
     <div><h4>For advertisers</h4><ul><li><a href="/post">Post a listing – free</a></li><li><a href="/post?via=telegram" >Post from Telegram</a></li><li><a href="/partners">Become a partner</a></li><li><a href="/shops">Shops &amp; sellers</a></li><li><a href="/account?tab=settings&amp;v=1">Get verified</a></li><li><a href="/account">My dashboard</a></li><li><a href="/account?tab=alerts">Telegram alerts</a></li><li><a href="/support">Help & support</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/safety">Safety tips</a></li><li><a href="/faq">FAQ</a></li><li><a href="/blog">Blog</a></li><li><a href="/support">Contact us</a></li><li><a href="/terms">Terms and Conditions</a></li><li><a href="/privacy">Privacy Policy</a></li></ul></div>
     <div class="yft-chat">
@@ -444,7 +444,7 @@
 </footer>
 
 <nav class="bnav" aria-label="Main">
-  <a href="/search" data-nav="search" class="bnav-search" aria-label="Search"><span class="bs"><span>Search</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></span></a>
+  <a href="/" data-nav="search" class="bnav-search" aria-label="Search"><span class="bs"><span>Search</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></span></a>
   <a href="https://t.me/phsar_asia" target="_blank" rel="noopener" class="bnav-tg" data-tgch aria-label="Join our Telegram channel"><svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.4 0 1.7l4.7 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 5 3.7c.7.5 1.6.1 1.8-.7l3.1-14.9c.2-1-.8-1.8-1.8-1.4z"/></svg><span>Telegram</span></a>
   <a href="/" data-nav="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
   <a href="/saved" data-nav="saved"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg><span>Saved</span></a>
@@ -669,6 +669,20 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 <script src="/api/live"></script>
 <script src="/js/live.js?v=16"></script>
 <script>if(window.PHlive)PHlive();</script>
+<script>/* the homepage is the "all listings" page (owner, 2026-12-25: no separate one) – every "See all" on it opens the full list right here
+   (#newRow.ph-all, css/bands.css); the links hide when nothing more is left to show (phones already show every listing) */
+(function(){var row=document.getElementById('newRow'),blk=row&&row.closest('.block'),raf=0;if(!blk)return;
+var links=blk.querySelectorAll('.bh [data-all],.ph-more');
+function sync(){raf=0;var more=!row.classList.contains('ph-all')&&(row.scrollWidth>row.clientWidth+4||[].some.call(row.querySelectorAll('.card'),function(c){
+    return !/\bph-(chide|hide|qhide|shide)\b/.test(c.className)&&getComputedStyle(c).display==='none';}));
+  links.forEach(function(l){l.style.display=more?'':'none';});}
+function later(){if(!raf)raf=requestAnimationFrame(sync);}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-all]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  row.classList.add('ph-all');row.scrollLeft=0;sync();
+  if(!a.closest('.ph-more'))scrollTo({top:Math.max(0,blk.getBoundingClientRect().top+scrollY-80),behavior:'smooth'});});
+new MutationObserver(later).observe(row,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
+new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+addEventListener('resize',later);addEventListener('load',later);sync();})();</script>
 <script src="/js/supabase.js?v=2"></script>
 <script src="/js/auth.js?v=2"></script>
 <script src="/js/saves.js?v=1"></script>

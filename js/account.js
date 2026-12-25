@@ -237,7 +237,7 @@ function secListings(u,c){
 function secSaved(u,c){
   return panel('Saved listings · '+c.saved.length,c.saved.length?'<div class="alist">'+c.saved.map(function(l){
     return row(l,'<div class="ac-lact"><button type="button" class="btn ghost sm" data-unsave="'+esc(l.id)+'">Remove</button></div>');}).join('')+'</div>'
-    :empty('Nothing saved yet. Tap ♡ on any listing to keep it here.')+'<div class="ac-c"><a class="btn ghost" href="/search">Browse listings</a></div>');
+    :empty('Nothing saved yet. Tap ♡ on any listing to keep it here.')+'<div class="ac-c"><a class="btn ghost" href="/">Browse listings</a></div>');
 }
 function opt(list,v){return list.map(function(x){return '<option'+(x===v?' selected':'')+'>'+x+'</option>'}).join('');}
 var CITIES=['Phnom Penh','Siem Reap','Sihanoukville','Battambang','Kampot','Kep','Kampong Cham','Kandal','Takeo','Other'];
