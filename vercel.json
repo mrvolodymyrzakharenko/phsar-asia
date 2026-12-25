@@ -150,6 +150,38 @@
       "destination": "/api/deal"
     },
     {
+      "source": "/km",
+      "destination": "/api/home"
+    },
+    {
+      "source": "/km/",
+      "destination": "/api/home"
+    },
+    {
+      "source": "/en",
+      "destination": "/api/home"
+    },
+    {
+      "source": "/en/",
+      "destination": "/api/home"
+    },
+    {
+      "source": "/guides",
+      "destination": "/api/guide"
+    },
+    {
+      "source": "/guides/(.*)",
+      "destination": "/api/guide"
+    },
+    {
+      "source": "/km/guides",
+      "destination": "/api/guide"
+    },
+    {
+      "source": "/km/guides/(.*)",
+      "destination": "/api/guide"
+    },
+    {
       "source": "/km/(.*)",
       "destination": "/api/deal"
     },
@@ -201,6 +233,9 @@
     },
     "api/deal.js": {
       "includeFiles": "search/index.html"
+    },
+    "api/guide.js": {
+      "includeFiles": "safety/index.html"
     }
   }
 }

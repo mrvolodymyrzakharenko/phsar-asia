@@ -1,10 +1,11 @@
 // PHSAR.ASIA → BUY / RENT / SELL PAGES (owner, 2026-12-25): one template, a real page for every category, item (each food too)
 // and city – English at /buy/cars/phnom-penh, Khmer at /km/buy/cars/phnom-penh. Addresses, names, rules: lib/deals.js.
 // The shell (header, footer, card scripts) is search/index.html, so these pages never differ from the rest of the site.
-// Google gets only pages with at least one ad (plus the Sell pages of the categories); an empty page still opens and invites to post.
+// Google gets only pages with at least one ad (city + item pages: at least 3 – lib/deals.js MIN) (plus the Sell pages of the categories); an empty page still opens and invites to post.
 const fs = require('fs'), path = require('path');
 const { rpc, listingPath, SITE } = require('../lib/seo');
 const X = require('../lib/deals');
+const { GUIDES } = require('../lib/guides-data');
 const { D, CITY, TOP, RENT, NOSELL, OWN, url } = X;
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, '');
@@ -70,6 +71,8 @@ function main(p, k, list) {
     links += box(t('brands'), it.filter(i => i.brand).map(i => pill(cq({ cat: p.cat, item: i }), nm(i), p.item === i)));
   }
   links += box(t('cities'), [own && !sell && !p.item ? `<a href="/${p.cat}">${t('all')}</a>` : pill(Object.assign({}, p, { city: undefined }), t('all'), !p.city)].concat(TOP.map(s => pill(Object.assign({}, p, { city: CITY[s] }), k ? CITY[s].km : CITY[s].en, p.city === CITY[s]))));
+  const gd = GUIDES.filter(g => g.on.some(o => o === p.cat || (sell && o === '*sell') || (p.city && o === '@' + p.city.s)));
+  links += box(k ? 'ការណែនាំ' : 'Guides', gd.map(g => `<a href="${(k ? '/km' : '') + '/guides/' + g.s}">${esc(g.t[k])}</a>`));
   return `<main id="app"><div class="wrap dl">
   <section class="hero ph-hero pt-hero ph-catsel ls-top">${nav}
     <h1 class="pg-h1">${esc(h1)}</h1>
@@ -82,7 +85,7 @@ function main(p, k, list) {
 </div></main>`;
 }
 function page(p, km, list, sellers, ok) {
-  const k = km ? 1 : 0, sell = p.deal === 'sell', index = ok && (list.length > 0 || (sell && !p.city)), en = SITE + url(p), kh = SITE + url(p, 1), me = km ? kh : en;
+  const k = km ? 1 : 0, sell = p.deal === 'sell', index = ok && (list.length >= (p.city && p.item ? X.MIN : 1) || (sell && !p.city)), en = SITE + url(p), kh = SITE + url(p, 1), me = km ? kh : en;
   const h1 = full(p, k), title = h1 + (sell ? (k ? ' – ឥតគិតថ្លៃ' : ' – free') : '') + ' | PHSAR.ASIA', desc = h1 + (k ? '។ ' : '. ') + T[sell ? 'leadSell' : 'leadBuy'][k];
   let h = fs.readFileSync(path.join(process.cwd(), 'search/index.html'), 'utf8');
   const put = (re, v) => { h = h.replace(re, () => v); };

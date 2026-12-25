@@ -45,6 +45,19 @@ module.exports = async (req, res) => {
     html = html.replace(/\s*<a class="card" href="\/listing\/\?id=ph-10\d\d"[\s\S]*?<\/a>/g, '')
       .replace(/<section class="block">(?=\s*<div class="bh"><h2>Recommended for you)/, '<section class="block" style="display:none">');
   }
+  // owner 2026-12-25 (SEO): the homepage also has a Khmer and an English address of its own – /km and /en; "/" stays as it was (Khmer unless English was picked)
+  const lang = ((req.url || '').match(/^\/(km|en)\/?(?:\?|$)/) || [])[1];
+  if (live) {
+    const me = 'https://phsar.asia/' + (lang || '');
+    html = html.replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${me}">\n<link rel="alternate" hreflang="km" href="https://phsar.asia/km">\n<link rel="alternate" hreflang="en" href="https://phsar.asia/en">\n<link rel="alternate" hreflang="x-default" href="https://phsar.asia/">` + (lang ? `\n<script>try{sessionStorage.setItem('phLang','${lang}')}catch(e){}</script>` : ''));
+    if (lang === 'km') {
+      const t = 'PHSAR.ASIA – ទិញ និងលក់គ្រប់យ៉ាងនៅកម្ពុជា', d = 'PHSAR.ASIA – ផ្សារអនឡាញនៅកម្ពុជា។ រថយន្ត ផ្ទះ និងដី ទូរស័ព្ទ អេឡិចត្រូនិច ម៉ូតូ ការងារ សេវាកម្ម សម្លៀកបំពាក់ គ្រឿងសង្ហារិម អាហារ និងផ្សេងៗទៀត។ ដាក់លក់ឥតគិតថ្លៃ។';
+      html = html.replace('<html lang="en">', '<html lang="km">').replace(/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`)
+        .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${d}">`)
+        .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}">`)
+        .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${d}">`);
+    }
+  }
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('X-Phsar-Home', live ? 'portal' : 'coming-soon');

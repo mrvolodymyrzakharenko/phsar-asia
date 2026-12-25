@@ -1,0 +1,16 @@
+/* PHSAR.ASIA – guide pages (api/guide.js). Owner, 2026-12-25. Every gap = the category-tile gap (--g); rows are always full (4 blocks, 12 cards). */
+.gd-doc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.gd-doc .pg-block h2{margin:0 0 6px;font-size:17px;line-height:1.4;letter-spacing:-.01em;color:var(--blue-d)}
+.gd-doc .pg-block li{overflow-wrap:anywhere}
+.gd-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.gd-hub .pt-card{text-decoration:none;transition:border-color .2s}
+.gd-hub .pt-card:hover{border-color:var(--blue)}
+.gd-hub .pt-card span{font-size:12px;font-weight:600;color:#E00025}
+.gd-hub .pt-card h2{margin:0;font-size:17px;line-height:1.4;letter-spacing:-.01em;color:var(--blue-d)}
+.gd-src{margin-bottom:calc(var(--g)*2)}
+.gd-src h2:last-child{margin:0}
+.gd-src ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#4a5878}
+.gd-src a{color:var(--blue);overflow-wrap:anywhere}
+.gd .gd-hub:last-child{margin-bottom:calc(var(--g)*2)}
+@media (max-width:1100px){.gd-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.gd-doc,.gd-hub{grid-template-columns:1fr}}

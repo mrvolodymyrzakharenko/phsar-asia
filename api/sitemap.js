@@ -2,7 +2,9 @@
 // (owner, 2026-12-23). A new ad is in it within minutes, a sold or removed one drops out by itself.
 const { rpc, listingPath, SITE } = require('../lib/seo');
 const deals = require('../lib/deals');   // Buy / Rent / Sell pages, English + Khmer – only those with an ad (owner, 2026-12-25)
-const PAGES = ['/', '/shops', '/about', '/how-it-works', '/safety', '/support', '/partners', '/terms', '/privacy'];
+const { GUIDES } = require('../lib/guides-data');
+const PAGES = ['/', '/km', '/en', '/shops', '/about', '/how-it-works', '/safety', '/support', '/partners', '/terms', '/privacy']
+  .concat(...['', '/km'].map(l => [l + '/guides'].concat(GUIDES.map(g => l + '/guides/' + g.s))));
 const x = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 
 module.exports = async (req, res) => {
