@@ -53,6 +53,7 @@ function mini(m) {
 function body(d) {
   const l = d.listing, s = l.seller, sold = l.status === 'sold', ph = (l.photos || []).filter(web), n = ph.length;
   const specs = (Array.isArray(l.specs) ? l.specs : []).filter(p => Array.isArray(p) && p[1]), f = specs.slice(0, 3), rest = specs.slice(3);
+  const cond = ((specs.find(p => p[0] === 'Condition') || [])[1]) || '', other = specs.filter(p => p[0] !== 'Condition');
   const place = l.area || l.city || 'Cambodia';
   const old = l.old_price != null && l.price != null && Number(l.old_price) > Number(l.price) ? `<s class="pop-old">${esc(money(l.old_price, l.currency))}</s> ` : '';
   return `<main id="app"><div class="wrap">
@@ -70,26 +71,24 @@ function body(d) {
       <div class="pop-dots ls-th">${ph.map((u, i) => `<a href="${esc(u)}" data-i="${i}" data-alt="${esc(l.title)} – photo ${i + 1}" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</div>` : ''}
     </div>
     <div class="lsc-side">
-      <div class="pop-tags">${sold ? '<span class="top">Sold</span>' : l.top ? '<span class="top">TOP</span>' : ''}<span>${esc(l.cat)}</span>${l.subcat ? `<span>${esc(l.subcat)}</span>` : ''}${s.verified ? '<span class="v">Verified seller</span>' : ''}</div>
-      <h1 class="pop-title" data-notr>${esc(l.title)}</h1>
-      <p class="pop-loc">${PIN}<b>${esc(place)}</b><small>Posted ${esc(day(l.created_at))}</small></p>
-      ${f.length ? `<div class="pop-facts" style="grid-template-columns:repeat(${f.length},minmax(0,1fr))">${f.map(box).join('')}</div>` : ''}
-      ${sold ? '' : contact(s)}
       <div class="lsc-tools" role="group" aria-label="Share">
         <button type="button" data-a="share" aria-label="Share" title="Share">${I.share}</button><button type="button" data-a="stg" aria-label="Share on Telegram" title="Telegram">${I.tg}</button><button type="button" data-a="sfb" aria-label="Share on Facebook" title="Facebook">${I.fb}</button><button type="button" data-a="swa" aria-label="Share on WhatsApp" title="WhatsApp">${I.wa}</button><button type="button" data-a="copy" aria-label="Copy link" title="Copy link">${I.copy}</button><button type="button" data-a="save" aria-pressed="false" aria-label="Save listing" title="Save">${I.heart}</button><a href="/support?topic=report&amp;listing=${encodeURIComponent(SITE + listingPath(l))}" rel="nofollow" aria-label="Report listing" title="Report">${I.flag}</a>
         <span class="lsc-stats" aria-label="Listing stats"><span title="Views">${I.eye}<b>${Number(l.views || 0)}</b></span><span title="Saved">${I.heart}<b>${Number(d.saves || 0)}</b></span></span>
       </div>
-      <div class="lsc-body">
+      <div class="pop-tags">${sold ? '<span class="top">Sold</span>' : l.top ? '<span class="top">TOP</span>' : ''}<span>${esc(l.cat)}</span>${l.subcat ? `<span>${esc(l.subcat)}</span>` : ''}${s.verified ? '<span class="v">Verified seller</span>' : ''}${cond ? `<span class="cond">Condition: <b>${esc(cond)}</b></span>` : ''}</div>
+      <h1 class="pop-title lsc-title" data-notr>${esc(l.title)}</h1>
+      <p class="pop-loc">${PIN}<b>${esc(place)}</b><small>Posted ${esc(day(l.created_at))}</small></p>
+      ${sold ? '' : contact(s)}
       ${l.desc ? `<section class="lsc-sec lsc-desc"><h2 class="pop-h">Description</h2><p class="pop-desc" data-notr>${esc(l.desc)}</p></section>` : ''}
-      ${rest.length ? `<section class="lsc-sec lsc-det"><h2 class="pop-h">Details</h2><div class="pop-specs">${rest.map(box).join('')}</div></section>` : ''}
+      ${other.length ? `<section class="lsc-sec lsc-det"><h2 class="pop-h">Details</h2><div class="pop-specs">${other.map(box).join('')}</div></section>` : ''}
+    </div>
+   </div>
+   <div class="lsc-foot">
       <section class="lsc-sec lsc-selr" data-nosnippet id="lsSel"><h2 class="pop-h">Seller</h2>
       <div class="pop-sel"><div class="pop-av${web(s.logo) ? ' img' : ''}">${web(s.logo) ? `<img src="${esc(s.logo)}" alt="">` : esc(String(s.name || 'A').charAt(0))}</div><div><b data-notr>${esc(s.name)}</b>${s.verified ? `<span class="vb">${I.badge}Verified</span>` : ''}<small><span>${esc(s.type)}</span> <span>· Member since</span> ${esc(d.since)}</small></div></div>
       <div class="pop-stat"><div><b>${Number(d.sold || 0).toLocaleString('en-US')}</b><small>${Number(d.sold || 0) === 1 ? 'item sold' : 'items sold'}</small></div><div><b>${Number(d.active || 0)}</b><small>active listings</small></div><button type="button" data-a="rev"><b class="lsRavg">–</b><small class="lsRn">no reviews yet</small></button></div></section>
       <section class="lsc-sec lsc-rev" data-nosnippet><h2 class="pop-h" id="lsRev">Reviews</h2><div class="pop-rlive" data-seller="${esc(s.id || '')}"><p class="pop-norev">Loading reviews…</p></div></section>
-      <section class="lsc-sec lsc-safe"><div class="pop-safe" data-nosnippet><b>Stay safe</b><span>Meet in a public place, check the item and any papers, and never pay before you have seen it.</span></div>
-      <small class="pop-id">Listing no. ${esc(l.id.toUpperCase())}</small></section>
-      </div>
-    </div>
+      <section class="lsc-sec lsc-safe"><div class="pop-safe" data-nosnippet><b>Stay safe</b><span>Meet in a public place, check the item and any papers, and never pay before you have seen it.</span></div><small class="pop-id">Listing no. ${esc(l.id.toUpperCase())}</small></section>
    </div>
    <p class="pop-toast" role="status" aria-live="polite"></p>
   </article>
@@ -126,7 +125,7 @@ function page(o) {
   put(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(o.desc)}">`);
   put(/<link rel="canonical"[^>]*>\n?/, '');
   put(/<meta name="robots"[^>]*>\n?/, '');
-  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=6">\n</head>');
+  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=7">\n</head>');
   put(/<main id="app">[\s\S]*<\/main>/, o.main);
   put(' aria-current="page"', '');
   // the popup and the example listings are not needed here; the saved list and sign-in are
