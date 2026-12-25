@@ -16,8 +16,8 @@ function go(n){if(!th.length)return;i=(n+th.length)%th.length;img.src=th[i].href
 var box=ls.querySelector('.lsc-gal')||ls.querySelector('.ls-ph'),x0=null;
 box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
 box.addEventListener('touchend',function(e){if(x0==null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)go(i+(d<0?1:-1))});
-var sv=ls.querySelector('[data-a=save]');
-function paint(){if(window.PH_SAVES&&sv)sv.setAttribute('aria-pressed',PH_SAVES.has(id))}
+var sv=[].slice.call(ls.querySelectorAll('[data-a=save]'));
+function paint(){if(window.PH_SAVES)sv.forEach(function(b){b.setAttribute('aria-pressed',PH_SAVES.has(id))})}
 addEventListener('ph-saves',paint);addEventListener('load',paint);
 function jump(el){if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
 function copy(){var u=url();if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast('Link copied')},function(){prompt('',u)});else prompt('',u);}
