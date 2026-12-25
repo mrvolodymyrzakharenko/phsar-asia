@@ -29,3 +29,40 @@ main#app .ls-top .ph-cclose{max-width:100%!important;min-width:0;width:max-conte
  .ls-more .pop-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ls .ls-price small{font-size:16px;font-weight:700}
 .ls .pop-sel small span{display:inline}
+
+/* ===== The page looks like the listing popup card (owner, 2026-12-25: "hasonlítson a kártyához ami kinyílik") =====
+   Dark photo side with the blurred photo behind it, white info side, price bar at the bottom, round corners. */
+.lsc{display:flex;gap:0;height:min(860px,calc(100vh - 200px));min-height:560px;border-radius:36px;overflow:hidden;background:#111;box-shadow:0 30px 90px rgba(15,23,42,.30),0 4px 14px rgba(15,23,42,.10);align-items:stretch}
+.lsc .lsc-gal{position:relative;top:auto;flex:1 1 auto;min-width:0;overflow:hidden;background:#2a2a2a;display:block}
+.lsc-blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(34px) brightness(.6);transform:scale(1.1);transition:background-image .4s}
+.lsc .ls-ph{position:absolute;inset:0;height:auto;background:none;display:block}
+.lsc .ls-ph img{position:absolute;top:clamp(14px,7%,64px);bottom:clamp(24px,6.5%,56px);left:clamp(14px,8%,104px);right:clamp(14px,8%,104px);width:calc(100% - 2*clamp(14px,8%,104px));height:calc(100% - clamp(14px,7%,64px) - clamp(24px,6.5%,56px));object-fit:contain;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}
+.lsc .ls-ph img.fade{animation:popfade .4s ease both}
+.lsc .pop-date{z-index:2}
+.lsc .pop-nav{z-index:2}
+.lsc .ls-th{display:flex;position:absolute;left:0;right:0;bottom:34px;justify-content:center;gap:7px;margin:0;z-index:2}
+.lsc .ls-th a{width:8px;height:8px;aspect-ratio:auto;border:0;border-radius:99px;background:rgba(255,255,255,.55);transition:width .25s,background .25s}
+.lsc .ls-th a[aria-current]{width:34px;background:#fff;border:0}
+.lsc-side{position:relative;flex:0 0 540px;display:flex;flex-direction:column;background:#fff;min-height:0;min-width:0}
+.lsc .lsc-scroll{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border:0;padding:38px 40px 26px;background:#fff}
+.lsc .lsc-bar .pr{display:flex;align-items:baseline;gap:6px}
+.lsc .lsc-bar .pr .u{display:inline;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--red,#e3201b)}
+.lsc .lsc-bar .pop-old{font-size:14px;font-weight:600;color:#8A93A6}
+.lsc .pop-contact{display:inline-flex;align-items:center;text-decoration:none;height:48px}
+.lsc .pop-tgo{color:#fff}
+.lsc-hi .pop-sel{animation:lschi 1.4s ease}
+@keyframes lschi{0%,100%{box-shadow:none}25%{box-shadow:0 0 0 3px var(--red,#e3201b)}}
+@media (max-width:1200px){.lsc-side{flex-basis:470px}.lsc .lsc-scroll{padding:32px 30px 22px}}
+@media (max-width:900px){
+ .lsc{flex-direction:column;height:auto;min-height:0;border-radius:26px;overflow:clip}
+ .lsc .lsc-gal{flex:none;height:56vh;height:56svh;max-height:520px}
+ .lsc .ls-ph img{top:14px;bottom:44px;left:14px;right:14px;width:calc(100% - 28px);height:calc(100% - 58px)}
+ .lsc .pop-date{left:14px;top:14px;padding:6px 13px;font-size:12px}
+ .lsc .ls-th{bottom:40px}
+ .lsc-side{flex:none;border-radius:26px 26px 0 0;margin-top:-26px;box-shadow:0 -8px 24px rgba(15,23,42,.10);z-index:3}
+ .lsc .lsc-scroll{overflow:visible;padding:22px 18px 18px}
+ .lsc .ls-ph{aspect-ratio:auto;height:auto}
+ .lsc .lsc-bar{order:-1;border-radius:26px 26px 0 0;padding:16px 16px 14px;box-shadow:none;border-bottom:1px solid #E7EAF0}
+ .lsc .lsc-scroll{padding-top:18px}
+}
+@media (prefers-reduced-motion:reduce){.lsc .ls-ph img.fade{animation:none}}

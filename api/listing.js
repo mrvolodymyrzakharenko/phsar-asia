@@ -49,25 +49,31 @@ function body(d) {
   <section class="hero ph-hero pt-hero ph-catsel ls-top">
     <nav class="ph-cclose ph-ccb" aria-label="Breadcrumb"><span class="cc-bc"><a href="/">Home</a><i>/</i><a href="${catUrl(l.cat)}">${esc(l.cat)}</a><i>/</i><b data-notr>${esc(l.title)}</b></span><a class="ls-back" href="${catUrl(l.cat)}" aria-label="Back to ${esc(l.cat)}"><svg class="cc-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></nav>
   </section>
-  <article class="ls" id="ls" data-id="${esc(l.id)}">
-    <div class="ls-gal">
-      <div class="ls-ph">${n ? `<img id="lsImg" src="${esc(ph[0])}" alt="${esc(l.title)} – ${esc(place)}" fetchpriority="high">` : ''}${n > 1 ? `<button type="button" class="pop-nav pop-prev" data-ls="-1" aria-label="Previous photo">${CHEV('M15 5l-7 7 7 7')}</button><button type="button" class="pop-nav pop-next" data-ls="1" aria-label="Next photo">${CHEV('M9 5l7 7-7 7')}</button>` : ''}</div>
-      ${n > 1 ? `<div class="ls-th">${ph.map((u, i) => `<a href="${esc(u)}" data-i="${i}"${i ? '' : ' aria-current="true"'}><img src="${esc(u)}" alt="${esc(l.title)} – photo ${i + 1}" loading="lazy"></a>`).join('')}</div>` : ''}
+  <article class="ls lsc" id="ls" data-id="${esc(l.id)}">
+    <div class="ls-gal lsc-gal">
+      ${n ? `<div class="lsc-blur" id="lsBlur" style="background-image:url('${esc(ph[0])}')"></div>` : ''}
+      <div class="ls-ph">${n ? `<img id="lsImg" src="${esc(ph[0])}" alt="${esc(l.title)} – ${esc(place)}" fetchpriority="high">` : ''}</div>
+      <span class="pop-date">${esc(day(l.created_at))}</span>
+      ${n > 1 ? `<button type="button" class="pop-nav pop-prev" data-ls="-1" aria-label="Previous photo">${CHEV('M15 5l-7 7 7 7')}</button><button type="button" class="pop-nav pop-next" data-ls="1" aria-label="Next photo">${CHEV('M9 5l7 7-7 7')}</button>
+      <div class="pop-dots ls-th">${ph.map((u, i) => `<a href="${esc(u)}" data-i="${i}" data-alt="${esc(l.title)} – photo ${i + 1}" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</div>` : ''}
     </div>
-    <div class="ls-info">
+    <div class="lsc-side">
+      <div class="ls-info lsc-scroll">
       <div class="pop-tags">${sold ? '<span class="top">Sold</span>' : l.top ? '<span class="top">TOP</span>' : ''}<span>${esc(l.cat)}</span>${l.subcat ? `<span>${esc(l.subcat)}</span>` : ''}${s.verified ? '<span class="v">Verified seller</span>' : ''}</div>
       <h1 class="pop-title" data-notr>${esc(l.title)}</h1>
-      <p class="ls-price">${old}<b>${esc(money(l.price, l.currency))}</b>${unit(l) ? ` <small>${esc(unit(l))}</small>` : ''}</p>
       <p class="pop-loc">${PIN}<b>${esc(place)}</b><small>Posted ${esc(day(l.created_at))}</small></p>
       ${f.length ? `<div class="pop-facts" style="grid-template-columns:repeat(${f.length},minmax(0,1fr))">${f.map(box).join('')}</div>` : ''}
       ${l.desc ? `<h2 class="pop-h">Description</h2><p class="pop-desc" data-notr>${esc(l.desc)}</p>` : ''}
       ${rest.length ? `<h2 class="pop-h">Details</h2><div class="pop-specs">${rest.map(box).join('')}</div>` : ''}
-      <div data-nosnippet><h2 class="pop-h">Seller</h2>
+      <div data-nosnippet id="lsSel"><h2 class="pop-h">Seller</h2>
       <div class="pop-sel"><div class="pop-av${web(s.logo) ? ' img' : ''}">${web(s.logo) ? `<img src="${esc(s.logo)}" alt="">` : esc(String(s.name || 'A').charAt(0))}</div><div><b data-notr>${esc(s.name)}</b><small><span>${esc(s.type)}</span> <span>· Member since</span> ${esc(d.since)}</small></div></div>
       ${sold ? '' : contact(s)}</div>
       <div class="ls-act"><button type="button" data-a="save" aria-pressed="false">Save</button><button type="button" data-a="share">Share</button><a href="/support?topic=report&amp;listing=${encodeURIComponent(SITE + listingPath(l))}" rel="nofollow">Report</a></div>
       <div class="pop-safe" data-nosnippet><b>Stay safe</b><span>Meet in a public place, check the item and any papers, and never pay before you have seen it.</span></div>
       <small class="pop-id">Listing no. ${esc(l.id.toUpperCase())}</small>
+      </div>
+      <div class="pop-bar lsc-bar"><div><small>Price</small><b class="pr">${old}${esc(money(l.price, l.currency))}${unit(l) ? `<small class="u">${esc(unit(l))}</small>` : ''}</b></div>
+        <div class="pop-acts">${!sold && tgName(s.tg) ? `<a class="pop-tgo" href="https://t.me/${esc(tgName(s.tg))}" target="_blank" rel="noopener nofollow">${CI.tg}<span>Telegram</span></a>` : ''}${sold ? '' : '<a class="pop-contact" href="#lsSel" data-a="contact">Contact seller</a>'}</div></div>
     </div>
   </article>
   ${d.more && d.more.length ? `<section class="block ls-more"><div class="bh"><h2>More offers</h2><a class="more" href="/search">See all →</a></div><div class="pop-more">${d.more.map(mini).join('')}</div></section>` : ''}
@@ -102,14 +108,14 @@ function page(o) {
   put(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(o.desc)}">`);
   put(/<link rel="canonical"[^>]*>\n?/, '');
   put(/<meta name="robots"[^>]*>\n?/, '');
-  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=1">\n</head>');
+  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=2">\n</head>');
   put(/<main id="app">[\s\S]*<\/main>/, o.main);
   put(' aria-current="page"', '');
   // the popup and the example listings are not needed here; the saved list and sign-in are
   put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, '');
   put(/<script src="\/js\/popup\.js[^>]*><\/script>\n?/, '');
   put(/<script src="\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>\n?/, '');
-  put('<script src="/js/track.js', '<script src="/js/auth.js?v=2"></script>\n<script src="/js/listing.js?v=1"></script>\n<script src="/js/saves.js?v=1"></script>\n<script src="/js/track.js');
+  put('<script src="/js/track.js', '<script src="/js/auth.js?v=2"></script>\n<script src="/js/listing.js?v=2"></script>\n<script src="/js/saves.js?v=1"></script>\n<script src="/js/track.js');
   return h;
 }
 

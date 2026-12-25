@@ -3,11 +3,11 @@
    PH_LISTINGS to know this is a real listing (so ♥ also goes to the account). */
 (function(){
 var ls=document.getElementById('ls');if(!ls)return;
-var id=ls.dataset.id,img=document.getElementById('lsImg'),th=[].slice.call(ls.querySelectorAll('.ls-th a')),i=0;
+var id=ls.dataset.id,img=document.getElementById('lsImg'),bl=document.getElementById('lsBlur'),th=[].slice.call(ls.querySelectorAll('.ls-th a')),i=0;
 window.PH_LISTINGS=[{id:id,live:true}];
-function go(n){if(!th.length)return;i=(n+th.length)%th.length;img.src=th[i].href;img.alt=th[i].firstChild.alt;
+function go(n){if(!th.length)return;i=(n+th.length)%th.length;img.src=th[i].href;img.alt=th[i].dataset.alt||'';if(bl)bl.style.backgroundImage='url("'+th[i].href+'")';img.classList.remove('fade');void img.offsetWidth;img.classList.add('fade');
   th.forEach(function(a,k){if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});}
-var box=ls.querySelector('.ls-ph'),x0=null;
+var box=ls.querySelector('.lsc-gal')||ls.querySelector('.ls-ph'),x0=null;
 box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
 box.addEventListener('touchend',function(e){if(x0==null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)go(i+(d<0?1:-1))});
 var sv=ls.querySelector('[data-a=save]');
@@ -15,6 +15,9 @@ function paint(){if(window.PH_SAVES)sv.setAttribute('aria-pressed',PH_SAVES.has(
 addEventListener('ph-saves',paint);addEventListener('load',paint);
 ls.addEventListener('click',function(e){
   var t=e.target.closest('.ls-th a');if(t&&!e.ctrlKey&&!e.metaKey){e.preventDefault();go(+t.dataset.i);return;}
+  var c=e.target.closest('[data-a=contact]');if(c){e.preventDefault();var sel=document.getElementById('lsSel');
+    if(matchMedia('(min-width:901px)').matches){var sc=ls.querySelector('.lsc-scroll');sc.scrollTo({top:sel.offsetTop-sc.offsetTop-20,behavior:'smooth'});}else sel.scrollIntoView({behavior:'smooth',block:'center'});
+    sel.classList.remove('lsc-hi');void sel.offsetWidth;sel.classList.add('lsc-hi');return;}
   var n=e.target.closest('[data-ls]');if(n){go(i+ +n.dataset.ls);return;}
   var b=e.target.closest('[data-a]');if(!b)return;
   if(b.dataset.a==='save'&&window.PH_SAVES)PH_SAVES.toggle(id).then(paint);
