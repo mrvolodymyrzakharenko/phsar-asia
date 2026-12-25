@@ -131,3 +131,13 @@
   html.cv1 .card .ph-seller:has(+.cv-ct){--sr:29.75px}
   .card .ph-seller+.cv-ct,html.cv1 .card .ph-seller+.cv-ct{margin-top:-6px;padding-top:0}
 }
+/* PC & tablet, WhatsApp + Call without Telegram: Call is a square phone button (as next to Telegram), so "WhatsApp" stays inside its button (owner, 2026-12-25) */
+@media (min-width:721px){.cv-ct:not(.n3) .wa+.call{flex:0 0 42px;padding:0}.cv-ct:not(.n3) .wa+.call span{display:none}}
+/* phone, two cards per row: the TOP mark sits under the date, so it never covers "Yesterday" (owner, 2026-12-25) */
+@media (max-width:720px){
+  html:not(.cv1) .ph-cards .card .tags:has(.tag.top){left:7px;justify-content:flex-end;pointer-events:none}
+  html:not(.cv1) .ph-cards .card .tags .tag.top{position:absolute;left:0;top:27.75px}
+}
+/* trial (owner, 2026-12-25): no white box around the price – yellow price straight on the photo, a dark shadow keeps it readable on light photos. To undo: delete these two lines */
+.card .ph .pov,.card .ph .pov small{color:#ffd21f!important}
+.card .ph .pov{background:none!important;font-weight:800!important;text-shadow:0 0 2px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9),0 0 9px rgba(0,0,0,.65)}

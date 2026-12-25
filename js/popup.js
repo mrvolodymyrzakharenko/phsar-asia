@@ -107,14 +107,14 @@ function build(){
  dlg=document.createElement('div');dlg.className='pop';dlg.hidden=true;
  dlg.innerHTML='<div class="pop-back" data-pop="close"></div>'+
  '<div class="pop-box" role="dialog" aria-modal="true" aria-labelledby="popTitle">'+
-  '<div class="pop-gal"><div class="pop-blur"></div><img class="pop-img" alt=""><img class="pop-img pop-sharp" alt="" aria-hidden="true"><span class="pop-date"></span><span class="pop-gstat"><span>'+I.eye+'<b class="pv"></b></span><span>'+I.heart+'<b class="ps"></b></span></span>'+
+  '<div class="pop-gal"><div class="pop-blur"></div><img class="pop-img" alt=""><img class="pop-img pop-sharp" alt="" aria-hidden="true"><div class="pop-badges"><span class="pop-date"></span><span class="pop-date pop-dpr"></span></div><span class="pop-gstat"><span>'+I.eye+'<b class="pv"></b></span><span>'+I.heart+'<b class="ps"></b></span></span>'+
    '<button type="button" class="pop-nav pop-prev" data-pop="prev" aria-label="Previous photo">'+I.prev+'</button>'+
    '<button type="button" class="pop-nav pop-next" data-pop="next" aria-label="Next photo">'+I.next+'</button><div class="pop-dots"></div>'+
    /* map in place of the photo (owner, 2026-11-30: "váltson át a kép térképre és kell majd vissza gomb") */
    '<div class="pop-map" aria-label="Map"></div><span class="pop-mnote">Approximate area · preview location</span>'+
    '<button type="button" class="pop-mback" data-pop="photos">'+I.prev+'<span>Back to photos</span></button></div>'+
   '<div class="pop-side"><div class="pop-scroll"></div>'+
-   '<div class="pop-bar"><div><small>Price</small><b class="pr"></b></div><div class="pop-acts">'+
+   '<div class="pop-bar"><div class="pop-prbtn" role="button" tabindex="0" data-pop="contact"><small>Price</small><b class="pr"></b></div><div class="pop-acts">'+
     '<button type="button" class="pop-mapbtn" data-pop="map" aria-pressed="false" aria-label="Show on map">'+I.map+'<span>Map</span></button>'+
     '<a class="pop-tgo" href="https://t.me/'+TGCH+'" target="_blank" rel="noopener">'+I.tg+'<span>Telegram</span></a>'+
     '<button type="button" class="pop-contact" data-pop="contact">Contact seller</button></div></div>'+
@@ -221,7 +221,7 @@ function open(id,push){
  cur=l;photo=0;if(push!=='swap')lastFocus=document.activeElement;photos();
  var s=S[l.seller]||{name:'Advertiser',type:'Owner',verified:false,since:'2026',rating:'New'};
  var f=l.specs.slice(0,3),rest=l.specs.slice(3),R=rate(s);
- dlg.querySelector('.pop-date').textContent=l.date;
+ dlg.querySelector('.pop-date').textContent=l.date;dlg.querySelector('.pop-dpr').textContent=l.price+(l.unit||'');
  dlg.querySelector('.pop-scroll').innerHTML=
   '<div class="pop-lnav"><button type="button" data-pop="lprev">'+I.prev+'<span>Previous</span></button><small class="pop-lpos"></small><button type="button" data-pop="lnext"><span>Next</span>'+I.next+'</button></div>'+
   '<div class="pop-tags">'+(l.top?'<span class="top">TOP</span>':'')+'<span>'+esc(l.cat)+'</span>'+(s.verified?'<span class="v">'+I.badge+'Verified seller</span>':'')+(s.sold?'<span class="sold">'+s.sold.toLocaleString('en-US')+' sold</span>':'')+'</div>'+

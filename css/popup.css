@@ -356,3 +356,23 @@ html.pop-on{overflow:hidden}
 /* logos on the contact buttons (owner, 2026-12-23) */
 .pop-cbtn a{gap:7px}.pop-cbtn .ic{flex:none;width:18px;height:18px;stroke:none}
 @media (max-width:480px){.pop-cbtn.n3 a{gap:4px;font-size:12px}.pop-cbtn.n3 .ic{width:15px;height:15px}}
+
+/* the price in the bottom bar is a button like its neighbours – same height, shape and letters; a tap goes to the seller's contacts (owner, 2026-12-25) */
+.pop-bar .pop-prbtn{display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;min-width:0;box-sizing:border-box;height:42px;padding:0 20px;border-radius:999px;background:#FDECEC;border:1.5px solid #F6D5D3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pop-bar .pop-prbtn small{display:none}
+.pop-bar .pop-prbtn .pr{margin:0;font-size:14px;font-weight:700;line-height:1.5;overflow:hidden;text-overflow:ellipsis}
+.pop-bar .pop-prbtn .pr small{display:inline;font-size:11px;letter-spacing:0;text-transform:none;color:inherit}
+.pop-bar .pop-prbtn:hover{background:#FBDEDE}
+.pop-bar .pop-prbtn:focus-visible{outline:2px solid #e3201b;outline-offset:2px}
+@media (max-width:600px){.pop-bar .pop-prbtn{padding:0 12px}}
+@media (max-width:440px){   /* narrow phones: nothing is cut off – if the row is too long, the price button gets its own line */
+  .pop-bar{flex-wrap:wrap;gap:8px 6px}
+  .pop-bar .pop-prbtn{flex:1 0 auto;padding:0 10px}
+  .pop-bar .pop-prbtn .pr{font-size:13px}
+  .pop-bar .pop-acts{flex:1 0 auto;gap:5px}
+  .pop-bar .pop-contact{flex:1 0 auto;padding:0 10px;font-size:13px}
+}
+/* price badge on the opened listing's photo, right of the date (owner, 2026-12-25) */
+.pop-badges{position:absolute;left:26px;top:26px;z-index:1;display:flex;gap:8px;max-width:calc(100% - 52px)}
+.pop-badges .pop-date{position:static;white-space:nowrap}
+@media (max-width:900px){.pop-badges{left:14px;top:14px;gap:6px;max-width:calc(100% - 28px)}}
