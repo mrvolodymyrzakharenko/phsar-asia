@@ -148,7 +148,7 @@ function page(o) {
   // HTML stays as the readable fallback (and for Google) until the popup has opened.
   put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, o.live ? `<script>window.PH_LIVE=${o.live};</script>\n<script src="/js/live.js?v=13"></script>\n` : '');
   if (!o.live) put(/<script src="\/js\/popup\.js[^>]*><\/script>\n?/, '');
-  else h = h.replace(/(<script src="\/js\/popup\.js[^>]*><\/script>)/, m => m + '\n<script src="/js/lspage.js?v=3"></script>');
+  else h = h.replace(/(<script src="\/js\/popup\.js[^>]*><\/script>)/, m => m + '\n<script src="/js/lspage.js?v=4"></script>');
   if (!o.live) put(/<script src="\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>\n?/, '');   // the Map button needs it (owner, 2026-12-25)
   put('<script src="/js/track.js', '<script src="/js/auth.js?v=2"></script>\n' + (o.live ? '' : '<script src="/js/listing.js?v=5"></script>\n') + '<script src="/js/saves.js?v=1"></script>\n<script src="/js/track.js');
   return h;

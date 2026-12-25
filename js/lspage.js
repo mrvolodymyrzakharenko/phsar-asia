@@ -34,6 +34,7 @@ function place(){if(!bar||!sc)return;if(mq.matches){if(loc)loc.insertAdjacentEle
 place();if(mq.addEventListener)mq.addEventListener('change',place);
 var hdr=document.querySelector('.hdr');
 function fade(){if(!tl)return;tl.classList.toggle('lsp-gone',mq.matches&&tl.getBoundingClientRect().top<(hdr?hdr.getBoundingClientRect().bottom:0)+4);}
+if(hdr)hdr.addEventListener('transitionend',fade);   /* the header slides out / in (js/hdrhide.js) */
 addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);addEventListener('load',fade);requestAnimationFrame(fade);
 if(window.ResizeObserver)new ResizeObserver(fade).observe(document.body);   /* the page is still growing while it loads */
 /* here the page scrolls, not the panel: Contact seller and the reviews tile go to their part, Map brings the photo/map into view */

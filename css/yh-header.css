@@ -189,3 +189,8 @@ body .hdr .drawer .dr-curs button{padding-left:10px!important;padding-right:10px
 @media (max-width:500px){body .hdr .hdr-r{gap:3px!important}}
 @media (max-width:379px){body .hdr .hdr-r{gap:2px!important}}
 @media (max-width:339px){body .hdr .drawer .dr-curs button{padding-left:8px!important;padding-right:8px!important}}
+
+/* the top menu slides out while scrolling down and comes back on a small scroll up (js/hdrhide.js; owner, 2026-12-25) */
+.hdr{transition:transform .24s ease}
+.hdr.hdr-off{transform:translateY(-101%);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hdr{transition:none}}
