@@ -195,3 +195,18 @@ html.pop-page .pop-bar>div:first-child{display:inline-flex;align-items:center;ga
 html.pop-page .pop-bar>div:first-child small{font-size:10px;letter-spacing:.12em}
 html.pop-page .pop-bar .pr{margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){html.pop-page .pop-bar>div:first-child{height:40px;padding:0 12px}html.pop-page .pop-bar>div:first-child small{display:none}html.pop-page .pop-bar .pr{font-size:14.5px}}
+
+/* phone/tablet page (owner, 2026-12-25): price + contact row in the flow under the title, never stuck behind the bottom menu;
+   the share strip is a white rounded row of its own (not a second header) and fades out before it reaches the header */
+@media (max-width:900px){
+ html.pop-page .pop-scroll>.pop-bar{position:static;padding:0;margin:14px 0 18px;background:none;box-shadow:none}
+ html.pop-page .pop-scroll>.lsp-tools{margin:-10px -8px 16px;background:#fff;border:1px solid #E7EAF0;border-radius:18px;transition:opacity .2s}
+ html.pop-page .lsp-tools button{color:#1b2a4a}
+ html.pop-page .lsp-tools .lsp-x{background:#F1F3F7;color:#E3443F}
+ html.pop-page .lsp-tools.lsp-gone{opacity:0;pointer-events:none}
+ /* messages, Report and Rate this seller open in the middle of the screen, not in the middle of the long page */
+ html.pop-page .pop-box{will-change:auto;backface-visibility:visible}
+ html.pop-page .pop-rep{position:fixed}
+ html.pop-page .pop-toast{position:fixed;bottom:130px}
+ html.pop-page .pop:has(.pop-rep:not([hidden])){z-index:2600}
+}

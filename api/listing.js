@@ -139,7 +139,7 @@ function page(o) {
   h = h.replace(/<meta (?:property="og:|name="twitter:)[^>]*>\n?/g, '');   // the listing has its own preview tags (o.head)
   put(/<link rel="canonical"[^>]*>\n?/, '');
   put(/<meta name="robots"[^>]*>\n?/, '');
-  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=17">\n</head>');
+  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=18">\n</head>');
   put(/<main id="app">[\s\S]*<\/main>/, o.main);
   put(' aria-current="page"', '');
   // the popup and the example listings are not needed here; the saved list and sign-in are
@@ -148,8 +148,8 @@ function page(o) {
   // HTML stays as the readable fallback (and for Google) until the popup has opened.
   put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, o.live ? `<script>window.PH_LIVE=${o.live};</script>\n<script src="/js/live.js?v=13"></script>\n` : '');
   if (!o.live) put(/<script src="\/js\/popup\.js[^>]*><\/script>\n?/, '');
-  else h = h.replace(/(<script src="\/js\/popup\.js[^>]*><\/script>)/, m => m + '\n<script src="/js/lspage.js?v=2"></script>');
-  put(/<script src="\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>\n?/, '');
+  else h = h.replace(/(<script src="\/js\/popup\.js[^>]*><\/script>)/, m => m + '\n<script src="/js/lspage.js?v=3"></script>');
+  if (!o.live) put(/<script src="\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>\n?/, '');   // the Map button needs it (owner, 2026-12-25)
   put('<script src="/js/track.js', '<script src="/js/auth.js?v=2"></script>\n' + (o.live ? '' : '<script src="/js/listing.js?v=5"></script>\n') + '<script src="/js/saves.js?v=1"></script>\n<script src="/js/track.js');
   return h;
 }

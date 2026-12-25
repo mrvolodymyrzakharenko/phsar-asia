@@ -27,7 +27,10 @@ const json = (d: unknown, s = 200) => new Response(JSON.stringify(d), { status: 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]!));
 const money = (p: unknown, cur = "USD", unit?: string | null) =>
   p == null ? L("សាកសួរតម្លៃ", "Price on request") : (cur === "KHR" ? "៛" + Number(p).toLocaleString("en-US") : "$" + Number(p).toLocaleString("en-US", { maximumFractionDigits: 2 })) + (unit ? " " + unit : "");
-const link = (code: string) => `${SITE}/listing/?id=${encodeURIComponent(code)}`;
+// Telegram asks "Open this link?" before every website BUTTON and hidden link; only a link written out in the text opens at once
+// (owner, 2026-12-25: "ne kérdezze meg … hanem nyissa meg") – so listings carry their address in the text, not on a button.
+const link = (code: string) => `${SITE}/listing/${encodeURIComponent(code)}`;
+const view = (code: string) => `👉 ${L("មើល", "View")}: ${link(code)}`;
 const photoUrl = (p?: string) => !p ? null : /^https?:/.test(p) ? p : p.startsWith("/") ? SITE + p : `${SB_URL}/storage/v1/object/public/phsar-photos/${p}`;
 
 // ---------- Telegram API ----------
@@ -139,7 +142,8 @@ function listingCaption(l: any, head = "") {
   let d = (l.description || "").trim();
   if (d.length > 300) d = d.slice(0, 297).trimEnd() + "…";
   return (head ? head + "\n\n" : "") + `${ICON[l.category] || "🛒"} <b>${esc(l.title)}</b>\n💰 ${price}` + (place ? `\n📍 ${esc(place)}` : "") +
-    (d ? `\n\n${esc(d)}` : "") + (l.verified ? "\n\n✅ " + L("អ្នកលក់ដែលបានផ្ទៀងផ្ទាត់", "Verified seller") : "") + (tags ? `\n\n${esc(tags)}` : "");
+    (d ? `\n\n${esc(d)}` : "") + (l.verified ? "\n\n✅ " + L("អ្នកលក់ដែលបានផ្ទៀងផ្ទាត់", "Verified seller") : "") +
+    (/^ph-/.test(l.code || "") ? "\n\n" + view(l.code) : "") + (tags ? `\n\n${esc(tags)}` : "");
 }
 async function getListing(where: { id?: number; code?: string }) {
   const rows = where.id
@@ -150,7 +154,7 @@ async function getListing(where: { id?: number; code?: string }) {
   return rows[0] as any;
 }
 function listingButtons(l: any) {
-  const rows: [string, string][][] = [[["🔎 មើលលើ PHSAR.ASIA · View", link(l.code)]]];
+  const rows: [string, string][][] = [];
   if (l.seller_tg) rows.push([["💬 ផ្ញើសារទៅអ្នកលក់ · Message seller", `https://t.me/${l.seller_tg.replace(/^@/, "")}`]]);
   return ik(rows);
 }
@@ -161,7 +165,7 @@ async function sendListing(chat: number | string, l: any, head = "", extra: Reco
     const r = await tg("sendPhoto", { ...body, photo: ph, caption: listingCaption(l, head) });
     if (r.ok) return r;
   }
-  return await tg("sendMessage", { ...body, text: listingCaption(l, head) + `\n\n${link(l.code)}` });
+  return await tg("sendMessage", { ...body, text: listingCaption(l, head) });
 }
 
 // ---------- posting from Telegram ----------
@@ -279,7 +283,7 @@ async function publish(chat: number, u: TU, d: any) {
   await send(chat, TX(
     `🎉 <b>ការផ្សាយរបស់អ្នកដំណើរការហើយ!</b>\nវាមាននៅលើ PHSAR.ASIA ហើយនឹងបង្ហាញក្នុងឆានែលរបស់យើងបន្តិចទៀតនេះ។ អ្នកអាចគ្រប់គ្រងវាគ្រប់ពេលនៅ 📋 <b>ការផ្សាយរបស់ខ្ញុំ</b>។`,
     `🎉 <b>Your listing is live!</b>\nIt is on PHSAR.ASIA and will appear in our channel in a moment. Manage it any time under 📋 <b>My listings</b>.`) + `\n\n${link(l.code)}`,
-    ik([[["🔎 បើកមើល · Open listing", link(l.code)]], [["✏️ កែប្រែលើគេហទំព័រ · Edit on website", `${SITE}/post?edit=${l.code}`]], [["➕ ដាក់លក់ម្តងទៀត · Post another", "m:post"]]]));
+    ik([[["✏️ កែប្រែលើគេហទំព័រ · Edit on website", `${SITE}/post?edit=${l.code}`]], [["➕ ដាក់លក់ម្តងទៀត · Post another", "m:post"]]]));
   await send(chat, "បន្ទាប់មកទៀត? · What next? 👇", MENU);
 }
 
@@ -297,11 +301,11 @@ async function myListings(chat: number, u: TU, off = 0) {
   await send(chat, `📋 <b>ការផ្សាយរបស់ខ្ញុំ · My listings</b> (${n})`);
   const ST: Record<string, string> = { active: "🟢 កំពុងផ្សាយ · Active", sold: "✅ លក់ហើយ · Sold", hidden: "⏸ បានលាក់ · Hidden" };
   for (const l of rows) {
-    const kb: [string, string][][] = [[["💰 ប្តូរតម្លៃ · Change price", `l:price:${l.code}`], ["🔎 បើក · Open", link(l.code)]]];
+    const kb: [string, string][][] = [[["💰 ប្តូរតម្លៃ · Change price", `l:price:${l.code}`]]];
     if (l.status === "active") kb.push([["✅ លក់ហើយ · Sold", `l:sold:${l.code}`], ["⏸ លាក់ · Hide", `l:hidden:${l.code}`]]);
     else kb.push([["🟢 ផ្សាយម្តងទៀត · Make active", `l:active:${l.code}`]]);
     kb.push([["✏️ កែប្រែលើគេហទំព័រ · Edit on website", `${SITE}/post?edit=${l.code}`]]);
-    await send(chat, `<b>${esc(l.title)}</b>\n${money(l.price, l.currency, l.price_unit)}\n${ST[l.status] || l.status}\n👁 ${l.views} អ្នកមើល · views   ♥ ${l.saves} ការរក្សាទុក · saves`, ik(kb));
+    await send(chat, `<b>${esc(l.title)}</b>\n${money(l.price, l.currency, l.price_unit)}\n${ST[l.status] || l.status}\n👁 ${l.views} អ្នកមើល · views   ♥ ${l.saves} ការរក្សាទុក · saves\n${view(l.code)}`, ik(kb));
   }
   if (n > off + rows.length) await send(chat, `${off + 1}–${off + rows.length} / ${n}`, ik([[["បន្ថែម ▶ · More", `m:my:${off + 6}`]]]));
 }
@@ -372,8 +376,8 @@ async function onStart(chat: number, u: TU, arg: string) {
     await sql`insert into phsar.price_alerts (listing_id, telegram, tg_id) values (${l.id}, ${String(u.tg_id)}, ${u.tg_id}) on conflict do nothing`;
     const p = money(l.price, l.currency, l.price_unit), t = esc(l.title);
     return send(chat, TX(`🔔 <b>បានបើកការជូនដំណឹងពីតម្លៃ</b> សម្រាប់ “${t}” (ឥឡូវ ${p})។\nយើងនឹងផ្ញើសារមកទីនេះភ្លាមៗពេលតម្លៃចុះ។`,
-      `🔔 <b>Price alert is on</b> for “${t}” (now ${p}).\nWe message you here the moment it gets cheaper.`),
-      ik([[["🔎 បើកមើល · Open listing", link(l.code)]], [["🔕 បិទការជូនដំណឹងនេះ · Stop this alert", "pa_off:" + l.code]]]));
+      `🔔 <b>Price alert is on</b> for “${t}” (now ${p}).\nWe message you here the moment it gets cheaper.`) + `\n\n${view(l.code)}`,
+      ik([[["🔕 បិទការជូនដំណឹងនេះ · Stop this alert", "pa_off:" + l.code]]]));
   }
   if (arg.startsWith("l_")) {
     const l = await getListing({ code: arg.slice(2) });
@@ -602,6 +606,17 @@ async function tick() {
         done++; continue;
       }
       const l = await getListing({ id: j.listing_id });
+      // refresh: rewrite a channel post that is already out (new link layout), nobody is notified
+      if (j.kind === "refresh") {
+        if (l?.tg_message_id && l.status === "active") {
+          const b = { chat_id: c.channel, message_id: l.tg_message_id, parse_mode: "HTML", ...listingButtons(l) };
+          let r = await tg("editMessageCaption", { ...b, caption: listingCaption(l) });
+          if (!r.ok && /no caption/i.test(r.description || "")) r = await tg("editMessageText", { ...b, text: listingCaption(l) });
+          if (!r.ok && !/not modified/i.test(r.description || "")) throw new Error("refresh: " + (r.description || "failed"));
+        }
+        await sql`update phsar.tg_outbox set done_at = now(), error = null where id = ${j.id}`;
+        done++; continue;
+      }
       if (!l || l.status !== "active") { await sql`update phsar.tg_outbox set done_at = now(), error = 'not active' where id = ${j.id}`; continue; }
       if (j.kind === "new_listing") {
         // claim the listing first (atomic) – a listing can go to the channel only once, whatever runs in parallel
@@ -615,8 +630,7 @@ async function tick() {
           for (const f of fol) await dm(f.tg_id, () => sendListing(f.tg_id, l, `🆕 <b>ថ្មីក្នុង${km(l.category)} · New in ${esc(l.category)}</b>`));
           const [own] = await sql`select tg_id from phsar.tg_users where user_id = ${l.owner} and not blocked`;
           const t = esc(l.title);
-          if (own) await dm(own.tg_id, () => send(own.tg_id, `📢 ការផ្សាយ “${t}” របស់អ្នកឥឡូវនេះមាននៅក្នុងឆានែល PHSAR.ASIA ហើយ។\nYour listing “${t}” is now in the PHSAR.ASIA channel.`,
-            ik([[["🔎 បើកមើល · Open", link(l.code)]]])));
+          if (own) await dm(own.tg_id, () => send(own.tg_id, `📢 ការផ្សាយ “${t}” របស់អ្នកឥឡូវនេះមាននៅក្នុងឆានែល PHSAR.ASIA ហើយ។\nYour listing “${t}” is now in the PHSAR.ASIA channel.\n\n${view(l.code)}`));
         }
       } else if (j.kind === "price_drop") {
         const was = j.payload?.was;

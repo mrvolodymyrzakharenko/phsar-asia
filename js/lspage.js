@@ -26,6 +26,21 @@ if(tags){var have={};[].forEach.call(tags.children,function(e){have[e.textConten
 var loc=sc&&sc.querySelector('.pop-loc');
 if(loc){var b=loc.querySelector('b'),more=[L.city&&L.city!==L.area?L.city:'',L.cat,L.subcat].filter(Boolean);
   if(b&&more.length){var e=document.createElement('span');e.className='lsp-more';e.textContent='· '+more.join(' · ');b.insertAdjacentElement('afterend',e);}}
+/* phone/tablet (owner, 2026-12-25: "megragad lent az ár … mintha duplán megjelennének a gombok"): the price + contact row is not
+   stuck to the bottom behind the Search tab – it stands under the title and moves with the page; the share strip fades out
+   before it slides under the header, so two rows of icons never touch. PC keeps the fixed row at the panel's bottom. */
+var bar=side&&side.querySelector(':scope>.pop-bar'),mq=matchMedia('(max-width:900px)');
+function place(){if(!bar||!sc)return;if(mq.matches){if(loc)loc.insertAdjacentElement('afterend',bar);else sc.insertBefore(bar,tl?tl.nextSibling:sc.firstChild);}else side.insertBefore(bar,sc.nextSibling);}
+place();if(mq.addEventListener)mq.addEventListener('change',place);
+var hdr=document.querySelector('.hdr');
+function fade(){if(!tl)return;tl.classList.toggle('lsp-gone',mq.matches&&tl.getBoundingClientRect().top<(hdr?hdr.getBoundingClientRect().bottom:0)+4);}
+addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);addEventListener('load',fade);requestAnimationFrame(fade);
+if(window.ResizeObserver)new ResizeObserver(fade).observe(document.body);   /* the page is still growing while it loads */
+/* here the page scrolls, not the panel: Contact seller and the reviews tile go to their part, Map brings the photo/map into view */
+function to(el){if(el)scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-(hdr?hdr.offsetHeight:0)-12),behavior:'smooth'});}
+dlg.addEventListener('click',function(e){var b=e.target.closest('[data-pop=contact],[data-pop=rev],[data-pop=map]');if(!b||!mq.matches)return;
+  if(b.dataset.pop==='map'){to(dlg.querySelector('.pop-gal'));return;}
+  e.stopImmediatePropagation();e.preventDefault();to(dlg.querySelector(b.dataset.pop==='rev'?'#popRev':'#popContact'));},true);
 /* the main page is fetched in advance, so the X takes you back at once */
 var pf=document.createElement('link');pf.rel='prefetch';pf.href='/';document.head.appendChild(pf);
 /* X = back to where the visitor came from on PHSAR.ASIA, else the main page */
