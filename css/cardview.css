@@ -115,11 +115,6 @@
   html.cp4 :is(#newRow,#lpGrid,.ph-brow) .card .ct{font-size:14.5px}
   html.cp4 :is(#newRow,#lpGrid,.ph-brow) .card .loc{font-size:12.5px}
 }
-/* PC & tablet: every price label sits on one line just above the photo dots, and the photo counter is on the same line (owner, 2026-12-25) */
-@media (min-width:721px){
-  .ph-cards .card .ph .pov,.ph-cards .card .ph .pov.por{bottom:20px!important;height:24px;box-sizing:border-box;padding-top:0!important;padding-bottom:0!important;line-height:24px}
-  .ph-cards .card .ph .pcnt{bottom:20px;height:24px;box-sizing:border-box;padding-top:0;padding-bottom:0;line-height:1}
-}
 /* "Owner" and "Verified": exactly half-way between the name line and the contact buttons, also when the card is stretched taller (owner, 2026-12-25). Card height unchanged. */
 .card .ph-seller:has(+.cv-ct){--sr:30.75px;flex:1 1 auto;display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto minmax(var(--sr),1fr);gap:0 6px;align-items:center}
 .card .ph-seller:has(+.cv-ct) .nm{grid-column:2/-1}
@@ -138,15 +133,18 @@
   html:not(.cv1) .ph-cards .card .tags:has(.tag.top){left:7px;justify-content:flex-end;pointer-events:none}
   html:not(.cv1) .ph-cards .card .tags .tag.top{position:absolute;left:0;top:27.75px}
 }
-/* no white box around the price (owner, 2026-12-25): white price straight on the photo, a dark shadow keeps it readable on light photos */
-.card .ph .pov,.card .ph .pov small{color:#fff!important}
-.card .ph .pov{background:none!important;font-weight:800!important;text-shadow:0 0 2px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9),0 0 9px rgba(0,0,0,.65)}
-/* phones: the number of photos too, bottom right, on the same line as the price (owner, 2026-12-25) */
+/* price and photo counter: the same dark badge, the same letters, on one line, on every device (owner, 2026-12-25). --pb = size of both numbers */
+.ph-cards .card .ph{--pb:13px;--pr:12.5px;--ph:24px;--pp:8px;--px:8px;--py:20px}   /* PC, tablet: just above the photo dots */
+.ph-cards .card .ph :is(.pov,.pcnt),html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph :is(.pov,.pov.por,.pcnt){bottom:var(--py)!important;height:var(--ph);box-sizing:border-box;padding:0 var(--pp)!important;border-radius:99px;background:rgba(15,23,42,.6)!important;color:#fff!important;font-size:var(--pb)!important;font-weight:700!important;letter-spacing:0;line-height:var(--ph);text-shadow:none;white-space:nowrap;box-shadow:0 0 8px rgba(255,255,255,.28);z-index:4}
+.ph-cards .card .ph .pov{left:var(--px)!important}
+.ph-cards .card .ph .pcnt{display:inline-flex;right:var(--px)}
+.ph-cards .card .ph .pov.por,html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov.por{font-size:var(--pr)!important}
+.ph-cards .card .ph .pov small,html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov small{color:#fff!important;font-size:.78em!important}
 @media (max-width:720px){
-  .ph-cards .card .ph .pcnt{display:inline-flex;right:7px;bottom:6.4px;height:24px;box-sizing:border-box;padding:0 7px;line-height:1;z-index:4}
-  html:not(.cv1) .ph-cards .card .ph .pcnt{padding:0 6px;font-size:10.5px}
-  html:not(.cv1) .ph-cards .card .ph .pov{padding-left:2px!important;padding-right:0!important}
-  html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph .pcnt{right:8px;bottom:13.5px;font-size:12px}
-  html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph:has(.pov.por) .pcnt{bottom:8px}
+  .ph-cards .card .ph{--pr:12px;--pp:6px;--px:7px;--py:6.4px}
+  html.cv1 .ph-cards .card .ph{--pb:15px;--pr:15px;--ph:28px;--pp:10px;--py:7px}
+  html.cv1 .ph-cards .card .ph .pcnt svg{width:15px;height:15px}
 }
-@media (max-width:340px){html:not(.cv1) .ph-cards .card .ph .pcnt svg{display:none}}
+/* narrow phones, two per row: "Price on request" and prices like $125,000/month need the room – the counter shows its number without the camera */
+@media (max-width:384px){html:not(.cv1) .ph-cards .card .ph:has(.pov.por,.pov small:not(:empty)) .pcnt svg{display:none}}
+@media (max-width:340px){html:not(.cv1) .ph-cards .card .ph .pov{max-width:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis}html:not(.cv1) .ph-cards .card .ph{--pr:10.5px;--pp:5px}html:not(.cv1) .ph-cards .card .ph .pcnt svg{display:none}}
