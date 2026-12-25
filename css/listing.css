@@ -30,68 +30,69 @@ main#app .ls-top .ph-cclose{max-width:100%!important;min-width:0;width:max-conte
 .ls .ls-price small{font-size:16px;font-weight:700}
 .ls .pop-sel small span{display:inline}
 
-/* ===== The page looks like the listing popup card (owner, 2026-12-25), square, nothing scrolls inside it:
-   top: photo viewer + a box beside it (title, price, contact, share); under it the rest in boxes; under that the cards. */
+/* ===== The page looks like the listing popup card (owner, 2026-12-25): square; the photo viewer on the left stays in
+   place while the page scrolls; ONE box beside it holds every piece of information, parts divided by lines; the share
+   bar stands at its top right like on the popup; under the card come the offer cards. Nothing scrolls inside the box. */
 .lsc{display:block}
-.lsc-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--g);min-height:clamp(460px,calc(100vh - 170px),620px)}
-.lsc .lsc-gal,.lsc-side{box-shadow:0 18px 50px rgba(15,23,42,.18),0 3px 10px rgba(15,23,42,.06)}
-.lsc .lsc-gal{position:relative;top:auto;min-width:0;overflow:hidden;background:#2a2a2a}
+.lsc-top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;background:#fff;box-shadow:0 24px 70px rgba(15,23,42,.20),0 3px 12px rgba(15,23,42,.07)}
+.lsc .lsc-gal{position:sticky;top:76px;height:min(680px,calc(100vh - 150px));min-height:420px;min-width:0;overflow:hidden;background:#2a2a2a}
 .lsc-blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(34px) brightness(.6);transform:scale(1.1)}
 .lsc .ls-ph{position:absolute;inset:0;height:auto;aspect-ratio:auto;background:none;display:block}
-.lsc .ls-ph img{position:absolute;top:clamp(14px,6%,48px);bottom:clamp(30px,7%,54px);left:clamp(14px,7%,80px);right:clamp(14px,7%,80px);width:calc(100% - 2*clamp(14px,7%,80px));height:calc(100% - clamp(14px,6%,48px) - clamp(30px,7%,54px));object-fit:contain;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}
+.lsc .ls-ph img{position:absolute;top:clamp(14px,7%,56px);bottom:clamp(60px,10%,84px);left:clamp(14px,7%,80px);right:clamp(14px,7%,80px);width:calc(100% - 2*clamp(14px,7%,80px));height:calc(100% - clamp(14px,7%,56px) - clamp(60px,10%,84px));object-fit:contain;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}
 .lsc .ls-ph img.fade{animation:popfade .4s ease both}
 .lsc .pop-date,.lsc .pop-nav{z-index:2}
-.lsc .ls-th{display:flex;position:absolute;left:0;right:0;bottom:22px;justify-content:center;gap:7px;margin:0;z-index:2}
+.lsc .ls-th{display:flex;position:absolute;right:24px;bottom:30px;justify-content:flex-end;gap:7px;margin:0;z-index:2}
 .lsc .ls-th a{width:8px;height:8px;aspect-ratio:auto;border:0;border-radius:99px;background:rgba(255,255,255,.55);transition:width .25s,background .25s}
 .lsc .ls-th a[aria-current]{width:34px;background:#fff;border:0}
-.lsc-side{min-width:0;display:flex;flex-direction:column;padding:28px 30px 22px;background:#fff}
-.lsc-side .pop-title{font-size:clamp(20px,1.7vw,26px)}
-.lsc-side .pop-facts{padding:16px 0 0}
-.lsc-price{margin-top:auto;padding-top:16px}
-.lsc-price>small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7a8394}
-.lsc-price .pr{display:flex;align-items:baseline;gap:6px;margin-top:3px;font-size:30px;font-weight:800;color:var(--red,#e3201b);line-height:1.15}
-.lsc-price .u{font-size:15px;font-weight:700}
-.lsc-price .pop-old{font-size:15px;font-weight:600;color:#8A93A6}
-.lsc-tools{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-top:14px;padding-top:12px;border-top:1px solid #E7EAF0}
-.lsc-tools>button,.lsc-tools>a{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:transparent;color:#1b2a4a;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lsc-pbadge{position:absolute;left:24px;bottom:22px;z-index:2;display:inline-flex;align-items:baseline;gap:6px;padding:10px 18px;background:var(--red,#e3201b);color:#fff;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.lsc-pbadge b{font-size:24px;line-height:1.1}
+.lsc-pbadge small{font-size:14px;font-weight:700}
+.lsc-pbadge .pop-old{color:rgba(255,255,255,.75);font-size:14px;font-weight:600}
+.lsc-side{position:relative;min-width:0;padding:32px 96px 26px 34px;background:#fff}
+.lsc-side .pop-title{font-size:clamp(20px,1.8vw,27px)}
+.lsc-side .pop-facts{padding:18px 0 0}
+.lsc-side>.pop-cbtn{margin-top:18px}
+.lsc-side .pop-cbtn a{white-space:nowrap;min-width:0;padding:0 8px;font-size:13.5px;gap:6px}
+/* the popup's share bar: a white column at the box's top right */
+.lsc-tools{position:absolute;top:28px;right:22px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 5px;border-radius:30px;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.13);z-index:2}
+.lsc-tools>button,.lsc-tools>a{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;color:#1b2a4a;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .lsc-tools>button:hover,.lsc-tools>a:hover{background:#ECF1FF;color:var(--blue,#1b3a9e)}
 .lsc-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .lsc-tools svg.fill{fill:currentColor;stroke:none}
 .lsc-tools [data-a=save][aria-pressed=true]{color:var(--red,#e3201b)}
 .lsc-tools [data-a=save][aria-pressed=true] svg{fill:currentColor}
-.lsc-stats{display:flex;gap:12px;margin-left:auto;color:#6B7486;font-size:12.5px}
-.lsc-stats>span{display:inline-flex;align-items:center;gap:4px}
+.lsc-stats{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px;padding-top:10px;border-top:1px solid #E7EAF0;color:#6B7486;font-size:11.5px}
+.lsc-stats>span{display:flex;flex-direction:column;align-items:center;gap:2px}
 .lsc-stats svg{width:16px;height:16px}
 .lsc-stats b{color:#0b1d51;font-weight:800}
-.lsc-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--g);margin-top:var(--g);align-items:start}
-.lsc-col{display:grid;gap:var(--g);min-width:0}
-.lsc-box{background:#fff;padding:22px 26px;box-shadow:0 10px 30px rgba(15,23,42,.08);min-width:0}
-.lsc-box>.pop-h:first-child{margin-top:0}
-.lsc-box .pop-safe{margin-top:0}
+/* every other part in the same box, divided by lines */
+.lsc-body{margin-top:24px}
+.lsc-sec{padding:22px 0;border-top:1px solid #E7EAF0;min-width:0}
+.lsc-sec:last-child{padding-bottom:0}
+.lsc-sec>.pop-h:first-child{margin-top:0}
+.lsc-sec .pop-safe{margin-top:0}
 .lsc-hi .pop-sel{animation:lschi 1.4s ease}
 @keyframes lschi{0%,100%{box-shadow:none}25%{box-shadow:0 0 0 3px var(--red,#e3201b)}}
 .lsc .pop-toast{position:fixed;bottom:110px;z-index:3000}
 .lsc-wrv{position:fixed;z-index:3000}
-/* contact buttons never squeeze: they go 2 + 1 when the box is narrow */
-.lsc-side .pop-cbtn{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
-.lsc-side .pop-cbtn a{white-space:nowrap;padding:0 10px}
 /* tablet */
-@media (max-width:1100px){.lsc-tools>button,.lsc-tools>a{width:34px;height:36px}.lsc-top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.lsc-side{padding:22px 22px 18px}.lsc-body{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
-/* phone: everything under each other */
+@media (max-width:1100px){.lsc-top{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.lsc-side{padding:24px 80px 22px 24px}.lsc-tools{right:14px;top:20px}.lsc-tools>button,.lsc-tools>a{width:40px;height:40px}
+ .lsc-side .pop-cbtn{gap:6px}.lsc-side .pop-cbtn a{font-size:12.5px;padding:0 5px}}
+/* phone: photo on top (price on it), under it the same one box */
 @media (max-width:760px){
- .lsc-top{display:block;height:auto;min-height:0;box-shadow:0 18px 50px rgba(15,23,42,.18)}
- .lsc .lsc-gal,.lsc-side{box-shadow:none}
- .lsc .lsc-gal{height:56vh;height:56svh;max-height:520px}
- .lsc .ls-ph img{top:14px;bottom:44px;left:14px;right:14px;width:calc(100% - 28px);height:calc(100% - 58px)}
+ .lsc-top{display:block}
+ .lsc .lsc-gal{position:relative;top:auto;height:52vh;height:52svh;max-height:500px;min-height:300px}
+ .lsc .ls-ph img{top:14px;bottom:62px;left:14px;right:14px;width:calc(100% - 28px);height:calc(100% - 76px)}
  .lsc .pop-date{left:14px;top:14px;padding:6px 13px;font-size:12px}
- .lsc .ls-th{bottom:24px}
- .lsc-side{padding:18px 16px 14px;overflow:visible}
- .lsc-price{margin-top:0}
- .lsc-tools>button,.lsc-tools>a{width:36px;height:36px}
+ .lsc .ls-th{right:16px;bottom:24px}
+ .lsc-pbadge{left:14px;bottom:14px;padding:8px 14px}.lsc-pbadge b{font-size:20px}
+ .lsc-side{padding:18px 16px 18px}
+ .lsc-tools{position:static;flex-direction:row;justify-content:space-between;margin:16px -4px 0;padding:4px;border-radius:0;box-shadow:none;border-top:1px solid #E7EAF0;border-bottom:1px solid #E7EAF0}
+ .lsc-tools>button,.lsc-tools>a{width:38px;height:40px}
  .lsc-stats{display:none}
- .lsc-body{grid-template-columns:minmax(0,1fr)}
- .lsc-box{padding:18px 16px}
- .lsc-col{display:contents}
- .lsc-rev{order:4}.lsc-safe{order:5}#lsSel{order:3}
+ .lsc-side .pop-cbtn{gap:6px}.lsc-side .pop-cbtn a{height:44px;font-size:13px;padding:0 4px}
+ .lsc-body{margin-top:0}
+ .lsc-sec{padding:18px 0}
+ .lsc-body .lsc-sec:first-child{border-top:0}
 }
 @media (prefers-reduced-motion:reduce){.lsc .ls-ph img.fade{animation:none}}
