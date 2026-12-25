@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/css/popup.css?v=33">
 <link rel="stylesheet" href="/css/picker.css?v=5">
 <link rel="stylesheet" href="/css/lang.css?v=3">
-<script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(sessionStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=13"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
+<script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(sessionStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=14"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=13">
 <link rel="stylesheet" href="/css/reveal.css?v=12">
@@ -256,7 +256,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,
 <script src="/js/popup.js?v=27"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/picker.js?v=4"></script>
-<script src="/js/lang.js?v=12"></script>
+<script src="/js/lang.js?v=13"></script>
 <script>/* currency: header button (phones), drawer buttons and #cur stay in sync; remembered per browser */
 (function(){var sel=document.getElementById('cur'),btn=document.getElementById('curBtn');if(!sel)return;
 function show(v){if(btn)btn.querySelector('.lcd').textContent=v;[].forEach.call(document.querySelectorAll('[data-cur]'),function(b){b.classList.toggle('on',b.dataset.cur===v)});try{localStorage.setItem('phCur',v)}catch(e){}}

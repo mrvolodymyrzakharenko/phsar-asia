@@ -267,6 +267,8 @@ function collect(){var f=form,sp=readSpec(),cat=f.cat.value,sub=f.subcat.value,b
     city:f.city.value,area:(f.area.value||'').trim()||null,lat:pos?pos[0]:null,lng:pos?pos[1]:null,desc:f.desc.value.trim()||null,specs:specs},
     contact:{name:f.name.value.trim(),phone:phoneNorm(f.phone.value),tg:f.tg.value.trim().replace(/^@/,''),wa:f.wa.value.trim()?phoneNorm(f.wa.value):''}};}
 function check(){var f=form,bad=null;
+  if(!photos.length){var pa=document.getElementById('poFiles');pa=pa&&(pa.closest('label')||pa.parentNode);   /* at least 1 photo (owner, 2026-12-26) */
+    if(pa){pa.classList.add('po-bad');pa.scrollIntoView({behavior:'smooth',block:'center'});}toast('Please add at least 1 photo',true);return false;}
   function mark(el,ok){var l=el.closest('label')||el;l.classList.toggle('po-bad',!ok);if(!ok&&!bad)bad=l;}
   mark(f.cat,!!f.cat.value);mark(f.city,!!f.city.value);mark(f.name,f.name.value.trim().length>=2);
   mark(f.phone,/^\+?[0-9]{8,15}$/.test(phoneNorm(f.phone.value)));

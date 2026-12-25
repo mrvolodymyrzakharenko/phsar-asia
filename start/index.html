@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/css/popup.css?v=33">
 <link rel="stylesheet" href="/css/picker.css?v=5">
 <link rel="stylesheet" href="/css/lang.css?v=3">
-<script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(sessionStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=13"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
+<script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(sessionStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=14"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=13">
 <link rel="stylesheet" href="/css/reveal.css?v=12">
@@ -692,7 +692,7 @@ addEventListener('resize',later);addEventListener('load',later);sync();})();</sc
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/map.js?v=23"></script>
 <script src="/js/picker.js?v=4"></script>
-<script src="/js/lang.js?v=12"></script>
+<script src="/js/lang.js?v=13"></script>
 <script src="/js/rowpeek.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>

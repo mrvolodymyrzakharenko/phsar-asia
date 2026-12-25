@@ -181,7 +181,7 @@ function parseCaption(t: string) {
   return out;
 }
 function nextStep(d: any) {
-  if (!d.photos?.length && !d.nophoto) return "photos";
+  if (!d.photos?.length) return "photos";   // at least 1 photo is a must (owner 2026-12-26: ads without a photo were empty)
   if (!d.cat) return "cat";
   if (!d.sub && subsOf(d.cat).length) return "sub";
   if (!d.title || d.title.length < 3) return "title";
@@ -218,9 +218,9 @@ async function ask(chat: number, u: TU, d: any) {
   switch (step) {
     case "photos":
       return send(chat, of + TX(
-        "📸 <b>ផ្ញើរូបភាព</b>ទំនិញដែលអ្នកលក់ (រហូតដល់ 10)។\nគន្លឹះ៖ សរសេរចំណងជើង និងតម្លៃនៅក្រោមរូបភាព ឧ. <code>iPhone 15 Pro 256GB $850</code> – យើងបំពេញឲ្យអ្នកដោយស្វ័យប្រវត្តិ។",
-        "📸 <b>Send the photos</b> of what you sell (up to 10).\nTip: write the title and price as the photo caption, e.g. <code>iPhone 15 Pro 256GB $850</code> – we fill it in for you."),
-        ik([[["គ្មានរូបភាព · No photos", "p:nophoto"]], [CANCEL]]));
+        "📸 <b>ផ្ញើរូបភាព</b>ទំនិញដែលអ្នកលក់ (យ៉ាងតិច 1 រហូតដល់ 10)។\nគន្លឹះ៖ សរសេរចំណងជើង និងតម្លៃនៅក្រោមរូបភាព ឧ. <code>iPhone 15 Pro 256GB $850</code> – យើងបំពេញឲ្យអ្នកដោយស្វ័យប្រវត្តិ។",
+        "📸 <b>Send the photos</b> of what you sell (at least 1, up to 10).\nTip: write the title and price as the photo caption, e.g. <code>iPhone 15 Pro 256GB $850</code> – we fill it in for you."),
+        ik([[CANCEL]]));
     case "cat":
       return send(chat, of + "🗂 <b>ជ្រើសរើសប្រភេទ</b>\n<b>Choose the category</b>", ik([...grid(CATS, "p:cat:", 2, (c) => `${ICON[c]} ${KE(c)}`), [CANCEL]]));
     case "sub":
@@ -456,7 +456,8 @@ async function onMessage(m: any) {
     if (m.contact && d.step === "phone") { d.phone = String(m.contact.phone_number).replace(/[^\d+]/g, ""); if (!d.phone.startsWith("+")) d.phone = "+" + d.phone; return ask(chat, u, d); }
     if (!text) return;
     switch (d.step) {
-      case "photos": { const c = parseCaption(text); Object.assign(d, c); d.nophoto = true; return ask(chat, u, d); }
+      case "photos": { const c = parseCaption(text); Object.assign(d, c); await setState(u.tg_id, { post: d });
+        return send(chat, "📸 សូមផ្ញើរូបភាពយ៉ាងតិច 1 – ការប្រកាសដោយគ្មានរូបភាពមិនអាចធ្វើបានទេ។\nPlease send at least 1 photo – a listing can't go out without one.", ik([[CANCEL]])); }
       case "title": if (text.length < 3) return send(chat, "សូមសរសេរឲ្យវែងជាងនេះបន្តិច (យ៉ាងតិច 3 អក្សរ)។\nA bit longer please (at least 3 letters)."); d.title = text.slice(0, 140); return ask(chat, u, d);
       case "price": {
         const khr = /៛|riel|khr|រៀល/i.test(text), p = Number(text.replace(/[^\d.]/g, ""));
