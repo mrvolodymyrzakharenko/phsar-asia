@@ -12,7 +12,8 @@
     '.phw.out{animation:phwOut .25s ease-in both}'+
     '.phw-c{position:relative;width:min(100%,430px);background:#fff;border-radius:24px;padding:30px 24px 22px;text-align:center;'+
     'box-shadow:0 30px 70px rgba(15,36,112,.35);animation:phwPop .5s .05s cubic-bezier(.2,1.4,.4,1) both}'+
-    '.phw-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:#eef2fa;color:#0f2470;font-size:24px;line-height:1;cursor:pointer}'+
+    '.phw-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:#eef2fa;color:#0f2470;padding:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(15,36,112,.28)}'+
+    '.phw-x svg{display:block;width:16px;height:16px;pointer-events:none}'+
     '.phw-x:hover{background:#e2e8f5}'+
     '.phw-g{font-size:52px;line-height:1;margin-bottom:6px}'+
     '.phw-k1{font-family:"Noto Sans Khmer",sans-serif;font-weight:800;font-size:25px;line-height:1.45;color:#0f2470;margin:0}'+
@@ -34,7 +35,7 @@
     var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
     var ov=d.createElement('div');ov.className='phw';ov.setAttribute('data-notr','');
     ov.innerHTML='<div class="phw-c" role="dialog" aria-modal="true" aria-label="Free ads + $10 credit">'+
-      '<button type="button" class="phw-x" aria-label="Close">×</button>'+
+      '<button type="button" class="phw-x" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>'+
       '<div class="phw-g" aria-hidden="true">🎁</div>'+
       '<p class="phw-k1" lang="km">ផ្សាយលក់ឥតគិតថ្លៃ ១០០%</p>'+
       '<p class="phw-e1">Post your ads 100% free</p>'+
