@@ -57,7 +57,7 @@ function main(p, k, list) {
   const grid = show.length ? `<section class="block ph-first lp-list" aria-labelledby="dlH"><div class="bh"><h2 id="dlH">${sell ? t('now') : esc(what(p)[k])}</h2></div><div class="row4 ph-cards ph-row6 lp-grid" id="lpGrid">${show.map(l => card(l, k)).join('')}</div></section>`
     : sell ? '' : `<section class="dl-none"><b>${t('none')}</b><p>${t('first')}</p><a class="btn red" href="${esc(pq)}">${t('post')}</a></section>`;
   const steps = sell ? `<section class="pt-sec"><div class="bh"><h2>${t('how')}</h2></div><ol class="pt-steps">${[1, 2, 3].map(n => `<li><i>${n}</i><b>${t('s' + n)}</b><span>${t('s' + n + 't')}</span></li>`).join('')}</ol></section>` : '';
-  const pill = (q, txt, on) => `<a href="${u(q)}"${on ? ' aria-current="page"' : ''}>${esc(txt)}</a>`, box = (h, a) => a.length ? `<section class="dl-sec"><h2>${esc(h)}</h2><div class="dl-pills">${a.join('')}</div></section>` : '';
+  const pill = (q, txt, on) => `<a href="${u(q)}"${on ? ' aria-current="page"' : ''}>${esc(txt)}</a>`, box = (h, a) => a.length ? `<section class="dl-sec"><h2>${esc(h)}</h2><div class="dl-pills" data-notr>${a.join('')}</div></section>` : '';
   // links to every item: a city page keeps its city
   let links = '';
   const cq = x => Object.assign({ deal: p.deal, city: p.city }, x);
