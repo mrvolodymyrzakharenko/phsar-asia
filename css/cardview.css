@@ -15,7 +15,7 @@
 @container (max-width:230px){.cv-ct .tg+button{flex:0 0 42px;padding:0}.cv-ct .tg+button span{display:none}}
 /* PC & tablet: quiet white buttons with a soft shadow, only the icons are coloured (owner, 2026-12-23) */
 @media (min-width:721px){
-  .cv-ct{container-type:normal;padding-top:6px}
+  .cv-ct{container-type:normal;padding-top:11px}   /* 5px more room under the seller lines (owner, 2026-12-25) */
   .cv-ct button{height:34px;background:#fff!important;color:#33415c;font-size:12.5px;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08),0 3px 10px rgba(15,23,42,.10);transition:box-shadow .15s}
   .cv-ct button:hover{filter:none;box-shadow:0 2px 4px rgba(15,23,42,.10),0 6px 16px rgba(15,23,42,.16)}
   .cv-ct .tg+button{flex:0 0 42px;padding:0}.cv-ct .tg+button span{display:none}
