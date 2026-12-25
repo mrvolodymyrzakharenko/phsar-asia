@@ -107,7 +107,7 @@ function build(){
  dlg=document.createElement('div');dlg.className='pop';dlg.hidden=true;
  dlg.innerHTML='<div class="pop-back" data-pop="close"></div>'+
  '<div class="pop-box" role="dialog" aria-modal="true" aria-labelledby="popTitle">'+
-  '<div class="pop-gal"><div class="pop-blur"></div><img class="pop-img" alt=""><img class="pop-img pop-sharp" alt="" aria-hidden="true"><div class="pop-badges"><span class="pop-date"></span><span class="pop-date pop-dpr"></span></div><span class="pop-gstat"><span>'+I.eye+'<b class="pv"></b></span><span>'+I.heart+'<b class="ps"></b></span></span>'+
+  '<div class="pop-sc"><div class="pop-gal"><div class="pop-blur"></div><img class="pop-img" alt=""><img class="pop-img pop-sharp" alt="" aria-hidden="true"><div class="pop-badges"><span class="pop-date"></span><span class="pop-date pop-dpr"></span></div><span class="pop-gstat"><span>'+I.eye+'<b class="pv"></b></span><span>'+I.heart+'<b class="ps"></b></span></span>'+
    '<button type="button" class="pop-nav pop-prev" data-pop="prev" aria-label="Previous photo">'+I.prev+'</button>'+
    '<button type="button" class="pop-nav pop-next" data-pop="next" aria-label="Next photo">'+I.next+'</button><div class="pop-dots"></div>'+
    /* map in place of the photo (owner, 2026-11-30: "váltson át a kép térképre és kell majd vissza gomb") */
@@ -138,7 +138,7 @@ function build(){
     '<button type="button" data-pop="lprev" aria-label="Previous listing">'+I.up+'</button>'+
     '<button type="button" data-pop="lnext" aria-label="Next listing">'+I.down+'</button></div>'+
    '<div class="pop-stats" aria-label="Listing stats"><span title="Views">'+I.eye+'<b class="pv"></b></span><span title="Saved">'+I.heart+'<b class="ps"></b></span></div>'+
-   '<p class="pop-toast" role="status" aria-live="polite"></p></div></div>'+
+   '<p class="pop-toast" role="status" aria-live="polite"></p></div></div></div>'+
  '<div class="pop-rep" hidden><div class="pop-repbox" role="dialog" aria-modal="true" aria-labelledby="popRepT"><h3 id="popRepT">Report this listing</h3>'+
   ['Scam or fraud','Item already sold','Wrong category or price','Fake or stolen photos','Offensive content','Something else'].map(function(t,i){return '<label><input type="radio" name="poprep" value="'+i+'"'+(i?'':' checked')+'><span>'+t+'</span></label>'}).join('')+
   '<div class="pop-repbtn"><button type="button" data-pop="repx">Cancel</button><button type="button" class="send" data-pop="repsend">Send report</button></div></div></div>'+
@@ -158,14 +158,24 @@ function build(){
  sd.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  sd.addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
   if(Math.abs(dx)>70&&Math.abs(dy)<40&&!e.target.closest('.pop-more,.pop-cats'))step(dx<0?1:-1)});
- var g=dlg.querySelector('.pop-gal'),x0=null;
- g.addEventListener('touchstart',function(e){x0=mapOn?null:e.touches[0].clientX},{passive:true});
- g.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
+ var g=dlg.querySelector('.pop-gal'),x0=null,y0=0;
+ g.addEventListener('touchstart',function(e){x0=mapOn?null:e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ g.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1)});
  document.addEventListener('keydown',function(e){if(!dlg||dlg.hidden)return;
   var rp=dlg.querySelector('.pop-rep');if(e.key==='Escape'&&rp&&!rp.hidden){repShut();return;}
   var wr=dlg.querySelector('.pop-wrv');if(wr&&!wr.hidden){if(e.key==='Escape')wrevShut();return;}
   if(e.key==='Escape'){if(mapOn)photos();else close();}else if(mapOn)return;else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
 }
+/* phones and tablets (owner, 2026-12-25: "legyen mind görgethetős"): photo, share strip, price + contact row and text are ONE scrolling
+   sheet (.pop-sc); only the X stays. The price + contact row stands under the title. PC keeps its two columns. The listing's own
+   page (html.pop-page) scrolls with the page itself – js/lspage.js */
+var MQ=matchMedia('(max-width:900px)');
+function sheet(){return MQ.matches&&!document.documentElement.classList.contains('pop-page')}
+function scr(){return dlg.querySelector(sheet()?'.pop-sc':'.pop-scroll')}
+function toEl(el){if(!el)return;var c=scr();c.scrollTo({top:Math.max(0,el.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-20),behavior:'smooth'})}
+function barHome(){var b=dlg.querySelector('.pop-bar'),sc=dlg.querySelector('.pop-scroll');if(b.previousElementSibling!==sc||b.parentNode!==sc.parentNode)sc.insertAdjacentElement('afterend',b)}
+function barPlace(){if(!dlg||document.documentElement.classList.contains('pop-page'))return;var l=dlg.querySelector('.pop-loc');if(sheet()&&l)l.insertAdjacentElement('afterend',dlg.querySelector('.pop-bar'));else barHome()}
+if(MQ.addEventListener)MQ.addEventListener('change',barPlace);
 function showPhoto(first){
  /* no dark box + fade-in any more (owner, 2026-11-30: "mobil nézetben bevillan valami"): the card's photo (w=800, already
     loaded on the page) shows at once, the sharp w=1600 one replaces it silently when it has arrived */
@@ -222,6 +232,7 @@ function open(id,push){
  var s=S[l.seller]||{name:'Advertiser',type:'Owner',verified:false,since:'2026',rating:'New'};
  var f=l.specs.slice(0,3),rest=l.specs.slice(3),R=rate(s);
  dlg.querySelector('.pop-date').textContent=l.date;dlg.querySelector('.pop-dpr').textContent=l.price+(l.unit||'');
+ if(!document.documentElement.classList.contains('pop-page'))barHome();   /* the row is kept while the text is replaced */
  dlg.querySelector('.pop-scroll').innerHTML=
   '<div class="pop-lnav"><button type="button" data-pop="lprev">'+I.prev+'<span>Previous</span></button><small class="pop-lpos"></small><button type="button" data-pop="lnext"><span>Next</span>'+I.next+'</button></div>'+
   '<div class="pop-tags">'+(l.top?'<span class="top">TOP</span>':'')+'<span>'+esc(l.cat)+'</span>'+(s.verified?'<span class="v">'+I.badge+'Verified seller</span>':'')+(s.sold?'<span class="sold">'+s.sold.toLocaleString('en-US')+' sold</span>':'')+'</div>'+
@@ -246,6 +257,7 @@ function open(id,push){
   '<h3 class="pop-h">More offers</h3><div class="pop-more">'+more(l).map(mini).join('')+'</div>'+
   '<h3 class="pop-h">Browse categories</h3><div class="pop-cats">'+CATS.map(function(c){return '<a href="/start/?cat='+c[0]+'"'+(c[1]===l.cat?' class="on"':'')+'>'+c[1]+'</a>'}).join('')+'</div>'+
   '<a class="pop-all" href="/start/">See all listings →</a>';
+ barPlace();
  /* sale (owner, 2026-12-20): old price crossed out, then the cheaper one */
  var prE=dlg.querySelector('.pr');prE.innerHTML=(l.old?'<s class="pop-old">'+esc(l.old)+'</s> ':'')+esc(l.price+(l.unit||''));
  dlg.querySelector('[data-pop=save]').setAttribute('aria-pressed',saved().indexOf(l.id)>=0);
@@ -262,7 +274,7 @@ function open(id,push){
  dlg.querySelectorAll('[data-pop=lnext]').forEach(function(e){e.disabled=oi<0||oi>=order.length-1});
  dlg.querySelector('.pop-lpos').textContent=oi>=0?(oi+1)+' / '+order.length:'';
  repShut();wrevShut();
- dlg.querySelector('.pop-scroll').scrollTop=0;
+ scr().scrollTop=0;
  showPhoto(true);
  if(push==='swap'){history.replaceState(history.state,'',url(l));}
  else if(push){history.pushState({phPop:1},'',url(l));pushed=true;}else pushed=false;
@@ -274,10 +286,10 @@ function open(id,push){
  function show(){if(shown||cur!==l)return;shown=true;
   var was=dlg.hidden;dlg.hidden=false;document.documentElement.classList.add('pop-on');
   /* every listing starts at the top – set after showing it, a hidden box ignores scrollTop (owner, 2026-11-30) */
-  var sc=dlg.querySelector('.pop-scroll');sc.scrollTop=0;
+  var sc=dlg.querySelector('.pop-scroll');scr().scrollTop=0;
   /* phones: what is on the first screen arrives with the sheet itself – no second fade-in on top of the slide (blinked);
      everything further down still fades in when scrolled to */
-  if(matchMedia('(max-width:900px)').matches){var lim=sc.clientHeight;[].forEach.call(sc.children,function(c){if(c.offsetTop<lim){c.setAttribute('data-rv','off');c.classList.remove('rv','rv-in');c.classList.add('rv-done');c.style.transitionDelay=''}});}
+  if(matchMedia('(max-width:900px)').matches){var lim=sheet()?scr().clientHeight-dlg.querySelector('.pop-gal').offsetHeight+60:sc.clientHeight;[].forEach.call(sc.children,function(c){if(c.offsetTop<lim){c.setAttribute('data-rv','off');c.classList.remove('rv','rv-in');c.classList.add('rv-done');c.style.transitionDelay=''}});}
   if(was)void dlg.offsetHeight;   /* start position committed before the slide starts */
   requestAnimationFrame(function(){dlg.classList.add('open');dlg.querySelector('.pop-close').focus({preventScroll:true})});}
  if(dlg.hidden&&im.getAttribute('src')&&im.decode){setTimeout(show,150);im.decode().then(show,show);}else show();
@@ -307,8 +319,8 @@ function onClick(e){
   text=cur.title+' – '+cur.price+(cur.unit||'');
  if(a==='close')close();
  else if(a==='open')open(b.dataset.id,'swap');
- else if(a==='rev'){var sc2=dlg.querySelector('.pop-scroll'),rv=dlg.querySelector('#popRev');if(rv)sc2.scrollTo({top:rv.offsetTop-20,behavior:'smooth'});}
- else if(a==='map'){if(mapOn)photos();else showMap();}
+ else if(a==='rev')toEl(dlg.querySelector('#popRev'));
+ else if(a==='map'){if(mapOn)photos();else showMap();if(sheet())scr().scrollTo({top:0,behavior:'smooth'});}
  else if(a==='photos')photos();
  else if(a==='prev')go(-1);else if(a==='next')go(1);
  else if(a==='dot'){photo=+b.dataset.i;showPhoto();}
@@ -335,7 +347,7 @@ function onClick(e){
   if(cur.live&&window.PH_DB)PH_DB.rpc('phsar_report',{p_code:cur.id,p_reason:rt}).catch(function(){});
   repShut();toast('Thanks – our team will check this listing');}
  else if(a==='lprev')step(-1);else if(a==='lnext')step(1);
- else if(a==='contact'){var sc=dlg.querySelector('.pop-scroll'),c=dlg.querySelector('#popContact');sc.scrollTo({top:c.offsetTop-20,behavior:'smooth'});}
+ else if(a==='contact')toEl(dlg.querySelector('#popContact'));
 }
 /* any card link opens the popup instead of leaving the page (photo arrows and the heart keep their own job) */
 document.addEventListener('click',function(e){

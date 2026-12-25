@@ -376,3 +376,16 @@ html.pop-on{overflow:hidden}
 .pop-badges{position:absolute;left:26px;top:26px;z-index:1;display:flex;gap:8px;max-width:calc(100% - 52px)}
 .pop-badges .pop-date{position:static;white-space:nowrap}
 @media (max-width:900px){.pop-badges{left:14px;top:14px;gap:6px;max-width:calc(100% - 28px)}}
+
+/* phones and tablets: the whole opened listing is one scrolling sheet – photo, share strip, price + contact row (under the title) and text move
+   together, only the X stays (owner, 2026-12-25). PC: two columns as before. js/popup.js .pop-sc */
+.pop-sc{display:contents}
+@media (max-width:900px){
+ html:not(.pop-page) .pop-sc{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:#fff}
+ html:not(.pop-page) .pop-gal{flex:none;height:44vh;height:44dvh}
+ html:not(.pop-page) .pop-side{flex:1 0 auto}
+ html:not(.pop-page) .pop-scroll{flex:none;overflow:visible;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+ html:not(.pop-page) .pop-scroll>.pop-bar{padding:0;margin:16px 0 2px;background:none;box-shadow:none}
+ html:not(.pop-page) .pop-toast{position:fixed;bottom:40px}
+}
+@media (min-width:601px) and (max-width:900px){html:not(.pop-page) .pop-side>.pop-tools:not(.pop-tools2){position:absolute;top:calc(90px - 44dvh)}}
