@@ -27,8 +27,7 @@ const json = (d: unknown, s = 200) => new Response(JSON.stringify(d), { status: 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]!));
 const money = (p: unknown, cur = "USD", unit?: string | null) =>
   p == null ? L("សាកសួរតម្លៃ", "Price on request") : (cur === "KHR" ? "៛" + Number(p).toLocaleString("en-US") : "$" + Number(p).toLocaleString("en-US", { maximumFractionDigits: 2 })) + (unit ? " " + unit : "");
-// Telegram asks "Open this link?" before every website BUTTON and hidden link; only a link written out in the text opens at once
-// (owner, 2026-12-25: "ne kérdezze meg … hanem nyissa meg") – so listings carry their address in the text, not on a button.
+// link in the text, not a button: Telegram asks before opening buttons (owner, 2026-12-25)
 const link = (code: string) => `${SITE}/listing/${encodeURIComponent(code)}`;
 const view = (code: string) => `👉 ${L("មើល", "View")}: ${link(code)}`;
 const photoUrl = (p?: string) => !p ? null : /^https?:/.test(p) ? p : p.startsWith("/") ? SITE + p : `${SB_URL}/storage/v1/object/public/phsar-photos/${p}`;
@@ -606,7 +605,7 @@ async function tick() {
         done++; continue;
       }
       const l = await getListing({ id: j.listing_id });
-      // refresh: rewrite a channel post that is already out (new link layout), nobody is notified
+      // rewrite a post already in the channel
       if (j.kind === "refresh") {
         if (l?.tg_message_id && l.status === "active") {
           const b = { chat_id: c.channel, message_id: l.tg_message_id, parse_mode: "HTML", ...listingButtons(l) };
