@@ -115,5 +115,19 @@
   html.cp4 :is(#newRow,#lpGrid,.ph-brow) .card .ct{font-size:14.5px}
   html.cp4 :is(#newRow,#lpGrid,.ph-brow) .card .loc{font-size:12.5px}
 }
-/* PC & tablet: "Price on request" is wide and covered the photo dots – it sits above them; normal prices stay where they are (owner, 2026-12-25) */
-@media (min-width:721px){.ph-cards .card .ph:has(.pdots) .pov.por{bottom:28px!important}}
+/* PC & tablet: every price label sits on one line just above the photo dots, and the photo counter is on the same line (owner, 2026-12-25) */
+@media (min-width:721px){
+  .ph-cards .card .ph .pov,.ph-cards .card .ph .pov.por{bottom:20px!important;height:24px;box-sizing:border-box;padding-top:0!important;padding-bottom:0!important;line-height:24px}
+  .ph-cards .card .ph .pcnt{bottom:20px;height:24px;box-sizing:border-box;padding-top:0;padding-bottom:0;line-height:1}
+}
+/* "Owner" and "Verified": exactly half-way between the name line and the contact buttons, also when the card is stretched taller (owner, 2026-12-25). Card height unchanged. */
+.card .ph-seller:has(+.cv-ct){--sr:30.75px;flex:1 1 auto;display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto minmax(var(--sr),1fr);gap:0 6px;align-items:center}
+.card .ph-seller:has(+.cv-ct) .nm{grid-column:2/-1}
+.card .ph-seller:has(+.cv-ct) .ty{grid-area:2/1/3/3}
+.card .ph-seller:has(+.cv-ct) .vb{grid-area:2/3/3/4}
+.card .ph-seller+.cv-ct{margin-top:0;padding-top:0}
+@media (max-width:720px){
+  .card .ph-seller:has(+.cv-ct){--sr:27.75px}
+  html.cv1 .card .ph-seller:has(+.cv-ct){--sr:29.75px}
+  .card .ph-seller+.cv-ct,html.cv1 .card .ph-seller+.cv-ct{margin-top:-6px;padding-top:0}
+}
