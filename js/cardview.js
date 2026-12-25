@@ -49,15 +49,18 @@ function toggle(){
     document.querySelectorAll('.ph-cards .pg').forEach(function(g){g.scrollLeft=0;});
     dispatchEvent(new Event('resize'));}
   if(window.PHSwap)PHSwap(go);else go();}
-/* PC (from 1101px): 6 (default), 5 or 4 cards per row – a small 6 | 5 | 4 switch in the listings heading (owner, 2026-12-25).
+/* PC (from 1101px): 6 (default), 5 or 4 cards per row – a small 6 | 5 | 4 switch next to the Search button (owner, 2026-12-25).
    Remembered per browser (phCardsPc); the line in <head> sets html.cp5 / html.cp4 before the page is drawn. */
 var KM=root.classList.contains('lg-km'),lp=document.getElementById('lpGrid');
 function cols(){return root.classList.contains('cp4')?4:root.classList.contains('cp5')?5:6;}
 function mark(){document.querySelectorAll('.cv-pc button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===cols()));});}
-[nr,lp].forEach(function(g){var h=g&&g.closest('.block')&&g.closest('.block').querySelector('.bh');if(!h)return;
+function pcSwitch(p,before){if(!p)return;
   var w=el('div','cv-pc');w.setAttribute('role','group');w.setAttribute('aria-label',KM?'ចំនួនការផ្សាយក្នុងមួយជួរ':'Listings per row');
   [6,5,4].forEach(function(n){var b=el('button','',String(n)),t=KM?n+' ក្នុងមួយជួរ':n+' per row';b.type='button';b.dataset.n=n;b.title=t;b.setAttribute('aria-label',t);w.appendChild(b);});
-  h.insertBefore(w,h.querySelector('.more,.sh-count'));});
+  p.insertBefore(w,before);}
+/* next to the Search button (owner, 2026-12-25); categories without a search bar keep it in the listings heading */
+document.querySelectorAll('#sbox .hs-bot,.ps-cf .hs-bot').forEach(function(p){pcSwitch(p,p.querySelector('.hs-go'));});
+if(nr&&nr.closest('.block')){var bh=nr.closest('.block').querySelector('.bh');if(bh)pcSwitch(bh,bh.querySelector('.more'));}
 mark();
 function setCols(n){if(n===cols())return;
   function step(){var c=nr&&nr.querySelector('.card:not(.ph-chide)');return c?c.getBoundingClientRect().width+(parseFloat(getComputedStyle(nr).columnGap)||0):0;}

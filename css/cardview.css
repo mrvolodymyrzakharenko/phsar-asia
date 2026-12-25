@@ -95,10 +95,15 @@
 @media (max-width:720px){@container (max-width:134px){.cv-ct:not(.n3) .wa:has(+.call) span{display:none}.cv-ct:not(.n3) .wa+.call{flex:1 1 0}}}
 /* a photo still on its way shows the plain light box, not its alt text or a broken-picture icon (owner, 2026-12-25) */
 .ph-cards .card[data-live] .pg img{color:transparent}
-/* PC: 6 (default), 5 or 4 cards per row – switch in the listings heading (owner, 2026-12-25). The negative margin keeps the heading as low as it was. */
+/* PC: 6 (default), 5 or 4 cards per row – switch next to the Search button (owner, 2026-12-25); in the listings heading only in the categories without a search bar (negative margin: the heading stays as low as it was). */
 .cv-pc{display:none}
 @media (min-width:1101px){
   .cv-pc{display:flex;gap:2px;margin:-7px 0 -7px auto;padding:3px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.08),0 3px 10px rgba(15,23,42,.10)}
+  .hs-bot>.cv-pc{order:3;flex:none;box-sizing:border-box;height:46px;margin:0;padding:4px;border-radius:14px;background:#F1F3F8;box-shadow:none}
+  .hs-bot>.cv-pc button{width:38px;height:38px;border-radius:11px;font-size:14px}
+  .hs-bot>.cv-pc button:not([aria-pressed=true]):hover{background:#E6E9F1}
+  .bh>.cv-pc{display:none}
+  .ph-hero:is(.ph-phones,.ph-electronics,.ph-fashion,.ph-property)~.block .bh>.cv-pc{display:flex}
   .cv-pc button{width:32px;height:26px;padding:0;border:0;border-radius:9px;background:none;color:#33415c;font:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer;transition:background .15s}
   .cv-pc button:hover{background:#F1F3F8}
   .cv-pc button[aria-pressed=true]{background:#1b3a9e;color:#fff}
