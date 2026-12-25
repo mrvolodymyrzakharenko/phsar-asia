@@ -1,7 +1,7 @@
 /* PHSAR.ASIA homepage – extra bands under "Newest listings" (owner, 2026-12-25: "PLUSZ SÁVOK", after his yourhome.asia pictures):
    one band per category with live listings, filled up with "Post a listing" cards (js/live.js) · PHSAR.ASIA services (6 cards) ·
-   Post from Telegram in 4 steps (also shown in the @phsar_asia channel). Homepage only: hidden while a category, a search or the
-   map is open. Every gap is --g, no half rows on any screen. */
+   Post from Telegram in 6 steps (also shown in the @phsar_asia channel). Homepage only: hidden while a category, a search or the
+   map is open. Services and Telegram are always 6 cards, whatever the 6 | 5 | 4 view (owner, 2026-12-25). Every gap is --g, no half rows on any screen. */
 .ph-hero.ph-catsel~.ph-band,.sp-bar:not([hidden])~.ph-band{display:none!important}
 
 /* category bands: always one full row on PC (6, or 5 / 4 with the switch) */
@@ -44,13 +44,15 @@
 .ph-svc .pl>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ph-svc .pl::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--red,#E00025)}
 .ph-svc .pl::after{content:"✓";margin-left:auto;color:#15803d;font-weight:700}
-.ph-svc .sa-new{padding:0;background:#e2e8f8}
+.ph-svc .sa-new{padding:0}
 .ph-svc .sa-new img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.ph-svc .sa-new .bg{object-fit:cover;filter:blur(14px);transform:scale(1.2)}
-.ph-svc .sa-new .np{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);box-sizing:border-box;padding:3px 10px;border-radius:10px;background:#fff;color:var(--red,#E00025);font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-svc .sa-new .np{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);box-sizing:border-box;padding:4px 10px;border-radius:10px;background:#fff;line-height:1.5}
+.ph-svc .sa-new .np>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-svc .sa-new .np small{font-size:12px;font-weight:600;color:#0f172a}.ph-svc .sa-new .np b{font-size:14px;font-weight:700;color:var(--red,#E00025)}
 .ph-svc .bub{padding:7px 11px;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.08);align-self:flex-start;max-width:100%;box-sizing:border-box}
 .ph-svc .bub.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--red,#E00025);color:#fff;font-weight:600}
 .ph-svc .bub b{display:block;font-weight:600}
+.ph-svc .sa-tg .bub{align-self:center;min-width:0}
 .ph-svc .sa-tg{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
 .ph-tgi{flex:none;width:34px;height:34px;border-radius:50%;background:#229ED9;display:grid;place-items:center}
 .ph-tgi svg{width:19px;height:19px;fill:#fff}
@@ -69,7 +71,7 @@ main#app .bh .bh-r{margin:0 0 0 auto;font-size:inherit}
 .ph-tgch b{display:block;font-weight:700;font-size:16px}
 .ph-tgch small{display:block;font-size:13.5px;color:#334155}
 .ph-tgch em{flex:none;font-style:normal;font-weight:600;font-size:14px;color:#0b6a99}
-.ph-tgst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin:0;padding:0;list-style:none}
+.ph-tgst{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g);margin:0;padding:0;list-style:none}
 .ph-tgst li{position:relative;padding:22px 14px 18px;border-radius:20px;background:#fff;box-shadow:0 10px 30px -6px rgba(15,23,42,.12),0 4px 10px -4px rgba(15,23,42,.06);text-align:center;line-height:1.5}
 .ph-tgst .no{position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#fde8ec;color:var(--red,#E00025);font-weight:700;font-size:13px;line-height:26px}
 .ph-tgst .ti{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#eef2fd;display:grid;place-items:center}
@@ -83,8 +85,8 @@ main#app .bh .bh-r{margin:0 0 0 auto;font-size:inherit}
 .ph-tgb .tgb svg{width:19px;height:19px;fill:#fff;stroke:none}
 .ph-tgn{margin:var(--g) 0 0;text-align:center;font-size:13.5px;line-height:1.6;color:#475569}
 .ph-tgn a{color:var(--red,#E00025);font-weight:600;text-decoration:none}
-@media (max-width:1100px){.ph-tgst{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.ph-tgch{flex-wrap:wrap;padding:12px 14px;border-radius:16px}.ph-tgch b{font-size:14.5px}.ph-tgch small{font-size:12.5px}.ph-tgch em{flex:1 1 100%;text-align:center;padding:8px;border-radius:12px;background:#fff}
+@media (max-width:1100px){.ph-tgst{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.ph-tgst{grid-template-columns:repeat(2,minmax(0,1fr))}.ph-tgch{flex-wrap:wrap;padding:12px 14px;border-radius:16px}.ph-tgch b{font-size:14.5px}.ph-tgch small{font-size:12.5px}.ph-tgch em{flex:1 1 100%;text-align:center;padding:8px;border-radius:12px;background:#fff}
   .ph-tgst li{padding:16px 10px 14px;border-radius:16px}.ph-tgst b{font-size:14px}.ph-tgst span:last-child{font-size:12.5px}.ph-tgst .no{left:9px;top:9px}.ph-tgst .ti{width:48px;height:48px}
   .ph-tgb .btn{flex:1 1 0;min-width:0;padding:0 8px!important;white-space:normal;text-align:center;line-height:1.35;font-size:13px}.ph-tgb .btn.tgb svg{flex:none}.ph-svc .fr{display:none}}
 
