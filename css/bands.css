@@ -66,19 +66,19 @@ main#app .bh .bh-r{margin:0 0 0 auto;font-size:inherit}
 @media (max-width:720px){.ph-svcs{grid-template-columns:repeat(2,minmax(0,1fr))}.ph-svc{border-radius:16px}.ph-svc .sa{height:122px;padding:9px;font-size:11.5px}.ph-svc .sa-new{padding:0}.ph-svc .st{padding:11px 12px 13px}.ph-svc .st b{font-size:14px}.ph-svc .st span{font-size:12.5px}.ph-svc .st em{font-size:13px}.ph-svc .bars{height:70px;gap:5px}.ph-svc .pl{padding:4px 8px}.ph-svc .sa-tg{gap:6px}.ph-svc .sa-tg .ph-tgi{width:28px;height:28px}.ph-svc .bub{padding:6px 9px}}
 
 /* Telegram band */
-.ph-tgch{display:flex;align-items:center;gap:12px;margin-bottom:var(--g);padding:14px 18px;border-radius:20px;background:#e5f4fb;color:#0f172a;text-decoration:none;line-height:1.5}
+.ph-tgch{display:flex;align-items:center;gap:12px;margin-bottom:var(--g);padding:12px 16px;border-radius:24px;background:#e5f4fb;color:#0f172a;text-decoration:none;line-height:1.5}
 .ph-tgch>span:nth-child(2){flex:1;min-width:0}
-.ph-tgch b{display:block;font-weight:700;font-size:16px}
-.ph-tgch small{display:block;font-size:13.5px;color:#334155}
+.ph-tgch b{display:block;font-weight:600;font-size:15px;letter-spacing:-.025em}
+.ph-tgch small{display:block;font-size:13.5px;color:#475569}
 .ph-tgch em{flex:none;font-style:normal;font-weight:600;font-size:14px;color:#0b6a99}
 .ph-tgst{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g);margin:0;padding:0;list-style:none}
-.ph-tgst li{position:relative;padding:22px 14px 18px;border-radius:20px;background:#fff;box-shadow:0 10px 30px -6px rgba(15,23,42,.12),0 4px 10px -4px rgba(15,23,42,.06);text-align:center;line-height:1.5}
-.ph-tgst .no{position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#fde8ec;color:var(--red,#E00025);font-weight:700;font-size:13px;line-height:26px}
-.ph-tgst .ti{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#eef2fd;display:grid;place-items:center}
+/* the steps are the same cards as the services band (.ph-svc): same picture part, letters, sizes (owner, 2026-12-25) */
+.ph-tgst .no{position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#fde8ec;color:var(--red,#E00025);font-weight:600;font-size:13px;line-height:26px;text-align:center}
+.ph-tgst .ti{width:54px;height:54px;margin:0 auto;border-radius:50%;background:#fff;display:grid;place-items:center}
 .ph-tgst .ti svg{width:26px;height:26px;fill:none;stroke:var(--red,#E00025);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ph-tgst .ti.t{background:#229ED9}.ph-tgst .ti.t svg{fill:#fff;stroke:none}
-.ph-tgst b{display:block;font-weight:600;font-size:15.5px}
-.ph-tgst span:last-child{display:block;font-size:13.5px;color:#475569;overflow-wrap:anywhere}
+.ph-tgst .st span{overflow-wrap:anywhere}
+@media (hover:hover){.ph-tgst .ph-svc:hover{transform:none}}
 .ph-tgb{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--g);margin-top:var(--g)}
 .ph-tgb .btn{box-sizing:border-box;height:48px!important;min-height:0!important;margin:0!important;padding:0 22px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;line-height:1.5}
 .ph-tgb .tgb{background:#1a86bb!important;color:#fff!important;border-color:transparent!important}
@@ -86,8 +86,8 @@ main#app .bh .bh-r{margin:0 0 0 auto;font-size:inherit}
 .ph-tgn{margin:var(--g) 0 0;text-align:center;font-size:13.5px;line-height:1.6;color:#475569}
 .ph-tgn a{color:var(--red,#E00025);font-weight:600;text-decoration:none}
 @media (max-width:1100px){.ph-tgst{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:720px){.ph-tgst{grid-template-columns:repeat(2,minmax(0,1fr))}.ph-tgch{flex-wrap:wrap;padding:12px 14px;border-radius:16px}.ph-tgch b{font-size:14.5px}.ph-tgch small{font-size:12.5px}.ph-tgch em{flex:1 1 100%;text-align:center;padding:8px;border-radius:12px;background:#fff}
-  .ph-tgst li{padding:16px 10px 14px;border-radius:16px}.ph-tgst b{font-size:14px}.ph-tgst span:last-child{font-size:12.5px}.ph-tgst .no{left:9px;top:9px}.ph-tgst .ti{width:48px;height:48px}
+@media (max-width:720px){.ph-tgst{grid-template-columns:repeat(2,minmax(0,1fr))}.ph-tgch{flex-wrap:wrap;padding:12px 14px;border-radius:16px}.ph-tgch b{font-size:14px}.ph-tgch small{font-size:12.5px}.ph-tgch em{font-size:13px;flex:1 1 100%;text-align:center;padding:8px;border-radius:12px;background:#fff}
+  .ph-tgst .no{left:9px;top:9px}.ph-tgst .ti{width:48px;height:48px}
   .ph-tgb .btn{flex:1 1 0;min-width:0;padding:0 8px!important;white-space:normal;text-align:center;line-height:1.35;font-size:13px}.ph-tgb .btn.tgb svg{flex:none}.ph-svc .fr{display:none}}
 
 /* PC: "Newest listings" in two full rows (12; 10 / 8 with the 5 / 4 switch) instead of one sideways row (owner, 2026-12-25);
