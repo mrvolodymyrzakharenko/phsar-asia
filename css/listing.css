@@ -133,3 +133,22 @@ main#app .wrap:has(> .lsc){max-width:1680px}
 .lsc-side .lsc-dtxt{font-size:14.5px;line-height:1.6}
 .lsc-side .lsc-sec{margin-top:16px;padding-top:16px}
 .lsc-side .lsc-sec>.pop-h:first-child{margin-bottom:8px}
+/* title + post date on one line; place + "Contact seller" with 3 round icons on one line (owner, 2026-12-25) – the row of
+   wide buttons is gone, so the reviews fit into the box too and the box stays as tall as the photo */
+.lsc-trow{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:2px}
+.lsc-trow .lsc-title{margin:0;min-width:0}
+.lsc-posted{flex:none;font-size:12.5px;color:#8A93A6;white-space:nowrap}
+.lsc-lrow{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:6px;padding-bottom:0}
+.lsc-lrow .pop-loc{padding:0;border:0;margin:0 0 6px;min-width:0}
+.lsc-cico{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.lsc-cico small{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7a8394}
+.lsc-cico>div{display:flex;gap:8px}
+.lsc-cico a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 12px rgba(15,23,42,.16);transition:transform .15s}
+.lsc-cico a:hover{transform:translateY(-2px)}
+.lsc-cico a .ic{width:19px;height:19px}
+.lsc-cico .tg{background:#0f78b8}.lsc-cico .wa{background:#128c4a}.lsc-cico .call{background:var(--blue,#1b3a9e)}
+.lsc-foot{grid-template-columns:minmax(0,1fr)!important}
+.lsc-foot .lsc-safe{border-left:0;display:flex;align-items:center;gap:24px}
+.lsc-foot .lsc-safe .pop-safe{flex:1 1 auto}
+.lsc-foot .lsc-safe .pop-id{margin:0;flex:none}
+@media (max-width:760px){.lsc-foot .lsc-safe{display:block}.lsc-foot .lsc-safe .pop-id{margin-top:12px}.lsc-cico a{width:38px;height:38px}}

@@ -33,6 +33,15 @@ function contact(s) {
     if (d !== '855963068590') { h += `<a class="call" href="tel:+${d}">${CI.call}Call</a>`; n++; } }   /* owner, 2026-12-23: nobody calls him – his own number gets WhatsApp instead of Call */
   return `<div class="pop-cbtn n${n}">${h}</div>`;
 }
+// the same contacts as 3 round icons with "Contact seller" above them, beside the place (owner, 2026-12-25)
+function contactIcons(s) {
+  const t = tgName(s.tg), d = digits(s.phone); let h = '';
+  if (!t && !d) h = `<a class="tg" href="https://t.me/websupportasia" target="_blank" rel="noopener nofollow" aria-label="Telegram" title="Telegram">${CI.tg}</a>`;
+  if (t) h += `<a class="tg" href="https://t.me/${esc(t)}" target="_blank" rel="noopener nofollow" aria-label="Telegram" title="Telegram">${CI.tg}</a>`;
+  if (d) { h += `<a class="wa" href="https://wa.me/${d}" target="_blank" rel="noopener nofollow" aria-label="WhatsApp" title="WhatsApp">${CI.wa}</a>`;
+    if (d !== '855963068590') h += `<a class="call" href="tel:+${d}" aria-label="Call" title="Call">${CI.call}</a>`; }
+  return `<div class="lsc-cico"><small>Contact seller</small><div>${h}</div></div>`;
+}
 const I = {
   share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>',
   tg: '<svg viewBox="0 0 24 24"><path d="M21 3.5L2.8 10.6l6.4 2.3L19 6.4l-7.6 8 .2 5.8 3.3-3.6 4 3z" stroke-linejoin="round"/></svg>',
@@ -82,17 +91,16 @@ function body(d) {
         <span class="lsc-stats" aria-label="Listing stats"><span title="Views">${I.eye}<b>${Number(l.views || 0)}</b></span><span title="Saved">${I.heart}<b>${Number(d.saves || 0)}</b></span></span>
       </div>
       <div class="pop-tags">${sold ? '<span class="top">Sold</span>' : l.top ? '<span class="top">TOP</span>' : ''}<span>${esc(l.cat)}</span>${l.subcat ? `<span>${esc(l.subcat)}</span>` : ''}${s.verified ? '<span class="v">Verified seller</span>' : ''}${specs.map(p => `<span class="cond">${esc(p[0])}: <b>${esc(p[1])}</b></span>`).join('')}</div>
-      <h1 class="pop-title lsc-title" data-notr>${esc(l.title)}</h1>
-      <p class="pop-loc">${PIN}<b>${esc(place)}</b><small>Posted ${esc(day(l.created_at))}</small></p>
-      ${sold ? '' : contact(s)}
+      <div class="lsc-trow"><h1 class="pop-title lsc-title" data-notr>${esc(l.title)}</h1><small class="lsc-posted">Posted ${esc(day(l.created_at))}</small></div>
+      <div class="lsc-lrow"><p class="pop-loc">${PIN}<b>${esc(place)}</b></p>${sold ? '' : contactIcons(s)}</div>
       ${l.desc ? `<section class="lsc-sec lsc-desc"><h2 class="pop-h">Description</h2><p class="pop-desc lsc-dtxt" data-notr>${esc(tidy(l.desc))}</p></section>` : ''}
       <section class="lsc-sec lsc-selr" data-nosnippet id="lsSel"><h2 class="pop-h">Seller</h2>
       <div class="pop-sel"><div class="pop-av${web(s.logo) ? ' img' : ''}">${web(s.logo) ? `<img src="${esc(s.logo)}" alt="">` : esc(String(s.name || 'A').charAt(0))}</div><div><b data-notr>${esc(s.name)}</b>${s.verified ? `<span class="vb">${I.badge}Verified</span>` : ''}<small><span>${esc(s.type)}</span> <span>· Member since</span> ${esc(d.since)}</small></div></div>
       <div class="pop-stat"><div><b>${Number(d.sold || 0).toLocaleString('en-US')}</b><small>${Number(d.sold || 0) === 1 ? 'item sold' : 'items sold'}</small></div><div><b>${Number(d.active || 0)}</b><small>active listings</small></div><button type="button" data-a="rev"><b class="lsRavg">–</b><small class="lsRn">no reviews yet</small></button></div></section>
+      <section class="lsc-sec lsc-rev" data-nosnippet><h2 class="pop-h" id="lsRev">Reviews</h2><div class="pop-rlive" data-seller="${esc(s.id || '')}"><p class="pop-norev">Loading reviews…</p></div></section>
     </div>
    </div>
    <div class="lsc-foot">
-      <section class="lsc-sec lsc-rev" data-nosnippet><h2 class="pop-h" id="lsRev">Reviews</h2><div class="pop-rlive" data-seller="${esc(s.id || '')}"><p class="pop-norev">Loading reviews…</p></div></section>
       <section class="lsc-sec lsc-safe"><div class="pop-safe" data-nosnippet><b>Stay safe</b><span>Meet in a public place, check the item and any papers, and never pay before you have seen it.</span></div><small class="pop-id">Listing no. ${esc(l.id.toUpperCase())}</small></section>
    </div>
    <p class="pop-toast" role="status" aria-live="polite"></p>
@@ -130,7 +138,7 @@ function page(o) {
   put(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(o.desc)}">`);
   put(/<link rel="canonical"[^>]*>\n?/, '');
   put(/<meta name="robots"[^>]*>\n?/, '');
-  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=12">\n</head>');
+  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=13">\n</head>');
   put(/<main id="app">[\s\S]*<\/main>/, o.main);
   put(' aria-current="page"', '');
   // the popup and the example listings are not needed here; the saved list and sign-in are
