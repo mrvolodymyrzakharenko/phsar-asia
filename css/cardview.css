@@ -84,3 +84,12 @@
   .ph-cards .card .tag.ph-vtag{box-sizing:border-box;width:26px;height:26px;padding:0;justify-content:center;background:rgba(255,255,255,.96);box-shadow:0 2px 8px rgba(0,0,0,.12)}
   .ph-cards .card .tag.ph-vtag svg{width:16px;height:16px}
 }
+/* phone, two cards per row, WhatsApp + Call without Telegram: Call is a square phone button (as next to Telegram), so "WhatsApp" stays inside its button (owner, 2026-12-25) */
+@media (max-width:720px){
+  @container (max-width:230px){
+    .cv-ct:not(.n3) .wa+.call{flex:0 0 42px;padding:0}.cv-ct:not(.n3) .wa+.call span{display:none}
+    .cv-ct:not(.n3) .wa:has(+.call){padding:0 4px;gap:4px;font-size:12px}
+  }
+}
+/* very narrow phones: no room for the word – two equal icon buttons */
+@media (max-width:720px){@container (max-width:134px){.cv-ct:not(.n3) .wa:has(+.call) span{display:none}.cv-ct:not(.n3) .wa+.call{flex:1 1 0}}}
