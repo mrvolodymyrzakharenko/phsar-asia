@@ -201,3 +201,8 @@
   html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cv-pr.por{margin-top:-2px;font-size:13.5px;line-height:1.5}
   html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cv-pr.por b{font-size:13.5px!important;font-weight:700}
 }
+/* phone, two cards per row: "Price on request" on the photo has the same letters as the date label ("Today") – it is only a note (owner, 2026-12-25) */
+@media (max-width:720px){
+  html:not(.cv1) .ph-cards .card .ph{--pr:10px}
+  html:not(.cv1) .ph-cards .card .ph .pov.por{font-weight:600!important}
+}
