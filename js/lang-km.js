@@ -2221,10 +2221,14 @@ window.PH_KM={"\" on PHSAR.ASIA.":"\" នៅលើ PHSAR.ASIA។",
 "Or post on the website":"ឬដាក់លក់លើគេហទំព័រ",
 "Something to change? Edit your listing any time:":"ចង់កែប្រែ? អ្នកអាចកែការផ្សាយបានគ្រប់ពេល៖",
 "My listings →":"ការផ្សាយរបស់ខ្ញុំ →",
-"Choose the category":"ជ្រើសរើសប្រភេទ",
-"Phones, Cars, Property…":"ទូរស័ព្ទ រថយន្ត ផ្ទះ និងដី…",
+"Pick a category":"រើសប្រភេទ",
+"One tap in the bot":"ចុចតែម្តងក្នុង bot",
 "e.g. iPhone 15 $850":"ឧ. iPhone 15 $850",
 "Check the preview first":"ពិនិត្យមើលជាមុនសិន",
-"Your listing is live":"ការផ្សាយរបស់អ្នកបង្ហាញហើយ",
-"On the website and in the Telegram channel":"លើគេហទំព័រ និងក្នុងឆានែល Telegram"
+"Your listing is live":"ផ្សាយរួចរាល់",
+"On the website and in the Telegram channel":"លើគេហទំព័រ និងក្នុងឆានែល Telegram",
+"3 photos added":"បានបន្ថែម ៣ រូប",
+"Title and price saved":"បានរក្សាទុកហើយ",
+"Just one message":"ត្រឹមតែសារមួយ",
+"Publish":"ផ្សាយ"
 };

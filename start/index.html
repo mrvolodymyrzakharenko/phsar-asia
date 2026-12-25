@@ -35,7 +35,7 @@
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
 <link rel="stylesheet" href="/css/cardview.css?v=17">
-<link rel="stylesheet" href="/css/bands.css?v=4">
+<link rel="stylesheet" href="/css/bands.css?v=5">
 <script>try{if(localStorage.getItem('phCards')==='1')document.documentElement.classList.add('cv1');var pc=localStorage.getItem('phCardsPc');if(pc==='5'||pc==='4')document.documentElement.classList.add('cp'+pc)}catch(e){}</script>
 </head>
 <body>
@@ -356,12 +356,12 @@
     <div class="bh"><h2>Post from Telegram – 6 steps</h2></div>
     <a class="ph-tgch" href="https://t.me/phsar_asia" target="_blank" rel="noopener" data-rv><span class="ph-tgi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg></span><span><b>Your listing also appears in our Telegram channel</b><small>Every new listing is posted to @phsar_asia automatically – free.</small></span><em>Open the channel →</em></a>
     <ol class="ph-tgst">
-      <li class="ph-svc" data-rv><div class="sa" aria-hidden="true"><span class="no">1</span><div class="ti t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg></div></div><div class="st"><b>Open the bot</b><span>@phsarasia_bot → Start</span></div></li>
-      <li class="ph-svc" data-rv><div class="sa" aria-hidden="true"><span class="no">2</span><div class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div></div><div class="st"><b>Send the photos</b><span>Up to 10 photos</span></div></li>
-      <li class="ph-svc" data-rv><div class="sa" aria-hidden="true"><span class="no">3</span><div class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></div></div><div class="st"><b>Choose the category</b><span>Phones, Cars, Property…</span></div></li>
-      <li class="ph-svc" data-rv><div class="sa" aria-hidden="true"><span class="no">4</span><div class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div></div><div class="st"><b>Add title and price</b><span>e.g. iPhone 15 $850</span></div></li>
-      <li class="ph-svc" data-rv><div class="sa" aria-hidden="true"><span class="no">5</span><div class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16 9.6"/></svg></div></div><div class="st"><b>Tap Publish</b><span>Check the preview first</span></div></li>
-      <li class="ph-svc" data-rv><div class="sa" aria-hidden="true"><span class="no">6</span><div class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></div></div><div class="st"><b>Your listing is live</b><span>On the website and in the Telegram channel</span></div></li>
+      <li class="ph-svc" data-rv><div class="sa sa-tg" aria-hidden="true"><span class="ph-tgi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg></span><div class="bub"><b>PHSAR.ASIA bot</b><u class="go">Start</u></div></div><div class="st"><div class="tt"><i>1</i><b>Open the bot</b></div><span>@phsarasia_bot → Start</span></div></li>
+      <li class="ph-svc" data-rv><div class="sa " aria-hidden="true"><div class="phs"><i><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></div><div class="bub">3 photos added</div></div><div class="st"><div class="tt"><i>2</i><b>Send the photos</b></div><span>Up to 10 photos</span></div></li>
+      <li class="ph-svc" data-rv><div class="sa " aria-hidden="true"><div class="pl"><span>Phones</span></div><div class="pl no"><span>Cars</span></div><div class="pl no"><span>Property</span></div></div><div class="st"><div class="tt"><i>3</i><b>Pick a category</b></div><span>One tap in the bot</span></div></li>
+      <li class="ph-svc" data-rv><div class="sa " aria-hidden="true"><div class="bub me">iPhone 15 $850</div><div class="bub">Title and price saved</div></div><div class="st"><div class="tt"><i>4</i><b>Add title and price</b></div><span>Just one message</span></div></li>
+      <li class="ph-svc" data-rv><div class="sa " aria-hidden="true"><div class="bub"><b>iPhone 15</b>Toul Kork · $850</div><u class="go wide">Publish</u></div><div class="st"><div class="tt"><i>5</i><b>Tap Publish</b></div><span>Check the preview first</span></div></li>
+      <li class="ph-svc" data-rv><div class="sa " aria-hidden="true"><div class="pl"><span>phsar.asia</span></div><div class="pl"><span>@phsar_asia</span></div><div class="fr"><span>Posting</span><b>Free</b></div></div><div class="st"><div class="tt"><i>6</i><b>Your listing is live</b></div><span>On the website and in the Telegram channel</span></div></li>
     </ol>
     <div class="ph-tgb"><a class="btn tgb" href="/tg?start=post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg><span>Post on Telegram</span></a><a class="btn ghost" href="/post">Or post on the website</a></div>
     <p class="ph-tgn"><span>Something to change? Edit your listing any time:</span> <a href="/account?tab=listings">My listings →</a></p>
@@ -618,7 +618,7 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 </script>
 <script src="/js/listings.js?v=5"></script>
 <script src="/api/live"></script>
-<script src="/js/live.js?v=15"></script>
+<script src="/js/live.js?v=16"></script>
 <script>if(window.PHlive)PHlive();</script>
 <script src="/js/supabase.js?v=2"></script>
 <script src="/js/auth.js?v=2"></script>
@@ -628,7 +628,7 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/map.js?v=23"></script>
 <script src="/js/picker.js?v=4"></script>
-<script src="/js/lang.js?v=9"></script>
+<script src="/js/lang.js?v=10"></script>
 <script src="/js/rowpeek.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>

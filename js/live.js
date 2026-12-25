@@ -134,5 +134,5 @@ if(b1&&b2){var fresh=add.slice().sort(function(a,b){return new Date(b.created)-n
     for(var k=list.length;k<6;k++)row.insertAdjacentHTML('beforeend','<a class="ph-postc" href="/post?cat='+cat+'" data-rv><span class="pp"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></span><span class="pt"><b>Post a listing</b><span>Free, takes 2 minutes</span></span></a>');
     var at=nb++<2?b1:b2;at.parentNode.insertBefore(sec,at);});
   var nw=fresh.filter(function(x){return x.ownPhoto})[0],sn=document.querySelector('#phSvcNew .sa');
-  if(nw&&sn)sn.innerHTML='<img src="'+esc(nw.photos[0])+'" alt="" loading="lazy"><span class="np"><small>'+esc(nw.cat)+(nw.area?' · '+esc(nw.area):'')+'</small><b>'+esc(nw.price)+esc(nw.unit)+'</b></span>';}
+  if(nw&&sn)sn.innerHTML='<img src="'+esc(nw.photos[0])+'" alt="" loading="lazy"><span class="hb">'+HEART+'</span><span class="np"><small>'+esc(nw.cat)+(nw.area?' · '+esc(nw.area):'')+'</small><b>'+esc(nw.price)+esc(nw.unit)+'</b></span>';}
 })();

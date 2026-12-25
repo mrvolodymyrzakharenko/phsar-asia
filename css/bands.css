@@ -45,10 +45,15 @@
 .ph-svc .pl::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--red,#E00025)}
 .ph-svc .pl::after{content:"✓";margin-left:auto;color:#15803d;font-weight:700}
 .ph-svc .sa-new{padding:0}
-.ph-svc .sa-new img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.ph-svc .sa-new .np{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);box-sizing:border-box;padding:4px 10px;border-radius:10px;background:#fff;line-height:1.5}
+/* newest ad as on yourhome.asia: the photo fills the whole picture part (no frame), small white name + yellow price on it (owner, 2026-12-25) */
+.ph-svc .sa-new img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph-svc .sa-new::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,16,34,.82),rgba(10,16,34,.45) 38%,transparent 72%)}
+.ph-svc .sa-new:not(:has(img))::after{display:none}
+.ph-svc .sa-new .np{position:absolute;z-index:1;left:16px;right:12px;bottom:10px;line-height:1.45}
 .ph-svc .sa-new .np>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ph-svc .sa-new .np small{font-size:12px;font-weight:600;color:#0f172a}.ph-svc .sa-new .np b{font-size:14px;font-weight:700;color:var(--red,#E00025)}
+.ph-svc .sa-new .np small{font-size:12.5px;font-weight:600;color:#fff}.ph-svc .sa-new .np b{font-size:11.5px;font-weight:600;color:#ffd166;letter-spacing:normal}
+.ph-svc .sa-new .hb{position:absolute;z-index:1;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ph-svc .sa-new .hb svg{width:14px;height:14px;fill:var(--red,#E00025)}
 .ph-svc .bub{padding:7px 11px;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.08);align-self:flex-start;max-width:100%;box-sizing:border-box}
 .ph-svc .bub.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--red,#E00025);color:#fff;font-weight:600}
 .ph-svc .bub b{display:block;font-weight:600}
@@ -73,10 +78,15 @@ main#app .bh .bh-r{margin:0 0 0 auto;font-size:inherit}
 .ph-tgch em{flex:none;font-style:normal;font-weight:600;font-size:14px;color:#0b6a99}
 .ph-tgst{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g);margin:0;padding:0;list-style:none}
 /* the steps are the same cards as the services band (.ph-svc): same picture part, letters, sizes (owner, 2026-12-25) */
-.ph-tgst .no{position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#fde8ec;color:var(--red,#E00025);font-weight:600;font-size:13px;line-height:26px;text-align:center}
-.ph-tgst .ti{width:54px;height:54px;margin:0 auto;border-radius:50%;background:#fff;display:grid;place-items:center}
-.ph-tgst .ti svg{width:26px;height:26px;fill:none;stroke:var(--red,#E00025);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ph-tgst .ti.t{background:#229ED9}.ph-tgst .ti.t svg{fill:#fff;stroke:none}
+.ph-tgst .tt{display:flex;align-items:flex-start;gap:7px}
+.ph-tgst .tt i{flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:#fde8ec;color:var(--red,#E00025);font-style:normal;font-weight:600;font-size:11.5px;line-height:20px;text-align:center}
+.ph-tgst .tt b{min-width:0}
+.ph-tgst .pl.no::before{background:#cbd5e1}.ph-tgst .pl.no::after{display:none}
+.ph-tgst .go{display:block;margin-top:4px;padding:2px 14px;border-radius:8px;background:var(--red,#E00025);color:#fff;font-weight:600;text-align:center;text-decoration:none}
+.ph-tgst .go.wide{margin:0;padding:6px 10px;border-radius:10px}
+.ph-tgst .phs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ph-tgst .phs i{height:50px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.08);display:grid;place-items:center}
+.ph-tgst .phs svg{width:20px;height:20px;fill:none;stroke:var(--red,#E00025);stroke-width:1.9;stroke-linejoin:round}
 .ph-tgst .st span{overflow-wrap:anywhere}
 @media (hover:hover){.ph-tgst .ph-svc:hover{transform:none}}
 .ph-tgb{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--g);margin-top:var(--g)}
@@ -87,7 +97,7 @@ main#app .bh .bh-r{margin:0 0 0 auto;font-size:inherit}
 .ph-tgn a{color:var(--red,#E00025);font-weight:600;text-decoration:none}
 @media (max-width:1100px){.ph-tgst{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:720px){.ph-tgst{grid-template-columns:repeat(2,minmax(0,1fr))}.ph-tgch{flex-wrap:wrap;padding:12px 14px;border-radius:16px}.ph-tgch b{font-size:14px}.ph-tgch small{font-size:12.5px}.ph-tgch em{font-size:13px;flex:1 1 100%;text-align:center;padding:8px;border-radius:12px;background:#fff}
-  .ph-tgst .no{left:9px;top:9px}.ph-tgst .ti{width:48px;height:48px}
+  .ph-svc .sa-new .np{left:12px}.ph-svc .sa-new .np small{font-size:12px}.ph-svc .sa-new .np b{font-size:11px}
   .ph-tgb .btn{flex:1 1 0;min-width:0;padding:0 8px!important;white-space:normal;text-align:center;line-height:1.35;font-size:13px}.ph-tgb .btn.tgb svg{flex:none}.ph-svc .fr{display:none}}
 
 /* PC: "Newest listings" in two full rows (12; 10 / 8 with the 5 / 4 switch) instead of one sideways row (owner, 2026-12-25);
