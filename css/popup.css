@@ -389,3 +389,7 @@ html.pop-on{overflow:hidden}
  html:not(.pop-page) .pop-toast{position:fixed;bottom:40px}
 }
 @media (min-width:601px) and (max-width:900px){html:not(.pop-page) .pop-side>.pop-tools:not(.pop-tools2){position:absolute;top:calc(90px - 44dvh)}}
+/* the X of the opened listing stands out: the light red of the price button with a red cross (owner, 2026-12-25) */
+html:not(.pop-page) .pop-close{background:#FDECEC;border:1.5px solid #F6D5D3;color:var(--red,#e3201b)}
+html:not(.pop-page) .pop-close:hover{background:#FBDEDE}
+html:not(.pop-page) .pop-close svg{stroke-width:2.8}
