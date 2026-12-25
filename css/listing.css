@@ -175,3 +175,18 @@ html.pop-page .pop-lnav,html.pop-page [data-pop=lprev],html.pop-page [data-pop=l
  html.pop-page .pop-box{overflow:clip}
 }
 @media (min-width:601px) and (max-width:900px){html.pop-page .pop-tools{position:absolute}}
+/* page: the share bar is the panel's first strip – square, light red, scrolls with the panel; X inside it (owner, 2026-12-25) */
+html.pop-page .pop-scroll>.lsp-tools{position:relative;top:auto;right:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:0;
+  margin:-40px -40px 22px -40px;padding:8px 70px 8px 26px;height:auto;border:0;border-radius:0;background:#FDECEC;box-shadow:none;border-bottom:1px solid #F6D5D3}
+html.pop-page .lsp-tools button{width:42px;height:44px;color:#E3443F}
+html.pop-page .lsp-tools button:hover{background:rgba(227,32,27,.1);color:#C72A24}
+html.pop-page .lsp-tools svg{width:21px;height:21px}
+html.pop-page .lsp-tools .pt-m{display:flex}
+html.pop-page .lsp-tools .lsp-x{position:absolute;top:50%;right:14px;margin-top:-22px;width:44px;height:44px;box-shadow:none;background:#fff;display:flex}
+html.pop-page .pop-tags .lsp-kw{background:#F1F3F7;color:#1b2a4a;font-weight:600}
+html.pop-page .pop-loc .lsp-more{color:#4a5568;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.lsp-leave body{opacity:.35;transition:opacity .15s}
+@media (min-width:901px) and (max-width:1200px){html.pop-page .pop-scroll>.lsp-tools{margin:-36px -30px 20px -30px;padding-left:18px}}
+@media (max-width:900px){html.pop-page .pop-scroll>.lsp-tools{margin:-22px -18px 16px;padding:6px 58px 6px 8px;justify-content:space-between}html.pop-page .lsp-tools .lsp-x{right:8px;width:40px;height:40px;margin-top:-20px}}
+@media (max-width:600px){html.pop-page .pop-scroll>.lsp-tools{margin-top:-16px}}
+@media (max-width:900px){html.pop-page .lsp-tools button{width:38px}}

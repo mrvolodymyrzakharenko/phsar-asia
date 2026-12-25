@@ -30,6 +30,8 @@ var CENTRE={'Phnom Penh':[11.5564,104.9282],'Siem Reap':[13.3633,103.8564],'Siha
 var DIST={'Toul Kork':[11.5772,104.8991],'BKK1':[11.5487,104.9236],'Daun Penh':[11.5702,104.9224],'Sen Sok':[11.6080,104.8700],
   'Toul Tom Poung':[11.5280,104.9150],'Chroy Changvar':[11.6050,104.9420]};
 
+/* "Hotline:\n076…" → "Hotline: 076…" on one line, no empty lines (owner, 2026-12-25) */
+function tidy(t){return String(t||'').replace(/\r/g,'').replace(/:[ \t]*\n\s*/g,': ').replace(/\n\s*\n+/g,'\n').trim();}
 /* a listing without photos gets a plain light-grey picture */
 var NOPH='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 3%22%3E%3Crect width=%224%22 height=%223%22 fill=%22%23eef1f6%22/%3E%3C/svg%3E';
 
@@ -52,7 +54,7 @@ D.listings.forEach(function(l,i){if(!l||!l.id||have[l.id])return;
   var x={id:l.id,seller:l.seller.id,title:l.title||'Listing',price:money(l.price,l.currency),unit:l.price==null?'':unit(l.unit),
     old:l.old_price!=null&&l.price!=null&&Number(l.old_price)>Number(l.price)?money(l.old_price,l.currency):'',
     cat:l.cat||'More',subcat:l.subcat||'',brand:l.brand||'',city:l.city||'',area:area,date:ago(l.created_at),top:!!l.top,
-    photos:photos,specs:Array.isArray(l.specs)?l.specs:[],desc:l.desc||'',views:l.views||0,live:true,
+    photos:photos,specs:Array.isArray(l.specs)?l.specs:[],desc:tidy(l.desc),views:l.views||0,live:true,
     n:l.price==null?null:Number(l.price),ccy:l.currency||'USD',rawUnit:l.unit||'',created:l.created_at||'',ownPhoto:!!(l.photos&&l.photos.length)};   /* raw values for /jobs and /services */
   add.push(x);have[x.id]=1;
   var p=l.lat!=null&&l.lng!=null?[+l.lat,+l.lng]:null;

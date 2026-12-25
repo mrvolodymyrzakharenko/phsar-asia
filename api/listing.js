@@ -138,16 +138,16 @@ function page(o) {
   put(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(o.desc)}">`);
   put(/<link rel="canonical"[^>]*>\n?/, '');
   put(/<meta name="robots"[^>]*>\n?/, '');
-  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=15">\n</head>');
+  put('</head>', (o.head || '') + '<link rel="stylesheet" href="/css/listing.css?v=16">\n</head>');
   put(/<main id="app">[\s\S]*<\/main>/, o.main);
   put(' aria-current="page"', '');
   // the popup and the example listings are not needed here; the saved list and sign-in are
   // owner, 2026-12-25: "csináld meg fullra olyanra a hírdetési oldalakat mint a kártya" – the page shows the very same
   // listing popup (js/popup.js), only not floating: it sits in the page, and under it come the offer cards. The server-written
   // HTML stays as the readable fallback (and for Google) until the popup has opened.
-  put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, o.live ? `<script>window.PH_LIVE=${o.live};</script>\n<script src="/js/live.js?v=12"></script>\n` : '');
+  put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, o.live ? `<script>window.PH_LIVE=${o.live};</script>\n<script src="/js/live.js?v=13"></script>\n` : '');
   if (!o.live) put(/<script src="\/js\/popup\.js[^>]*><\/script>\n?/, '');
-  else h = h.replace(/(<script src="\/js\/popup\.js[^>]*><\/script>)/, m => m + '\n<script src="/js/lspage.js?v=1"></script>');
+  else h = h.replace(/(<script src="\/js\/popup\.js[^>]*><\/script>)/, m => m + '\n<script src="/js/lspage.js?v=2"></script>');
   put(/<script src="\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>\n?/, '');
   put('<script src="/js/track.js', '<script src="/js/auth.js?v=2"></script>\n' + (o.live ? '' : '<script src="/js/listing.js?v=5"></script>\n') + '<script src="/js/saves.js?v=1"></script>\n<script src="/js/track.js');
   return h;

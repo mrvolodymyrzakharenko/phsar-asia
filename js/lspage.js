@@ -10,9 +10,28 @@ html.classList.add('pop-page');
 if(!PHPopup.open(id,false)){html.classList.remove('pop-page');return;}
 var dlg=document.querySelector('body > .pop');if(!dlg){html.classList.remove('pop-page');return;}
 ls.parentNode.insertBefore(dlg,ls);ls.hidden=true;
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var L=(window.PH_LISTINGS||[]).filter(function(x){return x.id===id})[0]||{};
+var side=dlg.querySelector('.pop-side'),sc=dlg.querySelector('.pop-scroll');
+/* share bar: not fixed – it is the first, square, light-red strip of the panel and scrolls away with it; X sits in it */
+var tl=side&&side.querySelector(':scope>.pop-tools:not(.pop-tools2)'),x=side&&side.querySelector(':scope>.pop-close');
+if(tl&&sc){tl.classList.add('lsp-tools');sc.insertBefore(tl,sc.firstChild);if(x){x.classList.add('lsp-x');tl.appendChild(x);}}
+/* keywords / features of the listing in the tag row above the title (category, sub-category, brand, condition, year …) */
+var tags=sc&&sc.querySelector('.pop-tags');
+if(tags){var have={};[].forEach.call(tags.children,function(e){have[e.textContent.trim().toLowerCase()]=1});
+  var kw=[L.subcat,L.brand].concat((L.specs||[]).map(function(p){if(!p||!p[1])return '';var v=String(p[1]);return /^[\d.,]+$/.test(v)&&!/^(19|20)\d\d$/.test(v)?p[0]+': '+v:v})).concat([L.city]);
+  kw.forEach(function(k){k=String(k||'').trim();if(!k||k.length>28||have[k.toLowerCase()])return;have[k.toLowerCase()]=1;
+    var e=document.createElement('span');e.className='lsp-kw';e.textContent=k;tags.appendChild(e);});}
+/* the line under the title: place, city and category fill the gap before the date */
+var loc=sc&&sc.querySelector('.pop-loc');
+if(loc){var b=loc.querySelector('b'),more=[L.city&&L.city!==L.area?L.city:'',L.cat,L.subcat].filter(Boolean);
+  if(b&&more.length){var e=document.createElement('span');e.className='lsp-more';e.textContent='· '+more.join(' · ');b.insertAdjacentElement('afterend',e);}}
+/* the main page is fetched in advance, so the X takes you back at once */
+var pf=document.createElement('link');pf.rel='prefetch';pf.href='/';document.head.appendChild(pf);
 /* X = back to where the visitor came from on PHSAR.ASIA, else the main page */
 dlg.addEventListener('click',function(e){
   var b=e.target.closest('[data-pop=close]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
+  html.classList.add('lsp-leave');   /* answers the tap at once */
   var r=document.referrer;if(r&&r.indexOf(location.origin)===0&&history.length>1)history.back();else location.href='/';
 },true);
 /* another listing (previous / next, a small card in the panel) opens its own page */
