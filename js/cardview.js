@@ -39,7 +39,7 @@ document.querySelectorAll('#newRow .card,#lpGrid .card,.ph-brow .card').forEach(
   /* phone, one card per row (owner, 2026-12-25, "A"): the price, the condition etc. in the category line and two lines of the
      advertiser's own text – css/cardview.css shows them only there */
   var lo=cb.querySelector('.loc'),h=cb.querySelector('.ct');
-  if(lo&&h){var pr=el('div','cv-pr');pr.appendChild(el('b','',l.price));if(l.unit)pr.appendChild(el('small','',l.unit));cb.insertBefore(pr,lo);
+  if(lo&&h){var pr=el('div','cv-pr'+(l.price==='Price on request'?' por':''));pr.appendChild(el('b','',l.price));if(l.unit)pr.appendChild(el('small','',l.unit));cb.insertBefore(pr,lo);
     sp.filter(function(x){return !/^[\d.,]+$/.test(x[1])||/^(19|20)\d\d$/.test(x[1]);}).slice(0,3).forEach(function(x){lo.appendChild(el('span','cv-in',x[1]));});
     var tx=brief(l.desc,l.title);if(tx){var de=el('div','cv-ds',tx);de.setAttribute('data-notr','');cb.insertBefore(de,cb.querySelector('.ph-seller'));}}
   /* owner 2026-12-23: every contact the advertiser gave gets its button – Telegram, WhatsApp, Call */

@@ -195,3 +195,9 @@
 /* narrower phones: smaller button names; where three names do not fit, icons only as before */
 @media (max-width:389px){html.cv1.lg-km :is(#newRow,#lpGrid,.ph-brow) .card .cv-ct.n3 button{font-size:11.5px;gap:3px;padding:0 3px!important}html.cv1.lg-km :is(#newRow,#lpGrid,.ph-brow) .card .cv-ct.n3 .ic{width:16px;height:16px}}
 @media (max-width:349px){html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cv-ct.n3 button span{display:none!important}}
+/* phone, one card per row: "Price on request" is only a note, not a number – small on the photo and in the white part (owner, 2026-12-25) */
+@media (max-width:720px){
+  html.cv1 .ph-cards .card .ph{--pr:12px}
+  html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cv-pr.por{margin-top:-2px;font-size:13.5px;line-height:1.5}
+  html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cv-pr.por b{font-size:13.5px!important;font-weight:700}
+}
