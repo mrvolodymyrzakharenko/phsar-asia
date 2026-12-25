@@ -191,9 +191,67 @@ function bindRows(tab){
 }
 function bindTools(tab){
   var f=document.getElementById('adQ');if(!f)return;
-  f.onsubmit=function(e){e.preventDefault();st.q=f.q.value.trim();st.off=0;loadRows(tab)};
-  root.querySelectorAll('[data-fst]').forEach(function(b){b.onclick=function(){st.status=b.dataset.fst;st.off=0;root.querySelectorAll('[data-fst]').forEach(function(x){x.classList.toggle('on',x===b)});loadRows(tab)}});
+  f.onsubmit=function(e){e.preventDefault();st.q=f.q.value.trim();st.off=0;tab==='support'?scList():loadRows(tab)};
+  root.querySelectorAll('[data-fst]').forEach(function(b){b.onclick=function(){st.status=b.dataset.fst;st.off=0;root.querySelectorAll('[data-fst]').forEach(function(x){x.classList.toggle('on',x===b)});tab==='support'?scList():loadRows(tab)}});
   root.querySelectorAll('[data-sub]').forEach(function(b){b.onclick=function(){st.sub=b.dataset.sub;st.status='';st.off=0;draw()}});
+}
+
+/* ---------- support chat (owner, 2026-12-25: chat window, opened per customer) ----------
+   Left the customers, right the open conversation (phone: the list, a tap opens the chat, the arrow goes back). ?tab=support&c=<id> */
+var TOPIC={posting:'Posting a listing',account:'Account & sign-in',telegram:'Telegram',verify:'Verified badge',payments:'Boosts & payments',safety:'Safety & scams',report:'Report a problem',business:'Shops & business',other:'Something else'};
+function cNow(){return +new URLSearchParams(location.search).get('c')||0;}
+function hm(d){d=new Date(d);var t=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?t:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+t;}
+function secSupport(){
+  return panel('Support','<div class="ad-tools"><form class="ad-q" id="adQ"><input type="search" name="q" value="'+esc(st.q)+'" placeholder="Search customer or message…"><button class="btn red sm">Search</button></form>'+
+    '<div class="ad-seg">'+STAT.support.map(function(s){return '<button type="button" data-fst="'+s+'" class="'+(st.status===s?'on':'')+'">'+LBL[s]+'</button>'}).join('')+'</div></div>'+
+    '<div class="sc" id="sc"><div class="sc-list" id="scList">'+empty('Loading…')+'</div><div class="sc-chat" id="scChat"></div></div>');
+}
+function scList(){
+  return rpc('phsar_admin_support_list',{p_q:st.q||null,p_status:st.status||null,p_limit:100}).then(function(r){
+    var box=document.getElementById('scList');if(!box)return;var c=cNow();
+    box.innerHTML=r.length?r.map(function(t){return '<button type="button" class="sc-it'+(t.id===c?' on':'')+(t.unread?' new':'')+'" data-c="'+t.id+'"><span class="sc-av">'+esc((t.name||'?').charAt(0).toUpperCase())+'</span><span class="sc-tx"><b>'+esc(t.name)+'</b><small>'+(t.last_by==='admin'?'You: ':'')+esc(t.last)+'</small></span><span class="sc-r"><em>'+hm(t.last_at)+'</em>'+(t.unread?'<i class="ad-badge">'+t.unread+'</i>':'')+'</span></button>';}).join('')
+      :empty(st.q||st.status?'Nothing here.':'No support messages yet.');
+    box.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){scOpen(+b.dataset.c)}});
+  });
+}
+function scOpen(id){history.pushState(null,'','/admin?tab=support'+(id?'&c='+id:''));scChat(true);}
+function scBubbles(m){return m.map(function(x){return '<div class="sc-m '+(x.sender==='admin'?'me':'')+'"><p>'+esc(x.body)+'</p><small>'+hm(x.at)+(x.sender==='admin'?' · '+(x.via==='telegram'?'sent in Telegram':x.via==='email'?'sent by email':'only on the support page'):'')+'</small></div>'}).join('');}
+function scChat(fresh){
+  var id=cNow(),box=document.getElementById('scChat'),sc=document.getElementById('sc');if(!box)return Promise.resolve();
+  sc.classList.toggle('open',!!id);
+  root.querySelectorAll('.sc-it').forEach(function(b){b.classList.toggle('on',+b.dataset.c===id)});
+  if(!id){box.dataset.n='';box.innerHTML='<div class="sc-none">'+I.support+'<b>Pick a customer to open the chat</b></div>';return Promise.resolve();}
+  if(fresh){box.dataset.n='';box.innerHTML='<div class="sc-none">Loading…</div>';}
+  return rpc('phsar_admin_support_chat',{p_id:id}).then(function(t){
+    if(cNow()!==id||!document.body.contains(box))return;
+    if(!t){box.innerHTML='<div class="sc-none"><b>This conversation was deleted.</b></div>';return;}
+    var ms=t.messages,last=ms.length?ms[ms.length-1].id:0,log=document.getElementById('scLog');
+    if(!fresh&&log&&+box.dataset.n===last)return;
+    if(!fresh&&log){log.innerHTML=scBubbles(ms);}
+    else{
+      var lk=/^https?:\/\//i.test(t.listing||'')?'<a href="'+esc(t.listing)+'" target="_blank" rel="noopener">Listing</a>':esc(t.listing||'');
+      box.innerHTML='<div class="sc-h"><button type="button" class="sc-b" id="scBack" aria-label="Back to customers">'+I.back+'</button><div class="sc-who"><b>'+esc(t.name)+'</b><small>'+[esc(TOPIC[t.topic]||t.topic),contact(t.contact),t.email?'<a href="mailto:'+esc(t.email)+'">'+esc(t.email)+'</a>':'',lk].filter(Boolean).join(' · ')+'</small></div>'+
+        '<div class="sc-act">'+sel('support',t.id,t.status)+'<button type="button" class="btn ghost sm ad-del" id="scDel">Delete</button></div></div>'+
+        '<div class="sc-log" id="scLog">'+scBubbles(ms)+'</div>'+
+        '<form class="sc-f" id="scF"><textarea name="t" rows="2" maxlength="3000" placeholder="Write your answer…" aria-label="Your answer"></textarea><button class="btn red">Send</button></form>'+
+        '<small class="sc-via">'+(t.via==='telegram'?'Your answer goes to the customer in Telegram, from the bot.':t.via==='email'?'Your answer goes to the customer by email.':'No email and not in our bot – the customer sees your answer only on the support page. Write or call them on the contact above too.')+'</small>';
+      log=document.getElementById('scLog');
+      document.getElementById('scBack').onclick=function(){scOpen(0)};
+      box.querySelector('select').onchange=function(){var s=this;set('support',id,'status',s.value).then(function(){toast('Saved: '+LBL[s.value]);scList()})};
+      document.getElementById('scDel').onclick=function(){if(!confirm('Delete this whole conversation for good? This cannot be undone.'))return;
+        rpc('phsar_admin_support_delete',{p_id:id}).then(function(){toast('Conversation deleted');refreshOv();scOpen(0);scList()}).catch(function(x){toast(errMsg(x),true)})};
+      var f=document.getElementById('scF');
+      f.t.onkeydown=function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();f.requestSubmit();}};
+      f.onsubmit=function(e){e.preventDefault();var v=f.t.value.trim(),b=f.querySelector('button');if(!v||b.disabled)return;b.disabled=true;b.textContent='Sending…';
+        rpc('phsar_admin_support_send',{p_id:id,p_text:v}).then(function(){f.t.value='';refreshOv();if(cNow()===id)scChat(true);scList();})
+        .catch(function(x){toast(errMsg(x),true)}).then(function(){b.disabled=false;b.textContent='Send'})};
+    }
+    box.dataset.n=last;log.scrollTop=log.scrollHeight;scList();
+  }).catch(function(x){if(fresh)box.innerHTML='<div class="sc-none">Could not load: '+esc(errMsg(x))+'</div>';});
+}
+function supportStart(){
+  bindTools('support');scList().catch(function(x){document.getElementById('scList').innerHTML=empty('Could not load: '+esc(errMsg(x)))});scChat(true);
+  st.timer=setInterval(function(){if(tabNow()!=='support'){clearInterval(st.timer);return}if(document.hidden)return;scList().catch(function(){});if(cNow())scChat(false);},15000);
 }
 
 /* ---------- live now + visitors (like yourhome.asia's) ---------- */
@@ -254,6 +312,7 @@ function draw(){var tab=tabNow();clearInterval(st.timer);
   if(tab==='overview'){shell(tab,secOverview());tgPanel();}
   else if(tab==='visitors'){shell(tab,secVisitors());}
   else if(tab==='live'){shell(tab,secLive());st.timer=setInterval(function(){if(tabNow()!=='live'){clearInterval(st.timer);return}loadLive().then(function(){var y=scrollY;shell('live',secLive());bindSeg();scrollTo(0,y);})},15000);}
+  else if(tab==='support'){shell(tab,secSupport());supportStart();}
   else {shell(tab,secList(tab));bindTools(tab);loadRows(tab);}
   root.querySelectorAll('.akpi[data-tab]').forEach(function(a){a.onclick=function(e){e.preventDefault();go(a.dataset.tab)}});
   bindSeg();}

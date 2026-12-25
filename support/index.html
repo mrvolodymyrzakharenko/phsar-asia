@@ -27,14 +27,14 @@
 <link rel="stylesheet" href="/css/popup.css?v=31">
 <link rel="stylesheet" href="/css/picker.css?v=5">
 <link rel="stylesheet" href="/css/lang.css?v=3">
-<script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(sessionStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=12"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
+<script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(sessionStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=13"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=13">
 <link rel="stylesheet" href="/css/reveal.css?v=12">
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
 <link rel="stylesheet" href="/css/partners.css?v=1">
-<link rel="stylesheet" href="/css/support.css?v=1">
+<link rel="stylesheet" href="/css/support.css?v=2">
 </head>
 <body>
 <header class="hdr">
@@ -173,11 +173,19 @@
       <label class="pt-f">Email<input name="email" type="email" maxlength="160" autocomplete="email" placeholder="name@example.com"></label>
       <label class="pt-f pt-wide2">Listing link (optional)<input name="listing" maxlength="300" inputmode="url" placeholder="https://phsar.asia/listing/…"></label>
       <label class="pt-f pt-wide">Message *<textarea name="message" required maxlength="3000" rows="4" placeholder="Tell us what happened and how we can help"></textarea></label>
+      <div class="su-hp" aria-hidden="true"><input name="ph_ref2" tabindex="-1" autocomplete="off"></div>
       <div class="pt-send pt-wide">
         <button type="submit" class="btn red" id="suSubmit">Send message</button>
         <span class="pt-msg" id="suMsg" role="status" aria-live="polite"></span>
       </div>
     </form>
+    <!-- the customer's own chat with support (owner, 2026-12-25) -->
+    <div class="su-chat" id="suChat" hidden>
+      <p class="su-ci2">We got your message. Our answer appears here.</p>
+      <div class="su-log" id="suLog" data-notr aria-live="polite"></div>
+      <form class="su-cf" id="suCF"><textarea name="t" rows="2" maxlength="3000" placeholder="Write a message…" aria-label="Message"></textarea><button class="btn red">Send</button></form>
+      <span class="pt-msg" id="suCM" role="status"></span>
+    </div>
     <div class="pt-done" id="suDone" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg>
       <h3>Thank you – we got your message</h3>
@@ -301,7 +309,7 @@ function f(){var x=[].filter.call(r.children,function(e){return e.offsetParent})
 f();addEventListener('resize',f);addEventListener('load',f);})();</script>
 <script src="/js/crumbs.js?v=1"></script>
 <script src="/js/supabase.js?v=2"></script>
-<script src="/js/support.js?v=1"></script>
+<script src="/js/support.js?v=2"></script>
 <script src="/js/track.js?v=2" defer></script>
 </body>
 </html>

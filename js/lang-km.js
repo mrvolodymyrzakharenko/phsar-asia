@@ -2233,5 +2233,8 @@ window.PH_KM={"\" on PHSAR.ASIA.":"\" នៅលើ PHSAR.ASIA។",
 "Publish":"ផ្សាយ",
 "Browse by city":"មើលតាមទីក្រុង",
 "Browse by category":"មើលតាមប្រភេទ",
-"Other items":"ទំនិញផ្សេងៗ"
+"Other items":"ទំនិញផ្សេងៗ",
+"We got your message. Our answer appears here.":"យើងបានទទួលសាររបស់អ្នកហើយ។ ចម្លើយរបស់យើងនឹងបង្ហាញនៅទីនេះ។",
+"Write a message…":"សរសេរសារ…",
+"Please write your message in a few words.":"សូមសរសេរសាររបស់អ្នកជាពាក្យពីរបី។"
 };
