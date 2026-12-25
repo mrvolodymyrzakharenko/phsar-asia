@@ -27,7 +27,7 @@ var TG='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
 var WAI='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.7 16.9L2.3 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>',OWN='855963068590';   /* owner, 2026-12-23: nobody calls him – his own number gets WhatsApp instead of Call */
 function btnIc(cls,ic,txt){var b=el('button',cls);b.type='button';b.setAttribute('aria-label',txt);b.innerHTML=ic;b.appendChild(el('span','',txt));return b;}
 function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-document.querySelectorAll('#newRow .card,#lpGrid .card').forEach(function(c){
+document.querySelectorAll('#newRow .card,#lpGrid .card,.ph-brow .card').forEach(function(c){
   var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&BY[m[1]],cb=c.querySelector('.cb');if(!l||!cb)return;
   var sp=(l.specs||[]).filter(function(x){return x&&x[1]&&String(x[1]).length<=24;}).slice(0,4);
   if(sp.length){var d=el('div','cv-sp');sp.forEach(function(x){d.appendChild(el('span','',x[1]));});cb.insertBefore(d,cb.querySelector('.ph-seller'));}
@@ -42,7 +42,7 @@ document.querySelectorAll('#newRow .card,#lpGrid .card').forEach(function(c){
 
 function toggle(){
   /* the first card on screen keeps its place */
-  var a=[].find.call(document.querySelectorAll('#newRow .card,#lpGrid .card'),function(c){var r=c.getBoundingClientRect();return r.height&&r.bottom>90&&r.top<innerHeight;}),
+  var a=[].find.call(document.querySelectorAll('#newRow .card,#lpGrid .card,.ph-brow .card'),function(c){var r=c.getBoundingClientRect();return r.height&&r.bottom>90&&r.top<innerHeight;}),
     y=a&&a.getBoundingClientRect().top;
   function go(){var on=root.classList.toggle('cv1');try{localStorage.setItem('phCards',on?'1':'2');}catch(e){}label();
     if(a)scrollBy({top:a.getBoundingClientRect().top-y,behavior:'instant'});

@@ -25,7 +25,8 @@
 <link rel="stylesheet" href="/css/reveal.css?v=12">
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
-<link rel="stylesheet" href="/css/cardview.css?v=15">
+<link rel="stylesheet" href="/css/cardview.css?v=16">
+<link rel="stylesheet" href="/css/bands.css?v=1">
 <script>try{if(localStorage.getItem('phCards')==='1')document.documentElement.classList.add('cv1');var pc=localStorage.getItem('phCardsPc');if(pc==='5'||pc==='4')document.documentElement.classList.add('cp'+pc)}catch(e){}</script>
 </head>
 <body>
@@ -326,6 +327,35 @@
       </div></a>
     </div>
   </section>
+
+  <!-- extra homepage bands (owner, 2026-12-25) – css/bands.css; the category bands are put in by js/live.js at the two marks -->
+  <i id="phBands1" hidden></i>
+
+  <section class="block ph-band ph-bsvc">
+    <div class="bh"><h2>PHSAR.ASIA services</h2><h2 class="bh-r">Accounts &amp; dashboards</h2></div>
+    <div class="ph-svcs">
+      <a class="ph-svc" href="/search?sort=new" id="phSvcNew" data-rv><div class="sa sa-new" aria-hidden="true"></div><div class="st"><b>Just posted</b><span>New listings every day</span><em>View →</em></div></a>
+      <a class="ph-svc" href="/shops" data-rv><div class="sa " aria-hidden="true"><div class="pl"><span>Identity</span></div><div class="pl"><span>Phone number</span></div><div class="pl"><span>Verified badge</span></div></div><div class="st"><b>Verified sellers</b><span>Checked by our team</span><em>See shops →</em></div></a>
+      <a class="ph-svc" href="/tg?start=alerts" data-rv><div class="sa sa-tg" aria-hidden="true"><span class="ph-tgi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg></span><div class="bub"><b>New: iPhone 15</b>Toul Kork · $850</div></div><div class="st"><b>Telegram alerts</b><span>New listings on Telegram</span><em>Subscribe →</em></div></a>
+      <a class="ph-svc" href="/support" data-rv><div class="sa " aria-hidden="true"><div class="bub me">How do I buy safely?</div><div class="bub">Happy to help!</div></div><div class="st"><b>Help</b><span>FAQ and support</span><em>Ask →</em></div></a>
+      <a class="ph-svc" href="/account?tab=shop" data-rv><div class="sa " aria-hidden="true"><span class="cap">Views this week</span><div class="bars"><i style="height:34%"></i><i style="height:58%"></i><i style="height:40%"></i><i style="height:74%"></i><i style="height:50%"></i><i style="height:100%"></i><i style="height:66%"></i></div></div><div class="st"><b>Shop or business</b><span>Your shop page and views</span><em>Open →</em></div></a>
+      <a class="ph-svc" href="/post" data-rv><div class="sa " aria-hidden="true"><div class="pl"><span>Phones · BKK1</span></div><div class="bub"><b>New message</b>Is it still available?</div><div class="fr"><span>Posting</span><b>Free</b></div></div><div class="st"><b>Private seller</b><span>Sell and manage your listings</span><em>Post a listing →</em></div></a>
+    </div>
+  </section>
+
+  <section class="block ph-band ph-btg">
+    <div class="bh"><h2>Post from Telegram – 4 steps</h2></div>
+    <a class="ph-tgch" href="https://t.me/phsar_asia" target="_blank" rel="noopener" data-rv><span class="ph-tgi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg></span><span><b>Your listing also appears in our Telegram channel</b><small>Every new listing is posted to @phsar_asia automatically – free.</small></span><em>Open the channel →</em></a>
+    <ol class="ph-tgst">
+      <li data-rv><span class="no">1</span><div class="ti t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg></div><b>Open the bot</b><span>@phsarasia_bot → Start</span></li>
+      <li data-rv><span class="no">2</span><div class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><b>Send the photos</b><span>Up to 10 photos</span></li>
+      <li data-rv><span class="no">3</span><div class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><b>Add title and price</b><span>e.g. iPhone 15 Pro 256GB $850</span></li>
+      <li data-rv><span class="no">4</span><div class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16 9.6"/></svg></div><b>Tap Publish</b><span>Live on the website and in the Telegram channel</span></li>
+    </ol>
+    <div class="ph-tgb"><a class="btn tgb" href="/tg?start=post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg><span>Post on Telegram</span></a><a class="btn ghost" href="/post">Or post on the website</a></div>
+    <p class="ph-tgn"><span>Something to change? Edit your listing any time:</span> <a href="/account?tab=listings">My listings →</a></p>
+  </section>
+  <i id="phBands2" hidden></i>
 </div></main>
 
 <footer class="yft" id="contact">
@@ -577,7 +607,7 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 </script>
 <script src="/js/listings.js?v=5"></script>
 <script src="/api/live"></script>
-<script src="/js/live.js?v=13"></script>
+<script src="/js/live.js?v=14"></script>
 <script>if(window.PHlive)PHlive();</script>
 <script src="/js/supabase.js?v=2"></script>
 <script src="/js/auth.js?v=2"></script>
@@ -587,7 +617,7 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/map.js?v=23"></script>
 <script src="/js/picker.js?v=4"></script>
-<script src="/js/lang.js?v=7"></script>
+<script src="/js/lang.js?v=8"></script>
 <script src="/js/rowpeek.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
@@ -1919,7 +1949,7 @@ addEventListener('load',function(){setTimeout(function(){
     var m=(sl.getAttribute('style')||'').match(/url\('([^']+)'\)/);if(m){var p=new Image();p.src=m[1];}});
 },300);});
 </script>
-<script src="/js/cardview.js?v=9"></script>
+<script src="/js/cardview.js?v=10"></script>
 <script src="/js/track.js?v=2" defer></script>
 <script src="/js/welcome.js?v=4" defer></script>
 </body>

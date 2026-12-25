@@ -1,0 +1,101 @@
+/* PHSAR.ASIA homepage – extra bands under "Newest listings" (owner, 2026-12-25: "PLUSZ SÁVOK", after his yourhome.asia pictures):
+   one band per category with live listings, filled up with "Post a listing" cards (js/live.js) · PHSAR.ASIA services (6 cards) ·
+   Post from Telegram in 4 steps (also shown in the @phsar_asia channel). Homepage only: hidden while a category, a search or the
+   map is open. Every gap is --g, no half rows on any screen. */
+.ph-hero.ph-catsel~.ph-band,.sp-bar:not([hidden])~.ph-band{display:none!important}
+
+/* category bands: always one full row on PC (6, or 5 / 4 with the switch) */
+.ph-postc{order:2147483647;display:flex;flex-direction:column;min-width:0;border-radius:24px;overflow:hidden;box-sizing:border-box;border:2px dashed #c3cff5;background:#fbfcff;color:#0f172a;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.ph-postc .pp{flex:1 1 auto;min-height:110px;display:grid;place-items:center;background:#e9eefc}
+.ph-postc .pp i{width:64px;height:64px;border-radius:50%;background:var(--red,#E00025);display:grid;place-items:center;transition:transform .25s}
+.ph-postc .pp svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.ph-postc .pt{padding:12px 14px 16px;line-height:1.5}
+.ph-postc .pt b{display:block;font-weight:600;font-size:15px;color:var(--red,#E00025)}
+.ph-postc .pt span{display:block;font-size:13px;color:#475569}
+.ph-postc:hover{border-color:var(--red,#E00025);box-shadow:0 10px 26px -8px rgba(15,23,42,.16)}
+.ph-postc:hover .pp i{transform:scale(1.07)}
+.ph-postc:focus-visible,.ph-svc:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+@media (min-width:1101px){
+  html.cp5 main#app .ph-brow{grid-template-columns:repeat(5,minmax(0,1fr))}
+  html.cp4 main#app .ph-brow{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.cp5 .ph-brow>:nth-child(n+6),html.cp4 .ph-brow>:nth-child(n+5){display:none}
+}
+/* tablet: one row of 3, two rows from the 4th listing on */
+@media (min-width:721px) and (max-width:1100px){.ph-brow:not([data-n="4"],[data-n="5"],[data-n="6"])>:nth-child(n+4){display:none}}
+/* phone: one row of 2, two rows from the 3rd listing on */
+@media (max-width:720px){
+  .ph-brow>:nth-child(n+5),.ph-brow:is([data-n="1"],[data-n="2"])>:nth-child(n+3){display:none}
+  .ph-postc{border-radius:16px}
+  .ph-postc .pp i{width:54px;height:54px}
+  .ph-postc .pt{padding:10px 10px 12px}.ph-postc .pt b{font-size:14px}.ph-postc .pt span{font-size:12px}
+  html.cv1 main#app .row4.ph-brow{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+  html.cv1 .ph-brow>.ph-postc{display:none}
+}
+
+/* services band */
+.ph-svcs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g)}
+.ph-svc{display:flex;flex-direction:column;min-width:0;border-radius:24px;overflow:hidden;background:#fff;color:#0f172a;text-decoration:none;box-shadow:0 10px 30px -6px rgba(15,23,42,.12),0 4px 10px -4px rgba(15,23,42,.06);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ph-svc .sa{position:relative;height:132px;padding:12px;box-sizing:border-box;overflow:hidden;background:#eef2fd;display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:12.5px;line-height:1.5}
+.ph-svc .st{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1;line-height:1.5}
+.ph-svc .st b{font-weight:600;font-size:15px}
+.ph-svc .st span{font-size:13.5px;color:#475569}
+.ph-svc .st em{margin-top:auto;padding-top:6px;font-style:normal;font-weight:600;font-size:14px;color:var(--red,#E00025)}
+.ph-svc .pl{display:flex;align-items:center;gap:7px;min-width:0;padding:5px 10px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.08);font-weight:500}
+.ph-svc .pl>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-svc .pl::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--red,#E00025)}
+.ph-svc .pl::after{content:"✓";margin-left:auto;color:#15803d;font-weight:700}
+.ph-svc .sa-new{padding:0;background:#e2e8f8}
+.ph-svc .sa-new img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ph-svc .sa-new .bg{object-fit:cover;filter:blur(14px);transform:scale(1.2)}
+.ph-svc .sa-new .np{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);box-sizing:border-box;padding:3px 10px;border-radius:10px;background:#fff;color:var(--red,#E00025);font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-svc .bub{padding:7px 11px;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.08);align-self:flex-start;max-width:100%;box-sizing:border-box}
+.ph-svc .bub.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--red,#E00025);color:#fff;font-weight:600}
+.ph-svc .bub b{display:block;font-weight:600}
+.ph-svc .sa-tg{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
+.ph-tgi{flex:none;width:34px;height:34px;border-radius:50%;background:#229ED9;display:grid;place-items:center}
+.ph-tgi svg{width:19px;height:19px;fill:#fff}
+.ph-svc .bars{display:flex;align-items:flex-end;gap:7px;height:78px}
+.ph-svc .bars i{flex:1;border-radius:5px 5px 2px 2px;background:var(--red,#E00025)}
+.ph-svc .cap{font-size:12px;font-weight:600;color:#475569}
+.ph-svc .fr{display:flex;justify-content:space-between;gap:8px;font-weight:600;color:#475569}.ph-svc .fr b{color:var(--red,#E00025);font-weight:700}
+@media (hover:hover){.ph-svc:hover{transform:translateY(-3px)}}
+main#app .bh .bh-r{margin:0 0 0 auto;font-size:inherit}
+@media (max-width:1100px){.ph-svcs{grid-template-columns:repeat(3,minmax(0,1fr))}main#app .bh .bh-r{display:none}}
+@media (max-width:720px){.ph-svcs{grid-template-columns:repeat(2,minmax(0,1fr))}.ph-svc{border-radius:16px}.ph-svc .sa{height:122px;padding:9px;font-size:11.5px}.ph-svc .sa-new{padding:0}.ph-svc .st{padding:11px 12px 13px}.ph-svc .st b{font-size:14px}.ph-svc .st span{font-size:12.5px}.ph-svc .st em{font-size:13px}.ph-svc .bars{height:70px;gap:5px}.ph-svc .pl{padding:4px 8px}.ph-svc .sa-tg{gap:6px}.ph-svc .sa-tg .ph-tgi{width:28px;height:28px}.ph-svc .bub{padding:6px 9px}}
+
+/* Telegram band */
+.ph-tgch{display:flex;align-items:center;gap:12px;margin-bottom:var(--g);padding:14px 18px;border-radius:20px;background:#e5f4fb;color:#0f172a;text-decoration:none;line-height:1.5}
+.ph-tgch>span:nth-child(2){flex:1;min-width:0}
+.ph-tgch b{display:block;font-weight:700;font-size:16px}
+.ph-tgch small{display:block;font-size:13.5px;color:#334155}
+.ph-tgch em{flex:none;font-style:normal;font-weight:600;font-size:14px;color:#0b6a99}
+.ph-tgst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin:0;padding:0;list-style:none}
+.ph-tgst li{position:relative;padding:22px 14px 18px;border-radius:20px;background:#fff;box-shadow:0 10px 30px -6px rgba(15,23,42,.12),0 4px 10px -4px rgba(15,23,42,.06);text-align:center;line-height:1.5}
+.ph-tgst .no{position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#fde8ec;color:var(--red,#E00025);font-weight:700;font-size:13px;line-height:26px}
+.ph-tgst .ti{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#eef2fd;display:grid;place-items:center}
+.ph-tgst .ti svg{width:26px;height:26px;fill:none;stroke:var(--red,#E00025);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph-tgst .ti.t{background:#229ED9}.ph-tgst .ti.t svg{fill:#fff;stroke:none}
+.ph-tgst b{display:block;font-weight:600;font-size:15.5px}
+.ph-tgst span:last-child{display:block;font-size:13.5px;color:#475569;overflow-wrap:anywhere}
+.ph-tgb{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--g);margin-top:var(--g)}
+.ph-tgb .btn{box-sizing:border-box;height:48px!important;min-height:0!important;margin:0!important;padding:0 22px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;line-height:1.5}
+.ph-tgb .tgb{background:#1a86bb!important;color:#fff!important;border-color:transparent!important}
+.ph-tgb .tgb svg{width:19px;height:19px;fill:#fff;stroke:none}
+.ph-tgn{margin:var(--g) 0 0;text-align:center;font-size:13.5px;line-height:1.6;color:#475569}
+.ph-tgn a{color:var(--red,#E00025);font-weight:600;text-decoration:none}
+@media (max-width:1100px){.ph-tgst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.ph-tgch{flex-wrap:wrap;padding:12px 14px;border-radius:16px}.ph-tgch b{font-size:14.5px}.ph-tgch small{font-size:12.5px}.ph-tgch em{flex:1 1 100%;text-align:center;padding:8px;border-radius:12px;background:#fff}
+  .ph-tgst li{padding:16px 10px 14px;border-radius:16px}.ph-tgst b{font-size:14px}.ph-tgst span:last-child{font-size:12.5px}.ph-tgst .no{left:9px;top:9px}.ph-tgst .ti{width:48px;height:48px}
+  .ph-tgb .btn{flex:1 1 0;min-width:0;padding:0 8px!important;white-space:normal;text-align:center;line-height:1.35;font-size:13px}.ph-tgb .btn.tgb svg{flex:none}.ph-svc .fr{display:none}}
+
+/* PC: "Newest listings" in two full rows (12; 10 / 8 with the 5 / 4 switch) instead of one sideways row (owner, 2026-12-25);
+   an open category, a search or a sort order keeps the row as it was, so every match can be reached there. */
+@media (min-width:1101px){
+  main#app .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow.row4.ph-scroll:not(.ph-incat,:has(>.card[style*="order"])){--n:6;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;overflow:visible;scroll-snap-type:none}
+  html.cp5 main#app .wrap #newRow.row4.ph-scroll:not(.ph-incat,:has(>.card[style*="order"])){--n:5!important}
+  html.cp4 main#app .wrap #newRow.row4.ph-scroll:not(.ph-incat,:has(>.card[style*="order"])){--n:4!important}
+  .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow:not(.ph-incat,:has(>.card[style*="order"]))>:is(.ph-seeall,:nth-child(n+13)),
+  html.cp5 .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow:not(.ph-incat,:has(>.card[style*="order"]))>:nth-child(n+11),
+  html.cp4 .wrap:not(:has(>.sp-bar:not([hidden]))) #newRow:not(.ph-incat,:has(>.card[style*="order"]))>:nth-child(n+9){display:none}
+  .wrap:not(:has(>.sp-bar:not([hidden]))) .ph-srow:has(>#newRow:not(.ph-incat,:has(>.card[style*="order"])))>.ph-sarr{display:none}
+}

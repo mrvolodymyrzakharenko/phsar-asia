@@ -122,4 +122,17 @@ document.addEventListener('scroll',function(e){var g=e.target;if(g.classList&&g.
    Boosted ads still come first in their category (css/cardview.css .ph-incat) and in search. */
 put(document.getElementById('newRow'),add.slice().sort(function(a,b){return new Date(b.created)-new Date(a.created)}));
 put(document.getElementById('lpGrid'),add);   /* /search: All listings */
+/* homepage bands (owner, 2026-12-25): every category with a live listing gets its own row – newest first, at most 6, the empty places
+   are "Post a listing" cards. The first two rows go above the services + Telegram bands, the rest below them. A new category's row appears by itself. */
+var b1=document.getElementById('phBands1'),b2=document.getElementById('phBands2');
+if(b1&&b2){var fresh=add.slice().sort(function(a,b){return new Date(b.created)-new Date(a.created)}),nb=0;
+  ['Phones','Motorbikes','Cars','Property','Electronics','Jobs','Services','Fashion','Furniture','Food','More'].forEach(function(cat){
+    var list=fresh.filter(function(x){return x.cat===cat}).slice(0,6);if(!list.length)return;
+    var href='/'+cat.toLowerCase(),sec=document.createElement('section');sec.className='block ph-band';
+    sec.innerHTML='<div class="bh"><h2>'+cat+'</h2><a class="more" href="'+href+'">See all →</a></div><div class="row4 ph-cards ph-row6 ph-brow" data-n="'+list.length+'"></div>';
+    var row=sec.lastChild;put(row,list);
+    for(var k=list.length;k<6;k++)row.insertAdjacentHTML('beforeend','<a class="ph-postc" href="/post?cat='+cat+'" data-rv><span class="pp"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></span><span class="pt"><b>Post a listing</b><span>Free, takes 2 minutes</span></span></a>');
+    var at=nb++<2?b1:b2;at.parentNode.insertBefore(sec,at);});
+  var nw=fresh.filter(function(x){return x.ownPhoto})[0],sn=document.querySelector('#phSvcNew .sa');
+  if(nw&&sn)sn.innerHTML='<img class="bg" src="'+esc(nw.photos[0])+'" alt="" loading="lazy"><img src="'+esc(nw.photos[0])+'" alt="" loading="lazy"><span class="np">'+esc(nw.price)+'</span>';}
 })();
