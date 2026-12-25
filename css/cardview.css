@@ -151,3 +151,14 @@
 /* the price badge is white with black letters – easier to read; same size, height and line as the dark photo counter (owner, 2026-12-25) */
 .ph-cards .card .ph .pov,html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph :is(.pov,.pov.por){background:rgba(255,255,255,.95)!important;color:#111!important}
 .ph-cards .card .ph .pov small,html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov small{color:#111!important}
+/* PC & tablet, 4 or 5 per row: everything under the photo is centred – title, category + city, seller name, Owner / Verified (owner, 2026-12-25).
+   Owner / Verified stays half-way between the name and the buttons: spare height of a stretched card goes above the divider line */
+@media (min-width:721px){
+  :is(html.cp4,html.cp5) :is(#newRow,#lpGrid,.ph-brow) .card .ct{text-align:center}
+  :is(html.cp4,html.cp5) :is(#newRow,#lpGrid,.ph-brow) .card .loc{display:block;text-align:center;margin-bottom:20px}
+  :is(html.cp4,html.cp5) :is(#newRow,#lpGrid,.ph-brow) .card .cv-sp{justify-content:center}
+  :is(html.cp4,html.cp5) :is(#newRow,#lpGrid,.ph-brow) .card .ph-seller:has(+.cv-ct){display:flex;flex:0 0 auto;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px;margin-top:auto}
+  :is(html.cp4,html.cp5) :is(#newRow,#lpGrid,.ph-brow) .card .ph-seller:has(+.cv-ct)::after{content:"";order:1;flex:0 0 100%;height:0}
+  :is(html.cp4,html.cp5) :is(#newRow,#lpGrid,.ph-brow) .card .ph-seller:has(+.cv-ct) .nm{flex:0 1 auto;max-width:calc(100% - 26px)}
+  :is(html.cp4,html.cp5) :is(#newRow,#lpGrid,.ph-brow) .card .ph-seller:has(+.cv-ct) :is(.ty,.vb){order:2;flex:0 0 auto;display:inline-flex;align-items:center;height:var(--sr)}
+}
