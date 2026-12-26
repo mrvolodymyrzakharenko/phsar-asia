@@ -57,8 +57,10 @@ const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-
 const box = p => `<div><small>${esc(p[0])}</small><b>${esc(p[1])}</b></div>`;
 
 /* the advertiser's own Facebook page as a small icon (owner, 2026-12-26) – opened listing and shop page, not on the cards */
-function soc(s){var h=[['fb','Facebook','<path fill="#1877f2" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.3 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 12 2z"/>']].map(function(n){var u=String(s&&s[n[0]]||'');
-  return /^https:\/\/(www\.facebook\.com|m\.me)\//.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc" aria-label="'+n[1]+'" title="'+n[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+n[2]+'</svg><span data-notr>'+n[1]+'</span></a>':'';}).join('');
+function soc(s){var h=[['fb','Facebook','<path fill="#1877f2" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.3 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 12 2z"/>',/^https:\/\/(www\.facebook\.com|m\.me)\//],
+  ['ig','Instagram','<path fill="none" stroke="#d62976" stroke-width="2" d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><circle cx="17" cy="7" r="1.3" fill="#d62976"/>',/^https:\/\/www\.instagram\.com\/[\w.]+$/],
+  ['tt','TikTok','<path fill="#111" d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.8a5.7 5.7 0 1 0 4.9 5.6V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/>',/^https:\/\/((www\.tiktok\.com\/@[\w.]+)|(v[tm]\.tiktok\.com\/\w+))$/]].map(function(n){var u=String(s&&s[n[0]]||'');
+  return n[3].test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc" aria-label="'+n[1]+'" title="'+n[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+n[2]+'</svg><span data-notr>'+n[1]+'</span></a>':'';}).join('');
   return h?'<span class="ph-soc">'+h+'</span>':'';}
 
 function mini(m) {
@@ -151,7 +153,7 @@ function page(o) {
   // owner, 2026-12-25: "csináld meg fullra olyanra a hírdetési oldalakat mint a kártya" – the page shows the very same
   // listing popup (js/popup.js), only not floating: it sits in the page, and under it come the offer cards. The server-written
   // HTML stays as the readable fallback (and for Google) until the popup has opened.
-  put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, o.live ? `<script>window.PH_LIVE=${o.live};</script>\n<script src="/js/live.js?v=17"></script>\n` : '');
+  put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, o.live ? `<script>window.PH_LIVE=${o.live};</script>\n<script src="/js/live.js?v=18"></script>\n` : '');
   if (!o.live) put(/<script src="\/js\/popup\.js[^>]*><\/script>\n?/, '');
   else h = h.replace(/(<script src="\/js\/popup\.js[^>]*><\/script>)/, m => m + '\n<script src="/js/lspage.js?v=4"></script>');
   if (!o.live) put(/<script src="\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>\n?/, '');   // the Map button needs it (owner, 2026-12-25)

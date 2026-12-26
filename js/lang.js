@@ -29,7 +29,7 @@ var root=document.documentElement,busy=false,box=null,lastFocus=null;
 if(cur==='km'){root.lang='km';root.classList.add('lg-km');}
 /* the full Khmer list: written into the page right here (same file every page, cached), so Khmer shows at first paint */
 if(cur==='km'&&!window.PH_KM){
-  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=15');
+  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=16');
   if(document.readyState==='loading')document.write('<script src="'+src+'"><\/script>');
   else{var sc=document.createElement('script');sc.src=src;sc.onload=function(){merge();if(cur==='km')apply('km');};document.head.appendChild(sc);}
 }

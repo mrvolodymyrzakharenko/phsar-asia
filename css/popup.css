@@ -395,10 +395,13 @@ html:not(.pop-page) .pop-close:hover{background:#FBDEDE}
 html:not(.pop-page) .pop-close svg{stroke-width:2.8}
 
 /* the advertiser's Facebook page: icon + word next to Verified (owner, 2026-12-26) */
-.ph-soc{display:inline-flex;vertical-align:middle;margin-left:8px}
+.ph-soc{display:inline-flex;flex-wrap:wrap;gap:0 10px;vertical-align:middle;margin-left:8px}
 .ph-soc a{display:inline-flex;align-items:center;gap:4px;color:#1467d8;font-size:12.5px;font-weight:700;text-decoration:none;padding:4px 0}
 .ph-soc a:hover span,.ph-soc .soc:hover span{text-decoration:underline}
 .ph-soc svg{width:16px;height:16px;flex:none;fill:none;stroke:none}
 .shw-sub .ph-soc{margin:0}.shw-sub .ph-soc a{padding:0}.shw-sub .ph-soc svg{width:16px;height:16px;stroke:none}
 .ph-tip{position:fixed;z-index:2147483000;padding:6px 10px;border-radius:9px;background:#0b1d51;color:#fff;font-size:12.5px;font-weight:600;line-height:1.5;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(15,23,42,.25)}
 .ph-tip[hidden]{display:none}
+/* two or three of Facebook / Instagram / TikTok: a line of their own; on phones icons only, so they stay on one line (owner, 2026-12-26) */
+.pop-sel .ph-soc:has(a+a){display:flex;margin:2px 0 0}
+@media (max-width:480px){.pop-sel .ph-soc:has(a+a){gap:0 16px}.pop-sel .ph-soc:has(a+a) span{display:none}.pop-sel .ph-soc:has(a+a) svg{width:20px;height:20px}}

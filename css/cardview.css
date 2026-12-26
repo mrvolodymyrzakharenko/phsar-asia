@@ -207,14 +207,6 @@
   html:not(.cv1) .ph-cards .card .ph .pov.por{font-weight:600!important}
 }
 
-/* the advertiser's Facebook page: icon + word next to Verified in the seller row (owner, 2026-12-26). The long name has its own line,
-   so it never pushes this out. On a narrow card Verified is the blue check only (the word is on the photo too). */
-.card:has(.ph-soc) .cb{container:cbs/inline-size}
-.card .ph-seller .ph-soc{grid-area:2/3/3/4;justify-self:end;order:2;margin:0;flex:0 0 auto}
-.card .ph-soc .soc{display:inline-flex;align-items:center;gap:3px;padding:4px 0;border:0;background:none;color:#1467d8;font:inherit;font-size:10.5px;font-weight:800;line-height:1.5;white-space:nowrap;cursor:pointer}
-.card .ph-soc svg{width:15px;height:15px}
-.card .ph-seller:has(.ph-soc) .vb{justify-self:start;flex:0 0 auto!important}
-@container cbs (max-width:250px){.card .ph-seller:has(.ph-soc) .vb>span{display:none!important}}
 /* every view: the title has exactly the letters of the seller / shop name – same size, same weight (owner, 2026-12-26) */
 html :is(#newRow,#lpGrid,.ph-brow) .card .cb .ct{font-size:11.5px!important;font-weight:600!important;letter-spacing:normal!important;line-height:1.5!important}
 @media (max-width:720px){
@@ -227,3 +219,46 @@ html :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc{font-size:11.5px!important}
   html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc{font-size:11px!important}
   html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc{font-size:13px!important}
 }
+/* the white part of every card (owner, 2026-12-26): title on ONE line (… when long), category + city, shop name | divider | Owner / Shop + Verified,
+   the advertiser's Facebook, Instagram and TikTok icons (only those given), then the contact buttons. js/cardview.js builds .cv-nm and .cv-soc */
+html :is(#newRow,#lpGrid,.ph-brow) .card .cb.cvn .ct.ct{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+:is(#newRow,#lpGrid,.ph-brow) .card .cb.cvn .loc{margin-bottom:0;min-height:0}
+.cv-nm{display:flex;align-items:center;gap:6px;min-width:0;margin-top:4px;font-size:11.5px;line-height:1.5}
+.cv-nm .av{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;background:#e9edf5;color:#4a5f96;font-size:10.5px;font-weight:800;line-height:1}
+.cv-nm.v .av{background:var(--blue-l);color:var(--blue)}
+.cv-nm .nm{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#33415c}
+:is(#newRow,#lpGrid,.ph-brow) .card .cb.cvn .ph-seller{display:flex;flex:0 0 auto;flex-wrap:nowrap;justify-content:center;align-items:center;gap:6px;margin-top:8px;padding-top:8px}
+:is(#newRow,#lpGrid,.ph-brow) .card .cb.cvn .ph-seller .ty{flex:0 0 auto;height:auto}
+:is(#newRow,#lpGrid,.ph-brow) .card .cb.cvn .ph-seller .ty::before{content:none}
+:is(#newRow,#lpGrid,.ph-brow) .card .cb.cvn .ph-seller .vb{flex:0 1 auto;min-width:0;height:auto}
+.cv-soc{display:flex;justify-content:center;margin-top:3px}
+.cv-soc:empty{display:none}
+.cv-soc .ph-soc{display:flex;gap:4px;margin:0}
+.cv-soc .soc{display:grid;place-items:center;width:32px;height:28px;padding:0;border:0;border-radius:10px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cv-soc .soc span{display:none}
+.cv-soc .soc svg{width:19px;height:19px}
+@media (hover:hover){.cv-soc .soc:hover{background:#F2F5FB}}
+:is(#newRow,#lpGrid,.ph-brow) .card .cb.cvn .cv-ct{margin-top:auto;padding-top:8px}
+@media (min-width:721px){:is(html.cp4,html.cp5) .cv-nm{justify-content:center}}   /* 6 per row: the name stays on the left (owner, 2026-12-25) */
+/* every card of a row is equally tall – the contact buttons stand at the bottom of each */
+:is(#newRow,#lpGrid,.ph-brow) .card:has(.cvn){display:flex;flex-direction:column}
+:is(#newRow,#lpGrid,.ph-brow) .card>.cb.cvn{flex:1 1 auto;display:flex;flex-direction:column}
+:is(#newRow,#lpGrid,.ph-brow) .card:has(.cvn)>.ph{flex:none}
+@media (max-width:720px){
+  html.cv1 .cv-nm{justify-content:center;font-size:13px}
+  html.cv1 .cv-nm .av{width:22px;height:22px;font-size:11.5px}
+  html:not(.cv1) .cv-nm{font-size:11px;gap:5px}
+  html:not(.cv1) .cv-nm .av{width:18px;height:18px;font-size:10px}
+  html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb.cvn .ph-seller{justify-content:flex-start;margin-top:6px;padding-top:6px}
+  html:not(.cv1) .cv-soc{justify-content:flex-start;margin:2px 0 0 -7px}
+  html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb.cvn .cv-ct{padding-top:6px}
+}
+/* "Price on request" and the number of photos: one size smaller and not bold (owner, 2026-12-26). Prices in numbers stay as they were */
+.ph-cards .card .ph{--pr:11.5px;--pc:12px}
+@media (max-width:720px){
+  html:not(.cv1) .ph-cards .card .ph{--pr:10px;--pc:12px}
+  html.cv1 .ph-cards .card .ph{--pr:11px;--pc:14px}
+  html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cb .cv-pr.por.por b{font-size:12.5px!important;font-weight:500!important}
+}
+html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov.por.por{font-weight:500!important}
+html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pcnt.pcnt.pcnt{font-size:var(--pc)!important;font-weight:500!important}

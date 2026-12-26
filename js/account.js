@@ -250,6 +250,11 @@ function fbLink(v){v=String(v||'').trim();if(!v)return '';var base='https://www.
   if(p.length<2||/^\/(l|flx)(\.php|\/)/i.test(p))return null;
   if(/^\/[\w]+\.php$/.test(p)){if(p!=='/profile.php'||!/^\d+$/.test(id||''))return null;p+='?id='+id;}
   var out=base+p.slice(1);return out.length<=300&&/^[\w:.\/?=&%+~-]+$/.test(out)?out:null;}
+/* Instagram / TikTok (owner, 2026-12-26): a pasted link, @name or name → one clean https link; '' = empty, null = not theirs */
+function igLink(v){v=String(v||'').trim();if(!v)return '';var m=v.match(/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/([\w.]{1,30})\/?(?:[?#].*)?$/i)||v.match(/^@?([\w.]{1,30})$/);
+  return m&&!/^(p|reel|reels|stories|explore|accounts)$/i.test(m[1])&&!/\.com$/i.test(m[1])?'https://www.instagram.com/'+m[1]:null;}
+function ttLink(v){v=String(v||'').trim();if(!v)return '';var s=v.match(/^(?:https?:\/\/)?(v[tm])\.tiktok\.com\/(\w{4,30})\/?(?:[?#].*)?$/i);if(s)return 'https://'+s[1].toLowerCase()+'.tiktok.com/'+s[2];
+  var m=v.match(/^(?:https?:\/\/)?(?:www\.|m\.)?tiktok\.com\/@([\w.]{2,30})\/?(?:[?#].*)?$/i)||v.match(/^@?([\w.]{2,30})$/);return m&&!/\.com$/i.test(m[1])?'https://www.tiktok.com/@'+m[1]:null;}
 function secShop(u,c){
   var s=c.acc.seller||{},m=u.user_metadata||{};
   return '<div class="ac-2">'+
@@ -264,6 +269,8 @@ function secShop(u,c){
     '<label>Telegram<input name="tg" maxlength="40" value="'+esc(s.tg||'')+'" placeholder="@username"></label></div>'+
     '<div class="row"><label>WhatsApp<input name="wa" inputmode="tel" maxlength="20" value="'+esc(s.wa||'')+'" placeholder="+85512345678"></label>'+
     '<label>Facebook page<input name="fb" inputmode="url" autocapitalize="none" maxlength="300" value="'+esc(s.fb||'')+'" placeholder="facebook.com/yourshop"></label></div>'+
+    '<div class="row"><label>Instagram<input name="ig" inputmode="url" autocapitalize="none" maxlength="300" value="'+esc(s.ig||'')+'" placeholder="@yourshop"></label>'+
+    '<label>TikTok<input name="tt" inputmode="url" autocapitalize="none" maxlength="300" value="'+esc(s.tt||'')+'" placeholder="@yourshop"></label></div>'+
     '<label>About<textarea name="about" rows="4" maxlength="2000" placeholder="What you sell, delivery, warranty…">'+esc(s.about||'')+'</textarea></label>'+
     '<button class="btn blue">Save profile</button></form>'+
     '<div class="apanel ac-why" data-rv><h3>Why a shop profile?</h3><ul>'+
@@ -326,9 +333,10 @@ function bind(tab){
   function form(id,fn){var f=document.getElementById(id);if(!f)return;f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;
     Promise.resolve(fn(f)).then(function(msg){if(msg)toast(msg);return load(true)}).then(render).catch(function(x){if(b)b.disabled=false;toast((x&&x.message)||'Please check the fields and try again.',true)});};}
   form('acShop',function(f){var fb=fbLink(f.fb.value);if(fb===null){f.fb.focus();throw {message:'Please check the Facebook link.'};}
+    var ig=igLink(f.ig.value),tt=ttLink(f.tt.value);if(ig===null){f.ig.focus();throw {message:'Please check the Instagram link.'};}if(tt===null){f.tt.focus();throw {message:'Please check the TikTok link.'};}
     var ph=f.phone.value.replace(/[\s()-]/g,'');
     return DB.rpc('phsar_save_my_seller',{p:{name:f.name.value.trim(),type:f.type.value,city:f.city.value||null,area:f.area.value.trim()||null,hours:f.hours.value.trim()||null,
-      phone:ph||null,tg:f.tg.value.trim().replace(/^@/,'')||null,wa:f.wa.value.replace(/[\s()-]/g,'')||'',fb:fb,about:f.about.value.trim()||null}}).then(function(r){if(!r.ok)throw {message:r.error==='login'?'Please sign in again.':'Please check the name and phone (+855…).'};return 'Profile saved';});});
+      phone:ph||null,tg:f.tg.value.trim().replace(/^@/,'')||null,wa:f.wa.value.replace(/[\s()-]/g,'')||'',fb:fb,ig:ig,tt:tt,about:f.about.value.trim()||null}}).then(function(r){if(!r.ok)throw {message:r.error==='login'?'Please sign in again.':'Please check the name and phone (+855…).'};return 'Profile saved';});});
   form('acAlerts',function(f){var k=[].map.call(f.querySelectorAll('input[name=k]:checked'),function(i){return i.value});
     var t=cache.tg||{};if(!t.linked)throw {message:'Connect Telegram first.'};
     return DB.rpc('phsar_save_alerts',{p_telegram:t.username||(cache.acc.alerts&&cache.acc.alerts.telegram)||'telegram',p_kinds:k.length?k:null}).then(function(r){if(!r.ok)throw {message:'Could not save – try again.'};return 'Telegram alerts saved';});});
