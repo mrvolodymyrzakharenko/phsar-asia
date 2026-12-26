@@ -236,3 +236,6 @@ html :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc{font-size:11.5px!important}
 }
 html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov.por.por{font-weight:500!important}
 html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pcnt.pcnt.pcnt{font-size:var(--pc)!important;font-weight:500!important}
+/* the price on the photo has exactly the letters of the photo counter – same size, not bold (owner, 2026-12-26) */
+html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov.pov:not(.por){font-size:var(--pc)!important;font-weight:500!important}
+html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov.pov:not(.por) small{font-weight:500!important}
