@@ -206,3 +206,12 @@
   html:not(.cv1) .ph-cards .card .ph{--pr:10px}
   html:not(.cv1) .ph-cards .card .ph .pov.por{font-weight:600!important}
 }
+
+/* the advertiser's Facebook page: icon + word next to Verified in the seller row (owner, 2026-12-26). The long name has its own line,
+   so it never pushes this out. On a narrow card Verified is the blue check only (the word is on the photo too). */
+.card:has(.ph-soc) .cb{container:cbs/inline-size}
+.card .ph-seller .ph-soc{grid-area:2/3/3/4;justify-self:end;order:2;margin:0;flex:0 0 auto}
+.card .ph-soc .soc{display:inline-flex;align-items:center;gap:3px;padding:4px 0;border:0;background:none;color:#1467d8;font:inherit;font-size:10.5px;font-weight:800;line-height:1.5;white-space:nowrap;cursor:pointer}
+.card .ph-soc svg{width:15px;height:15px}
+.card .ph-seller:has(.ph-soc) .vb{justify-self:start;flex:0 0 auto!important}
+@container cbs (max-width:250px){.card .ph-seller:has(.ph-soc) .vb>span{display:none!important}}

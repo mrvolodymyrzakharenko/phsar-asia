@@ -42,6 +42,8 @@ document.querySelectorAll('#newRow .card,#lpGrid .card,.ph-brow .card').forEach(
   if(lo&&h){var pr=el('div','cv-pr'+(l.price==='Price on request'?' por':''));pr.appendChild(el('b','',l.price));if(l.unit)pr.appendChild(el('small','',l.unit));cb.insertBefore(pr,lo);
     sp.filter(function(x){return !/^[\d.,]+$/.test(x[1])||/^(19|20)\d\d$/.test(x[1]);}).slice(0,3).forEach(function(x){lo.appendChild(el('span','cv-in',x[1]));});
     var tx=brief(l.desc,l.title);if(tx){var de=el('div','cv-ds',tx);de.setAttribute('data-notr','');cb.insertBefore(de,cb.querySelector('.ph-seller'));}}
+  /* owner 2026-12-26: the advertiser's Facebook page as a small icon in the seller row */
+  var sr=cb.querySelector('.ph-seller');if(sr&&window.PHSoc&&(S[l.seller]||{}).live)sr.insertAdjacentHTML('beforeend',PHSoc(S[l.seller],true));
   /* owner 2026-12-23: every contact the advertiser gave gets its button – Telegram, WhatsApp, Call */
   var s=S[l.seller]||{},t=tgName(s.tg),p=digits(s.phone),w=digits(s.wa);if(p===OWN&&!w)w=p;if(!s.live||!t&&!w&&!p)return;
   var r=el('div','cv-ct'),b;
@@ -82,7 +84,7 @@ function setCols(n){if(n===cols())return;
     dispatchEvent(new Event('resize'));}
   if(window.PHSwap)PHSwap(go);else go();}
 /* window + capture: runs before the card's own click (the listing popup) */
-addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cv-btn,.cv-ct button,.cv-pc button');if(!t)return;
+addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cv-btn,.cv-ct button,.cv-pc button,.ph-soc .soc');if(!t)return;
   e.preventDefault();e.stopImmediatePropagation();
   if(t.classList.contains('cv-btn'))return toggle();
   if(t.dataset.n)return setCols(+t.dataset.n);

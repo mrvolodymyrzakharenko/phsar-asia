@@ -37,9 +37,22 @@ var NOPH='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewB
 
 /* advertisers */
 var hasLive={};D.listings.forEach(function(l){if(l&&l.seller)hasLive[l.seller.id]=1;});
+/* the advertiser's own Facebook page as a small icon (owner, 2026-12-26) – listing cards, opened listing and shop page */
+window.PHSoc=function(s,card){var h=[['fb','Facebook','<path fill="#1877f2" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.3 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 12 2z"/>']].map(function(n){var u=String(s&&s[n[0]]||'');
+  return /^https:\/\/(www\.facebook\.com|m\.me)\//.test(u)?(card?'<button type="button" class="soc" data-go="'+esc(u)+'"':'<a href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc"')+' data-soc="'+n[1]+'" aria-label="'+n[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+n[2]+'</svg><span data-notr>'+n[1]+'</span></'+(card?'button':'a')+'>':'';}).join('');
+  return h?'<span class="ph-soc">'+h+'</span>':'';};
+/* mouse over an icon: "I'm on Facebook" (owner, 2026-12-26) – one floating label, so the card's edge never cuts it off */
+(function(){var tip=null;
+  function hide(){if(tip)tip.hidden=true;}
+  function show(e){var i=e.target.closest&&e.target.closest('[data-soc]');if(!i)return hide();if(e.pointerType&&e.pointerType!=='mouse')return;
+    if(!tip){tip=document.createElement('div');tip.className='ph-tip';tip.setAttribute('data-notr','');document.body.appendChild(tip);}
+    tip.textContent=document.documentElement.classList.contains('lg-km')?'ខ្ញុំមានគណនី '+i.dataset.soc:"I'm on "+i.dataset.soc;tip.hidden=false;
+    var r=i.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-7<4?r.bottom+7:r.top-h-7)+'px';}
+  document.addEventListener('pointerover',show);addEventListener('scroll',hide,true);document.addEventListener('click',hide,true);})();
 function addSeller(s,full){if(!s||!s.id)return;var o=S[s.id]||{};
   o.name=s.name||o.name||'Advertiser';o.type=s.type||o.type||'Owner';o.verified=!!s.verified;if(s.logo)o.logo=s.logo;o.live=true;
-  if(s.phone)o.phone=s.phone;if(s.tg)o.tg=String(s.tg).replace(/^@/,'');if(s.wa)o.wa=s.wa;   /* the advertiser's own contact (owner, 2026-12-21) */
+  if(s.phone)o.phone=s.phone;if(s.tg)o.tg=String(s.tg).replace(/^@/,'');if(s.wa)o.wa=s.wa;if(s.fb)o.fb=s.fb;   /* the advertiser's own contact (owner, 2026-12-21) */
   if(full){o.since=s.since?String(s.since):o.since||'';o.sold=s.sold||0;o.rating=s.reviews?(s.rating+' ('+s.reviews+')'):'New';
     o.city=s.city||'';o.area=s.area||'';o.about=s.about||'';o.hours=s.hours||'';o.tg=s.tg?String(s.tg).replace(/^@/,''):'';o.phone=s.phone||'';o.wa=s.wa||'';}
   S[s.id]=o;}

@@ -56,6 +56,11 @@ const CHEV = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" st
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
 const box = p => `<div><small>${esc(p[0])}</small><b>${esc(p[1])}</b></div>`;
 
+/* the advertiser's own Facebook page as a small icon (owner, 2026-12-26) – opened listing and shop page, not on the cards */
+function soc(s){var h=[['fb','Facebook','<path fill="#1877f2" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.3 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 12 2z"/>']].map(function(n){var u=String(s&&s[n[0]]||'');
+  return /^https:\/\/(www\.facebook\.com|m\.me)\//.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc" aria-label="'+n[1]+'" title="'+n[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+n[2]+'</svg><span data-notr>'+n[1]+'</span></a>':'';}).join('');
+  return h?'<span class="ph-soc">'+h+'</span>':'';}
+
 function mini(m) {
   const ph = (m.photos || []).filter(web)[0];
   return `<a class="pop-mini" href="${esc(listingPath(m))}"><span class="im">${ph ? `<img src="${esc(ph)}" alt="${esc(m.title)}" loading="lazy">` : ''}<em>${esc(money(m.price, m.currency))}<small>${esc(unit(m))}</small></em></span><b>${esc(m.title)}</b><small>${esc([m.cat, m.area || m.city].filter(Boolean).join(' · '))}</small></a>`;
@@ -95,7 +100,7 @@ function body(d) {
       <div class="lsc-lrow"><p class="pop-loc">${PIN}<b>${esc(place)}</b></p>${sold ? '' : contactIcons(s)}</div>
       ${l.desc ? `<section class="lsc-sec lsc-desc"><h2 class="pop-h">Description</h2><p class="pop-desc lsc-dtxt" data-notr>${esc(tidy(l.desc))}</p></section>` : ''}
       <section class="lsc-sec lsc-selr" data-nosnippet id="lsSel"><h2 class="pop-h">Seller</h2>
-      <div class="pop-sel"><div class="pop-av${web(s.logo) ? ' img' : ''}">${web(s.logo) ? `<img src="${esc(s.logo)}" alt="">` : esc(String(s.name || 'A').charAt(0))}</div><div><b data-notr>${esc(s.name)}</b>${s.verified ? `<span class="vb">${I.badge}Verified</span>` : ''}<small><span>${esc(s.type)}</span> <span>· Member since</span> ${esc(d.since)}</small></div></div>
+      <div class="pop-sel"><div class="pop-av${web(s.logo) ? ' img' : ''}">${web(s.logo) ? `<img src="${esc(s.logo)}" alt="">` : esc(String(s.name || 'A').charAt(0))}</div><div><b data-notr>${esc(s.name)}</b>${s.verified ? `<span class="vb">${I.badge}Verified</span>` : ''}${soc(s)}<small><span>${esc(s.type)}</span> <span>· Member since</span> ${esc(d.since)}</small></div></div>
       <div class="pop-stat"><div><b>${Number(d.sold || 0).toLocaleString('en-US')}</b><small>${Number(d.sold || 0) === 1 ? 'item sold' : 'items sold'}</small></div><div><b>${Number(d.active || 0)}</b><small>active listings</small></div><button type="button" data-a="rev"><b class="lsRavg">–</b><small class="lsRn">no reviews yet</small></button></div></section>
       <section class="lsc-sec lsc-rev" data-nosnippet><h2 class="pop-h" id="lsRev">Reviews</h2><div class="pop-rlive" data-seller="${esc(s.id || '')}"><p class="pop-norev">Loading reviews…</p></div></section>
     </div>
@@ -146,7 +151,7 @@ function page(o) {
   // owner, 2026-12-25: "csináld meg fullra olyanra a hírdetési oldalakat mint a kártya" – the page shows the very same
   // listing popup (js/popup.js), only not floating: it sits in the page, and under it come the offer cards. The server-written
   // HTML stays as the readable fallback (and for Google) until the popup has opened.
-  put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, o.live ? `<script>window.PH_LIVE=${o.live};</script>\n<script src="/js/live.js?v=13"></script>\n` : '');
+  put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, o.live ? `<script>window.PH_LIVE=${o.live};</script>\n<script src="/js/live.js?v=17"></script>\n` : '');
   if (!o.live) put(/<script src="\/js\/popup\.js[^>]*><\/script>\n?/, '');
   else h = h.replace(/(<script src="\/js\/popup\.js[^>]*><\/script>)/, m => m + '\n<script src="/js/lspage.js?v=4"></script>');
   if (!o.live) put(/<script src="\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>\n?/, '');   // the Map button needs it (owner, 2026-12-25)
