@@ -13,7 +13,7 @@ const web = u => /^https?:\/\//i.test(u || '');
 function money(l) { if (l.price == null) return ''; const n = Number(l.price).toLocaleString('en-US', { maximumFractionDigits: 2 }); return (l.currency === 'KHR' ? '៛' : '$') + n; }
 
 const SELL = { '': ['Sell anything', 'លក់គ្រប់យ៉ាង'], phones: ['Sell your phone'], motorbikes: ['Sell your motorbike'], cars: ['Sell your car'], property: ['Sell or rent out your property', 'លក់ ឬដាក់ជួលផ្ទះ និងដី'],
-  electronics: ['Sell your electronics'], fashion: ['Sell your clothes and fashion'], furniture: ['Sell your furniture'], more: ['Sell your other items', 'លក់ទំនិញផ្សេងៗ'],
+  electronics: ['Sell your electronics'], fashion: ['Sell your clothes and fashion'], furniture: ['Sell your furniture'], 'bus-tickets': ['Sell bus tickets'], more: ['Sell your other items', 'លក់ទំនិញផ្សេងៗ'],
   jobs: ['Post a job', 'ប្រកាសជ្រើសរើសបុគ្គលិក'], services: ['Advertise your service', 'ផ្សាយសេវាកម្មរបស់អ្នក'] };
 const sp = t => (/[A-Za-z0-9]$/.test(t) ? t + ' ' : t);   // "ម៉ូតូ Honda លក់"
 // what the page is about, without the city: [English, Khmer]
@@ -21,10 +21,12 @@ function what(p) {
   const c = D.cats[p.cat], i = p.item;
   if (p.deal === 'sell') { const s = SELL[p.cat]; return [s[0], s[1] || 'លក់' + c.km]; }
   const n = i ? [i.en, i.km] : !c ? ['Everything', 'ទំនិញគ្រប់ប្រភេទ'] : p.cat === 'more' ? ['Other items', 'ទំនិញផ្សេងៗ'] : [c.c, c.km];
-  if (OWN[p.cat] || (i && i.plain)) return n;
+  if (OWN[p.cat] || p.cat === 'bus-tickets' || (i && i.plain)) return n;   // "Bus tickets to Siem Reap", no "for sale"
   return p.deal === 'rent' ? [n[0] + ' for rent', sp(n[1]) + 'ជួល'] : [n[0] + ' for sale', sp(n[1]) + 'លក់'];
 }
-const full = (p, k) => { const w = what(p)[k]; return k ? sp(w) + 'នៅ' + (p.city ? p.city.km : 'កម្ពុជា') : w + ' in ' + (p.city ? p.city.en : 'Cambodia'); };
+const full = (p, k) => { const w = what(p)[k];
+  if (p.cat === 'bus-tickets' && p.deal === 'buy' && p.city) return k ? sp(w) + 'ពី' + p.city.km : w + ' from ' + p.city.en;   // the city is where the bus leaves from
+  return k ? sp(w) + 'នៅ' + (p.city ? p.city.km : 'កម្ពុជា') : w + ' in ' + (p.city ? p.city.en : 'Cambodia'); };
 const T = {
   home: ['Home', 'ទំព័រដើម'], buy: ['Buy', 'ទិញ'], rent: ['Rent', 'ជួល'], sell: ['Sell', 'លក់'], find: ['Find', 'ស្វែងរក'], postad: ['Post an ad', 'ដាក់ផ្សាយ'],
   post: ['+ Post for free', '+ ដាក់លក់ឥតគិតថ្លៃ'], search: ['Search and filter', 'ស្វែងរក និងតម្រង'],
@@ -37,7 +39,7 @@ const T = {
   s3: ['Buyers contact you', 'អ្នកទិញទាក់ទងអ្នក'], s3t: ['Directly on Telegram, WhatsApp or by phone.', 'ដោយផ្ទាល់តាម Telegram, WhatsApp ឬទូរស័ព្ទ។'] };
 
 function card(l, k) {
-  const ph = (l.photos || []).filter(web)[0], c = D.cats[String(l.cat).toLowerCase()];
+  const ph = (l.photos || []).filter(web)[0], c = D.cats[String(l.cat).toLowerCase().replace(/\s+/g, '-')];
   return `<a class="card" href="${esc(listingPath(l))}"><div class="ph">${ph ? `<img src="${esc(ph)}" alt="${esc(l.title)}">` : ''}<div class="pov">${esc(money(l))}</div></div><div class="cb"><h3 class="ct">${esc(l.title)}</h3><div class="loc"><b>●</b> ${esc([c ? (k ? c.km : c.c) : l.cat, l.area || (CITY[l.city] || {}).en || l.city].filter(Boolean).join(' · '))}</div></div></a>`;
 }
 function main(p, k, list) {
@@ -52,7 +54,7 @@ function main(p, k, list) {
   const tabs = [['buy', own ? 'find' : 'buy']]; if (!p.cat || RENT[p.cat]) tabs.push(['rent', 'rent']); if (!NOSELL[p.cat]) tabs.push(['sell', own ? 'postad' : 'sell']);
   const href = d => { const q = { deal: d, cat: p.cat, item: d === 'sell' || (d === 'rent' && p.item && p.item.norent) ? undefined : p.item, city: p.city }; return own && d === 'buy' && !p.city && !p.item ? '/' + p.cat : url(q, k); };
   const seg = tabs.length > 1 ? `<nav class="dl-seg" aria-label="Buy, rent or sell">${tabs.map(([d, n]) => `<a href="${esc(href(d))}"${d === p.deal ? ' aria-current="page"' : ''}>${t(n)}</a>`).join('')}</nav>` : '';
-  const pq = '/post' + (c ? '?cat=' + c.c : '') + (p.city ? (c ? '&' : '?') + 'city=' + encodeURIComponent(p.city.en) : '');
+  const pq = '/post' + (c ? '?cat=' + encodeURIComponent(c.c) : '') + (p.city ? (c ? '&' : '?') + 'city=' + encodeURIComponent(p.city.en) : '');
   const sq = '/' + (p.cat || p.city ? '?' : '') + [p.cat && 'cat=' + p.cat, p.city && 'city=' + encodeURIComponent(p.city.en)].filter(Boolean).join('&');
   const show = sell ? list.slice(0, 6) : list.slice(0, 60);
   const grid = show.length ? `<section class="block ph-first lp-list" aria-labelledby="dlH"><div class="bh"><h2 id="dlH">${sell ? t('now') : esc(what(p)[k])}</h2></div><div class="row4 ph-cards ph-row6 lp-grid" id="lpGrid">${show.map(l => card(l, k)).join('')}</div></section>`

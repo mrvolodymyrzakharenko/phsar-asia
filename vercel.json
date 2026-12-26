@@ -57,6 +57,11 @@
       "permanent": false
     },
     {
+      "source": "/bus-tickets",
+      "destination": "/start/?cat=bus-tickets",
+      "permanent": false
+    },
+    {
       "source": "/more",
       "destination": "/start/?cat=more",
       "permanent": false

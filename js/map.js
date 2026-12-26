@@ -14,7 +14,7 @@ var ov=null,api=null,pushed=false;
 
 /* category colours = the icon colours of the category tiles */
 var COL={Cars:'#1b3a9e',Property:'#f26a1b',Phones:'#7b3fe4',Electronics:'#0b7fc1',Motorbikes:'#e3201b',Jobs:'#0e8a5f',
-         Services:'#d48a00',Fashion:'#d63384',Furniture:'#8a5a2b',Food:'#e07b00',More:'#1b8fd6'};
+         Services:'#d48a00',Fashion:'#d63384',Furniture:'#8a5a2b',Food:'#e07b00','Bus tickets':'#00857a',More:'#1b8fd6'};
 /* fake Phnom Penh points per district; listings from other provinces are parked on other Phnom Penh districts for the preview */
 var PT={'Toul Kork':[11.5772,104.8991],'BKK1':[11.5487,104.9236],'Daun Penh':[11.5702,104.9224],'Sen Sok':[11.6080,104.8700],
         'Toul Tom Poung':[11.5280,104.9150],'Chroy Changvar':[11.6050,104.9420],'Phnom Penh':[11.5550,104.8850]};
@@ -38,6 +38,7 @@ var ICO={Cars:'<path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 1
  Fashion:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
  Furniture:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2"/>',
  Food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2.5-3 6h3M17 3v18"/>',
+ 'Bus tickets':'<rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11.5h16M12 4v7.5M7 17v2.5M17 17v2.5"/><circle cx="7.8" cy="14.3" r=".6"/><circle cx="16.2" cy="14.3" r=".6"/>',
  More:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/>'};
 /* the pin shows what the item itself is (phone, TV, laptop, car, bike…), read from the title; falls back to the category icon.
    Later this comes from the listing's sub-category in Supabase. */
@@ -56,7 +57,7 @@ var RULES=[[/\b(tv|television)\b/,'tv'],[/macbook|laptop|notebook|computer|\bpc\
  [/shoe|sneaker|boots?\b/,'shoe'],[/motorbike|scooter|ducati|vespa|yamaha|honda\b/,'Motorbikes'],[/bicycle|\bbike\b|\bmtb\b/,'bicycle'],
  [/iphone|smartphone|\bphone\b|galaxy s/,'Phones'],[/sofa|couch|table|chair|bed\b|wardrobe/,'Furniture']];
 function itemIco(l){var t=(l.title||'').toLowerCase(),k=null;
-  if(l.cat!=='Cars'&&l.cat!=='Property')for(var i=0;i<RULES.length;i++)if(RULES[i][0].test(t)){k=RULES[i][1];break}
+  if(l.cat!=='Cars'&&l.cat!=='Property'&&l.cat!=='Bus tickets')for(var i=0;i<RULES.length;i++)if(RULES[i][0].test(t)){k=RULES[i][1];break}
   var body=k?(ITEM[k]||ICO[k]):(ICO[l.cat]||ICO.More);return '<svg viewBox="0 0 24 24" aria-hidden="true">'+body+'</svg>'}
 function ico(c){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[c]||ICO.More)+'</svg>'}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -73,7 +74,7 @@ sec.innerHTML=
  '<div class="mv-head"><h2>Map View <span class="mv-n" id="mvN"></span></h2>'+
  '<div class="mv-chips" role="group" aria-label="Category">'+
   '<button type="button" class="mv-chip" data-mvcat=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>All</button>'+
-  cats.map(function(c){return '<button type="button" class="mv-chip" data-mvcat="'+esc(c.toLowerCase())+'" style="--c:'+COL[c]+'">'+ico(c)+esc(c)+'</button>'}).join('')+
+  cats.map(function(c){return '<button type="button" class="mv-chip" data-mvcat="'+esc(c.toLowerCase().replace(/\s+/g,'-'))+'" style="--c:'+COL[c]+'">'+ico(c)+esc(c)+'</button>'}).join('')+
  '</div></div>'+
 
  '<div class="mv-box"><div class="mv-map" id="mvMap" aria-label="Map of listings in Phnom Penh"></div>'+
@@ -151,13 +152,13 @@ function passes(id,hide){hide=hide||HIDE;var cs=document.querySelectorAll('main 
 /* never an empty map only because the open category / brand has no listing yet (owner, 2026-12-23): then the whole category is
    shown, and if that is empty too, all listings (chip "All"). Search words and filters (ph-qhide / ph-hide) always stay in force. */
 var SEARCH=['ph-qhide','ph-hide'];
-function any(cat,hide){return Object.keys(M).some(function(id){return (!cat||M[id].l.cat.toLowerCase()===cat)&&passes(id,hide);});}
+function any(cat,hide){return Object.keys(M).some(function(id){return (!cat||M[id].l.cat.toLowerCase().replace(/\s+/g,'-')===cat)&&passes(id,hide);});}
 function filter(cat){
   cat=(cat||'').toLowerCase();var shown=[],hide=HIDE;
   if(!any(cat,hide)){hide=SEARCH;if(!any(cat,hide)&&any('',hide))cat='';}
   active=cat;
   sec.querySelectorAll('.mv-chip').forEach(function(b){b.classList.toggle('on',b.dataset.mvcat===cat)});
-  Object.keys(M).forEach(function(id){var m=M[id],ok=(!cat||m.l.cat.toLowerCase()===cat)&&passes(id,hide);
+  Object.keys(M).forEach(function(id){var m=M[id],ok=(!cat||m.l.cat.toLowerCase().replace(/\s+/g,'-')===cat)&&passes(id,hide);
     m.card.hidden=!ok;if(ok){if(!map.hasLayer(m.mk))m.mk.addTo(map);shown.push(m.mk.getLatLng())}else if(map.hasLayer(m.mk))map.removeLayer(m.mk);});
   document.getElementById('mvN').textContent=shown.length+(shown.length===1?' listing':' listings')+' in Phnom Penh';
   var em=document.getElementById('mvEmpty');em.hidden=shown.length>0;if(!shown.length&&LIST.length)em.textContent='No listings match this search.';strip.hidden=!shown.length;

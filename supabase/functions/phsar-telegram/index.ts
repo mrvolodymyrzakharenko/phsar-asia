@@ -11,8 +11,8 @@ import { KM } from "./km.ts";
 const SITE = "https://phsar.asia";
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 
-const CATS = ["Phones", "Motorbikes", "Cars", "Property", "Electronics", "Jobs", "Services", "Fashion", "Furniture", "Food", "More"];
-const ICON: Record<string, string> = { Phones: "📱", Motorbikes: "🛵", Cars: "🚗", Property: "🏠", Electronics: "💻", Jobs: "💼", Services: "🛠", Fashion: "👗", Furniture: "🛋", Food: "🍜", More: "✨" };
+const CATS = ["Phones", "Motorbikes", "Cars", "Property", "Electronics", "Jobs", "Services", "Fashion", "Furniture", "Food", "More", "Bus tickets"];   // new ones at the end: buttons in old messages hold the position
+const ICON: Record<string, string> = { Phones: "📱", Motorbikes: "🛵", Cars: "🚗", Property: "🏠", Electronics: "💻", Jobs: "💼", Services: "🛠", Fashion: "👗", Furniture: "🛋", Food: "🍜", "Bus tickets": "🚌", More: "✨" };
 const CITIES = ["Phnom Penh", "Siem Reap", "Sihanoukville", "Battambang", "Kampot", "Kep", "Kampong Cham", "Kandal", "Takeo"];
 const SUPPORT = "websupportasia";
 
@@ -202,6 +202,7 @@ const SUBS: Record<string, string[]> = {
   Fashion: ["Women", "Men", "Kids", "Dresses", "Khmer wear", "Shoes", "Handbags", "Watches", "Jewelry", "Accessories"],
   Furniture: ["Sofas", "Beds", "Mattresses", "Tables", "Chairs", "Wardrobes", "Office", "Outdoor", "Kitchenware", "Home decor"],
   Food: ["Khmer dishes", "Street food", "Fruits", "Vegetables", "Meat & poultry", "Fish & seafood", "Desserts", "Bakery & cakes", "Coffee & tea", "Local products"],
+  "Bus tickets": ["To Phnom Penh", "To Siem Reap", "To Sihanoukville", "To Kampot", "To Kep", "To Battambang", "To Koh Kong", "To Poipet", "To Kampong Cham", "To Kampong Thom", "To Kratie", "To Mondulkiri", "To Ratanakiri", "To Stung Treng", "To Preah Vihear", "To Ho Chi Minh", "To Bangkok", "To Laos"],
   More: ["Pets", "Sports & fitness", "Books & music", "Baby & kids", "Health & beauty", "Tools & machines", "Plants & flowers", "Collectibles", "Other"],
 };
 const subsOf = (c: string) => SUBS[c] || [];

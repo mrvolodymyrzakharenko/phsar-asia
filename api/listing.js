@@ -8,9 +8,9 @@ const path = require('path');
 const { rpc, listingPath, SITE } = require('../lib/seo');
 
 const KM = { Cars: 'រថយន្ត', Property: 'ផ្ទះ និងដី', Phones: 'ទូរស័ព្ទ', Electronics: 'អេឡិចត្រូនិច', Motorbikes: 'ម៉ូតូ', Jobs: 'ការងារ',
-  Services: 'សេវាកម្ម', Fashion: 'សម្លៀកបំពាក់', Furniture: 'គ្រឿងសង្ហារិម', Food: 'អាហារ' };
+  Services: 'សេវាកម្ម', Fashion: 'សម្លៀកបំពាក់', Furniture: 'គ្រឿងសង្ហារិម', Food: 'អាហារ', 'Bus tickets': 'សំបុត្រឡាន' };
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const catUrl = c => (KM[c] ? '/' + c.toLowerCase() : '/more');
+const catUrl = c => (KM[c] ? '/' + c.toLowerCase().replace(/\s+/g, '-') : '/more');
 function money(n, cur) { if (n == null || n === '') return 'Price on request'; n = Number(n);
   return cur === 'KHR' ? '៛' + n.toLocaleString('en-US') : '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
 function unit(l) { const u = String(l.unit || '').trim(); return !u || l.price == null ? '' : u[0] === '/' ? u : '/' + u.replace(/^per\s+/i, ''); }

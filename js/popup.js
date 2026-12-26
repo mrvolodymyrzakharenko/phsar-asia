@@ -25,7 +25,7 @@ var I={
 };
 var PHONE='+855963068590',WA='855963068590',TGCH='phsar_asia';
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-var CATS=[['cars','Cars'],['property','Property'],['phones','Phones'],['electronics','Electronics'],['motorbikes','Motorbikes'],['jobs','Jobs'],['services','Services'],['fashion','Fashion'],['furniture','Furniture'],['food','Food'],['more','More']];
+var CATS=[['cars','Cars'],['property','Property'],['phones','Phones'],['electronics','Electronics'],['motorbikes','Motorbikes'],['jobs','Jobs'],['services','Services'],['fashion','Fashion'],['furniture','Furniture'],['food','Food'],['bus-tickets','Bus tickets'],['more','More']];
 function more(l){return L.filter(function(x){return x.cat===l.cat&&x.id!==l.id}).concat(L.filter(function(x){return x.cat!==l.cat&&x.id!==l.id})).slice(0,6)}
 function mini(x){return '<button type="button" class="pop-mini" data-pop="open" data-id="'+x.id+'"><span class="im"><img src="'+esc(x.photos[0].replace('w=1600','w=500'))+'" alt="" loading="lazy"><em>'+esc(x.price)+'<small>'+esc(x.unit||'')+'</small></em></span><b>'+esc(x.title)+'</b><small>'+esc(x.cat)+' · '+esc(x.area)+'</small></button>'}
 function active(sel){var n=0;L.forEach(function(x){if(x.seller===sel)n++});return n}

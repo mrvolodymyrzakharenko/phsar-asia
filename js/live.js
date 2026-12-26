@@ -100,7 +100,7 @@ var CAM='<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx
 function card(x){var s=S[x.seller]||{name:'Advertiser',type:'Owner'},ph=x.photos,n=ph.length,dots='';
   for(var k=0;k<Math.min(n,5);k++)dots+='<i class="'+(k?'':'on')+'"></i>';
   var a=document.createElement('a');a.className='card'+(s.verified?' is-verified':'');a.href='/listing/?id='+encodeURIComponent(x.id);
-  a.dataset.seller=x.seller;a.dataset.live='1';a.dataset.cat=String(x.cat).toLowerCase();   /* /start sets data-cat on its own cards before this script runs */
+  a.dataset.seller=x.seller;a.dataset.live='1';a.dataset.cat=String(x.cat).toLowerCase().replace(/\s+/g,'-');   /* /start sets data-cat on its own cards before this script runs */
   if(x.cat==='More'&&SUB[x.subcat])a.dataset.sub=SUB[x.subcat];
   a.innerHTML='<div class="ph"><div class="pg">'+ph.map(function(u,k){return '<span class="sl"><img '+(k?'data-src':'src')+'="'+esc(u)+'" alt="'+esc(x.title)+(k?' – photo '+(k+1):'')+'" loading="lazy" decoding="async"></span>'}).join('')+'</div>'+
     (n>1?'<button type="button" class="pa pa-prev" data-pa="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pa pa-next" data-pa="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="pdots">'+dots+'</span>':'')+
@@ -139,12 +139,12 @@ put(document.getElementById('lpGrid'),add);   /* /search: All listings */
    are "Post a listing" cards. The first two rows go above the services + Telegram bands, the rest below them. A new category's row appears by itself. */
 var b1=document.getElementById('phBands1'),b2=document.getElementById('phBands2');
 if(b1&&b2){var fresh=add.slice().sort(function(a,b){return new Date(b.created)-new Date(a.created)}),nb=0;
-  ['Phones','Motorbikes','Cars','Property','Electronics','Jobs','Services','Fashion','Furniture','Food','More'].forEach(function(cat){
+  ['Phones','Motorbikes','Cars','Property','Electronics','Jobs','Services','Fashion','Furniture','Food','Bus tickets','More'].forEach(function(cat){
     var list=fresh.filter(function(x){return x.cat===cat}).slice(0,6);if(!list.length)return;
-    var href='/'+cat.toLowerCase(),sec=document.createElement('section');sec.className='block ph-band';
+    var href='/'+cat.toLowerCase().replace(/\s+/g,'-'),sec=document.createElement('section');sec.className='block ph-band';
     sec.innerHTML='<div class="bh"><h2>'+cat+'</h2><a class="more" href="'+href+'">See all →</a></div><div class="row4 ph-cards ph-row6 ph-brow" data-n="'+list.length+'"></div>';
     var row=sec.lastChild;put(row,list);
-    for(var k=list.length;k<6;k++)row.insertAdjacentHTML('beforeend','<a class="ph-postc" href="/post?cat='+cat+'" data-rv><span class="pp"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></span><span class="pt"><b>Post a listing</b><span>Free, takes 2 minutes</span></span></a>');
+    for(var k=list.length;k<6;k++)row.insertAdjacentHTML('beforeend','<a class="ph-postc" href="/post?cat='+encodeURIComponent(cat)+'" data-rv><span class="pp"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></span><span class="pt"><b>Post a listing</b><span>Free, takes 2 minutes</span></span></a>');
     var at=nb++<2?b1:b2;at.parentNode.insertBefore(sec,at);});
   var nw=fresh.filter(function(x){return x.ownPhoto})[0],sn=document.querySelector('#phSvcNew .sa');
   if(nw&&sn)sn.innerHTML='<img src="'+esc(nw.photos[0])+'" alt="" loading="lazy"><span class="hb">'+HEART+'</span><span class="np"><small>'+esc(nw.cat)+(nw.area?' · '+esc(nw.area):'')+'</small><b>'+esc(nw.price)+esc(nw.unit)+'</b></span>';}

@@ -8,7 +8,7 @@ var grid=document.getElementById('lpGrid'),bar=document.querySelector('.lp-cats'
 if(!grid||!bar)return;
 var NAMES={};[].forEach.call(bar.querySelectorAll('[data-c]'),function(b){NAMES[b.dataset.c]=b.textContent.trim();});
 [].forEach.call(grid.querySelectorAll('.card'),function(c){var l=c.querySelector('.loc');
-  c.dataset.cat=l?l.textContent.replace('●','').split('·')[0].trim().toLowerCase():'';});
+  c.dataset.cat=l?l.textContent.replace('●','').split('·')[0].trim().toLowerCase().replace(/\s+/g,'-'):'';});
 var cur='';
 function hidden(c){return /\bph-(chide|hide|qhide|shide)\b/.test(c.className);}
 function count(){var n=[].filter.call(grid.querySelectorAll('.card'),function(c){return !hidden(c)}).length;
