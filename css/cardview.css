@@ -215,3 +215,9 @@
 .card .ph-soc svg{width:15px;height:15px}
 .card .ph-seller:has(.ph-soc) .vb{justify-self:start;flex:0 0 auto!important}
 @container cbs (max-width:250px){.card .ph-seller:has(.ph-soc) .vb>span{display:none!important}}
+/* every view: the title has exactly the letters of the seller / shop name – same size, same weight (owner, 2026-12-26) */
+html :is(#newRow,#lpGrid,.ph-brow) .card .cb .ct{font-size:11.5px!important;font-weight:600!important;letter-spacing:normal!important;line-height:1.5!important}
+@media (max-width:720px){
+  html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb .ct{font-size:11px!important;height:33px!important;min-height:33px!important;max-height:33px!important;overflow:hidden}
+  html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cb .ct{font-size:13px!important}
+}
