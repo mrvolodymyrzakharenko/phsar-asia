@@ -221,3 +221,9 @@ html :is(#newRow,#lpGrid,.ph-brow) .card .cb .ct{font-size:11.5px!important;font
   html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb .ct{font-size:11px!important;height:33px!important;min-height:33px!important;max-height:33px!important;overflow:hidden}
   html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cb .ct{font-size:13px!important}
 }
+/* every view: the category + city line too has the size of the seller / shop name; its colour stays (owner, 2026-12-26) */
+html :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc{font-size:11.5px!important}
+@media (max-width:720px){
+  html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc{font-size:11px!important}
+  html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc{font-size:13px!important}
+}
