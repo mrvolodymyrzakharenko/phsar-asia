@@ -3,7 +3,7 @@
 
 /* background: one even, light blue on the whole page (owner, 2026-12-26) + scattered shopping carts */
 /* colour only on <html>; <body> stays transparent, otherwise its own background paints over the carts layer */
-html{background:#b9d9fb}
+html{background:#dbecfd}
 body{position:relative;background:transparent!important}
 body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("/bg.svg") 0 0/320px 320px;opacity:.07}   /* no own fade-in any more: it re-faded on every page change (flash, owner 2026-12-19); the page fade-in covers it */
 @keyframes ph-bgin{from{opacity:0}}
