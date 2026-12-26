@@ -59,7 +59,7 @@ function viewLogin(){
     '<button type="button" class="btn ghost wide ac-prov" data-p="google">'+G+' Continue with Google<em class="ac-soon" hidden>Soon</em></button>'+
     '<p class="ac-iab" id="acIab" hidden><b lang="km">Google មិនដំណើរការក្នុង Facebook ទេ។ ចុច ⋯ ខាងលើ → «បើកក្នុង Browser» ឬចុះឈ្មោះជាមួយ Telegram / Email ខាងក្រោម។</b><small>Google doesn\'t work inside Facebook. Tap ⋯ at the top → “Open in browser”, or sign up with Telegram or email below.</small></p>'+
     '<button type="button" class="btn ghost wide ac-prov" data-p="telegram">'+TG+' Continue with Telegram<em class="ac-soon" hidden>Soon</em></button>'+
-    '<form id="acMail" class="form"><input type="email" name="email" placeholder="Email" autocomplete="email" required><button class="btn red wide">Send sign-in link</button></form>'+
+    '<form id="acMail" class="form"><input type="email" name="email" placeholder="Email" autocomplete="email" required><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button class="btn red wide">Send sign-in link</button></form>'+
     /* 0/50 ads counter (owner 2026-12-22) – live from Supabase phsar_ad_count; the site goes live at 50 ads */
     '<div class="ac-gifthead"><span aria-hidden="true">🎁</span><div><b lang="km">ចុះឈ្មោះ + ប្រកាសលក់ ទទួលបានក្រេឌីត <em>$10</em> សម្រាប់ Boost ការផ្សាយ</b><small lang="km" data-notr>មិនអាចប្តូរជាសាច់ប្រាក់បានទេ</small><small data-notr>Register + post your first ad – get <em>$10</em> credit for boosting your ads (first 50 accounts). Not exchangeable for cash.</small></div></div>'+
     '<div class="ac-ctr" id="acCtr" role="status" aria-live="polite"><div class="ac-cn"><b id="acCn">0</b><span>/50</span></div>'+
@@ -71,7 +71,15 @@ function viewLogin(){
   DB.rpc('phsar_ad_count').then(function(v){if(typeof v!=='number')return;v=Math.max(0,v|0);
     var cn=document.getElementById('acCn'),bar=document.getElementById('acBar');if(cn)cn.textContent=Math.min(v,50);if(bar)bar.style.width=Math.min(100,v/50*100)+'%';}).catch(function(){});
   var f=document.getElementById('acMail');
-  f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button'),em=f.email.value.trim();b.disabled=true;b.textContent='Sending…';
+  /* spam guard (owner, 2026-12-26: e-mail sign-ups were bots): a hidden field people never fill, a form sent within 3 s of
+     opening, or more than 3 links an hour from one browser get the same "Check your email" screen – but no e-mail is sent */
+  var t0=Date.now();
+  function sent(em){f.outerHTML='<div class="ac-sent">'+I.mail+'<b>Check your email</b><small>We sent a sign-in link to '+esc(em)+'. Open it on this device to continue.</small></div>';}
+  f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button'),em=f.email.value.trim();
+    var log=[];try{log=JSON.parse(localStorage.getItem('phMailLog')||'[]').filter(function(t){return Date.now()-t<36e5});}catch(x){}
+    if(f.website.value||Date.now()-t0<3000||log.length>=3){sent(em);return;}
+    log.push(Date.now());try{localStorage.setItem('phMailLog',JSON.stringify(log));}catch(x){}
+    b.disabled=true;b.textContent='Sending…';
     A.emailLink(em).then(function(){f.outerHTML='<div class="ac-sent">'+I.mail+'<b>Check your email</b><small>We sent a sign-in link to '+esc(em)+'. Open it on this device to continue.</small></div>';})
     .catch(function(x){b.disabled=false;b.textContent='Send sign-in link';toast((x&&(x.msg||x.message||x.error_description))||'Could not send the link – try again.',true);});};
   reveal();
