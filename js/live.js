@@ -38,10 +38,8 @@ var NOPH='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewB
 /* advertisers */
 var hasLive={};D.listings.forEach(function(l){if(l&&l.seller)hasLive[l.seller.id]=1;});
 /* the advertiser's own Facebook page as a small icon (owner, 2026-12-26) – listing cards, opened listing and shop page */
-window.PHSoc=function(s,card){var h=[['fb','Facebook','<path fill="#1877f2" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.3 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 12 2z"/>',/^https:\/\/(www\.facebook\.com|m\.me)\//],
-  ['ig','Instagram','<path fill="none" stroke="#d62976" stroke-width="2" d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><circle cx="17" cy="7" r="1.3" fill="#d62976"/>',/^https:\/\/www\.instagram\.com\/[\w.]+$/],
-  ['tt','TikTok','<path fill="#111" d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.8a5.7 5.7 0 1 0 4.9 5.6V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/>',/^https:\/\/((www\.tiktok\.com\/@[\w.]+)|(v[tm]\.tiktok\.com\/\w+))$/]].map(function(n){var u=String(s&&s[n[0]]||'');
-  return n[3].test(u)?(card?'<button type="button" class="soc" data-go="'+esc(u)+'"':'<a href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc"')+' data-soc="'+n[1]+'" aria-label="'+n[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+n[2]+'</svg><span data-notr>'+n[1]+'</span></'+(card?'button':'a')+'>':card?'<span class="soc off" aria-hidden="true"><svg viewBox="0 0 24 24">'+n[2]+'</svg></span>':'';}).join('');   /* on the cards all three always show: given = coloured link, not given = pale grey, not a link (owner, 2026-12-26) */
+window.PHSoc=function(s,card){var h=[['fb','Facebook','<path fill="#1877f2" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.3 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 12 2z"/>']].map(function(n){var u=String(s&&s[n[0]]||'');
+  return /^https:\/\/(www\.facebook\.com|m\.me)\//.test(u)?(card?'<button type="button" class="soc" data-go="'+esc(u)+'"':'<a href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc"')+' data-soc="'+n[1]+'" aria-label="'+n[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+n[2]+'</svg><span data-notr>'+n[1]+'</span></'+(card?'button':'a')+'>':'';}).join('');
   return h?'<span class="ph-soc">'+h+'</span>':'';};
 /* mouse over an icon: "I'm on Facebook" (owner, 2026-12-26) – one floating label, so the card's edge never cuts it off */
 (function(){var tip=null;
@@ -54,7 +52,7 @@ window.PHSoc=function(s,card){var h=[['fb','Facebook','<path fill="#1877f2" d="M
   document.addEventListener('pointerover',show);addEventListener('scroll',hide,true);document.addEventListener('click',hide,true);})();
 function addSeller(s,full){if(!s||!s.id)return;var o=S[s.id]||{};
   o.name=s.name||o.name||'Advertiser';o.type=s.type||o.type||'Owner';o.verified=!!s.verified;if(s.logo)o.logo=s.logo;o.live=true;
-  if(s.phone)o.phone=s.phone;if(s.tg)o.tg=String(s.tg).replace(/^@/,'');if(s.wa)o.wa=s.wa;if(s.fb)o.fb=s.fb;if(s.ig)o.ig=s.ig;if(s.tt)o.tt=s.tt;   /* the advertiser's own contact (owner, 2026-12-21) */
+  if(s.phone)o.phone=s.phone;if(s.tg)o.tg=String(s.tg).replace(/^@/,'');if(s.wa)o.wa=s.wa;if(s.fb)o.fb=s.fb;   /* the advertiser's own contact (owner, 2026-12-21) */
   if(full){o.since=s.since?String(s.since):o.since||'';o.sold=s.sold||0;o.rating=s.reviews?(s.rating+' ('+s.reviews+')'):'New';
     o.city=s.city||'';o.area=s.area||'';o.about=s.about||'';o.hours=s.hours||'';o.tg=s.tg?String(s.tg).replace(/^@/,''):'';o.phone=s.phone||'';o.wa=s.wa||'';}
   S[s.id]=o;}
