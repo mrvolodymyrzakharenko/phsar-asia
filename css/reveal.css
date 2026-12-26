@@ -36,3 +36,13 @@ html.ph-pagein body{animation:ph-pagein .6s cubic-bezier(.25,.6,.3,1) backwards}
   @view-transition{navigation:none}
   html.ph-pagein body{animation-duration:.2s}
 }
+/* ♥ beats once when a listing is saved (js/saves.js; owner, 2026-12-26 "NEW TREND") */
+.heart.hbeat svg{animation:ph-hbeat .42s cubic-bezier(.3,.7,.3,1)}
+@keyframes ph-hbeat{0%{transform:scale(.8)}45%{transform:scale(1.42)}72%{transform:scale(.96)}100%{transform:scale(1.06)}}
+/* the opened listing's photo grows out of its card (js/popup.js grow()): the window only fades in around it, the real photo
+   waits underneath until the flying one has landed */
+.pop.pop-grow .pop-box{transform:none!important;opacity:0;transition:none!important}
+.pop.pop-grow.open .pop-box{opacity:1;transition:opacity .3s ease!important}
+.pop.pop-grow .pop-gal .pop-img{visibility:hidden}
+.pop-fly{position:fixed;z-index:2;margin:0;pointer-events:none;transform-origin:0 0;will-change:transform;max-width:none;max-height:none;object-fit:fill}
+@media (prefers-reduced-motion:reduce){.heart.hbeat svg{animation:none}}

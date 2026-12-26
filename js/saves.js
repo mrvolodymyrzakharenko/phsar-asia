@@ -39,7 +39,8 @@ window.PH_SAVES={has:function(id){return get(K).indexOf(id)>=0},toggle:toggle,li
 
 /* every ♥ on a listing card (capture on window = before the pages' own click handlers) */
 window.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.heart');if(!h)return;var id=idOf(h);if(!id)return;
-  e.preventDefault();e.stopPropagation();toggle(id);},true);
+  e.preventDefault();e.stopPropagation();toggle(id);
+  h.classList.remove('hbeat');if(h.classList.contains('on')){void h.offsetWidth;h.classList.add('hbeat');setTimeout(function(){h.classList.remove('hbeat')},450);}},true);   /* one beat when saved (owner, 2026-12-26) */
 /* cards added later (shop window, popup "More offers", filters) get the right ♥ */
 var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){paint(true)},60);}).observe(document.documentElement,{childList:true,subtree:true});
 paint();

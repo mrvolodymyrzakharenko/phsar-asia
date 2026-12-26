@@ -30,7 +30,7 @@
 <script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(sessionStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=14"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=13">
-<link rel="stylesheet" href="/css/reveal.css?v=12">
+<link rel="stylesheet" href="/css/reveal.css?v=13">
 <script>/* no flash before the fade-in starts (js/reveal.js removes rv-wait); page changes cross-fade (css/reveal.css @view-transition), other loads fade the whole page in (ph-pagein); the header's basket fade starts where it ended on the last page */(function(d){d.classList.add('rv-wait');setTimeout(function(){d.classList.remove('rv-wait')},1500);try{var v=sessionStorage.getItem('ph-hfade-'+innerWidth);if(v)d.style.setProperty('--hfade',v)}catch(e){}if(!('onpagereveal' in window)){d.classList.add('ph-pagein');return}addEventListener('pagereveal',function(e){if(!e.viewTransition)d.classList.add('ph-pagein')})})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/search.css?v=12">
 <link rel="stylesheet" href="/css/partners.css?v=1">
@@ -283,6 +283,7 @@
   <a href="/account" data-nav="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Account</span></a>
 </nav>
 <script src="/js/reveal.js?v=5"></script>
+<script src="/js/motion.js?v=1" defer></script>
 <script src="/js/tgmenu.js?v=5"></script>
 <script src="/js/hdrhide.js?v=1"></script>
 <script>
@@ -313,7 +314,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a#viewBtn,
   e.preventDefault();var d=document.getElementById('drawer');if(d)d.hidden=true;window.PHMap.open(true);});
 </script>
 <script src="/js/listings.js?v=5"></script>
-<script src="/js/popup.js?v=27"></script>
+<script src="/js/popup.js?v=28"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script src="/js/picker.js?v=4"></script>
 <script src="/js/lang.js?v=13"></script>
