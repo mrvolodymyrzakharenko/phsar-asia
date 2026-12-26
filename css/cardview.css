@@ -262,3 +262,6 @@ html :is(#newRow,#lpGrid,.ph-brow) .card .cb.cvn .ct.ct{display:block!important;
 }
 html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov.por.por{font-weight:500!important}
 html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pcnt.pcnt.pcnt{font-size:var(--pc)!important;font-weight:500!important}
+/* Facebook, Instagram, TikTok stand on every card: coloured when the advertiser gave the link, pale grey (no link) when not (owner, 2026-12-26) */
+.cv-soc .soc.off,.cv-soc .soc.off:hover{background:none;cursor:inherit}
+.cv-soc .soc.off svg{filter:grayscale(1);opacity:.25}
