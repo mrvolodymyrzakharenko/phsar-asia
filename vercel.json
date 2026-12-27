@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/buy/food/meat-and-poultry/:city*",
+      "destination": "/buy/food/meat/:city*",
+      "permanent": true
+    },
+    {
+      "source": "/km/buy/food/meat-and-poultry/:city*",
+      "destination": "/km/buy/food/meat/:city*",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

@@ -201,7 +201,7 @@ const SUBS: Record<string, string[]> = {
   Services: ["Home Repair", "Air-con & Appliances", "Cleaning & Maid", "Movers & Delivery", "Auto Services", "Phone & PC Repair", "Beauty & Spa", "Education & Training", "Travel & Tours", "Other Services"],
   Fashion: ["Women", "Men", "Kids", "Dresses", "Khmer wear", "Shoes", "Handbags", "Watches", "Jewelry", "Accessories"],
   Furniture: ["Sofas", "Beds", "Mattresses", "Tables", "Chairs", "Wardrobes", "Office", "Outdoor", "Kitchenware", "Home decor"],
-  Food: ["Khmer dishes", "Street food", "Fruits", "Vegetables", "Meat & poultry", "Fish & seafood", "Desserts", "Bakery & cakes", "Coffee & tea", "Local products"],
+  Food: ["Khmer dishes", "Street food", "Fruits", "Vegetables", "Meat", "Fish & seafood", "Desserts", "Bakery & cakes", "Coffee & tea", "Local products", "Sausage"],
   "Bus tickets": ["To Phnom Penh", "To Siem Reap", "To Sihanoukville", "To Kampot", "To Kep", "To Battambang", "To Koh Kong", "To Poipet", "To Kampong Cham", "To Kampong Thom", "To Kratie", "To Mondulkiri", "To Ratanakiri", "To Stung Treng", "To Preah Vihear", "To Ho Chi Minh", "To Bangkok", "To Laos"],
   More: ["Pets", "Sports & fitness", "Books & music", "Baby & kids", "Health & beauty", "Tools & machines", "Plants & flowers", "Collectibles", "Other"],
 };
