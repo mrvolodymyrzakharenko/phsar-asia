@@ -32,7 +32,8 @@ if(!window.PH_TGOPEN){(function(){
 (function(){
 var DB=window.PH_DB,URL=DB.url,KEY=DB.key,LS='phAuth',sess=null,listeners=[];
 function H(tok){var h={'apikey':KEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;return h;}
-function save(s){sess=s;try{s?localStorage.setItem(LS,JSON.stringify(s)):localStorage.removeItem(LS)}catch(e){}DB.setSession(s&&s.access_token);listeners.forEach(function(f){try{f(s)}catch(e){}});}
+/* phMember stays after signing out: this browser belongs to someone who has an account (welcome pop-up is for new people only, owner 2026-12-27) */
+function save(s){sess=s;try{if(s)localStorage.setItem('phMember','1');}catch(e){}try{s?localStorage.setItem(LS,JSON.stringify(s)):localStorage.removeItem(LS)}catch(e){}DB.setSession(s&&s.access_token);listeners.forEach(function(f){try{f(s)}catch(e){}});}
 function load(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
 function api(path,opt){return fetch(URL+'/auth/v1/'+path,opt).then(function(r){return r.text().then(function(t){var d=t?JSON.parse(t):{};if(!r.ok)throw d;return d;});});}
 function fromTokens(d){return {access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at?+d.expires_at:Math.floor(Date.now()/1000)+(+d.expires_in||3600),user:d.user||null};}

@@ -1,11 +1,14 @@
 /* PHSAR.ASIA – welcome pop-up on the portal homepage (owner, 2026-12-23):
    when the page loads, everything behind dims and blurs and a box says: ads are free, register + post an ad → $10 credit
    for boosting (first 50 accounts, not exchangeable for cash). Khmer big, English small. Closes with ×, a tap outside or Esc.
-   Appears 2.5 s after the page has loaded (owner, 2026-12-23: "ne azonnal"). Shown to everyone once per browser session (members too, owner 2026-12-23). */
+   Appears 2.5 s after the page has loaded (owner, 2026-12-23: "ne azonnal"). Once per browser session, only to people without an account (owner 2026-12-27);
+   the $10 part disappears by itself when all 50 credits are taken. */
 (function(d){
   /* phsar.asia/?popup=1 always shows it (owner preview / test) */
   var force=/[?&]popup=1\b/.test(location.search);
-  /* owner 2026-12-23: shown to everyone (members too) until the owner says to take it down */
+  /* signed in now, or signed in here before (js/auth.js sets phMember) = has an account */
+  function member(){try{return !!(localStorage.getItem('phAuth')||localStorage.getItem('phMember'))}catch(e){return false}}
+  if(!force&&member())return;
   try{if(!force&&sessionStorage.getItem('phWelcome'))return;}catch(e){}
   var css='.phw{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:6%;background:rgba(15,23,42,.38);'+
     '-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:phwIn .45s ease-out both}'+
@@ -31,7 +34,11 @@
     '@keyframes phwIn{from{opacity:0}}@keyframes phwOut{to{opacity:0}}'+
     '@keyframes phwPop{from{opacity:0;transform:translateY(18px) scale(.94)}}'+
     '@media (prefers-reduced-motion:reduce){.phw,.phw-c{animation:none}}';
+  var left=null;
+  try{var DB=window.PH_DB;fetch(DB.url+'/rest/v1/rpc/phsar_boost_gifts_left',{method:'POST',headers:{apikey:DB.key,'Content-Type':'application/json'},body:'{}'})
+    .then(function(r){return r.ok?r.json():null}).then(function(n){left=n}).catch(function(){});}catch(e){}
   function show(){
+    if(!force&&member())return;
     var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
     var ov=d.createElement('div');ov.className='phw';ov.setAttribute('data-notr','');
     ov.innerHTML='<div class="phw-c" role="dialog" aria-modal="true" aria-label="Free ads + $10 credit">'+
@@ -44,6 +51,7 @@
         '<small>Register + post an ad – get <em>$10</em> credit for boosting your ads (first 50 accounts). Not exchangeable for cash.</small></div>'+
       '<a class="phw-go" href="/account"><span lang="km">ចុះឈ្មោះ ឥតគិតថ្លៃ</span> · Sign up free</a>'+
       '<a class="phw-post" href="/post">+ <span lang="km">ដាក់លក់</span> · Post an ad</a></div>';
+    if(left===0){ov.querySelector('.phw-b').remove();ov.querySelector('.phw-c').setAttribute('aria-label','Free ads');}
     function close(){try{sessionStorage.setItem('phWelcome','1')}catch(e){}ov.classList.add('out');setTimeout(function(){ov.remove()},260);d.removeEventListener('keydown',esc);}
     function esc(e){if(e.key==='Escape')close();}
     ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.phw-x'))close();else if(e.target.closest('a')){try{sessionStorage.setItem('phWelcome','1')}catch(x){}}});
