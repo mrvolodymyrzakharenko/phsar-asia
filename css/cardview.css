@@ -255,3 +255,7 @@ html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov.pov:not(.por) small{font-weigh
   html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb .ct.ct{display:block!important;height:17px!important;min-height:0!important;max-height:17px!important;line-height:17px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
   html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc.loc{margin-top:-4px;margin-bottom:-8.5px!important}
 }
+/* phone, one card per row: "Price:" stands before the price, so the line is not so empty (owner, 2026-12-27) */
+.cv-pl{margin-right:7px;color:#33415c;font-size:15px;font-weight:600}
+.cv-pl::after{content:":"}
+html.lg-km .cv-pl::after{content:"៖"}
