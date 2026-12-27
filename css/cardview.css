@@ -239,3 +239,19 @@ html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pcnt.pcnt.pcnt{font-size:var(--pc)
 /* the price on the photo has exactly the letters of the photo counter – same size, not bold (owner, 2026-12-26) */
 html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov.pov:not(.por){font-size:var(--pc)!important;font-weight:500!important}
 html :is(#newRow,#lpGrid,.ph-brow) .card .ph .pov.pov:not(.por) small{font-weight:500!important}
+/* less room between the category + city line and the divider: 7px from the letters instead of 14.5 (owner, 2026-12-26) */
+@media (min-width:721px){html :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc.loc{margin-bottom:4.5px}}
+@media (max-width:720px){
+  html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc.loc,html.cv1 :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc.loc:not(:has(~.cv-ds)){margin-bottom:-7.5px!important}
+}
+/* PC & tablet, 6 per row: the shop name with its avatar is centred too (owner, 2026-12-26 – replaces "name on the left") */
+@media (min-width:721px){
+  html:not(.cp4,.cp5) :is(#newRow,#lpGrid,.ph-brow) .card .ph-seller:has(+.cv-ct)::after{content:"";order:1;flex:0 0 100%;height:0}
+  html:not(.cp4,.cp5) :is(#newRow,#lpGrid,.ph-brow) .card .cb .ph-seller:has(+.cv-ct) .nm{flex:0 1 auto;max-width:calc(100% - 26px)}
+  html:not(.cp4,.cp5) :is(#newRow,#lpGrid,.ph-brow) .card .ph-seller:has(+.cv-ct) :is(.ty,.vb){order:2}
+}
+/* phone, two cards per row: the title is ONE line with … at the end when it is long; category + city close under it and close to the divider (owner, 2026-12-27) */
+@media (max-width:720px){
+  html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb .ct.ct{display:block!important;height:17px!important;min-height:0!important;max-height:17px!important;line-height:17px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+  html:not(.cv1) :is(#newRow,#lpGrid,.ph-brow) .card .cb .loc.loc{margin-top:-4px;margin-bottom:-8.5px!important}
+}
