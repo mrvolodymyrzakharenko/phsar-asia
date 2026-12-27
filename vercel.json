@@ -67,6 +67,16 @@
       "permanent": false
     },
     {
+      "source": "/meat",
+      "destination": "/start/?cat=food&brand=Meat",
+      "permanent": false
+    },
+    {
+      "source": "/sausage",
+      "destination": "/start/?cat=food&brand=Sausage",
+      "permanent": false
+    },
+    {
       "source": "/bus-tickets",
       "destination": "/start/?cat=bus-tickets",
       "permanent": false
