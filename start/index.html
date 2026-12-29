@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/css/yh-header.css?v=3">
 <link rel="stylesheet" href="/css/yh-fonts.css?v=1">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="/css/phsar.css?v=156">
+<link rel="stylesheet" href="/css/phsar.css?v=157">
 <link rel="stylesheet" href="/css/popup.css?v=36">
 <link rel="stylesheet" href="/css/picker.css?v=5">
 <link rel="stylesheet" href="/css/lang.css?v=3">
@@ -737,6 +737,7 @@ var mv=false;function me(){if(!mv){mv=true;edges();}}
 function edges(){w.classList.toggle('at-start',!mv||r.scrollLeft<4);w.classList.toggle('at-end',r.scrollLeft+r.clientWidth>=r.scrollWidth-4);}
 w.addEventListener('click',function(e){var b=e.target.closest('[data-carr]');if(!b)return;r.scrollBy({left:b.dataset.carr*r.clientWidth*.7,behavior:'smooth'});});
 r.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);addEventListener('load',edges);edges();
+if(window.ResizeObserver)new ResizeObserver(edges).observe(r);   /* row shown again after a category closes */
 /* Nudge: if the visitor has not swiped the categories after 1.5 s, the right arrow hops every 3 s.
    Once they swipe or tap an arrow it stops for good (remembered in this browser). */
 /* owner, 2026-12-20: hops on every visit until the visitor moves the row on that page (no longer remembered for good) */

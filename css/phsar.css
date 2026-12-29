@@ -968,3 +968,18 @@ main#app .ph-sub .ps-l:not(.ps-ph):not(.tp-m):not(.tp)>img{width:100%!important;
 @media (max-width:720px){.yft .sx-types{grid-template-columns:repeat(3,minmax(0,1fr))}.yft .sx-types-r{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sx-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}}
 @media (max-width:720px){.yft .sx-tabs label{padding-left:4px;padding-right:4px;white-space:nowrap}}
+
+/* PC (owner, 2026-12-29): the homepage categories are ONE row again – 10 tiles in view (the same width as the brand / type
+   tiles inside the categories), the rest with the round arrows at the two ends. Phones / tablets keep the swipe row without arrows.
+   The padding only gives the shadows room (pulled back by the margins); it lets clicks through to what is under it */
+@media (min-width:821px){
+  main#app .ph-hero .ph-cats{display:flex;gap:14px;margin:-12px -12px -28px!important;padding:12px 12px 28px;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x proximity;scroll-padding:0 12px;scrollbar-width:none;pointer-events:none}
+  main#app .ph-hero .ph-cats::-webkit-scrollbar{display:none}
+  main#app .ph-cats>li{flex:0 0 calc((100% - 126px)/10);min-width:0;scroll-snap-align:start;pointer-events:auto}
+  .ph-cwrap .ph-carr{display:grid;place-items:center;position:absolute;top:calc(var(--th)/2 - 20px);z-index:6;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.18);cursor:pointer;padding:0;transition:opacity .2s}
+  .ph-cwrap .ph-carr svg{width:20px;height:20px;fill:none;stroke:var(--blue-d);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .ph-cwrap .ph-cprev{left:-20px}.ph-cwrap .ph-cnext{right:-20px}
+  .ph-cwrap.at-start .ph-cprev,.ph-cwrap.at-end .ph-cnext{opacity:0;visibility:hidden;pointer-events:none}
+  .ph-carr.ph-nudge{animation:none}
+}
