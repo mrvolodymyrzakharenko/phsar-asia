@@ -77,8 +77,8 @@ sec.innerHTML=
   cats.map(function(c){return '<button type="button" class="mv-chip" data-mvcat="'+esc(c.toLowerCase().replace(/\s+/g,'-'))+'" style="--c:'+COL[c]+'">'+ico(c)+esc(c)+'</button>'}).join('')+
  '</div></div>'+
 
- '<div class="mv-box"><div class="mv-map" id="mvMap" aria-label="Map of listings in Phnom Penh"></div>'+
- '<span class="mv-demo">Preview · sample locations</span><p class="mv-empty" id="mvEmpty" hidden>No listings in this category yet.</p>'+
+ '<div class="mv-box"><div class="mv-map" id="mvMap" aria-label="Map of listings in Cambodia"></div>'+
+ '<p class="mv-empty" id="mvEmpty" hidden>No listings in this category yet.</p>'+
  '<div class="mv-strip" id="mvStrip" aria-label="Listings on the map"></div>'+
  '<button type="button" class="mv-arr mv-aprev" data-mvarr="-1" aria-label="Previous listings"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>'+
  '<button type="button" class="mv-arr mv-anext" data-mvarr="1" aria-label="More listings"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>';
@@ -160,7 +160,7 @@ function filter(cat){
   sec.querySelectorAll('.mv-chip').forEach(function(b){b.classList.toggle('on',b.dataset.mvcat===cat)});
   Object.keys(M).forEach(function(id){var m=M[id],ok=(!cat||m.l.cat.toLowerCase().replace(/\s+/g,'-')===cat)&&passes(id,hide);
     m.card.hidden=!ok;if(ok){if(!map.hasLayer(m.mk))m.mk.addTo(map);shown.push(m.mk.getLatLng())}else if(map.hasLayer(m.mk))map.removeLayer(m.mk);});
-  document.getElementById('mvN').textContent=shown.length+(shown.length===1?' listing':' listings')+' in Phnom Penh';
+  document.getElementById('mvN').textContent=shown.length+(shown.length===1?' listing':' listings');
   var em=document.getElementById('mvEmpty');em.hidden=shown.length>0;if(!shown.length&&LIST.length)em.textContent='No listings match this search.';strip.hidden=!shown.length;
   if(shown.length)map.fitBounds(L.latLngBounds(shown),{paddingTopLeft:[50,70],paddingBottomRight:[60,strip.offsetHeight+40],maxZoom:15,animate:false});
   if(sel&&M[sel]&&M[sel].card.hidden){M[sel].card.classList.remove('on');sel=null}

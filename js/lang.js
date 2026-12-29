@@ -29,7 +29,7 @@ var root=document.documentElement,busy=false,box=null,lastFocus=null;
 if(cur==='km'){root.lang='km';root.classList.add('lg-km');}
 /* the full Khmer list: written into the page right here (same file every page, cached), so Khmer shows at first paint */
 if(cur==='km'&&!window.PH_KM){
-  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=18');
+  var src=(document.currentScript&&document.currentScript.src||'/js/lang.js').replace(/lang\.js(\?.*)?$/,'lang-km.js?v=20');
   if(document.readyState==='loading')document.write('<script src="'+src+'"><\/script>');
   else{var sc=document.createElement('script');sc.src=src;sc.onload=function(){merge();if(cur==='km')apply('km');};document.head.appendChild(sc);}
 }
@@ -119,7 +119,10 @@ function trText(t){
 }
 function trPat(c){for(var i=0;i<PAT.length;i++){var r=PAT[i][0].exec(c);if(r&&PAT[i][1]){var o=PAT[i][1](r);if(o)return o;}}return null;}
 function tr(s){
-  var t=s.trim();if(!t||t.length>600||/[\u1780-\u17FF]/.test(t))return null;
+  var t=s.trim();if(!t||t.length>600)return null;
+  if(/[\u1780-\u17FF]/.test(t)){   /* 2026-12-29: "Property · ប៉ោយប៉ែត" – the English parts of a mixed line are translated too */
+    if(t.indexOf(' · ')<0||t.length>120)return null;var hit=false,o=t.split(' · ').map(function(p){if(/[\u1780-\u17FF]/.test(p))return p;var e=/^(●\s*)(.*)$/.exec(p),q=look(e?e[2]:p);if(q){hit=true;return (e?e[1]:'')+q;}return p;}).join(' · ');
+    return hit?s.replace(t,o):null;}
   var m=trText(t);if(!m||m===t)return null;
   return s.replace(t,m);
 }

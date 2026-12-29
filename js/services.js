@@ -131,7 +131,7 @@ var IC={
  heart:'<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg>'
 };
 /* real ads: the advertiser's own phone / Telegram (owner, 2026-12-21: "old meg"); examples keep PHSAR.ASIA support */
-function telOf(x){var p=String(x.phone||'').replace(/[^\d+]/g,'');if(!p)return PHONE;if(p.charAt(0)==='+')return p;if(p.charAt(0)==='0')return '+855'+p.slice(1);return '+'+p}
+function telOf(x){var p=String(x.phone||'').replace(/[^\d+]/g,'');if(!p)return PHONE;if(p.charAt(0)==='+')return p;if(p.charAt(0)==='0'&&p.charAt(1)!=='0')return '+855'+p.slice(1);return p.length<=9?'+855'+p:'+'+p.replace(/^00/,'')}
 function tgOf(x){var t=String(x.tg||'').trim().replace(/^@/,'').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i,'');return /^[A-Za-z][\w]{3,31}$/.test(t)?t:'phsar_asia'}
 var PHONE='+855963068590',PER=6;
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];

@@ -121,7 +121,7 @@ function view(l){
     '<label>Description<textarea name="desc" rows="4" maxlength="8000" placeholder="Condition, what is included, when buyers can see it…">'+esc(l.desc||'')+'</textarea></label>'+
     /* 6 place */
     '<div class="po-sh"><i>4</i>Where</div>'+
-    '<div class="row"><label>City / province *<select name="city" id="poCity" required>'+opts(CITIES,city)+'</select></label>'+
+    '<div class="row"><label>City / province *<select name="city" id="poCity" required>'+opts(CITIES.indexOf(city)<0?[city].concat(CITIES):CITIES,city)+'</select></label>'+
       '<label id="poAreaL">District<span id="poAreaBox"></span></label></div>'+
     /* 7 contact */
     '<div class="po-sec"><i>5</i><b>Your contact</b><small>Buyers call or message you directly</small></div>'+

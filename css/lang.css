@@ -49,3 +49,5 @@ html.lg-km .jb-lock{display:inline-flex;max-width:100%;line-height:1.4}
 html.lg-km .hdr-view span::after{content:"មើលជាបញ្ជី"}
 html.lg-km .ps-mfb>span{display:inline-flex;flex-direction:row-reverse;gap:.25em}
 html.lg-km .ph-vtag,html.lg-km .vb,html.lg-km .jb-vb{white-space:nowrap}
+/* PC, 6 cards per row (2026-12-29): the Khmer TOP + Verified labels together were 4px wider than the photo – next to TOP the badge shows without its word (the word stays in the seller row) */
+@media (min-width:821px){html.lg-km .card .tags .tag.top+.ph-vtag>span{display:none}}

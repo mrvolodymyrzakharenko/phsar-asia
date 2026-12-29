@@ -8,6 +8,25 @@
                   preview cards (photos slider, TOP, Verified badge, seller row), so filters, categories, the listing
                   popup and Map View work on them as on every other card.
    Data: window.PH_LIVE from /api/live (public.phsar_listings + public.phsar_sellers, cached 15 s at the edge). */
+/* cities and prices for every filter (2026-12-29): the 25 provinces of the Post page + Poipet and Bavet (towns kept in the listing's
+   district); PHCity.of(l) = "Banteay Meanchey|Poipet"; PHCity.usd("៛8,000") = 2 – prices in riel are compared in dollars */
+window.PHCity=(function(){
+var list=['Phnom Penh','Siem Reap','Sihanoukville','Battambang','Kampot','Kep','Kampong Cham','Kandal','Takeo','Poipet','Bavet','Koh Kong','Banteay Meanchey',
+  'Kampong Speu','Kampong Chhnang','Kampong Thom','Prey Veng','Svay Rieng','Pursat','Pailin','Oddar Meanchey','Preah Vihear','Kratie','Stung Treng','Ratanakiri','Mondulkiri','Tbong Khmum'];
+var TOWN=[['Poipet',/poi ?pet|ប៉ោយប៉ែត/i],['Bavet',/bavet|បាវិត/i]];
+/* the Telegram bot lets people type their city ("ក្រុងសិរីសោភ័ណ ខ.បន្ទាយមានជ័យ") – found by its Khmer or English name */
+var PV=[['Phnom Penh','phnom ?penh|ភ្នំពេញ'],['Siem Reap','siem ?reap|សៀមរាប'],['Sihanoukville','sihanouk|kampong ?som|ព្រះសីហនុ|កំពង់សោម'],['Oddar Meanchey','oddar|ឧត្តរមានជ័យ|ឧត្ដរមានជ័យ'],
+  ['Banteay Meanchey','banteay ?mean|poi ?pet|saophoan|sisophon|បន្ទាយមានជ័យ|ប៉ោយប៉ែត|សិរីសោភ័ណ'],['Battambang','bat+ambang|បាត់ដំបង'],['Kampot','kampot|កំពត'],['Kampong Cham','kampong ?cham|កំពង់ចាម'],
+  ['Kampong Speu','kampong ?speu|កំពង់ស្ពឺ'],['Kampong Chhnang','kampong ?ch+nang|កំពង់ឆ្នាំង'],['Kampong Thom','kampong ?thom|កំពង់ធំ'],['Kandal','kandal|កណ្តាល|កណ្ដាល|តាខ្មៅ'],['Takeo','takeo|តាកែវ'],
+  ['Prey Veng','prey ?veng|ព្រៃវែង'],['Svay Rieng','svay ?rieng|bavet|ស្វាយរៀង|បាវិត'],['Pursat','pursat|ពោធិ៍សាត់'],['Koh Kong','koh ?kong|កោះកុង'],['Pailin','pailin|ប៉ៃលិន'],['Preah Vihear','vihear|ព្រះវិហារ'],
+  ['Kratie','kratie|ក្រចេះ'],['Stung Treng','stung ?treng|ស្ទឹងត្រែង'],['Ratanakiri','rat+anakiri|រតនគិរី'],['Mondulkiri','mondul|មណ្ឌលគិរី|មណ្ឌលគីរី'],['Tbong Khmum','khmum|ត្បូងឃ្មុំ'],['Kep','\\bkep\\b|កែប']]
+  .map(function(p){return [p[0],new RegExp(p[1],'i')];});
+function prov(c){if(!c||list.indexOf(c)>=0)return c;for(var i=0;i<PV.length;i++)if(PV[i][1].test(c))return PV[i][0];return c;}
+function of(l){var c=l.city||'',a=l.area||'',p=prov(c),o=p?[p]:[];TOWN.forEach(function(t){if(c!==t[0]&&t[1].test(a+' '+c))o.push(t[0]);});return o.join('|');}
+function usd(p){var s=String(p||''),n=parseFloat(s.replace(/[^\d.]/g,''))||0;return s.indexOf('៛')>=0?n/4050:n;}
+['fCity','shCity','jbCity','svCity'].forEach(function(id){var s=document.getElementById(id);if(!s)return;
+  list.forEach(function(c){if(![].some.call(s.options,function(o){return o.value===c}))s.add(new Option(c,c));});});
+return {list:list,of:of,usd:usd};})();
 (function(){
 var D=window.PH_LIVE;if(!D||!D.listings)return;
 var L=window.PH_LISTINGS=window.PH_LISTINGS||[],S=window.PH_SELLERS=window.PH_SELLERS||{},P=window.PH_POS=window.PH_POS||{};

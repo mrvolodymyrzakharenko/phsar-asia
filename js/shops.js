@@ -34,7 +34,7 @@ var IC={
 };
 var PHONE='+855963068590';
 /* real advertisers (js/live.js): their own phone and Telegram (owner, 2026-12-21: "old meg"); preview shops keep PHSAR.ASIA support */
-function tel(x){var p=String(x.phone||'').replace(/[^\d+]/g,'');if(!p)return PHONE;if(p.charAt(0)==='+')return p;if(p.charAt(0)==='0')return '+855'+p.slice(1);return '+'+p}
+function tel(x){var p=String(x.phone||'').replace(/[^\d+]/g,'');if(!p)return PHONE;if(p.charAt(0)==='+')return p;if(p.charAt(0)==='0'&&p.charAt(1)!=='0')return '+855'+p.slice(1);return p.length<=9?'+855'+p:'+'+p.replace(/^00/,'')}
 function tgn(x){var t=String(x.tg||'').trim().replace(/^@/,'').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i,'');return /^[A-Za-z][\w]{3,31}$/.test(t)?t:'phsar_asia'}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function rate(s){var m=String(s.rating||'').match(/([\d.]+)\s*\((\d+)\)/);return m?{avg:+m[1],n:+m[2]}:{avg:0,n:0}}

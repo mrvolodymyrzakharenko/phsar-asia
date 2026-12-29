@@ -20,7 +20,7 @@ const day = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', m
 const tidy = t => String(t || '').replace(/\r/g, '').replace(/:[ \t]*\n\s*/g, ': ').replace(/\n\s*\n+/g, '\n').trim();
 function cut(t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; }
 // same rules as js/popup.js
-function digits(p) { p = String(p || '').replace(/[^\d+]/g, ''); if (!p) return ''; if (p[0] === '+') return p.slice(1); return p[0] === '0' ? '855' + p.slice(1) : p; }
+function digits(p) { p = String(p || '').replace(/[^\d+]/g, ''); if (!p) return ''; if (p[0] === '+') return p.slice(1); return p[0] === '0' && p[1] !== '0' ? '855' + p.slice(1) : p.length <= 9 ? '855' + p : p.replace(/^00/, ''); }   // 17727219 = 017 727 219
 function tgName(t) { t = String(t || '').trim().replace(/^@/, '').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i, ''); return /^[A-Za-z]\w{3,31}$/.test(t) ? t : ''; }
 const CI = { tg: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg>',
   wa: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.7 0 2.2 1 4.2 2.7 5.6l-.7 3.7 3.8-2c.9.3 1.8.4 2.7.4 4.7 0 8.5-3.4 8.5-7.7S16.7 3.5 12 3.5z"/></svg>',
@@ -151,7 +151,7 @@ function page(o) {
   // owner, 2026-12-25: "csináld meg fullra olyanra a hírdetési oldalakat mint a kártya" – the page shows the very same
   // listing popup (js/popup.js), only not floating: it sits in the page, and under it come the offer cards. The server-written
   // HTML stays as the readable fallback (and for Google) until the popup has opened.
-  put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, o.live ? `<script>window.PH_LIVE=${o.live};</script>\n<script src="/js/live.js?v=20"></script>\n` : '');
+  put(/<script src="\/js\/listings\.js[^>]*><\/script>\n?/, o.live ? `<script>window.PH_LIVE=${o.live};</script>\n<script src="/js/live.js?v=22"></script>\n` : '');
   if (!o.live) put(/<script src="\/js\/popup\.js[^>]*><\/script>\n?/, '');
   else h = h.replace(/(<script src="\/js\/popup\.js[^>]*><\/script>)/, m => m + '\n<script src="/js/lspage.js?v=4"></script>');
   if (!o.live) put(/<script src="\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>\n?/, '');   // the Map button needs it (owner, 2026-12-25)
@@ -169,7 +169,7 @@ function gone(res, code) {
   const t = code === 404 ? 'This listing is no longer available' : 'Please try again in a moment';
   if (code === 503) res.setHeader('Retry-After', '120');
   send(res, code, page({ title: t + ' | PHSAR.ASIA', desc: t, head: '<meta name="robots" content="noindex">\n',
-    main: `<main id="app"><div class="wrap"><section class="hero ph-hero pt-hero ph-catsel"><a class="ph-cclose" href="/" aria-label="Close – back to main page"><span>Close – Back to main page</span></a><h1 class="pg-h1">${t}</h1><div class="pt-hb"><a class="btn red" href="/">See all listings →</a></div></section></div></main>` }),
+    main: `<main id="app"><div class="wrap"><section class="hero ph-hero pt-hero ph-catsel"><a class="ph-cclose" href="/" aria-label="Close – back to main page"><span>Close – Back to main page</span></a><h1 class="pg-h1" style="margin-left:auto;margin-right:auto;text-align:center">${t}</h1><div class="pt-hb"><a class="btn red" href="/">See all listings →</a></div></section></div></main>` }),
     code === 404 ? 'public, max-age=0, s-maxage=60' : 'no-store');
 }
 

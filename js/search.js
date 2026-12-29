@@ -23,13 +23,13 @@ var I={s:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r=
 var PP=/phnom penh|toul kork|tuol kork|bkk|boeung keng kang|daun penh|sen sok|toul tom poung|tuol tom poung|chroy changvar|chamkar mon|7 makara|russey keo|mean chey|chbar ampov|por sen chey|dangkor/;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function norm(t){return String(t||'').toLowerCase()}
-function num(p){return Number(String(p).replace(/[^\d.]/g,''))||0}
+function num(p){return PHCity.usd(p)}
 function fmt(n){return '$'+n.toLocaleString('en-US')}
 function sel(n){return panel.querySelector('select[name="'+n+'"]')}
 function chips(){return [].slice.call(panel.querySelectorAll('.ph-pchips .chip'))}
 function chipName(c){return c.textContent.trim()}
 function days(d){d=norm(d);if(d==='today')return 0;if(d==='yesterday')return 1;var m=d.match(/(\d+)\s*day/);if(m)return +m[1];m=d.match(/(\d+)\s*week/);if(m)return 7*m[1];return 999;}
-function cityOf(l){if(l.city)return norm(l.city);   /* real listings carry their city (owner, 2026-12-25: footer city links) */
+function cityOf(l){if(l.city)return norm(PHCity.of(l));   /* real listings carry their city (owner, 2026-12-25: footer city links) */
   var a=norm(l.area);return PP.test(a)?'phnom penh':a;}
 function cond(l){var c=(l.specs||[]).filter(function(s){return /condition/i.test(s[0])})[0],t=c?c[1]:l.title;
   return /\bnew\b/i.test(t)&&!/like new/i.test(t)?'new':'used';}
@@ -44,8 +44,8 @@ function read(o){o=o||{};
     owner:!!on['from owner'],verified:!!on['verified sellers'],photos:!!on['with photos'],nego:!!on['negotiable'],deliv:!!on['delivery']};}
 function match(l,s,withCat){var se=SE[l.seller]||{},h=norm(l.title+' '+l.desc+' '+l.cat+' '+l.area+' '+(se.name||'')),p=num(l.price);
   if(withCat&&s.cat&&norm(l.cat)!==s.cat)return false;
-  if(s.city&&s.city!=='all'&&cityOf(l)!==s.city)return false;
-  if(p<s.lo||p>s.hi)return false;
+  if(s.city&&s.city!=='all'&&cityOf(l).split('|').indexOf(s.city)<0)return false;
+  if(p<s.lo||p>s.hi||!p&&s.hi!==Infinity)return false;   /* no price = never inside a budget */
   if(s.cond&&cond(l)!==s.cond)return false;
   if(s.by&&norm(se.type)!==s.by)return false;
   if(s.owner&&norm(se.type)!=='owner')return false;
@@ -81,7 +81,7 @@ function blocks(){var total=0;document.querySelectorAll('.ph-cards').forEach(fun
 function applyPage(scroll){var s=read(),srt=sel('sort').value;
   document.querySelectorAll('.ph-cards .card').forEach(function(c){var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&BY[m[1]];
     c.classList.toggle('ph-qhide',!!l&&!match(l,s,false));
-    c.style.order=l&&srt?String(srt==='cheap'?Math.round(num(l.price)):-Math.round(num(l.price))):'';});
+    c.style.order=l&&srt?String(srt==='cheap'?(num(l.price)?Math.round(num(l.price)*100):2e9):-Math.round(num(l.price)*100)):'';});
   if(srt)document.querySelectorAll('.ph-cards').forEach(function(r){r.scrollLeft=0;});
   var shown=blocks(),on=anyOn(s);
   if(!bar){bar=document.createElement('div');bar.className='sp-bar';bar.hidden=true;

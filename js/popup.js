@@ -49,7 +49,7 @@ function reviews(l,s,r){
 }
 /* contact buttons (owner, 2026-12-21: "old meg"): a real advertiser's own Telegram / WhatsApp / phone from /post or the bot;
    preview sellers (and an advertiser without any contact) keep PHSAR.ASIA support */
-function digits(p){p=String(p||'').replace(/[^\d+]/g,'');if(!p)return '';if(p.charAt(0)==='+')return p.slice(1);if(p.charAt(0)==='0')return '855'+p.slice(1);return p}
+function digits(p){p=String(p||'').replace(/[^\d+]/g,'');if(!p)return '';if(p.charAt(0)==='+')return p.slice(1);if(p.charAt(0)==='0'&&p.charAt(1)!=='0')return '855'+p.slice(1);return p.length<=9?'855'+p:p.replace(/^00/,'')}
 function tgName(t){t=String(t||'').trim().replace(/^@/,'').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i,'');return /^[A-Za-z][\w]{3,31}$/.test(t)?t:''}
 var CI={tg:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5z"/></svg>',wa:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.7 0 2.2 1 4.2 2.7 5.6l-.7 3.7 3.8-2c.9.3 1.8.4 2.7.4 4.7 0 8.5-3.4 8.5-7.7S16.7 3.5 12 3.5z"/></svg>',call:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'};
 function cbtn(s){var t=s.live?tgName(s.tg):'',d=s.live?digits(s.phone):'',h='',n=0;

@@ -27,8 +27,8 @@
 <link rel="stylesheet" href="/css/phsar.css?v=158">
 <link rel="stylesheet" href="/css/popup.css?v=36">
 <link rel="stylesheet" href="/css/picker.css?v=5">
-<link rel="stylesheet" href="/css/lang.css?v=3">
-<script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(sessionStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=19"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
+<link rel="stylesheet" href="/css/lang.css?v=4">
+<script>/* Khmer picked: hide the page until js/lang.js has put the Khmer texts in – no English flash (owner, 2026-12-20) */try{if(sessionStorage.getItem('phLang')!=='en'){var d=document.documentElement;d.lang='km';d.className+=' lg-km lg-wait';document.write('<style>html.lg-wait body{visibility:hidden}</style><script src="/js/lang-km.js?v=20"><\/script>');setTimeout(function(){d.classList.remove('lg-wait')},3000);}}catch(e){}</script>
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="/css/map.css?v=13">
 <link rel="stylesheet" href="/css/reveal.css?v=13">
@@ -527,6 +527,8 @@ document.addEventListener('scroll',function(e){var g=e.target;if(!g.classList)re
 function edges(){var r=document.getElementById('newRow');if(!r)return;var w=r.parentElement;
   w.classList.toggle('at-start',r.scrollLeft<4);w.classList.toggle('at-end',r.scrollLeft+r.clientWidth>=r.scrollWidth-4);}
 addEventListener('load',edges);addEventListener('resize',edges);edges();
+/* the side arrow follows every filter (2026-12-29): no arrow left when the remaining cards fit */
+var er=document.getElementById('newRow'),et=0;if(er)new MutationObserver(function(){clearTimeout(et);et=setTimeout(edges,80);}).observe(er,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script>
@@ -686,7 +688,7 @@ var cc=document.querySelector('.ph-cclose');if(cc)cc.addEventListener('click',fu
 </script>
 <script src="/js/listings.js?v=5"></script>
 <script src="/api/live"></script>
-<script src="/js/live.js?v=21"></script>
+<script src="/js/live.js?v=22"></script>
 <script>if(window.PHlive)PHlive();</script>
 <script>/* the homepage is the "all listings" page (owner, 2026-12-25: no separate one) – every "See all" on it opens the full list right here
    (#newRow.ph-all, css/bands.css); the links hide when nothing more is left to show (phones already show every listing) */
@@ -705,12 +707,12 @@ addEventListener('resize',later);addEventListener('load',later);sync();})();</sc
 <script src="/js/supabase.js?v=2"></script>
 <script src="/js/auth.js?v=3"></script>
 <script src="/js/saves.js?v=2"></script>
-<script src="/js/popup.js?v=30"></script>
-<script src="/js/search.js?v=11"></script>
+<script src="/js/popup.js?v=31"></script>
+<script src="/js/search.js?v=12"></script>
 <script src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
-<script src="/js/map.js?v=24"></script>
+<script src="/js/map.js?v=25"></script>
 <script src="/js/picker.js?v=4"></script>
-<script src="/js/lang.js?v=17"></script>
+<script src="/js/lang.js?v=18"></script>
 <script src="/js/rowpeek.js?v=3"></script>
 <script>/* keep the motto on one line: shrink only if it would overflow */
 (function(){var h=document.querySelector('.ph-motto');if(!h)return;function fit(){h.style.removeProperty('font-size');var w=h.parentElement.clientWidth,s=h.scrollWidth;for(var n=0;n<4&&s>w;n++){var f=parseFloat(getComputedStyle(h).fontSize)*w/s*.98;h.style.setProperty('font-size',f+'px','important');s=h.scrollWidth}}fit();var li=h.querySelector('img');if(li&&!li.complete)li.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
@@ -1064,8 +1066,8 @@ var CONF={
   ICON:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
   TYPES:[['all','All fashion'],
    ['women','Women','<path d="M9.5 3h5M10 3l.5 4.5L6 21h12L13.5 7.5 14 3M10.5 7.5h3M8.5 14h7"/>',[['Zara','zara'],['H&M','hm'],['Uniqlo','uniqlo'],['Mango','mango'],['Shein','shein'],['Gucci','gucci'],['Chanel','chanel'],['Dior','dior']]],
-   ['men','Men','<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3-4 4.5zM12 7.5V21M8 3l4 4.5M12 11h.01M12 14.5h.01"/>',[['Uniqlo','uniqlo'],['Zara','zara'],['H&M','hm'],["Levi's",'levis'],['Calvin Klein','calvin-klein'],['Tommy Hilfiger','tommy-hilfiger'],['Lacoste','lacoste'],['Hugo Boss','hugo-boss']]],
-   ['kids','Kids','<path d="M9 3.5h6l4.5 3.5-2 3-2.5-1.5V14l2 6.5h-4L12 17l-1 3.5H7l2-6.5V8.5L6.5 10l-2-3z"/>',[['H&M','hm'],['Zara','zara'],['Uniqlo','uniqlo'],["Carter's",'carters'],['Gap','gap'],['Nike','nike'],['Adidas','adidas'],['Puma','puma']]],
+   ['men','Men','<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3-4 4.5zM12 7.5V21M8 3l4 4.5M12 11h.01M12 14.5h.01"/>',[['Uniqlo','uniqlo'],['Zara','zara'],['H&M','hm'],["Levi's",''],['Calvin Klein','calvin-klein'],['Tommy Hilfiger','tommy-hilfiger'],['Lacoste','lacoste'],['Hugo Boss','hugo-boss']]],
+   ['kids','Kids','<path d="M9 3.5h6l4.5 3.5-2 3-2.5-1.5V14l2 6.5h-4L12 17l-1 3.5H7l2-6.5V8.5L6.5 10l-2-3z"/>',[['H&M','hm'],['Zara','zara'],['Uniqlo','uniqlo'],["Carter's",''],['Gap','gap'],['Nike','nike'],['Adidas','adidas'],['Puma','puma']]],
    ['dresses','Dresses','<path d="M9 3c0 2 1.2 3.5 3 3.5S15 5 15 3M9 3L7.5 8.5 9.5 10 5 21h14l-4.5-11 2-1.5L15 3M9.5 10h5"/>',[['Zara','zara'],['H&M','hm'],['Mango','mango'],['Shein','shein'],['Uniqlo','uniqlo'],['Chanel','chanel'],['Dior','dior'],['Gucci','gucci']]],
    ['khmer','Khmer wear','<path d="M6 4h12l2.5 16h-17zM5.6 8h12.8M12 8l-2.5 12M15 8l1 12"/>',[]],
    ['sportswear','Sportswear','<path d="M8.5 3v2.5a3.5 3.5 0 0 0 7 0V3M8.5 3C8 6.5 5.5 8 5.5 11v10h13V11c0-3-2.5-4.5-3-8M9.5 13.5h5M12 11.5v5"/>',[['Nike','nike'],['Adidas','adidas'],['Puma','puma'],['Under Armour','under-armour'],['The North Face','the-north-face'],['Reebok','reebok'],['FILA','fila'],['Jordan','jordan']]],
@@ -1192,7 +1194,7 @@ function txt(c){var t=c.querySelector('h3,.t,.title,b');return ((t?t.textContent
 function bname(x){return typeof x==='string'?x:x[0];}
 /* ---- Property extras (owner, 2026-12-02, yourhome.asia filter): City · District · Budget pickers (centred picker cards,
    js/picker.js via data-picker) and quick chips. Values come from the listing data (window.PH_LISTINGS); later from Supabase. */
-var CITIES=['Phnom Penh','Siem Reap','Sihanoukville','Kampot','Battambang','Kep'];
+var CITIES=PHCity.list;
 var DISTRICTS=['BKK1','BKK2','BKK3','Chamkarmon','Chroy Changvar','Daun Penh','Toul Kork','Toul Tom Poung','Tonle Bassac','Sen Sok','7 Makara','Russey Keo','Chbar Ampov','Mean Chey','Por Sen Chey'];
 var CITY_OF={};DISTRICTS.forEach(function(d){CITY_OF[d]='Phnom Penh';});
 var BUD={rent:[['r0-300','Under $300 /mo'],['r300-600','$300 – 600 /mo'],['r600-1000','$600 – 1,000 /mo'],['r1000-2000','$1,000 – 2,000 /mo'],['r2000-','$2,000+ /mo']],
@@ -1294,7 +1296,7 @@ function extUI(box,st){var x=st.x,q=function(id){return box.querySelector('#'+id
   var n=nMore(x),mf=box.querySelector('.ps-mfb');if(mf){mf.classList.toggle('on',n>0);var bn=mf.querySelector('b');bn.hidden=!n;bn.textContent=n;}
   if(box._mf)box._mf.querySelector('.ps-reset').disabled=!n;}
 function extOk(c,x){var d=c.dataset;
-  if(x.city&&d.city!==x.city)return false;if(x.dist&&d.dist!==x.dist)return false;
+  if(x.city&&(d.city||'').split('|').indexOf(x.city)<0)return false;if(x.dist&&d.dist!==x.dist)return false;
   if(x.bud){var m=x.bud.match(/^([rs])(\d+)-(\d*)$/),p=+d.price||0;if(!m||d.ptype!==(m[1]==='r'?'rent':'sale')||p<+m[2]||m[3]&&p>=+m[3])return false;}
   if(x.beds&&!(+d.beds>=x.beds))return false;
   for(var i=0;i<FEAT.length;i++)if(x[FEAT[i][0]]&&d[FEAT[i][0]]!=='1')return false;
@@ -1315,10 +1317,10 @@ function propData(){var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id
     var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&L[m[1]];if(!l)return;
     var sp={};(l.specs||[]).forEach(function(r){sp[r[0].toLowerCase()]=String(r[1]);});
     var all=(l.title+' '+(sp.type||'')+' '+(l.desc||'')).toLowerCase(),head=(l.title+' '+(sp.type||'')).toLowerCase();
-    c.dataset.ptype=/month|\/mo/.test(l.unit||'')||/\brent\b/.test(l.title.toLowerCase())?'rent':'sale';
-    var C=CONF.property,b='Other';for(var k in C.BRX)if(C.BRX[k].test(head)){b=k;break;}c.dataset.brand=b;
-    var a=l.area||'';if(CITY_OF[a]){c.dataset.dist=a;c.dataset.city='Phnom Penh';}else c.dataset.city=CITIES.indexOf(a)>=0?a:'';
-    c.dataset.price=String(l.price||'').replace(/[^\d.]/g,'');
+    c.dataset.ptype=/for sale/i.test(sp.deal||'')?'sale':/for rent/i.test(sp.deal||'')||/month|\/mo/.test(l.unit||'')||/\brent\b|ជួល/.test(l.title.toLowerCase())?'rent':'sale';
+    var C=CONF.property,b='Other';for(var k in C.BRX)if(C.BRX[k].test(head)){b=k;break;}if(l.subcat&&C.BRX[l.subcat])b=l.subcat;c.dataset.brand=b;
+    var a=l.area||'';if(CITY_OF[a]){c.dataset.dist=a;c.dataset.city='Phnom Penh';}else c.dataset.city=l.city?PHCity.of(l):CITIES.indexOf(a)>=0?a:'';
+    c.dataset.price=PHCity.usd(l.price)||'';
     var bd=sp.bedrooms||((l.title.match(/(\d+)[- ]?(?:bed|br\b)/i)||[])[1])||(/studio/.test(head)?'0':'');c.dataset.beds=/studio/i.test(bd)?'0':parseInt(bd,10)||(bd==='0'?0:'');
     c.dataset.furn=sp.furnished&&!/^(no|un)/i.test(sp.furnished)||/\bfurnished\b/.test(all)&&!/unfurnished/.test(all)?'1':'';
     c.dataset.pool=/\bpool\b/.test(all)?'1':'';c.dataset.gym=/\bgym\b|fitness/.test(all)?'1':'';
@@ -1348,8 +1350,14 @@ function propData(){var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id
 var last=wrap,LSUB={};(window.PH_LISTINGS||[]).forEach(function(l){LSUB[l.id]=l;});
 Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
   document.querySelectorAll('.ph-cards .card').forEach(function(c){if(c.dataset.cat!==cat)return;var t=txt(c),own='';
-    if(C.SUBCAT){var lm=(c.getAttribute('href')||'').match(/id=([\w-]+)/),lx=lm&&LSUB[lm[1]];if(lx){own=C.MODELS[lx.subcat]?lx.subcat:'';t+=' '+(lx.specs||[]).map(function(r){return r[1];}).join(' ').toLowerCase();}}
-    for(var i=0;i<C.TRX.length;i++)if(C.TRX[i][1].test(t)){c.dataset.ptype=C.TRX[i][0];break;}
+    /* 2026-12-29: the sub-category and brand the advertiser chose decide the tile (Khmer titles were never found by the English words);
+       the title is only read when nothing was chosen */
+    var ownT='',lm=(c.getAttribute('href')||'').match(/id=([\w-]+)/),lx=lm&&LSUB[lm[1]];
+    if(lx&&lx.live){var sc=lx.subcat||'';C.TYPES.forEach(function(x){if(x[0]!=='all'&&x[1]===sc)ownT=x[0];});
+      if(sc&&!ownT&&(C.BRX[sc]||C.MODELS&&C.MODELS[sc]))own=sc;else if(lx.brand&&C.BRX[lx.brand])own=lx.brand;
+      t+=' '+[sc,lx.brand||''].concat((lx.specs||[]).map(function(r){return r[1];})).join(' ').toLowerCase();}
+    if(ownT)c.dataset.ptype=ownT;
+    else for(var i=0;i<C.TRX.length;i++)if(C.TRX[i][1].test(t)){if(cat==='fashion'&&lx&&lx.live&&C.TRX[i][0]==='women'&&!/women|ladies|\blady\b|blouse|lingerie|female/.test(t))break;c.dataset.ptype=C.TRX[i][0];break;}
     var b='Other';for(var k in C.BRX)if(C.BRX[k].test(t)){b=k;break;}if(own)b=own;c.dataset.brand=b;c.dataset.t=t;
     var md='';if(C.MODELS&&C.MODELS[b]&&!C.MRX)C.MODELS[b].forEach(function(m){if(m.length>md.length&&mrx(m).test(t))md=m;});c.dataset.model=md;});
   if(C.EXTRA)propData();
@@ -1603,7 +1611,7 @@ Object.keys(CONF).forEach(function(cat){var C=CONF[cat];
 (function(){
 var box=document.querySelector('.ph-sub[data-cat="cars"]');if(!box||!box._filter)return;
 var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id]=l;});
-function num(v){return parseFloat(String(v||'').replace(/[^\d.]/g,''))||0;}
+function num(v){return PHCity.usd(v);}
 document.querySelectorAll('.ph-cards .card[data-cat="cars"]').forEach(function(c){
   var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&L[m[1]];if(!l)return;
   var sp={};(l.specs||[]).forEach(function(r){sp[String(r[0]).toLowerCase()]=String(r[1]);});
@@ -1616,8 +1624,8 @@ document.querySelectorAll('.ph-cards .card[data-cat="cars"]').forEach(function(c
   var col=(sp.color||sp.colour||'').toLowerCase()||((all.match(/\b(white|black|silver|grey|gray|red|blue|brown|gold|green)\b/)||[])[1]||'');c.dataset.ccolor=col.replace('gray','grey');
   c.dataset.ctax=/tax paper[^a-z]*yes|\bpaper ready|tax paper/.test(all)?'yes':'';
   var sl=(window.PH_SELLERS||{})[l.seller];c.dataset.cby=sl?(sl.type==='Owner'?'owner':'dealer'):'';
-  c.dataset.ccity=l.area||'';});
-var F=[['city','City',[['','All Cambodia'],['Phnom Penh','Phnom Penh'],['Siem Reap','Siem Reap'],['Sihanoukville','Sihanoukville'],['Battambang','Battambang'],['Kampot','Kampot']]],
+  c.dataset.ccity=PHCity.of(l);});
+var F=[['city','City',[['','All Cambodia']].concat(PHCity.list.map(function(x){return [x,x];}))],
  ['body','Body type',[['','Any body type'],['SUV','SUV'],['Sedan','Sedan'],['Pickup','Pickup'],['Hatchback','Hatchback'],['MPV','MPV (Minivan)'],['Van','Van'],['Crossover','Crossover'],['Coupe','Coupe / Sports'],['Convertible','Convertible'],['Wagon','Station Wagon'],['Truck','Truck']]],
  ['price','Price',[['','Any price'],['0-5000','Under $5,000'],['5000-10000','$5,000 – 10,000'],['10000-20000','$10,000 – 20,000'],['20000-35000','$20,000 – 35,000'],['35000-60000','$35,000 – 60,000'],['60000-100000','$60,000 – 100,000'],['100000-','$100,000 or more']]],
  ['year','Year',[['','Any year'],['2024','2024 or newer'],['2020','2020 or newer'],['2015','2015 or newer'],['2010','2010 or newer'],['2005','2005 or newer'],['0-2004','2004 or older']]],
@@ -1648,7 +1656,7 @@ box._xf=function(c){
   if(st.q){var w=st.q.toLowerCase().split(/\s+/),t=c.dataset.cq||c.dataset.t||'';for(var i=0;i<w.length;i++)if(w[i]&&t.indexOf(w[i])<0)return true;}
   var C=(window.PH_CONF||{}).cars;
   if(st.body){var rx=box._mrx&&box._mrx[st.body];if(rx&&!rx.test(c.dataset.t||''))return true;}
-  if(st.city&&(c.dataset.ccity||'').indexOf(st.city)<0&&!(st.city==='Phnom Penh'&&c.dataset.ccity&&!/siem|sihanouk|battambang|kampot/i.test(c.dataset.ccity)))return true;
+  if(st.city&&(c.dataset.ccity||'').split('|').indexOf(st.city)<0)return true;
   if(st.price){var r=rng(st.price),p=+c.dataset.cprice||0;if(p<r[0]||p>r[1])return true;}
   if(st.year){var y=+c.dataset.cyear||0;if(st.year.indexOf('-')>=0){if(!y||y>2004)return true;}else if(y<+st.year)return true;}
   if(st.km){var k=+c.dataset.ckm||0;if(!k||k>=+st.km)return true;}
@@ -1693,7 +1701,7 @@ ui();
 (function(){
 var box=document.querySelector('.ph-sub[data-cat="motorbikes"]');if(!box||!box._filter)return;
 var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id]=l;});
-function num(v){return parseFloat(String(v||'').replace(/[^\d.]/g,''))||0;}
+function num(v){return PHCity.usd(v);}
 var DEAL={rent:/\brent|for hire|per day|per week|per month|\/ ?(day|week|month)|daily|weekly|monthly/,parts:/\bparts?\b|tyres?|tires?|\brims?\b|accessor|exhaust|battery|mirror|seat cover|spare/,
  gear:/helmet|jacket|gloves?|boots?|rain ?coat|riding gear/,repair:/repair|service|garage|mechanic|\bwash/,plates:/plate number|lucky number|vip plate|nice number/};
 var KIND={scooter:/scooter|vespa|scoopy|click|pcx|nmax|xmax|aerox|filano|\bfino\b|zoomer|\bbeat\b|vario|air ?blade|\blead\b|\bsh ?\d|\bsh\b|forza|burgman|address|liberty|medley|\bzip\b|beverly|\bfly\b|typhoon|\blike\b|downtown|xciting|people|agility|\bmany\b|tmax|qbix|freego|lexi|\bmio\b|attila|joymax|symphony|fiddle|shark|\bjet\b|c ?400|ak ?550|vision|\bnex\b|primavera|\bgts\b|\bgtv\b|\blx\b|946|\bmp3\b|racing s/,
@@ -1725,10 +1733,10 @@ document.querySelectorAll('.ph-cards .card[data-cat="motorbikes"]').forEach(func
   var col=(sp.color||sp.colour||'').toLowerCase()||((all.match(/\b(white|black|silver|grey|gray|red|blue|brown|gold|green|yellow|orange|pink)\b/)||[])[1]||'');c.dataset.mcolor=col.replace('gray','grey');
   var sl=(window.PH_SELLERS||{})[l.seller];c.dataset.mby=sl?(sl.type==='Owner'?'owner':'dealer'):'';c.dataset.mver=sl&&sl.verified?'yes':'';
   var dt=String(l.date||'').toLowerCase(),ag=/today|hour|minute|just now/.test(dt)?0:/yesterday/.test(dt)?1:(dt.match(/(\d+)\s*day/)||[])[1]?+dt.match(/(\d+)\s*day/)[1]:(dt.match(/(\d+)\s*week/)||[])[1]?7*dt.match(/(\d+)\s*week/)[1]:/week/.test(dt)?7:/month/.test(dt)?30:'';c.dataset.mage=ag;
-  c.dataset.mcity=l.area||'';});
+  c.dataset.mcity=PHCity.of(l);});
 var F=[['deal','Listing',[['','Everything'],['sale','For sale'],['rent','For rent'],['parts','Parts & accessories'],['gear','Helmets & riding gear'],['repair','Repair & service'],['plates','Plate numbers']]],
  ['kind','Bike type',[['','Any bike type'],['scooter','Scooter (automatic)'],['underbone','Underbone (Dream, Wave…)'],['sport','Sport'],['naked','Naked / street'],['cruiser','Cruiser / chopper'],['adventure','Adventure / touring'],['offroad','Off-road / enduro'],['classic','Classic / retro'],['electric','Electric'],['big','Big bike (400cc+)'],['kids','Kids & mini bikes']]],
- ['city','Location',[['','All Cambodia'],['Phnom Penh','Phnom Penh'],['Siem Reap','Siem Reap'],['Sihanoukville','Sihanoukville'],['Battambang','Battambang'],['Kampot','Kampot'],['Kep','Kep'],['Kampong Cham','Kampong Cham'],['Takeo','Takeo']]],
+ ['city','Location',[['','All Cambodia']].concat(PHCity.list.map(function(x){return [x,x];}))],
  ['price','Price',[['','Any price'],['0-500','Under $500'],['500-1000','$500 – 1,000'],['1000-2000','$1,000 – 2,000'],['2000-3500','$2,000 – 3,500'],['3500-6000','$3,500 – 6,000'],['6000-10000','$6,000 – 10,000'],['10000-20000','$10,000 – 20,000'],['20000-','$20,000 or more']]],
  ['per','Rent period',[['','Any period'],['day','Per day'],['week','Per week'],['month','Per month']]],
  ['year','Year',[['','Any year'],['2025','2025 or newer'],['2022','2022 or newer'],['2019','2019 or newer'],['2015','2015 or newer'],['2010','2010 or newer'],['0-2009','2009 or older']]],
@@ -1764,7 +1772,7 @@ box._xf=function(c){
   var d=c.dataset;
   if(st.deal&&d.mdeal!==st.deal)return true;
   if(st.kind&&(d.mkind||'').indexOf(' '+st.kind+' ')<0)return true;
-  if(st.city&&(d.mcity||'').indexOf(st.city)<0&&!(st.city==='Phnom Penh'&&d.mcity&&!/siem|sihanouk|battambang|kampot|kep|kampong|takeo/i.test(d.mcity)))return true;
+  if(st.city&&(d.mcity||'').split('|').indexOf(st.city)<0)return true;
   if(st.price){var r=rng(st.price),p=+d.mprice||0;if(p<r[0]||p>r[1])return true;}
   if(st.per&&d.mper!==st.per)return true;
   if(st.year){var y=+d.myear||0;if(st.year.indexOf('-')>=0){if(!y||y>2009)return true;}else if(y<+st.year)return true;}
@@ -1820,7 +1828,7 @@ ui();
 (function(){
 var box=document.querySelector('.ph-sub[data-cat="furniture"]');if(!box||!box._filter)return;
 var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id]=l;});
-function num(v){return parseFloat(String(v||'').replace(/[^\d.]/g,''))||0;}
+function num(v){return PHCity.usd(v);}
 function pick(t,M){for(var k in M)if(M[k].test(t))return k;return '';}
 var ROOM={bedroom:/bed|mattress|wardrobe|nightstand|bedside|dresser|pillow|duvet|blanket|mosquito/,dining:/dining|buffet|sideboard/,kitchen:/kitchen|pots?\b|pans?\b|knife|plates?|bowls?|cutlery|glassware/,
  office:/office|desk|workstation|filing|locker|meeting/,kids:/\bkids?\b|baby|child|crib|toddler|nursery|bunk/,bathroom:/bathroom|vanity|shower|toilet|bathtub|towel|sink/,
@@ -1851,10 +1859,10 @@ document.querySelectorAll('.ph-cards .card[data-cat="furniture"]').forEach(funct
   var sl=(window.PH_SELLERS||{})[l.seller];d.fby=sl?(sl.type==='Owner'?'owner':'shop'):'';if(/factory|workshop|we make|maker/.test(all))d.fby='maker';d.fver=sl&&sl.verified?'yes':'';
   var dt=String(l.date||'').toLowerCase(),n=(dt.match(/(\d+)\s*(day|week|month)/)||[]);
   d.fage=/today|hour|minute|just now/.test(dt)?0:/yesterday/.test(dt)?1:n[1]?+n[1]*(n[2]==='week'?7:n[2]==='month'?30:1):/week/.test(dt)?7:/month/.test(dt)?30:'';
-  d.fcity=l.area||'';});
+  d.fcity=PHCity.of(l);});
 var F=[['deal','Listing',[['','Everything'],['sale','For sale'],['rent','For rent'],['custom','Made to order'],['free','Free / giveaway']]],
  ['room','Room',[['','Any room'],['living','Living room'],['bedroom','Bedroom'],['dining','Dining room'],['kitchen','Kitchen'],['office','Office / study'],['kids','Kids room'],['bathroom','Bathroom'],['outdoor','Outdoor / balcony'],['shop','Shop / café / hotel']]],
- ['city','Location',[['','All Cambodia'],['Phnom Penh','Phnom Penh'],['Siem Reap','Siem Reap'],['Sihanoukville','Sihanoukville'],['Battambang','Battambang'],['Kampot','Kampot'],['Kep','Kep'],['Kampong Cham','Kampong Cham'],['Takeo','Takeo']]],
+ ['city','Location',[['','All Cambodia']].concat(PHCity.list.map(function(x){return [x,x];}))],
  ['price','Price',[['','Any price'],['0-25','Under $25'],['25-50','$25 – 50'],['50-100','$50 – 100'],['100-250','$100 – 250'],['250-500','$250 – 500'],['500-1000','$500 – 1,000'],['1000-2500','$1,000 – 2,500'],['2500-','Over $2,500']]],
  ['cond','Condition',[['','Any condition'],['new','New'],['likenew','Like new'],['used','Used – good'],['repair','Needs repair']]],
  ['mat','Material',[['','Any material'],['rosewood','Rosewood (Kranhung)'],['teak','Teak'],['wood','Solid wood'],['mdf','MDF / engineered wood'],['metal','Metal / steel'],['glass','Glass'],['rattan','Rattan / wicker'],['bamboo','Bamboo'],['plastic','Plastic'],['leather','Leather'],['fabric','Fabric'],['stone','Marble / stone']]],
@@ -1890,7 +1898,7 @@ box._xf=function(c){
   var d=c.dataset;
   if(st.deal&&d.fdeal!==st.deal)return true;
   if(st.room&&d.froom!==st.room)return true;
-  if(st.city&&(d.fcity||'').indexOf(st.city)<0&&!(st.city==='Phnom Penh'&&d.fcity&&!/siem|sihanouk|battambang|kampot|kep|kampong|takeo/i.test(d.fcity)))return true;
+  if(st.city&&(d.fcity||'').split('|').indexOf(st.city)<0)return true;
   if(st.price){var r=rng(st.price),p=+d.fprice||0;if(p<r[0]||p>r[1])return true;}
   if(st.cond&&d.fcond!==st.cond)return true;
   if(st.mat&&(d.fmat||'').indexOf(' '+st.mat+' ')<0)return true;
@@ -1942,7 +1950,7 @@ ui();
 (function(){
 var box=document.querySelector('.ph-sub[data-cat="food"]');if(!box||!box._filter)return;
 var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id]=l;});
-function num(v){return parseFloat(String(v||'').replace(/[^\d.]/g,''))||0;}
+function num(v){return PHCity.usd(v);}
 document.querySelectorAll('.ph-cards .card[data-cat="food"]').forEach(function(c){
   var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&L[m[1]];if(!l)return;
   var sp={};(l.specs||[]).forEach(function(r){sp[String(r[0]).toLowerCase()]=String(r[1]);});
@@ -1963,10 +1971,10 @@ document.querySelectorAll('.ph-cards .card[data-cat="food"]').forEach(function(c
   d.fver=sl&&sl.verified?'yes':'';d.fcert=/certified|haccp|iso\b|moh|food safety|camcontrol/.test(all)?'yes':'';
   var dt=String(l.date||'').toLowerCase(),n=(dt.match(/(\d+)\s*(day|week|month)/)||[]);
   d.fage=/today|hour|minute|just now/.test(dt)?0:/yesterday/.test(dt)?1:n[1]?+n[1]*(n[2]==='week'?7:n[2]==='month'?30:1):/week/.test(dt)?7:/month/.test(dt)?30:'';
-  d.fcity=l.area||'';});
+  d.fcity=PHCity.of(l);});
 var F=[['deal','Listing',[['','Everything'],['sale','For sale'],['order','Pre-order / made to order'],['wholesale','Wholesale'],['free','Free / giveaway']]],
  ['kind','Type',[['','Any type'],['fresh','Fresh'],['cooked','Cooked / ready to eat'],['frozen','Frozen'],['dried','Dried / preserved'],['packaged','Packaged'],['drink','Drinks']]],
- ['city','Location',[['','All Cambodia'],['Phnom Penh','Phnom Penh'],['Siem Reap','Siem Reap'],['Sihanoukville','Sihanoukville'],['Battambang','Battambang'],['Kampot','Kampot'],['Kep','Kep'],['Kampong Cham','Kampong Cham'],['Takeo','Takeo']]],
+ ['city','Location',[['','All Cambodia']].concat(PHCity.list.map(function(x){return [x,x];}))],
  ['price','Price',[['','Any price'],['0-2','Under $2'],['2-5','$2 – 5'],['5-10','$5 – 10'],['10-25','$10 – 25'],['25-50','$25 – 50'],['50-100','$50 – 100'],['100-','Over $100']]],
  ['orig','Origin',[['','Anywhere'],['local','Cambodian'],['kampot','Kampot / Kep'],['imported','Imported'],['thai','Thailand'],['viet','Vietnam'],['korea','Korea / Japan']]],
  ['diet','Diet',[['','Any'],['halal','Halal'],['veg','Vegetarian'],['vegan','Vegan'],['organic','Organic'],['sugarfree','Sugar free / keto']]],
@@ -2002,7 +2010,7 @@ box._xf=function(c){
   var d=c.dataset;
   if(st.deal&&d.fdeal!==st.deal)return true;
   if(st.kind&&d.fkind!==st.kind)return true;
-  if(st.city&&(d.fcity||'').indexOf(st.city)<0&&!(st.city==='Phnom Penh'&&d.fcity&&!/siem|sihanouk|battambang|kampot|kep|kampong|takeo/i.test(d.fcity)))return true;
+  if(st.city&&(d.fcity||'').split('|').indexOf(st.city)<0)return true;
   if(st.price){var r=rng(st.price),p=+d.fprice||0;if(p<r[0]||p>r[1])return true;}
   if(st.orig&&!(d.forig===st.orig||st.orig==='local'&&d.forig==='kampot'))return true;
   if(st.diet&&(d.fdiet||'').indexOf(' '+st.diet+' ')<0)return true;
@@ -2051,12 +2059,12 @@ ui();
 (function(){
 var box=document.querySelector('.ph-sub[data-cat="bus-tickets"]');if(!box||!box._filter)return;
 var L={};(window.PH_LISTINGS||[]).forEach(function(l){L[l.id]=l;});
-function num(v){return parseFloat(String(v||'').replace(/[^\d.]/g,''))||0;}
+function num(v){return PHCity.usd(v);}
 document.querySelectorAll('.ph-cards .card[data-cat="bus-tickets"]').forEach(function(c){
   var m=(c.getAttribute('href')||'').match(/id=([\w-]+)/),l=m&&L[m[1]];if(!l)return;
   var sp={};(l.specs||[]).forEach(function(r){sp[String(r[0]).toLowerCase()]=String(r[1]);});
   var all=(l.title+' '+(l.subcat||'')+' '+Object.keys(sp).map(function(k){return sp[k];}).join(' ')+' '+(l.desc||'')).toLowerCase(),d=c.dataset;
-  d.fq=all;d.fprice=num(l.price);d.ffrom=l.city||'';
+  d.fq=all;d.fprice=num(l.price);d.ffrom=PHCity.of(l);
   d.ftrip=/round ?trip|return ticket|\breturn\b/.test(all)?'return':'one';
   var tm=String(sp['departure time']||''),h=tm.match(/(\d{1,2})(?:[:.h](\d\d))?\s*(am|pm)?/i),hr=h?+h[1]%24+(/pm/i.test(h[3]||'')&&+h[1]<12?12:0)-(/am/i.test(h[3]||'')&&+h[1]===12?12:0):-1;
   d.ftime=hr>=0?(hr<5||hr>=20?'night':hr<12?'morning':hr<17?'afternoon':'evening'):/night/.test(all)?'night':/morning/.test(all)?'morning':/afternoon/.test(all)?'afternoon':/evening/.test(all)?'evening':'';
@@ -2067,7 +2075,7 @@ document.querySelectorAll('.ph-cards .card[data-cat="bus-tickets"]').forEach(fun
   var sl=(window.PH_SELLERS||{})[l.seller];d.fby=sl?(sl.type==='Owner'?'owner':'shop'):'';d.fver=sl&&sl.verified?'yes':'';
   var dt=String(l.date||'').toLowerCase(),n=(dt.match(/(\d+)\s*(day|week|month)/)||[]);
   d.fage=/today|hour|minute|just now/.test(dt)?0:/yesterday/.test(dt)?1:n[1]?+n[1]*(n[2]==='week'?7:n[2]==='month'?30:1):/week/.test(dt)?7:/month/.test(dt)?30:'';});
-var F=[['from','Leaving from',[['','Anywhere'],['Phnom Penh','Phnom Penh'],['Siem Reap','Siem Reap'],['Sihanoukville','Sihanoukville'],['Battambang','Battambang'],['Kampot','Kampot'],['Kep','Kep'],['Koh Kong','Koh Kong'],['Kampong Cham','Kampong Cham'],['Banteay Meanchey','Banteay Meanchey']]],
+var F=[['from','Leaving from',[['','Anywhere']].concat(PHCity.list.map(function(x){return [x,x];}))],
  ['time','Departure time',[['','Any time'],['morning','Morning'],['afternoon','Afternoon'],['evening','Evening'],['night','Night']]],
  ['trip','Ticket',[['','Any'],['one','One way'],['return','Round trip']]],
  ['price','Price',[['','Any price'],['0-10','Up to $10'],['10-15','$10 – 15'],['15-20','$15 – 20'],['20-30','$20 – 30'],['30-','Over $30']]],
@@ -2097,7 +2105,7 @@ function rng(v){var a=v.split('-');return [num(a[0]),a[1]===''?Infinity:a.length
 box._xf=function(c){
   if(st.q){var w=st.q.toLowerCase().split(/\s+/),t=c.dataset.fq||c.dataset.t||'';for(var i=0;i<w.length;i++)if(w[i]&&t.indexOf(w[i])<0)return true;}
   var d=c.dataset;
-  if(st.from&&d.ffrom!==st.from)return true;
+  if(st.from&&(d.ffrom||'').split('|').indexOf(st.from)<0)return true;
   if(st.time&&d.ftime!==st.time)return true;
   if(st.trip&&d.ftrip!==st.trip)return true;
   if(st.price){var r=rng(st.price),p=+d.fprice||0;if(!p||p<r[0]||p>r[1])return true;}
@@ -2146,8 +2154,9 @@ addEventListener('load',function(){setTimeout(function(){
     var m=(sl.getAttribute('style')||'').match(/url\('([^']+)'\)/);if(m){var p=new Image();p.src=m[1];}});
 },300);});
 </script>
-<script src="/js/cardview.js?v=16"></script>
+<script src="/js/cardview.js?v=17"></script>
 <script src="/js/track.js?v=2" defer></script>
 <script src="/js/welcome.js?v=6" defer></script>
+<script src="/js/currency.js?v=1"></script>
 </body>
 </html>
