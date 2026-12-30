@@ -14,6 +14,7 @@ module.exports = async (req, res) => {
   const urls = PAGES.map(p => '<url><loc>' + SITE + p + '</loc></url>').concat(rows.map(l =>
     '<url><loc>' + x(SITE + listingPath(l)) + '</loc><lastmod>' + new Date(l.created_at).toISOString() + '</lastmod>' +
     (l.photo ? '<image:image><image:loc>' + x(l.photo) + '</image:loc></image:image>' : '') + '</url>'));
+  try { const own = (await deals.listings()).map(deals.catOf); ['services', 'jobs'].forEach(c => { if (own.includes(c)) urls.push('<url><loc>' + SITE + '/' + c + '</loc></url>'); }); } catch (e) { /* the rest still goes out */ }
   try { deals.live(await deals.listings()).forEach((d, p) => ['', '/km'].forEach(l => urls.push('<url><loc>' + x(SITE + l + p) + '</loc>' + (d ? '<lastmod>' + new Date(d).toISOString() + '</lastmod>' : '') + '</url>'))); }
   catch (e) { /* the rest of the list still goes out */ }
   res.statusCode = 200;

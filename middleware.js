@@ -5,7 +5,7 @@
 // phsar.asia/start/?preview=0 switches it off.
 // From the 50th live ad on: the portal runs on the base domain (api/home.js) and /start always goes to "/".
 // If Supabase can't be reached, visitors still get the registration page.
-export const config = { matcher: ['/start', '/start/'] };
+export const config = { matcher: ['/start', '/start/', '/services', '/services/', '/jobs', '/jobs/'] };
 
 const SB_URL = 'https://uuzevmbfcxtvjuguiygy.supabase.co';
 const SB_KEY = 'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';
@@ -17,6 +17,8 @@ function toHome(u) { const q = new URLSearchParams(u.search); q.delete('preview'
 
 export default async function middleware(request) {
   const u = new URL(request.url);
+  const own = u.pathname.match(/^\/(services|jobs)\/?$/);   // 2026-12-30: same page, but open to Google while it has real ads (api/own.js)
+  if (own) return new Response(null, { headers: { 'x-middleware-rewrite': u.origin + '/api/own?p=' + own[1] } });
   const pv = u.searchParams.get('preview');
   if (pv === '1' || pv === '0') {
     const q = new URLSearchParams(u.search); q.delete('preview'); const s = q.toString();

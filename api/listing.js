@@ -10,6 +10,9 @@ const { rpc, listingPath, SITE } = require('../lib/seo');
 const KM = { Cars: 'រថយន្ត', Property: 'ផ្ទះ និងដី', Phones: 'ទូរស័ព្ទ', Electronics: 'អេឡិចត្រូនិច', Motorbikes: 'ម៉ូតូ', Jobs: 'ការងារ',
   Services: 'សេវាកម្ម', Fashion: 'សម្លៀកបំពាក់', Furniture: 'គ្រឿងសង្ហារិម', Food: 'អាហារ', 'Bus tickets': 'សំបុត្រឡាន' };
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// the category page Google knows (/buy/cars, /rent/cars, /services) – /cars itself only leads to the homepage's category view
+const X = require('../lib/deals');
+const catPage = l => { const c = X.D.cats[X.catOf(l)] ? X.catOf(l) : 'more'; return X.OWN[c] ? '/' + c : X.url({ deal: X.dealOf(l) === 'rent' && X.RENT[c] ? 'rent' : 'buy', cat: c }); };
 const catUrl = c => (KM[c] ? '/' + c.toLowerCase().replace(/\s+/g, '-') : '/more');
 function money(n, cur) { if (n == null || n === '') return 'Price on request'; n = Number(n);
   return cur === 'KHR' ? '៛' + n.toLocaleString('en-US') : '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
@@ -117,7 +120,7 @@ function body(d) {
 
 function jsonld(d, url) {
   const l = d.listing, s = l.seller, ph = (l.photos || []).filter(web), out = [{
-    '@type': 'BreadcrumbList', itemListElement: [['PHSAR.ASIA', SITE + '/'], [l.cat, SITE + catUrl(l.cat)], [l.title, url]]
+    '@type': 'BreadcrumbList', itemListElement: [['PHSAR.ASIA', SITE + '/'], [l.cat, SITE + catPage(l)], [l.title, url]]
       .map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b[0], item: b[1] })) }];
   // job ads need fields we do not collect (JobPosting), so they only get the breadcrumb
   if (l.cat !== 'Jobs' && l.price != null) {

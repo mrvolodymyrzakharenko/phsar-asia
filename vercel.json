@@ -282,6 +282,9 @@
     },
     "api/guide.js": {
       "includeFiles": "safety/index.html"
+    },
+    "api/own.js": {
+      "includeFiles": "{services,jobs}/index.html"
     }
   }
 }
